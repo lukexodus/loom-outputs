@@ -2546,7 +2546,233 @@ flowchart TD
 
 ## Hex and Percent-Encoding as Transport
 
-> [Content pending]
+## Hex and Percent-Encoding as Transport
+
+### Advance Organizer
+
+**Where you are:** Chapter 2, Unit 9. Chapter 1 taught you to read raw bytes. Chapter 2 covers *printable encodings*: ways to write arbitrary bytes using only characters that survive an email, a URL, or a chat window.
+
+**Prerequisites, one line each:**
+
+- *Hex, binary, ASCII, xxd (ch00.it02):* one byte is two hex digits (two 4-bit nibbles), and ASCII maps byte values `0x20`–`0x7e` to printable characters.
+- *Bytes in Python (ch00.it03):* `bytes.fromhex()` and `.hex()` convert between hex text and bytes, and indexing a `bytes` object gives an `int`.
+
+**Problem this unit solves:** you are handed a blob of text that looks like noise. You must decide in seconds whether it is hex, then decode it, and know when your decoder is lying to you.
+
+**New terms:**
+
+- **Transport encoding:** a way of writing bytes as safe printable characters so they can travel through text-only channels. Nothing is hidden or secured; the bytes are just dressed up.
+- **Alphabet:** the set of characters an encoding is allowed to use. Hex uses 16 of them: `0-9`, `a-f`, `A-F` (decoders ignore case).
+- **Percent-encoding:** a way to write only some bytes as `%` plus two hex digits.
+
+**Timebox:** 20 minutes for a novice. **Stop and re-triage if** the string has an odd length. It is then not clean hex, so check for truncation or a prefix.
+
+> [!question] Entry Prediction  
+> The string `666f6f626172` is 12 characters long. (1) How many bytes do you expect it to decode to, and why? (2) If you feed it to a *base64* decoder instead, do you expect an error?
+
+> [!check]- Answer & Why  
+> (1) **6 bytes.** Each byte is two nibbles, and each nibble is one hex character, so bytes = characters ÷ 2.  
+> (2) **No error.** Every hex character is also a legal base64 character, so a base64 decoder accepts the string and returns different bytes. "The decoder ran" says nothing about what the input really was. You will see this below.
+
+### Concrete-to-Abstract Model
+
+**Concrete case:** the test vector in RFC 4648 §10 (the public standard that defines these encodings). The ASCII text `foobar` is written in hex as `666F6F626172`. The RFC prints uppercase, and lowercase decodes identically. [Verified: recalled RFC test vector; the decode is confirmed by the tool run below.]
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="(svg_diagram) Each byte splits into two nibbles; each nibble becomes one hex character; percent-encoding adds a % marker before the same two characters">  
+<title>(svg_diagram) Byte → two nibbles → two hex characters, and the %XX variant</title>  
+<g fill="none" stroke="currentColor" stroke-width="1.5" font-family="monospace" font-size="15">  
+<text x="140" y="30" text-anchor="middle" fill="currentColor" stroke="none">'f' = byte 0x66</text>  
+<rect x="20" y="45" width="120" height="36" /><rect x="140" y="45" width="120" height="36" />  
+<text x="80" y="68" text-anchor="middle" fill="currentColor" stroke="none">0110</text>  
+<text x="200" y="68" text-anchor="middle" fill="currentColor" stroke="none">0110</text>  
+<line x1="80" y1="81" x2="80" y2="119" marker-end="url(#ah)" /><line x1="200" y1="81" x2="200" y2="119" marker-end="url(#ah)" />  
+<rect x="55" y="121" width="50" height="36" /><rect x="175" y="121" width="50" height="36" />  
+<text x="80" y="145" text-anchor="middle" fill="currentColor" stroke="none">6</text>  
+<text x="200" y="145" text-anchor="middle" fill="currentColor" stroke="none">6</text>
+
+```
+<text x="480" y="30" text-anchor="middle" fill="currentColor" stroke="none">'o' = byte 0x6f</text>
+<rect x="360" y="45" width="120" height="36" /><rect x="480" y="45" width="120" height="36" />
+<text x="420" y="68" text-anchor="middle" fill="currentColor" stroke="none">0110</text>
+<text x="540" y="68" text-anchor="middle" fill="currentColor" stroke="none">1111</text>
+<line x1="420" y1="81" x2="420" y2="119" marker-end="url(#ah)" /><line x1="540" y1="81" x2="540" y2="119" marker-end="url(#ah)" />
+<rect x="395" y="121" width="50" height="36" /><rect x="515" y="121" width="50" height="36" />
+<text x="420" y="145" text-anchor="middle" fill="currentColor" stroke="none">6</text>
+<text x="540" y="145" text-anchor="middle" fill="currentColor" stroke="none">f</text>
+
+<text x="320" y="182" text-anchor="middle" fill="currentColor" stroke="none">1 byte → 2 characters, so hex text is always 2× the byte count (even length)</text>
+<line x1="20" y1="195" x2="620" y2="195" stroke-dasharray="4 4" />
+
+<text x="20" y="232" fill="currentColor" stroke="none">space = byte 0x20</text>
+<line x1="170" y1="228" x2="235" y2="228" marker-end="url(#ah)" />
+<rect x="245" y="210" width="40" height="36" /><rect x="285" y="210" width="40" height="36" /><rect x="325" y="210" width="40" height="36" />
+<text x="265" y="233" text-anchor="middle" fill="currentColor" stroke="none">%</text>
+<text x="305" y="233" text-anchor="middle" fill="currentColor" stroke="none">2</text>
+<text x="345" y="233" text-anchor="middle" fill="currentColor" stroke="none">0</text>
+<text x="385" y="226" fill="currentColor" stroke="none">% = escape marker;</text>
+<text x="385" y="244" fill="currentColor" stroke="none">"2 0" = the same hex pair</text>
+```
+
+</g>  
+</svg>
+
+**The invariant:** a byte is a number from 0 to 255, and two hex characters can name exactly that range ($16 \times 16 = 256$ values). Hex does not change the bytes. It spells them out. Percent-encoding uses the same spelling but applies it *selectively*: bytes that are safe stay as they are, and bytes that are not get a `%` in front of their two hex digits.
+
+### Worked → Faded Practice + Misconception Repair
+
+#### Worked example: RFC 4648 `foobar`
+
+**Artifact in hand:** `666f6f626172`.
+
+**Step 1: Fingerprint it.**
+
+- Every character is in `[0-9a-fA-F]`.
+- The length is 12, which is even.
+- Both conditions hold, so the string is a candidate for hex.
+
+**Step 2: Decide.**
+
+| Candidate | Verdict | Why |
+| --- | --- | --- |
+| Hex | **Try first** | The alphabet and even length fit, and a hex decode is cheap to check. |
+| Base64 | Rejected as first guess | Hex digits are a subset of its alphabet, so it would "succeed" on this string even if it were wrong. |
+| Plain text | Rejected | The string is printable, but a decode that yields readable text is the test of the hex hypothesis. |
+
+**Step 3: Decode by hand.** Split into pairs: `66 6f 6f 62 61 72`. Use the ASCII anchor that `0x61` is `a`, so `0x6N` is the N-th letter.
+
+- `66` is the 6th letter, `f`.
+- `6f` is the 15th letter, `o`.
+- `62` is `b`.
+- `61` is `a`.
+- `72`: `0x70` is `p`, so `0x72` is `r`.
+
+Result: `foobar`.
+
+**Step 4: Decode by tool.**
+
+```bash
+# Base image: Debian stable (pinned lab image). Package: xxd (record version: dpkg -s xxd)
+echo -n 666f6f626172 | xxd -r -p | xxd
+```
+
+```text
+00000000: 666f 6f62 6172                           foobar
+```
+
+```python
+# Base image: Debian stable. Package: python3 (record version: dpkg -s python3)
+print(bytes.fromhex('666f6f626172'))
+```
+
+```text
+b'foobar'
+```
+
+[Verified: observed on Ubuntu 24.04.5, Python 3.12.3, xxd 2:9.1.0016-1ubuntu7.20. I did not run these on a Debian stable image; the output is byte-deterministic, so I expect it to match. [Inference]] Record your own `dpkg -s` versions in your solve log.
+
+**Step 5: Which was faster, and why?**
+
+- By hand, cost scales with length: each byte needs one lookup and one composition.
+- By tool, there is a fixed cost to type the command, then near-zero per byte.
+- So **hand wins below about 8 bytes and the tool wins beyond that.** [Inference: heuristic crossover; time yourself and log your own number.]
+- Do not hand the decode to CyberChef's "Magic" operation. It would return an answer without teaching you why it is hex.
+
+#### The failed path
+
+```python
+# Base image: Debian stable. Package: python3 (stdlib base64)
+import base64
+print(base64.b64decode('666f6f626172'))
+```
+
+```text
+b'\xeb\xae\x9f\xe9\xfe\xb6\xeb^\xf6'
+```
+
+[Verified: observed, same environment as above.]
+
+- The decoder returned 9 bytes with no error. Why it takes 9 instead of 6 is the subject of the next unit.
+- Eight of the nine bytes fall outside the printable range `0x20`–`0x7e`.
+- **Evidence that kills the base64 hypothesis:** the hex decode gives clean printable text and the base64 decode gives binary garbage. Choose by whether the *output* is meaningful, not by whether the decoder complained.
+
+> [!question] Faded Step: Percent-encoding, by hand then by tool  
+> This path comes from CVE-2021-41773, an Apache HTTP Server 2.4.49 path-traversal bug where `.%2e` slipped past a filter looking for `..`. [Unverified: recalled from memory, not re-fetched; confirm on NVD.] You are only *decoding* the string:
+>
+> `/cgi-bin/.%2e/.%2e/etc/passwd`
+>
+> (a) Decode it by hand. `0x2e` is the ASCII character just before `/` (`0x2f`). (b) Then decode `%2e%2E%252e` by hand, **one pass only**. (c) Log which was faster, hand or tool, and why.
+
+> [!check]- Answer & Why  
+> (a) `/cgi-bin/../../etc/passwd`. `%2e` is byte `0x2e`, which is `.`, so `.%2e` becomes `..`. I ran the four-segment form of this path through Python's `urllib.parse.unquote` and it gave `/cgi-bin/../../../../etc/passwd`. [Verified: observed.]  
+> (b) `..%2e`. Hex case does not matter, so `%2e` and `%2E` both give `.`. But `%25` decodes to a literal `%`, and the `2e` after it stays as plain text. [Verified: observed in the same Python run.] A second pass would turn that into `.`. Decode once, then re-check the result for more `%XX`.  
+> (c) For a handful of triplets, hand wins because there is no setup cost. For a long encoded URL, the tool wins for the same fixed-versus-per-byte reason as in Step 5.
+
+#### Misconception repair
+
+**"If a decoder runs without error, the input was that encoding."** The base64 run above is the counterexample. The tool also fails *quietly* in the other direction:
+
+```bash
+# Base image: Debian stable. Package: xxd
+echo -n 666f6f62617 | xxd -r -p | xxd
+```
+
+```text
+00000000: 666f 6f62 61                             fooba
+```
+
+[Verified: observed, same environment.] This string is 11 characters long, and `xxd -r -p` returned `fooba` with no error, silently dropping the trailing `7`. Python's `bytes.fromhex` refuses the same input with `ValueError: non-hexadecimal number found in fromhex() arg at position 11`. [Verified: observed.] Treat an odd length as your stop-and-re-triage trigger, because some tools will not warn you.
+
+**"Percent-encoding is a separate scheme unrelated to hex."** It is the same two-hex-digits-per-byte spelling, with `%` as an escape marker so a decoder can tell encoded bytes from literal characters. Because `%` is itself the marker, a literal percent sign must be written `%25`, which is why `%252e` decodes to `%2e` in one pass.
+
+Encoding shows the "selective" part:
+
+```python
+# Base image: Debian stable. Package: python3 (stdlib urllib.parse)
+from urllib.parse import quote
+print(quote('100% a/b?c=d e'))
+```
+
+```text
+100%25%20a/b%3Fc%3Dd%20e
+```
+
+[Verified: observed.] The `%`, space, `?` and `=` bytes (`0x25`, `0x20`, `0x3f`, `0x3d`) got escaped, while letters, digits and `/` stayed as they were. Which bytes get escaped depends on the encoder; this function keeps `/` by default. [Verified: observed.]
+
+### Exit Check (Production & Transfer)
+
+> [!question] Exit Check  
+> **Causal explanation.** A teammate says: "`xxd -r -p` didn't error, so the blob must be valid hex." Using the alphabet and length fingerprint, explain in two sentences what is wrong with that reasoning and what they should have checked first.
+>
+> **Novel application.** (A) Decode `%48%65%6c%6c%6f%2520W` by hand, one pass only. Anchors: `0x41` is `A` and `0x61` is `a`. (B) You receive `48656c6c6f2`. Decode what you can by hand, say what the leftover character tells you, and name your next action.
+
+> [!check]- Answer & Why  
+> **Causal.** Tool success only means the input was accepted, and a decoder can accept input that is not what it claims to be, or silently drop a dangling nibble. The check that matters comes *before* decoding: is every character in `[0-9a-fA-F]` and is the length even? Afterwards, check that the output is meaningful.
+>
+> **(A)** `0x48` is `H` (`A`=`0x41`, so `0x48` is 7 letters on). Then `65`=`e`, `6c`=`l`, `6c`=`l`, `6f`=`o`. `%25` is `%`, and `20W` stays literal. One pass gives `Hello%20W`. A second pass would give `Hello W`, but you decode only as many times as the evidence supports. [Verified by hand against the ASCII table; I did not run this specific string.]
+>
+> **(B)** The 11-character length is odd, so this is not clean hex. The first 10 characters are `48 65 6c 6c 6f`, which is `Hello`. The leftover `2` is half a byte: it could be the start of any `0x2_` byte (space, punctuation) and cannot be recovered. [Inference: truncation is the likeliest cause, but a stray prefix or suffix is also possible.] Next action: do not trust the tool's output as the whole message. Look at the source for a truncated copy, and keep the clean `Hello` as a partial result in your solve log.
+
+### Retention Anchors
+
+**Core primitives**
+
+- Hex: one byte is two hex characters, so n bytes become 2n characters.
+- Hex fingerprint: only `[0-9a-fA-F]`, and the length is even.
+- Percent-encoding: `%` plus two hex digits, applied only to the bytes that need escaping.
+- Decision rule: an even-length, hex-only string gets a hex decode first, and base64 is not the first guess.
+
+**Causal edges**
+
+- Two characters name 256 values, so a hex pair can spell any byte.
+- Hex digits are a subset of the base64 alphabet, so a base64 decoder accepts hex text and returns garbage.
+- `%` is the escape marker, so a literal `%` must itself be written `%25`.
+- Hand cost scales per byte while tool cost is mostly fixed, so hand decoding wins on short strings.
+
+**Boundary conditions**
+
+- Odd length means stop and re-triage, because the string is truncated or carries a prefix.
+- Decode once, then re-inspect. Do not loop the decoder until it stops complaining.
+- Verify with output meaning (printable text or a known header), never with "no error".
 
 ## Base64: Six-Bit Regrouping, Padding, Alphabet Variants
 
@@ -3497,6 +3723,143 @@ print([hex(k) for k in range(256) if bytes(c ^ k for c in ct[:4]) == sig])
 - No readable result and no crib means re-triage. A key longer than one byte is deferred.
 
 **Next:** ch03.it01, Compression as Redundancy Removal: RLE and LZ77 by Hand.
+
+## Chapter 2 Synthesis: Printable Encodings: Bytes in Disguise
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+graph TD
+  A["Bytes: 8 bits each"] --> B["Hex: 2 chars per byte, so even length"]
+  A --> C["Regroup bits: k bits per character"]
+  A --> T["Text bytes: letters and punctuation"]
+
+  B --> K["Percent-encoding: percent sign plus hex pair, only for bytes that need escaping"]
+  K -->|"percent sign is the escape marker"| K2["A literal percent sign must be written as 25 after a percent sign"]
+
+  C --> D["Base64: k = 6, 3 bytes to 4 chars"]
+  C --> E["Base32: k = 5, 5 bytes to 8 chars"]
+  C --> F["Block size = lcm of 8 and k"]
+  F -->|"leftover bytes set"| G["Padding count records input length remainder"]
+  G --> I["Fingerprint = alphabet + length + padding"]
+
+  B -->|"hex digits are a subset of base64 alphabet"| H["Overlap: a wrong decoder can succeed silently"]
+  D --> H
+  E --> H
+  H -->|"forces"| J["Check hex first, then log every fingerprint that fits"]
+  I --> J
+
+  T --> L["ROT13: keyless, letters only, self-inverse"]
+  A --> M["Single-byte XOR: keyed, 256 possible keys"]
+  M -->|"relabels byte values"| N["Entropy unchanged, so use a crib or a plaintext score"]
+
+  J --> P["Decode once, then re-inspect"]
+  L --> P
+  N --> P
+  P --> Q["Verify by meaning, never by no error"]
+  Q -->|"no fit and no crib"| R["Re-triage, then escalate to a labelled free tool"]
+```
+
+Read the map from top to bottom. Every encoding starts as bytes, then either regroups the bits (hex, base64, base32), escapes selected bytes (percent-encoding), or relabels the bytes (ROT13, XOR). The overlap between alphabets is why a fingerprint can fit more than one encoding, and why the verification step is "does it mean something?" and not "did the tool complain?".
+
+### Side-by-Side Discrimination Table
+
+**Table 1: What each form looks like and how it fails**
+
+| Form | Fingerprint | Length rule | Reverse it with | Classic failure mode |
+| --- | --- | --- | --- | --- |
+| Hex | Only `[0-9a-fA-F]` | Even, output is 2n chars | Hex decode, by hand on short strings | Odd length means truncated or prefixed. A base64 decoder accepts hex and returns garbage. |
+| Percent-encoding | `%` followed by two hex digits, mixed with plain text | No fixed rule, since only some bytes are escaped | Decode each `%XX` back to its byte | A literal `%` must be `%25`. Decoding twice by habit corrupts data. |
+| Base64 (standard) | `A–Z a–z 0–9 + /`, `=` only at the end | $4\lceil n/3\rceil$, never length mod 4 = 1 | Base64 decode, then re-inspect | Stripped `=` makes strict decoders reject it. Length mod 4 = 1 means truncation or another encoding. |
+| Base64 (URL-safe) | Same, but `- _` replace `+ /` | Same as standard, padding often stripped | Restore `=`, translate `- _` to `+ /`, then decode | A bare `base64 -d` can truncate silently if you ignore the exit status. |
+| Base32 | `A–Z 2–7`, padded with `=` to a multiple of 8 | $8\lceil n/5\rceil$, with 0, 1, 3, 4 or 6 `=` | Base32 decode | `MZXW6YTB` also parses as base64, so tool success proves nothing. |
+| ROT13 | Readable-looking letters, with spaces and punctuation intact | Same length as input | Apply ROT13 again (self-inverse) | Applying it to digits or symbols does nothing, so don't expect them to change. |
+| Single-byte XOR | Arbitrary bytes, often shown as hex | Same length as input | XOR with the key, found by a crib or a score | Entropy cannot reveal the key. Keys one bit apart give near-miss outputs. |
+
+**Table 2: Which one to try, and what goes wrong if you pick the other**
+
+| Pair | Choose A when… | Choose B when… | Mistake if swapped |
+| --- | --- | --- | --- |
+| Hex vs base64 | Even length, only `[0-9a-fA-F]` (hex first) | Other letters, `+ /`, `- _` or `=` appear | Base64-decoding hex "works" but returns garbage. |
+| Base64 vs base32 | Has lowercase, `+ /` or `- _`, or has 1–2 `=` | Uppercase only with digits 2–7, or has 3, 4 or 6 `=` | Both can parse the same string. Stop and log when two fit. |
+| Encoding vs keyed transform | The decoder needs no secret (hex, base64, ROT13) | A fixed key is involved (XOR) | Hunting for a "decoder" when the data needs a key or crib. |
+| Hand decode vs tool decode | The string is short, or the tool failed and you need to know why | The string is long and the format is confirmed | A tool alone can't explain a failure. A hand pass alone is slow on long data. |
+| Crib vs scoring | You can guess the file type (known header at offset 0) | The plaintext is likely English text | Letters-plus-space scoring on a binary header separates nothing. |
+
+**Triage order:** hex check, then length and padding rules, then alphabet check, then log every fit. Decode once, re-inspect, and verify by meaning. If nothing fits and you have no crib, re-triage before reaching for a tool.
+
+### Interleaved Practice Set
+
+> [!question] **Problem 1: A hex string that decodes to something odd**  
+> You find `55727979622c20504753`.  
+> (a) What is your first move, and why?  
+> (b) After one decode you see `Uryyb, PGS`. Is this finished? What do you try next, and what tells you it worked?
+
+> [!check]- Answer & Why  
+> **(a)** It is 20 characters, even length, and every character is in `[0-9a-fA-F]`, so decode it as hex first. A base64 decoder would also accept it (20 is divisible by 4 and hex digits are a subset of the base64 alphabet) but would return garbage.
+>
+> **(b)** Hex decoding gives `Uryyb, PGS` (10 bytes, `55 72 79 79 62 2c 20 50 47 53`). That is printable but not readable, so it is not finished. "Printable" is not the same as "meaningful". The comma and space are intact while the letters look scrambled, which is the ROT13 pattern. Apply ROT13 once to get `Hello, CTF`. Verify by meaning (readable words). Decode once per layer, re-inspect after each, and don't loop the decoder.
+
+> [!question] **Problem 2: A URL parameter with two layers**  
+> A request contains `q=SGVsbG8%3D`.  
+> (a) Which layer do you remove first, and what do you get?  
+> (b) What is the final plaintext?  
+> (c) Another parameter is `rate=100%25`. What does it decode to, and why is it written that way?
+
+> [!check]- Answer & Why  
+> **(a)** Remove the percent-encoding first, because it is the outer transport layer. `%3D` is byte `0x3D`, which is `=`, so you get `SGVsbG8=`. If you fed `SGVsbG8%3D` straight to a base64 decoder, the `%` would be rejected.
+>
+> **(b)** `SGVsbG8=` is 8 symbols with one `=`, which means the input had $n \bmod 3 = 2$ leftover bytes, consistent with $n = 5$ bytes. `SGVs` gives `Hel` and `bG8=` gives `lo`, so the plaintext is `Hello`.
+>
+> **(c)** It decodes to `100%`. Because `%` is the escape marker, a literal percent sign has to be escaped itself, as `%25` (`0x25` is `%`). Decode once only: decoding `100%` again would try to read `%` as the start of a new escape.
+
+> [!question] **Problem 3: Two fingerprints fit**  
+> A challenge gives you `NBSWY3DP`.  
+> (a) Which encodings fit the fingerprint, and why can't you stop at the first tool that succeeds?  
+> (b) What is the correct decode, and how do you choose?
+
+> [!check]- Answer & Why  
+> **(a)** It is not hex (it contains `N`, `S` and others outside `0-9a-f`). It fits base64: 8 characters, a valid alphabet, no padding needed. It also fits base32: 8 characters, only `A–Z` and `2–7`, uppercase, and an input of 5 bytes needs no padding ($n \bmod 5 = 0$). Both decoders will run without error, so "no error" proves nothing. With two fingerprints fitting, stop and log both candidates.
+>
+> **(b)** Decode each candidate once and verify by meaning. Base32 regroups into 5-bit values (`N`=13=`01101`, `B`=1=`00001`, …), and the 40 bits split into 5 bytes `68 65 6c 6c 6f`, which is `hello`. Base64 gives 6 bytes starting `34 14 96`, which are not readable text. The base32 reading has meaning, so it is the answer.
+
+> [!question] **Problem 4: Hex that looks like noise**  
+> You have the hex string `d30a141d57504050`. A hint says it is the start of an image file that was XORed with a single byte.  
+> (a) How do you recover the key quickly?  
+> (b) Show that the key is right.  
+> (c) Would an entropy measurement or a letters-plus-space score help here?
+
+> [!check]- Answer & Why  
+> **(a)** Use a crib. The string is 16 hex characters, even length and hex-only, so it decodes to 8 bytes. If the file is a PNG, its first byte is `0x89`, so $k = c \oplus p = \texttt{d3} \oplus \texttt{89} = \texttt{5a}$.
+>
+> **(b)** XOR the remaining bytes with `5a` and check them against the PNG signature `89 50 4e 47 0d 0a 1a 0a`: `0a⊕5a=50`, `14⊕5a=4e`, `1d⊕5a=47`, `57⊕5a=0d`, `50⊕5a=0a`, `40⊕5a=1a`, `50⊕5a=0a`. Every byte matches, so the output is a known header, which is verification by meaning.
+>
+> **(c)** No. Fixed-key XOR only relabels byte values, so entropy is unchanged, and on 8 bytes it is capped at $\log_2 8 = 3$ bits anyway. A letters-plus-space score fails too, because the plaintext is a binary header, not English text. A crib is the right tool when you can guess the file type.
+
+### Novel Transfer Challenge
+
+> [!question] **Challenge: The "corrupted" token**  
+> A support ticket says: "The token `SGk_IQ` in our logs is corrupted. `base64 -d` complains or prints a truncated result, and the exit status is non-zero."  
+> Without running a tool on it first, work out:
+>
+> 1. Which encodings the fingerprint allows and rules out.
+> 2. Why the tool fails, and what the string actually is.
+> 3. The repaired string and the decoded plaintext, by hand.
+> 4. How you would verify the result, and what you would do if it came out as unreadable bytes.
+
+> [!check]- Answer & Why  
+> **1. Fingerprint.** It has lowercase letters, so not an uppercase-only base32 reading, and `_` is not in the base32 alphabet at all. It is not hex (`S`, `G`, `k`, `_`). The `_` points to the URL-safe base64 alphabet, where `- _` replace `+ /` at indices 62 and 63. Length 6 means length mod 4 = 2, which is valid for base64 once padding is restored (it can never be 1).
+>
+> **2. Why the tool fails.** The string is not corrupted. It has two differences from standard base64: the symbol `_` (URL-safe alphabet) and the missing `=` (padding stripped, as specs like JWS do). A strict standard decoder rejects both. Ignoring the non-zero exit status is how silent truncation happens.
+>
+> **3. Repair and decode.**
+>
+> - Translate `_` to `/` and restore padding. With length mod 4 = 2, two `=` are needed, giving `SGk/IQ==`.
+> - First group `SGk/`: S=18, G=6, k=36, `/`=63, so the bits are `010010 000110 100100 111111`, which regroup as bytes `48 69 3f`, or `Hi?`.
+> - Second group `IQ==`: I=8, Q=16, so the bits are `001000 010000`. The first 8 bits are `00100001` = `0x21`, which is `!`, and the leftover 4 bits are zero.
+> - Plaintext: `Hi?!` (4 bytes, consistent with $4\lceil 4/3\rceil = 8$ symbols and $(3 - 4 \bmod 3) \bmod 3 = 2$ pad characters).
+>
+> **4. Verification and fallback.** `Hi?!` is short readable text, which is verification by meaning. Stop there, because decoding once is enough. Had the result been unreadable bytes, you would re-triage before decoding again: check whether a second encoding fits (base32 was ruled out by `_`), look for a known header, and consider that a keyed transform such as XOR might be layered on top. If zero fingerprints fit and no crib applies, escalate to a labelled free tool.
 
 
 # Compression and Archives: Peeling Containers
@@ -6918,9 +7281,7 @@ python3 patch.py damaged.png fixed.png
 
 #### The loop as a picture
 
-===MERMAID_DIAGRAM===
-
-```plaintext
+```mermaid
 flowchart TD
   A[Unknown blob: copy it, record sha256] --> B[head -c 16 via xxd + file on a renamed copy]
   B --> C{First 8 bytes match the PNG signature?}
@@ -7747,14 +8108,741 @@ The recovered gzip prefix matches the first two patterns and misses the third, b
 
 ## Resync on Damaged Chunk Tables
 
-> [Content pending]
+## Resync on Damaged Chunk Tables
+
+### Advance Organizer
+
+**Goal:** Detect a PNG chunk whose length field cannot be true, resync by searching for the next known tag (`IDAT`, `IEND`), and feed the joined `IDAT` payloads into one zlib decompressor. Do this unaided.
+
+**Refreshers (one sentence each):**
+
+- *ch05.it01:* change the fewest bytes that make the parser accept the file, then re-run the parser.
+- *ch04.it01:* a PNG chunk is 4-byte big-endian length, 4-byte type, data, then a 4-byte CRC32 over type plus data (not the length).
+- *ch03.it03:* a zlib stream starts with a `78 xx` header and ends with an Adler-32 trailer; `zlib.decompressobj` gives you whatever prefix decodes.
+
+**New terms, defined once:**
+
+- **Chunk:** one labelled box inside a PNG. `IDAT` boxes hold the compressed pixels; `IEND` is the last box.
+- **Length sanity check:** a chunk needs `8 + length + 4` bytes (header, data, CRC). If that exceeds the bytes left in the file, the length is false.
+- **Tag resync:** stop trusting lengths, scan forward for the next known 4-letter type, and re-derive boundaries from there.
+
+**Use this when:** your chunk walker prints a chunk that overruns the end of the file, or a decoder reports a data error although the signature and `IHDR` look fine.
+
+**Timebox:** 50 minutes for a novice. **Stop and re-triage if** resync finds no `IDAT` at all. The pixel data is then missing, and a hidden payload is not in this chunk list.
+
+> [!note] Artifact provenance (read before the commands)  
+> I did not verify a retired CTF file with this exact fault, so this unit does not claim one. The base file is real and public: `matplotlib/mpl-data/sample_data/logo2.png` from matplotlib 3.11.2, SHA-256 `0d7371e055decaac47cb6e809af3442e9c1ecd02f1c1e2d063d1cfee4b4a21d7`. The damage is one 4-byte patch I made and show in full, so the fault is reproducible. All outputs below were observed in this lab.
+>
+> The lab pin calls for Debian stable or Kali-rolling, but I ran Ubuntu 24.04.5 LTS. Re-run `dpkg -s` on your pinned image and diff the versions. [Unverified] on that image.
+>
+> For retired real-world practice, the PngSuite corpus (libpng.org) has deliberately broken PNGs. I recall `xcsn0g01.png` (bad IDAT checksum) and `xdtn0g01.png` (missing IDAT). [Unverified: names recalled, not fetched.]
+
+### Entry Prediction
+
+> [!question] Entry Prediction  
+> A PNG's first `IDAT` chunk has its 4-byte length overwritten with `B2 D0 5E 00` (3,000,000,000). The file is 22,279 bytes. Predict two things. (1) What does a reader that trusts the length do in Python? (2) Does a mature library such as Pillow report an error?
+>
+> > [!check]- Answer & Why  
+> > (1) Python slicing never raises past the end of a `bytes` object, so the "3 GB" read silently returns the 22,180 bytes that exist. The zlib decoder then fails with `incorrect data check`, because the slice includes chunk headers and CRCs that are not compressed data. A C reader that preallocates `length` bytes would try the 3 GB allocation instead. [Inference]
+> >
+> > (2) I predicted an error and was wrong. Pillow opened and loaded the file without complaint, yet its pixels differed from the correct ones (shown below). A silent wrong answer is worse than a crash, which is why we validate against an independent check.
+
+### Conceptual Why + Worked Example
+
+**Why a length cannot be trusted but a tag can.** The length is one of four bytes that tell you where the next box starts. Corrupt it and every later boundary is wrong. The tag text (`IDAT`) is a fixed 4-byte string that you can search for anywhere. The CRC then acts as a witness: it covers type plus data but not the length, so a damaged length leaves the data's CRC valid. That gives you an independent way to confirm your re-derived boundaries.
+
+**Layout, as a rule you can reuse:**
+
+```mermaid
+flowchart TD
+  A[Read 4-byte length at chunk start] --> B{8 + len + 4 <= bytes left?}
+  B -- yes --> C[Trust it; check CRC; move to next chunk]
+  B -- no --> D[Resync: scan forward for IDAT / IEND tags]
+  D --> E{Any IDAT found?}
+  E -- no --> G[Stop and re-triage]
+  E -- yes --> F[Slice data between tags; verify each CRC; join all IDAT data]
+  F --> H[One zlib decompressobj over the joined bytes]
+```
+
+**Lab (all steps).** Image: Ubuntu 24.04.5 LTS container. Packages: `xxd` 2:9.1.0016-1ubuntu7.20, `file` 1:5.45-3build1, `python3` 3.12.3 (zlib runtime 1.3), matplotlib 3.11.2, Pillow 13.0.0 (pip). All are free; nothing is licensed.
+
+**Step 1: baseline walk of the intact file.** The walker (`walk.py`) prints each chunk and flags any that overrun EOF:
+
+```python
+import struct, sys
+d = open(sys.argv[1],'rb').read()
+if d[:8] != b'\x89PNG\r\n\x1a\n': print('bad sig'); sys.exit(1)
+p = 8
+while p + 8 <= len(d):
+    ln, = struct.unpack('>I', d[p:p+4]); t = d[p+4:p+8]
+    end = p + 8 + ln + 4                      # header + data + CRC
+    flag = '' if end <= len(d) else '  <-- OVERRUNS EOF (len %d > %d left)' % (ln, len(d)-p-8)
+    print('%06x %-4s len=%d%s' % (p, t.decode('latin1'), ln, flag))
+    if flag: break
+    p = end
+```
+
+```text
+$ python3 walk.py logo2.png
+000008 IHDR len=13
+000021 bKGD len=6
+000033 pHYs len=9
+000048 tIME len=7
+00005b IDAT len=8192
+002067 IDAT len=8192
+004073 IDAT len=5756
+0056fb IEND len=0
+```
+
+Three `IDAT` chunks. Remember them for the misconception check in Step 4.
+
+**Step 2: damage, then detect.** The patch is one 4-byte write at offset `0x5b`:
+
+```python
+b = bytearray(open('broken.png','rb').read())
+b[0x5b:0x5f] = bytes.fromhex('b2d05e00')   # 3,000,000,000 big-endian
+open('broken.png','wb').write(b)
+```
+
+```text
+$ file broken.png
+broken.png: PNG image data, 542 x 130, 8-bit/color RGBA, non-interlaced
+$ xxd -s 0x58 -l 16 broken.png
+00000058: 8e68 1cb2 d05e 0049 4441 5478 daec 5d77  .h...^.IDATx..]w
+$ python3 walk.py broken.png     # (last line)
+00005b IDAT len=3000000000  <-- OVERRUNS EOF (len 3000000000 > 22180 left)
+```
+
+*Decision:* `file(1)` still says "PNG image data" because it only reads the header (see the signature-database rule from earlier units). The trigger is the walker's overrun flag, which is the length sanity check in code form: `22180 < 3,000,000,000`, so the length is false.
+
+**Step 3: resync by tags.** The idea: every chunk's data runs from `tag+4` to `next_tag-8`, because the next tag is preceded by its own 4-byte length and the current chunk's 4-byte CRC.
+
+```python
+import re, struct, zlib, sys
+d = open(sys.argv[1], 'rb').read()
+tags = [m.start() for m in re.finditer(rb'IDAT|IEND', d)]
+print('tag offsets:', [(hex(t), d[t:t+4].decode()) for t in tags])
+payload = b''
+for i, t in enumerate(tags):
+    if d[t:t+4] != b'IDAT': continue
+    nxt = tags[i+1]                      # next tag start
+    data = d[t+4 : nxt-8]                # minus CRC(4) and next length field(4)
+    crc, = struct.unpack('>I', d[nxt-8:nxt-4])
+    ok = zlib.crc32(d[t:nxt-8]) == crc   # CRC covers type + data
+    print('IDAT @%#x data=%d crc_ok=%s' % (t-4, len(data), ok))
+    payload += data
+o = zlib.decompressobj(); raw = o.decompress(payload)
+print('concatenated IDAT bytes:', len(payload), '-> decompressed:', len(raw), 'eof:', o.eof)
+print('expected 130 rows * (1 + 542*4) =', 130*(1+542*4))
+```
+
+```text
+$ python3 resync.py broken.png
+tag offsets: [('0x5f', 'IDAT'), ('0x206b', 'IDAT'), ('0x4077', 'IDAT'), ('0x56ff', 'IEND')]
+IDAT @0x5b data=8192 crc_ok=True
+IDAT @0x2067 data=8192 crc_ok=True
+IDAT @0x4073 data=5756 crc_ok=True
+concatenated IDAT bytes: 22140 -> decompressed: 281970 eof: True
+expected 130 rows * (1 + 542*4) = 281970
+```
+
+Why each check matters: all three CRCs pass, so the boundaries are right. `eof: True` means the zlib stream ended cleanly. The decompressed size equals `130 × (1 + 542×4)`: 130 rows, each a filter byte plus 542 RGBA pixels of 4 bytes. I also compared the result against the intact file's scanlines and they were identical.
+
+**Step 4: refute "each IDAT is its own stream."** Decompress only the first chunk's data from the intact file:
+
+```text
+first IDAT alone: got 119944 of 281970 bytes, eof = False
+```
+
+`eof = False` means the stream is unfinished; the compressed bytes continue in the next `IDAT`. The three chunks are one zlib stream cut into pieces, so you must join them before decompressing.
+
+**Step 5: repair with the minimal edit.** Length = `(next_tag - 8) - (tag + 4)` = `(0x206b - 8) - (0x5f + 4)` = 8192. Patch it and compare:
+
+```text
+$ cmp fixed.png logo2.png && echo "fixed.png byte-identical to original"
+fixed.png byte-identical to original
+```
+
+**The failed path inside the repair (observed).** My first attempt used `0x206b - 8 - 0x5f`, forgetting the `+4` for the tag itself, and got 8196. The validate loop caught it immediately: the walker's next chunk printed a garbage type and `len=1229209940 <-- OVERRUNS EOF`. The cost was one wrong byte and one re-run. That is the validate-by-parser loop doing its job.
+
+**Alternatives rejected.** Recomputing every length from scratch is slower and risks new mistakes. Trusting the bad length is what Step 2 killed. Opening it in Pillow came next, and the next section shows why that fails too.
+
+### Faded Example
+
+Same lab, new file. `cut.png` is the intact file cut after the second `IDAT` with `head -c $((0x4073)) logo2.png`. It is 16,499 bytes, has two `IDAT` tags, and no `IEND`. When I ran `resync.py` on it, it crashed:
+
+```text
+    nxt = tags[i+1]                      # next tag start
+          ~~~~^^^^^
+IndexError: list index out of range
+```
+
+> [!question] Fill the missing steps  
+> (a) Why did the script crash? (b) What should the end boundary of the *last* `IDAT` be when no tag follows? (c) What result do you expect from `decompressobj` on the joined payload, and what should you conclude about the missing data? (d) Pillow said `OSError: image file is truncated` on this file. Why is that less informative than your own result?
+>
+> > [!check]- Answer & Why  
+> > (a) The loop looks one tag ahead, and the final `IDAT` has no next tag, so the index runs off the list. The script assumed an `IEND` always exists. (b) Use the end of the file as the boundary. If the file ends exactly at a chunk end, drop the last 4 bytes as the CRC; if it ends mid-chunk, there is no CRC, so keep everything after `tag+4`, then note that the CRC cannot be checked for that chunk. (c) Expect `eof` to be `False`, because the zlib trailer lives in the missing third chunk, but the streaming decompressor should still return the prefix that decodes. Run it and record the byte count; I did not run this variant, so I give no number. The conclusion is that a missing trailer does not mean missing data: the early rows are recoverable. (d) Pillow reports only "truncated". It does not tell you which layer broke, how much decoded, or where.
+
+### Boundary Conditions & Failure Modes
+
+| Situation | What you see | What to do |
+| --- | --- | --- |
+| A tag-like string occurs inside compressed data | A false extra `IDAT` hit | The CRC check fails for that candidate; discard it. Random 4-byte matches are rare (about 1 in 4.3 billion per position) but not impossible. |
+| Length is wrong but small enough to fit in the file | Sanity check passes; next "chunk" has a garbage type | The sanity check only catches overruns. Always check CRC and the type of every chunk too. |
+| The tag bytes themselves are damaged | No `IDAT` hits | Stop and re-triage: pixel data is missing. A hidden payload is not in this chunk list. |
+| Trailing `IEND` missing | Script crashes (as in the faded example) | Use end-of-file as the boundary and expect `eof: False`. |
+| A convenient library "just opens it" | No error, wrong pixels | Compare against an independent check. See below. |
+
+**Hand versus tool, observed.** Pillow 13.0.0 loaded `broken.png` in three lines with no error. Its pixels differed from `fixed.png` in 63,737 of 281,840 bytes, and the first differing row was 55. That row matches the first `IDAT`'s 119,944 decompressed bytes, which is 55 whole rows plus a partial one (each row is 2,169 bytes). My reading, an [Inference]: Pillow followed the false 3 GB length and consumed the next chunk's header bytes as if they were compressed data.
+
+The tool was faster to type and wrong. The by-hand path took longer but was the only one that named the broken field, validated every boundary, and proved the result with `cmp`. Record your own times in the Exit Check.
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Unassisted problem  
+> Starting from your own copy of `logo2.png`, patch the length field of the **second** `IDAT` (it starts at offset `0x2067`) to `00 00 00 10`. (1) Run your walker. Does the sanity check fire? (2) Using only tag positions, state the correct length and patch it back. (3) Prove success with `cmp`. (4) Also open the damaged file in Pillow and compare its pixels to the intact file. State which route was faster to run and which you would trust, and why. Do not look at the Worked Example.
+>
+> > [!check]- Answer & Why  
+> > (1) Probably not on the first chunk: 16 bytes fits easily inside the file, so the length-sanity check does not fire there. The next "chunk" would start in the middle of compressed data, so expect a garbage type and likely an overrun a step later. [Inference] Run it and record what you see. (2) The tag for the second `IDAT` is at `0x206b` and the next `IDAT` tag is at `0x4077`. Length = `(0x4077 - 8) - (0x206b + 4)` = `0x2000` = 8192. (3) Write `00 00 20 00` at `0x2067`; `cmp` against the original should report no difference. (4) Pillow may or may not complain; the lesson is to verify pixels, not trust "OK". Trust the by-hand route, because its checks (CRC, expected size, `cmp`) are independent of the decoder you are testing.
+
+> [!question] Transfer: a file whose resync finds zero `IDAT` hits  
+> You run the resync script on an unknown PNG-signature file and the tag list is empty. Name the conclusion, the wrong hypothesis it kills, and your next action.
+>
+> > [!check]- Answer & Why  
+> > Conclusion: the pixel data is gone or the tag bytes are damaged; there is nothing to decompress. It kills the hypothesis "the length is just wrong; resync will rescue the image". The stop condition you wrote down in advance fires: re-triage with the fixed order (head `xxd`, strings, entropy, tail). Do not keep tweaking the chunk walker; extraction of anything hidden is outside this chunk list.
+
+### Retention Anchors
+
+**Decision triggers:**
+
+- A chunk's `8 + length + 4` exceeds the bytes left → the length is false; resync by tags.
+- zlib says `incorrect data check` or a viewer shows wrong pixels → suspect a boundary, not the pixels.
+- No `IDAT` hit after resync → stop and re-triage.
+
+**Invariants:**
+
+- The CRC covers type plus data, not the length, so a bad length leaves a valid CRC on the data.
+- `IDAT` data runs from `tag+4` to `next_tag-8`.
+- All `IDAT` payloads join into **one** zlib stream; the first alone gave 119,944 of 281,970 bytes with `eof = False`.
+- Expected raw size = `height × (1 + width × bytes_per_pixel)`; here 281,970.
+
+**Common error traps:**
+
+- Off-by-four on the tag (8196 instead of 8192) → caught by the walker on re-run.
+- Trusting `file(1)` or a library "OK" as proof → compare against an independent check.
+- Assuming an `IEND` always exists → use end-of-file as the boundary.
+
+**Spiral links:** ch05.it01 (minimal edit and validate loop) → Step 5; ch04.it01 (chunk walking) → Step 1; ch03.it03 (zlib frames, streaming decompress) → faded example.
+
+**Related Topics:** PngSuite corrupt files (`xcsn0g01.png`, `xdtn0g01.png`; [Unverified] names), ch05.it01, ch04.it01, ch03.it03.
+
+**Next Steps:** Time yourself on the exit problem, with and without a tool, and log both in your solve log. Then continue to ch06.it01 (The Peel Loop: Identify, Decode, Re-Identify in Chains and Timed Integration).
+
+## Chapter 5 Synthesis: Repair: Mislabelled, Corrupt and Truncated Files
+
+Every repair in this chapter follows the same loop: triage, make the smallest justified change, then validate with a check that is independent of the tool you used. The four units differ in what the evidence points to, not in that loop.
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+  A["Suspect file"] --> B["Triage: file, xxd first 8 bytes, chunk walker"]
+  B --> C{"First 8 bytes match spec?"}
+  C -->|"yes"| D["Rename only. cmp proves bytes unchanged"]
+  C -->|"no"| E{"Trailer intact? IEND at the end"}
+  E -->|"yes"| F["Corrupt: same-length header patch, conv=notrunc"]
+  E -->|"no"| G["Truncated: decode the prefix you have"]
+  D --> H{"Walker result"}
+  F --> H
+  H -->|"IHDR only BAD, CRC bytes intact"| I["CRC oracle: search the changed field, stored CRC is the target"]
+  H -->|"length false or walker stops early"| J["Resync by tags: IDAT data is tag+4 to next_tag-8"]
+  H -->|"all chunks OK"| K["Validate content separately"]
+  I --> K
+  J --> K
+  G --> K
+  K --> L["Independent check: walker, expected raw size, flag regex"]
+  F -. "3 patches and file says data" .-> J
+  I -. "no hit up to 65,535" .-> B
+  G -. "first 1 KB fails to decode" .-> M["Re-triage frame type: ch03.it03"]
+```
+
+**Reading the map:** the first 8 bytes decide whether you rename or patch. The walker then decides whether the damage is in a field (CRC oracle) or in the chunk table (resync). A missing tail sends you down the truncation path. Every path ends at an independent check, never at a tool saying "OK".
+
+### Side-by-Side Discrimination Table
+
+| Move | Use when | Evidence that justifies it | Must preserve | Failure mode if misapplied |
+| --- | --- | --- | --- | --- |
+| **Rename only** (it01) | First 8 bytes already match the spec | `xxd` shows the correct signature and the walker is clean | Every byte (`cmp` shows no difference) | Believing a fixed extension means a fixed file. A structural break remains. |
+| **Header patch** (it01) | First 8 bytes wrong, trailer (`IEND`) intact | Signature mismatch, and the walker finds chunks after the header | File length (`conv=notrunc`, same-length slice) | Rewriting instead of repairing, or guessing bytes the spec does not define. |
+| **CRC oracle** (it02) | IHDR is the only BAD chunk and the stored CRC looks intact | `computed` ≠ `expected` on IHDR only | The stored CRC (it is the target, never the thing you edit) | Calling the file unrecoverable. Patching the CRC to turn the tool green. Blaming width because the picture looks skewed. |
+| **Tag resync** (it04) | A chunk's `8 + length + 4` exceeds the bytes left, or zlib says `incorrect data check` | A false length field. The data CRC is still valid because the CRC does not cover the length. | The IDAT payload bytes (tag+4 to next_tag-8) | Decompressing only the first IDAT, off-by-four on the tag, or assuming `IEND` exists. |
+| **Truncation recovery** (it03) | The tail is missing (gzip trailer, ZIP central directory, `IEND`) | Stream ends early, `d.eof` is False, and a size field is nonsense | Nothing to patch. Read front to back and keep the prefix. | Expecting to recover lost data. Treating `crc_ok=False` on a partial member as corruption. Trusting `file(1)` sizes. |
+
+**Confusable pairs to remember:**
+
+- **Rename vs. patch:** the bytes are right or they are wrong. `cmp` after a rename must show no difference.
+- **CRC oracle vs. resync:** the oracle is for a *field* whose CRC bytes survived. Resync is for a *length* that lies. The CRC does not cover the length, so a bad length leaves a valid CRC.
+- **Corrupt vs. truncated:** corrupt files have an intact trailer. Truncated files do not, and their lost region is gone for good.
+- **Tool "OK" vs. proof:** `file` and library checks are hints. The walker, the expected raw size and your flag regex have the last word.
+
+### Interleaved Practice Set
+
+> [!question] **Problem 1: Two files, two verdicts**  
+> You have two suspects. `note.dat` starts with `89 50 4E 47 0D 0A 1A 0A`. `pic.png` starts with `88 50 4E 47 0D 0A 1A 0A` and ends with the bytes `49 45 4E 44 AE 42 60 82`.  
+> For each file, decide *rename* or *patch*. Then give the command (or check) that proves you changed only what you intended. A teammate says "`file` now reports PNG for `pic.png`, so we are done." Respond.
+
+> [!check]- Answer & Why
+>
+> - **`note.dat`: rename only.** The first 8 bytes already match the PNG spec. After `mv note.dat note.png`, run `cmp` against a saved copy to show the bytes did not change. A rename changes the name, never the bytes.
+> - **`pic.png`: corrupt, patch the header.** The first byte is `88` instead of `89`, and the `IEND` trailer is intact, so the file is damaged but not truncated. Patch one byte in place: `echo 89 | xxd -r -p | dd of=pic.png bs=1 count=1 conv=notrunc`. Check that `dd` reports 1 byte copied. Use `xxd -r -p` instead of `printf '\x..'`, which misbehaves under dash. `conv=notrunc` keeps the file the same length.
+> - **Teammate's claim:** `file` can say PNG while the structure is broken. Run the chunk walker. It gets the last word.
+
+> [!question] **Problem 2: The skewed picture**  
+> After your patch in Problem 1, the walker reports every chunk OK except IHDR: `computed` ≠ `expected`. The CRC bytes look intact. The image previews as skewed, so a colleague says "the width is wrong, and just overwrite the CRC with the computed value so the tool goes green."  
+> What do you do instead, how long should it take, and when do you stop?
+
+> [!check]- Answer & Why
+>
+> - **Do not patch the CRC.** `expected` is the stored value, which makes it your *target*. Overwriting it only silences the tool and hides the damage.
+> - **Search the changed field.** Build the 17 bytes the CRC covers (`IHDR` plus the 13 data bytes, not the length). Try each candidate width from 1 to 65,535 and compare its CRC to the stored value. At about 0.17 µs per candidate that is roughly 11 ms. A hit gives you the original width.
+> - **"Looks skewed" is not evidence.** Skew suggests width, but the CRC match is the proof.
+> - **Stop condition:** no hit up to 65,535 means stop and re-triage the CRC field instead of widening the search blindly.
+> - **Validate separately.** A match proves header bytes only. Decompress the IDAT data and check the length against `height × (1 + width × bytes_per_pixel)`.
+
+> [!question] **Problem 3: Three patches in, still `data`**  
+> A different file: `file` says `data`, and your walker stops early. You have already made three header patches and nothing improved. The walker's last line says one chunk needs `8 + length + 4` bytes but fewer remain. `zlib.decompressobj().decompress()` on the first IDAT's payload returns 119,944 bytes with `eof = False`. The image is expected to be 281,970 raw bytes.  
+> What is your next move, and what mistakes will you avoid?
+
+> [!check]- Answer & Why
+>
+> - **Stop patching.** Three patches plus `data` plus an early-stopping walker means you are out of it01 scope. Move to resync (ch05.it04).
+> - **Diagnosis:** the length field is false. The data CRC is still valid because the CRC covers type plus data, not the length, so you must locate chunks by their tags instead of by length.
+> - **Resync:** search for every `IDAT` tag. Each payload runs from `tag+4` to `next_tag-8`, since the 8 bytes before the next tag are the previous CRC and the next length. For the last chunk, use end-of-file if there is no `IEND`.
+> - **Join all IDAT payloads into one zlib stream.** The 119,944 bytes with `eof = False` came from decoding only the first one.
+> - **Validate** against the expected raw size of 281,970 bytes (`height × (1 + width × bytes_per_pixel)`). Do not accept `file(1)` or a library "OK" as proof.
+> - **Traps:** an off-by-four on the tag (8196 instead of 8192) is caught when you re-run the walker. Do not assume `IEND` exists.
+
+> [!question] **Problem 4: The half-downloaded ZIP**  
+> A ZIP transfer was cut at 70%. There is no central directory (`50 4B 01 02`) and no end record (`50 4B 05 06`). The first local header (`50 4B 03 04`) has flag bit 3 (`0x08`) set, so its sizes read as zero. The flag format is known, and you decode the member's raw DEFLATE stream with `zlib.decompressobj(wbits=-15)`.  
+> How do you locate the data? What results are *expected* rather than alarming? What counts as success? When do you stop?
+
+> [!check]- Answer & Why
+>
+> - **Locate the data:** the local header is 30 fixed bytes, then the name, then the extra field, then the data. Compute `30 + name_len + extra_len` from that header. You cannot jump by `csize`, because bit 3 zeroed it.
+> - **Decode:** feed the bytes to `decompressobj(wbits=-15)` (raw DEFLATE for ZIP, whereas gzip uses `wbits=31`). DEFLATE reads front to back, so a cut stream yields an exact prefix of the output.
+> - **Expected, not alarming:** `d.eof` is False, and `crc_ok=False` on the deliberately partial member. The central directory only indexes what the local headers already say, so losing it loses checks, not data.
+> - **Success** is your flag-format regex matching the recovered output, not a valid CRC.
+> - **Boundary:** if the flag was in the lost 30%, no tool can return it.
+> - **Stop and re-triage** if the first 1 KB fails to decode. The break is early or the frame is wrong, so go back to ch03.it03. Silent zero output means too little input, while an error plus zero output means a wrong frame.
+
+### Novel Transfer Challenge
+
+> [!question] **A format you have not repaired before: the WAV that stops early**  
+> You get `clip.bin`, 480,044 bytes long. Its first 12 bytes are `52 49 46 46 xx xx xx xx 57 41 56 45` (`RIFF`, a 4-byte size, `WAVE`). The `RIFF` size field says 1,920,036, and the `data` chunk size field at offset 40 says 1,920,000. Audio players play the start of the clip and then stop. The file is 16-bit mono, so each sample is 2 bytes. The WAV format has **no CRC** anywhere. A teammate suggests searching for the "right" values with a checksum oracle, and another suggests re-encoding the audio with a repair tool.
+>
+> Using only ideas from this chapter, state your triage, what you would change (if anything), what you would not, and how you decide you are done.
+
+> [!check]- Answer & Why
+>
+> - **Triage:** `RIFF…WAVE` matches the spec, so this is a **rename-only** case (`.bin` → `.wav`). Prove it with `cmp`. A wrong extension was never the real problem.
+> - **Diagnosis:** the file is **truncated**, not corrupt. It is 480,044 bytes against a claimed 1,920,044 (1,920,036 + 8), so the sizes describe the original file, not the one you have. This is the same pattern as `file(1)` reading random bytes as a gzip ISIZE after truncation: after damage, never trust a size field.
+> - **No oracle available:** with no CRC there is nothing to search against, so the "checksum oracle" idea does not transfer. The idea that does transfer is that you need an independent target, and here the target is arithmetic from the spec. For the canonical 44-byte header, `data` size is file length − 44 = 480,000, and `RIFF` size is file length − 8 = 480,036. Both are derived from the spec, not guessed, and 480,000 is a multiple of 2 bytes per sample.
+> - **Minimal edit:** if a tool needs sane headers, patch only those two 4-byte fields, same length, with `conv=notrunc` (or a same-length `bytearray` slice). The tail audio is gone and no patch brings it back. Re-encoding rewrites the whole file, which breaks "repair is not rewriting". If you only need the samples, read 480,000 bytes from offset 44 and leave the header alone.
+> - **Done when:** an independent check passes. The size fields equal the file length arithmetic, and the audio decodes through its full length without errors. A player that merely opens the file is a hint, not proof.
+> - **Scope guard:** if the header is not the plain 44-byte layout, so extra chunks you cannot account for from the spec, you must guess to proceed. That means you have left this chapter's scope, so stop and re-triage.
 
 
 # Chains and Timed Integration
 
 ## The Peel Loop: Identify, Decode, Re-Identify
 
-> [Content not generated — job failed]
+## The Peel Loop: Identify, Decode, Re-Identify
+
+### Advance Organizer
+
+**Goal.** Write, from a blank file, a loop of about 30 lines that does four things to a wrapped blob. It identifies the outermost layer, removes it, identifies the result again, and stops on rules you wrote down in advance. It logs every layer.
+
+**Refreshers (one sentence each):**
+
+- **Triage (ch01.it03):** `xxd` the head, run `strings`, measure entropy, check the tail, and you know what a blob is before you decode anything.
+- **Hex (ch02.it01):** two characters per byte.
+- **Base64 (ch02.it02):** 3 bytes become 4 six-bit characters, and `=` records the input length mod 3.
+- **Base32 (ch02.it03):** 5 bits per character, alphabet `A–Z2–7`, padded to a multiple of 8.
+- **Frames (ch03.it03):** gzip `1F 8B`, zlib `78 xx`, bz2 `BZh`, xz `FD 37 7A 58 5A 00`.
+- **Archives (ch03.it04):** tar bundles and compressors shrink, so they are separate layers, and `ustar` sits at offset 257.
+
+**Timebox for a novice: 60 minutes.** That is 15 to type the loop, 10 to run chains A and B, 10 for hand-vs-tool, 10 for the faded example, and 15 for the exit check. **Stop and re-triage if** depth exceeds 12, or if a layer produces no recognisable fingerprint. Write that rule down before you start.
+
+```bash
+# Base image: Ubuntu 24.04.5 LTS, the only environment I could execute in.
+# This is NOT your pinned Debian-stable / Kali-rolling lab. Re-run `dpkg -s <pkg>` there and re-record versions;
+# compressed lengths and hashes below can differ on other versions.
+# Observed: python3 3.12.3 · coreutils 9.4-3ubuntu6.3 (base64, base32, sha256sum) · xxd 2:9.1.0016-1ubuntu7.20
+#           gzip 1.12-1ubuntu3.2 · bzip2 1.0.8-5.1ubuntu0.1 · xz-utils 5.6.1+really5.4.5-1ubuntu0.4
+#           tar 1.35+dfsg-3ubuntu0.4 · file-5.45 (from `file --version`)
+# Everything here is free software; nothing licensed or hardware-bound is needed.
+```
+
+> [!note] Provenance  
+> The retired public artifacts this unit targets are picoCTF 2019 **"like1000"** and **"Matryoshka doll"**. I could not download them in this session, because the sandbox network allowlist excludes picoCTF hosts. No output below is attributed to them.
+>
+> My recollection of their shape is `[Unverified]`. "like1000" is a tar nested about 1000 deep. "Matryoshka doll" is an image with an archive appended, which holds another such image.
+>
+> Your homework is to fetch both from the picoCTF archive or a mirror, record `sha256sum` before touching them, and run your loop.
+>
+> Every log below comes from a lab chain built by the commands shown. The payload is a canary string I made up, `CTF{lab_canary_not_a_real_flag}`, which exercises the stop condition. It is not a flag from any competition.
+
+> [!question] Entry Prediction  
+> A teammate says: "Chains always decode in the standard order (hex, then base64, then gunzip), and you're done when the output looks readable."
+>
+> You have two lab blobs. `chainA.hex` is 716 characters, all lowercase hex digits. `chainB.b32` is 208 characters and starts `D6FQQAAA…`.
+>
+> 1. Would a fixed-order script solve both?
+> 2. Where would a loop that stops at "printable ASCII" stop on `chainA.hex`?
+
+> [!check]- Answer & Why
+>
+> 1. **No.** The observed order for A is hex, zlib, base32, bz2, base64, xz, tar, gzip (8 peels). For B it is base32, gzip, base64, hex, gzip (5 peels). The builder of a chain picks the order, so no fixed order can be right in general.
+> 2. **At depth 0, having decoded nothing.** I checked every layer of A: depths 0, 2 and 4 are pure printable ASCII. Text encodings are printable by design, so "readable" tells you about the encoding, not about the payload.
+
+### Conceptual Why + Worked Example
+
+**The loop.** Every layer you remove leaves a new unknown blob. So each pass re-runs the first two triage steps (head bytes, then signature) on the new blob. This is outermost-first peeling from ch03.it04, with the blob re-identified each time.
+
+**Decision 1: dispatch on signature first, alphabet second.**
+
+- Compressor frames have fixed leading bytes, so a signature match is strong evidence.
+- Text encodings have no signature. Only an alphabet and a length rule identify them, so those rows come after.
+
+**Decision 2: reject "try every decoder and keep whatever doesn't raise."** Lenient decoders accept junk. The failed path below shows this on real bytes.
+
+**Decision 3: write the stop conditions before you start.**
+
+1. A flag-format regex matches.
+2. The blob is printable text and no fingerprint row fires.
+3. The blob is unknown, high-entropy residue.
+
+The depth guard (12) is not a fourth stop. It is a re-triage trigger.
+
+| Row | Fingerprint | Python | CLI | Base64 tell (observed) |
+| --- | --- | --- | --- | --- |
+| gzip | `1F 8B` at 0 | `gzip.decompress` | `gzip -dc` | `H4sI` |
+| zlib | `78 01`/`78 9C`/`78 DA` | `zlib.decompress` | (use Python) | `eJ` (`eJxz`) |
+| bz2 | `BZh` | `bz2.decompress` | `bzip2 -dc` | `QlpoO` (`QlpoOTFB`) |
+| xz | `FD 37 7A 58 5A 00` | `lzma.decompress` | `xz -dc` | `/Td6WFoA` |
+| tar | `ustar` at 257 | `tarfile` | `tar -xf` | none (inside another layer) |
+| hex | `[0-9a-f]+`, even length | `binascii.unhexlify` | `xxd -r -p` | n/a |
+| base32 | `[A-Z2-7]+=*`, length % 8 = 0 | `base64.b32decode` | `base32 -d` | n/a |
+| base64 | `[A-Za-z0-9+/]+={0,2}`, length % 4 = 0 | `b64decode(validate=True)` | `base64 -d` | n/a |
+
+Rows are tried top to bottom and the first match wins. That order is a design choice, and Unit 06.02 examines what it costs. The claim here is narrow: for the lab blobs below, it gives the right answer.
+
+Raw DEFLATE has no frame and therefore no row. That is a re-triage trigger, not something to guess at.
+
+```mermaid
+flowchart TD
+  A[blob b] --> G{depth over 12?}
+  G -- yes --> S0[STOP: depth guard, re-triage]
+  G -- no --> B{flag regex matches?}
+  B -- yes --> S1[STOP: flag-match]
+  B -- no --> D{signature row, then alphabet+length row}
+  D -- a row fires --> E[decode one layer and log depth, len, sha256]
+  E --> A
+  D -- no row --> F{all bytes printable?}
+  F -- yes --> S2[STOP: printable, no fingerprint]
+  F -- no --> S3[STOP: unknown residue, read entropy]
+```
+
+**Build the lab chain A.** The payload is wrapped, from the inside out, in gzip, tar, xz, base64, bz2, base32, zlib and hex.
+
+```bash
+# Base image: Ubuntu 24.04.5 (versions above)
+printf 'CTF{lab_canary_not_a_real_flag}\n' > flag.txt
+gzip -n -c flag.txt > flag.txt.gz
+tar --format=ustar --mtime='2000-01-01 00:00Z' --owner=0 --group=0 -cf a1.tar flag.txt.gz
+xz -c a1.tar > a2.xz;  base64 -w0 a2.xz > a3.b64;  bzip2 -c a3.b64 > a4.bz2;  base32 -w0 a4.bz2 > a5.b32
+python3 -c "import zlib,sys;sys.stdout.buffer.write(zlib.compress(open('a5.b32','rb').read()))" > a6.zlib
+xxd -p a6.zlib | tr -d '\n' > chainA.hex
+sha256sum chainA.hex   # observed: b44ad6dc7cab9ae370e216f71da5a5e5db3d16594e3ac3fbbb52b43764d49171  (716 bytes)
+```
+
+**The loop.** I wrote and ran this as `peel.py`, which is 32 lines. A line or two of slack over the 30-line target is fine.
+
+```python
+import base64, binascii, bz2, gzip, hashlib, io, lzma, math, re, sys, tarfile, zlib
+from collections import Counter
+FLAG = re.compile(rb"CTF\{[ -~]{1,64}\}")
+def H(b): return -sum(c/len(b)*math.log2(c/len(b)) for c in Counter(b).values()) if b else 0.0
+def tar1(b):
+    t = tarfile.open(fileobj=io.BytesIO(b)); m = t.getmembers()
+    if len(m) != 1 or not m[0].isfile(): raise ValueError("tar is not a single file")
+    return t.extractfile(m[0]).read()
+RULES = [  # signature rows first, then alphabet+length rows; first match wins
+ ("gzip", lambda b: b[:2] == b"\x1f\x8b", gzip.decompress),
+ ("zlib", lambda b: b[:2] in (b"\x78\x01", b"\x78\x9c", b"\x78\xda"), zlib.decompress),
+ ("bz2",  lambda b: b[:3] == b"BZh", bz2.decompress),
+ ("xz",   lambda b: b[:6] == b"\xfd7zXZ\x00", lzma.decompress),
+ ("tar",  lambda b: b[257:262] == b"ustar", tar1),
+ ("hex",  lambda b: re.fullmatch(rb"[0-9a-f]+", b.strip()) and len(b.strip()) % 2 == 0, lambda b: binascii.unhexlify(b.strip())),
+ ("b32",  lambda b: re.fullmatch(rb"[A-Z2-7]+=*", b.strip()) and len(b.strip()) % 8 == 0, lambda b: base64.b32decode(b.strip())),
+ ("b64",  lambda b: re.fullmatch(rb"[A-Za-z0-9+/]+={0,2}", b.strip()) and len(b.strip()) % 4 == 0, lambda b: base64.b64decode(b.strip(), validate=True)),
+]
+def peel(b, limit=12):
+    for depth in range(limit + 1):
+        print(f"{depth:2} len={len(b):4} sha256={hashlib.sha256(b).hexdigest()[:12]}", end="  ")
+        if m := FLAG.search(b): print("STOP flag-match:", m.group().decode()); return b
+        for name, test, dec in RULES:
+            if test(b):
+                try: b = dec(b)
+                except Exception as e: print(f"STOP {name} decode error: {e}"); return b
+                print("->", name); break
+        else:
+            printable = all(32 <= c < 127 or c in (9, 10, 13) for c in b)
+            print("STOP", "printable, no fingerprint" if printable else f"unknown residue H={H(b):.2f}"); return b
+    print("STOP depth limit"); return b
+if __name__ == "__main__": peel(open(sys.argv[1], "rb").read())
+```
+
+`H` is the Shannon entropy formula you were given, $H = -\sum_i p_i \log_2 p_i$, measured in bits per byte. It is used here, not derived.
+
+```text
+$ python3 peel.py chainA.hex        # Ubuntu 24.04.5, observed
+ 0 len= 716 sha256=b44ad6dc7cab  -> hex
+ 1 len= 358 sha256=64bb465fde38  -> zlib
+ 2 len= 520 sha256=0899959f8d17  -> b32
+ 3 len= 321 sha256=7bc79f0bcc9e  -> bz2
+ 4 len= 296 sha256=63cb2dc4600b  -> b64
+ 5 len= 220 sha256=cde25d2c79bd  -> xz
+ 6 len=10240 sha256=475afc3ad952  -> tar
+ 7 len=  52 sha256=644b172c6a35  -> gzip
+ 8 len=  32 sha256=ea26303193ed  STOP flag-match: CTF{lab_canary_not_a_real_flag}
+```
+
+**The decision at each layer.** Each row names the artifact that triggered it and what was rejected.
+
+| d | Artifact seen | Row fired | Alternatives rejected, and why |
+| --- | --- | --- | --- |
+| 0 | 716 bytes, all `[0-9a-f]`, even length. The leading bytes are ASCII digits `37 38`. | hex | The five signature rows. `37 38` is not `1F 8B`, `78 xx`, `BZh` or `FD 37…`. |
+| 1 | The leading `78` plus a CMF/FLG byte accepted by the zlib row. | zlib | gzip, because the first bytes are not `1F 8B`. |
+| 2 | 520 bytes, only `A–Z` and `2–7`, 520 % 8 = 0. | b32 | hex, because there are letters beyond F. |
+| 3 | Leading bytes `42 5A 68` (`BZh`). | bz2 | The text rows are never reached, because signature rows come first. |
+| 4 | 296 characters including `/` and lowercase, 296 % 4 = 0. | b64 | b32, because `/` and lowercase are outside its alphabet. hex, because of letters beyond F. |
+| 5 | `FD 37 7A 58 5A 00`. | xz | None needed. A 6-byte signature is decisive. |
+| 6 | 10,240 bytes (20 × 512). `ustar` at offset 257. | tar | None. A tar is identified by its offset-257 signature, not by its start. |
+| 7 | 52 bytes starting `1F 8B`. | gzip | None. |
+| 8 | The flag regex matches. | STOP | None. Rule 1 fires. |
+
+> [!question] Hand vs tool (do this before reading on)  
+> Take the layer-4 blob's first four characters, `/Td6`, and decode them by hand. Then check with `printf '/Td6' | base64 -d | xxd -p`. Time both.
+>
+> Then do the same for base32 (`D6FQ`) and hex (`1f8b`). Which was faster in each case, and why? Which would you rather rely on in a 3-minute budget?
+>
+> A note on CyberChef: its Magic operation is free and fine for generating hypotheses. But it is the fluency illusion in tool form, because it can show you a result you cannot reproduce. Any encoding you have not decoded by hand once, you have not learned.
+
+> [!check]- Answer & Why  
+> **By hand (base64):**
+>
+> - `/`=63, `T`=19, `d`=29, `6`=58, so `111111 010011 011101 111010`.
+> - Regroup as 8 bits: `11111101 00110111 01111010`, which is `FD 37 7A`.
+> - The first 3 bytes of the xz signature.
+>
+> **By hand (base32):**
+>
+> - `D`=3, `6`=30, `F`=5, `Q`=16, so `00011 11110 00101 10000`.
+> - That gives `00011111 10001011` plus 4 spare bits, which is `1F 8B`.
+>
+> **By hand (hex):** `1f 8b` is two bytes, one per pair.
+>
+> **Observed tool output:**
+>
+> - `printf '/Td6WFoA' | base64 -d | xxd -p` gives `fd377a585a00`.
+> - `printf 'D6FQQAAA' | base32 -d | xxd -p` gives `1f8b080000`.
+> - `printf 'H4sI' | base64 -d | xxd -p` gives `1f8b08`.
+>
+> **Which was faster:** the tool, on a first attempt. A hand decode costs 30 to 60 seconds.
+>
+> **Why hand still wins at speed:** once you know `H4sI` means gzip, `/Td6WFoA` means xz and `D6FQ` means gzip-in-base32, you pick the next row from the first characters. That is no tool call, and it works on a blob too large to paste. Only the hand version gives you those tells.
+
+### Faded Example
+
+Chain D is bz2, then hex, then xz, then base64 (outermost). It is 248 bytes with sha256 prefix `624c2c57a99e72ca`.
+
+```bash
+# Base image: Ubuntu 24.04.5 (versions above)
+bzip2 -c flag.txt > d1.bz2;  xxd -p d1.bz2 | tr -d '\n' > d2.hex;  xz -c d2.hex > d3.xz;  base64 -w0 d3.xz > chainD.b64
+```
+
+Depth 0 is done for you. Fill in depths 1 to 4. The heads are what you would see with `xxd` or `head -c`.
+
+| d | len | head | row / action |
+| --- | --- | --- | --- |
+| 0 | 248 | `/Td6WFoAAATm` (text, has `/`, 248 % 4 = 0) | b64, with `==` padding |
+| 1 | 184 | `FD 37 7A 58 5A 00 00 04` | ? |
+| 2 | 142 | `425a68393141` (text) | ? |
+| 3 | 71 | `BZh91AY&SYBi` | ? |
+| 4 | 32 | `CTF{lab_cana…` | ? |
+
+> [!question] Faded Example
+>
+> 1. Fill the last column for depths 1 to 4.
+> 2. The depth-0 blob decodes to 184 bytes. How many `=` characters end it, and why?
+
+> [!check]- Answer & Why  
+> Observed log: `0 len=248 -> b64`, `1 len=184 -> xz`, `2 len=142 -> hex`, `3 len=71 -> bz2`, `4 len=32 STOP flag-match`.
+>
+> - **Depth 1:** the signature `FD 37 7A 58 5A 00` means xz.
+> - **Depth 2:** the xz output is 142 characters of `[0-9a-f]`, which is hex of `42 5A 68 39 31 41…`. That is `BZh91A`, so the next layer is bz2.
+> - **Depth 3:** `BZh` means bz2. This is the same bz2 layer that depth 2 spelled out in hex. At depth 3 it is raw bytes, and it fires the bz2 signature row.
+> - **Depth 4:** 32 bytes (31 characters plus a newline) match the flag regex, so rule 1 fires.
+> - **Padding:** two `=`. The encoder consumes 3 bytes per 4 characters, and 184 = 61 × 3 + 1. A remainder of 1 byte is written as 2 characters plus `==`. (248 characters give 62 groups, 186 byte slots, and 186 − 2 = 184.)
+
+### Boundary Conditions & Failure Modes
+
+**The failed path: "the last step succeeded, so what's left is another layer."** The test blob is 4,096 bytes derived from SHA-256 digests, base64-encoded. Its sha256 is `1d32d3a336005fef…`, and it is 5,464 characters.
+
+```bash
+# Base image: Ubuntu 24.04.5 (python3 3.12.3)
+python3 - <<'EOF'
+import hashlib, base64
+out = b"".join(hashlib.sha256(b"lab-seed-%d" % i).digest() for i in range(128))
+open("residue.b64", "wb").write(base64.b64encode(out))
+EOF
+python3 peel.py residue.b64
+```
+
+```text
+ 0 len=5464 sha256=1d32d3a33600  -> b64
+ 1 len=4096 sha256=75864dd47ec9  STOP unknown residue H=7.95
+```
+
+A naive loop tried gzip, zlib, bz2, xz, hex, base32, then `base64.b64decode(b)` with default settings. It kept the first decoder that did not raise, and had no stop rule. Observed:
+
+```text
+0 5464B -> 4096B
+1 4096B -> 569B
+2 569B -> 50B
+3 no decoder accepted 50 bytes
+```
+
+Python's default `b64decode` silently drops non-alphabet bytes, so "success" on random bytes is cheap. The loop did not run forever here. It halted by luck, once the 50-byte remainder happened to fail all seven decoders. Nothing in its design bounds it, and different bytes would go further.
+
+The evidence that kills the "another layer" hypothesis is the entropy of 7.95 bits per byte, plus no row firing. **The misconception it corrects:** a decoder not raising is not a fingerprint.
+
+**Flag-match can fire on a container.**
+
+- Chain T (the same as A, but the flag is stored in the tar without gzip) stops at depth 6, on the 10,240-byte tar. The flag bytes are visible inside it.
+- Chain E (xz, then hex, then gzip, then base32, sha256 `82f6edd52f64…`) stops at depth 3. xz stored the 32-byte input as a literal chunk, so `xxd` shows `CTF{lab_canary_not_a_real_flag}` at offset `0x1f` of an 88-byte blob that still starts `fd37 7a58 5a00`.
+
+Rule 1 is a substring test, so the stop-line payload may still be wrapped. Record it as `stop=flag-match, layer=xz(88B)`. Peel once more if you need the bare bytes.
+
+**Depth guard: a trigger, not a wall.** Build a nested-tar chain, in the shape recalled for like1000 but local:
+
+```bash
+# Base image: Ubuntu 24.04.5 (tar 1.35+dfsg-3ubuntu0.4)
+gzip -n -c flag.txt > core.gz
+T="tar --format=ustar --mtime=2000-01-01T00:00Z --owner=0 --group=0"
+$T -cf n0.tar core.gz
+for i in $(seq 1 15); do cp n$((i-1)).tar next.tar; echo "filter $i'' > filter.txt; $T -cf n$i.tar next.tar filter.txt; done
+python3 peel.py n15.tar   # n15.tar: 163,840 bytes, sha256 prefix 691c06438677c3a4
+```
+
+```text
+ 0 len=163840 sha256=691c06438677  STOP tar decode error: tar is not a single file
+```
+
+Every level has two members, so the single-member rule stops the loop. This is the re-triage moment. What you see is the same fingerprint at every level (tar), and sizes shrinking by exactly 10,240 bytes per level. That evidence justifies a changed rule and a raised limit. I ran this modified `tar1` with `limit=20`:
+
+```python
+def tar1(b):
+    t0 = tarfile.open(fileobj=io.BytesIO(b))
+    for m0 in t0.getmembers():
+        d0 = t0.extractfile(m0).read()
+        if d0[257:262] == b"ustar" or d0[:2] == b"\x1f\x8b": return d0
+    t = tarfile.open(fileobj=io.BytesIO(b)); m = t.getmembers()
+    if len(m) != 1 or not m[0].isfile(): raise ValueError("tar is not a single file")
+    return t.extractfile(m[0]).read()
+```
+
+Observed log: depths 0 to 15 are `-> tar` (163,840 down to 10,240 bytes). Depth 16 is `len=52 -> gzip`. Depth 17 is `len=32 STOP flag-match`.
+
+**Other places it breaks:**
+
+- **A signature that is not at offset 0.** The rows only test offset 0, apart from tar's 257. An archive appended behind an image, the shape I recall for Matryoshka doll `[Unverified]`, is invisible to this loop. I did not run that case. Stop and go back to tail inspection and signature-scan carving.
+- **Raw DEFLATE.** It has no frame and no row, so the loop reports residue or printable. Re-triage.
+- **A fingerprint with no row.** For example, a format outside the table. Same response.
+
+### Exit Check (Unassisted Problem & Transfer)
+
+**Part 1: from a blank file.** Close this page. Write your peel loop without looking above, then run it on this blob, which is 116 characters with sha256 `627b3e9e4ce29e885155669956d90e2dda4def3489fa73e3311a8d8182101c73`:
+
+```text
+QlpoOTFBWSZTWdBI2nAAAA4JAH7gPwAgAFRT9UZNqaaBFP9JqahtNQtCdKbsHi+fIyRRphl1Pgu8iugTwZEjFTh6FZ+eXVBEZQDE/F3JFOFCQ0EjacA=
+```
+
+Your loop should produce a log with depth, length and a sha256 prefix per layer. Timebox: 15 minutes to write the loop, then 3 minutes to produce the log.
+
+> [!question] Exit Check, Part 1
+>
+> 1. What is the full layer order, and what stop fires?
+> 2. Before running anything, state from the first characters what the outer layer is and which row you expect next.
+
+> [!check]- Answer & Why  
+> Observed (Ubuntu 24.04.5, `peel.py`):
+>
+> 
+>
+```text
+ 0 len= 116 sha256=627b3e9e4ce2  -> b64
+ 1 len=  86 sha256=ec5f64c6e98f  -> bz2
+ 2 len=  80 sha256=cf1534c071a9  -> hex
+ 3 len=  40 sha256=e12715deea7f  -> zlib
+ 4 len=  32 sha256=ea26303193ed  STOP flag-match: CTF{lab_canary_not_a_real_flag}
+```
+>
+> - **From the head:** `QlpoO` is the base64 tell for `BZh9`, and the single `=` at the end fits base64. So the outer row is b64, and the next row is bz2.
+> - **Order:** base64, bz2, hex, zlib. Rule 1 (flag regex) fires at depth 4.
+> - **Hex layer:** the bz2 output is 80 characters of `[0-9a-f]`, which is a 40-byte zlib stream (`78 9c…`).
+> - **Why it works:** every row was chosen from the artifact. Nothing was tried blindly.
+
+**Part 2: transfer.** Build `n15.tar` with the commands above and run your unmodified loop on it. Then diagnose.
+
+> [!question] Exit Check, Part 2
+>
+> 1. What does your loop print?
+> 2. Which two things do you change, and what evidence justifies each?
+> 3. Which part of the like1000 or Matryoshka doll task would still defeat your loop, and which earlier tool covers it?
+
+> [!check]- Answer & Why
+>
+> 1. `STOP tar decode error: tar is not a single file` at depth 0. This is a rule mismatch, not a data problem.
+> 2. **Change 1: the tar rule.** Each level has two members, a nested tar and a `filter.txt`. Choose the member that carries a known fingerprint. **Change 2: the depth limit.** Raise it deliberately, for example to 20, because every level showed the same fingerprint and the sizes shrank by exactly 10,240 bytes. The depth-12 trigger asks you to re-triage, and this evidence is the re-triage result. Write down the new limit. With both changes the observed run reaches the flag at depth 17 (see the log above).
+> 3. A signature that is not at offset 0, such as an archive appended behind an image. The rows only test offset 0 (tar's 257 aside). For that you need the tail inspection and signature-scan carving from the earlier chapters, then the loop on the carved bytes.
+
+### Retention Anchors
+
+**Decision triggers:**
+
+- New blob: look at the head. A signature row fires first. If none does, test the alphabet and length rows.
+- Every pass logs depth, length and a sha256 prefix, so you can retrace.
+- Write the stop conditions and the re-triage trigger before the first command.
+- A blob that is printable text with no row firing: stop.
+- Entropy near 8 and no row firing: stop.
+- Depth over 12 or no fingerprint: stop and re-triage.
+
+**Invariants:**
+
+- Order is read from the artifact, never assumed. Chains A and B used different orders with the same code.
+- A readable result is not a stop. Hex, base32 and base64 layers are all printable.
+- Success is a fingerprint match, not a decoder that failed to raise an error.
+- The flag test is a substring test and can fire on a container.
+- You decoded each text encoding by hand once. A tool's guess is not understanding.
+
+**Error traps:**
+
+- Using `b64decode` without `validate=True` on residue.
+- A loop with no depth guard and no entropy check.
+- Trusting a hash or length from another version's run. Re-record on your pinned image.
+- Using the table order as if it were proven in general. Unit 06.02 tests it.
 
 ## Ambiguity, Order and Backtracking
 
@@ -8722,4 +9810,141 @@ Candidates from picoGym's retired archive: *extensions*, *File types* (2022), *c
 - Anything marked **Expected** isn't a result until you log **Observed**.
 
 **Export to CTF 02/03/04/08:** identify by bytes, peel layers, repair minimal bytes, stop by the oracle.
+
+## Chapter 6 Synthesis: Chains and Timed Integration
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+  A["Raw bytes: read the head"] --> B{"Signature row fires?"}
+  B -->|yes| O["Read layer order from the artifact"]
+  B -->|no| C["Test alphabet and length rows"]
+  C --> F["Fork: hex also fits the base64 alphabet"]
+  F --> R["Rank candidates: length rule, alphabet, subset tightness, output printable ratio"]
+  R --> V["Predict first, then run Magic and compare"]
+  V -->|layer 1 disagrees| A
+  R --> O
+  O --> D["Decode one layer"]
+  D --> I["Re-identify: new head or alphabet"]
+  I -->|printable, no row, alphabet left| X["Keyed layer suspected: 256-key search"]
+  X --> D
+  I -->|bytes after logical end| E["Carve by length fields: chunk lengths, EOCD"]
+  E --> O
+  I -->|parser rejects or CRC bad| M["Minimal edit: one field, validate by parser"]
+  M --> G["Oracle: flag regex or parser"]
+  I --> L["Log depth, length, sha256 prefix"]
+  L --> S{"Stop test"}
+  S -->|new fingerprint| O
+  S -->|oracle agrees| G
+  S -->|budget spent or no fingerprint| T["Re-triage: restart from raw bytes, new hypothesis"]
+  T --> A
+```
+
+### Side-by-Side Discrimination Table
+
+| Pair (A vs B) | Use A when | Use B when | Failure mode if confused | Tell |
+| --- | --- | --- | --- | --- |
+| Signature row vs alphabet/length row | Magic bytes sit at offset 0 | All printable, no magic | Trusting the extension or the `file` verdict over the bytes | Head bytes decide; the name never does |
+| Hex vs Base64 vs Base32 | Hex: only `[0-9a-f]` and even length. Base64: `A–Z a–z 0–9 + /`, length a multiple of 4. Base32: `A–Z 2–7`, length a multiple of 8, `=` pad | Base64 when the alphabet is wider than hex | `base64 -d` runs on hex because hex is always inside the base64 alphabet. Hex fits base32 only in a narrow case: uppercase, digits 2–7 only | A decoder that runs says it can run. The output says whether it should have |
+| Decoder success vs fingerprint match | Fingerprint match on the output | Never accept "no error raised" | Stopping or continuing on a decoder that merely did not raise | Rank by length rule, alphabet, subset tightness, printable ratio of output |
+| Readable result vs stop | Stop on a flag regex or parser agreement | Keep peeling on printable text that no row fires on, since hex, base32 and base64 layers are all printable | Quitting at the first readable layer | A readable layer still gets re-identified |
+| Printable text, no row vs high-entropy residue | Printable and no row fires: stop and log | Entropy near 8 and no row fires: stop and log as unknown residue | Looping with no depth guard or entropy check | Both are stop conditions, not invitations to try more |
+| Entropy near 8 vs short output | Long blob: entropy is informative | Short blob: entropy is capped (55 bytes cannot exceed about 5.78 bits) | A short bad branch passes the entropy check | Use printable ratio and signature rows on short outputs |
+| Carve (S5) vs repair (S7) | Bytes follow the logical end given by chunk lengths or EOCD | Parser rejects or CRC is bad inside the logical file | Editing when you should copy out, or carving when a field is wrong | A failing CRC points at the changed field. Repair changes exactly one byte |
+| Re-triage vs dig deeper | Two steps over budget, or a hypothesis dies: log and restart at S1 | Within budget and a new fingerprint appeared | Sunk-cost digging; treating re-triage as failure | The log row is the product of a dead branch |
+| Hand decode vs tool verifier | You need understanding and a prediction on record | You want speed after predicting, using Magic or `binwalk` | Tool output taken as evidence of understanding; Magic printing output on a wrong guess | Disagreement on layer 1: stop and re-inspect with `xxd` |
+| Flag regex hit vs parser agreement | Parser or fingerprint confirms the layer | A regex substring hit alone | The substring test fires on a container (a name or stored member) | Treat a bare hit as a candidate, not a pass |
+| Table order vs proven order | Order read from this artifact | Never carry the table order as general law | Chains A and B used different orders with the same code | Order is read from the artifact, never assumed |
+
+Depth limits differ by unit. [Inference] 12 is the generic peel-loop ceiling and 8 is the tighter re-triage trigger for ambiguous chains, so use the tighter limit when the chain has a fork.
+
+### Interleaved Practice Set
+
+> [!question] Problem 1: Which branch?  
+> A blob is 434 characters of only `[0-9a-f]`. `base64 -d` exits non-zero but still writes bytes. A teammate says "it wrote bytes, so it's base64 with a damaged tail. Strip the last 2 characters and retry." Which branch applies, what is your evidence, and do you follow the teammate?
+
+> [!check]- Answer & Why
+>
+> - **Branch:** hex. Do not follow the teammate.
+> - **Evidence:**
+>   - The alphabet is `[0-9a-f]` only, which is the tightest subset.
+>   - The length is even (434 characters gives 217 bytes).
+>   - 434 mod 4 = 2, so the base64 length rule fails.
+>   - 434 mod 8 = 2, so base32 fails as well.
+> - **Why bytes were written:** `base64 -d` printed partial output because hex sits inside the base64 alphabet. That shows the decoder can run. It does not show it should have.
+> - **Next step:** decode as hex and re-identify the head. The fingerprint is the oracle, not the exit status of the first tool. Expected: 217 bytes. Log Observed before relying on it.
+> - **Units blended:** alphabet/length rows, hex-in-base64 fork, success equals fingerprint.
+
+> [!question] Problem 2: Order from the artifact  
+> Two solvers get `synt%7Bcrry%7D`. Solver A applies ROT13, then percent-decodes. Solver B percent-decodes, then applies ROT13. Predict both outputs. Which order is right, what in the artifact tells you, and what do you do before running Magic?
+
+> [!check]- Answer & Why
+>
+> - **Solver A:** ROT13 turns the `B` in `%7B` into `O` and `D` into `Q`, giving `flag%7Opeel%7Q`. The escape is corrupted, so percent-decoding fails or leaves `%7O` literal.
+> - **Solver B:** percent-decoding gives `synt{crry}`. ROT13 then gives `flag{peel}`. B is right.
+> - **Evidence from the artifact:** the `%7B` and `%7D` escapes are intact, so the percent layer is outermost. `synt` is ROT13 of the known prefix `flag`.
+> - **Before Magic:** write your predicted order and layer 1 in the predict-then-verify log. If Magic disagrees on layer 1, stop and re-inspect with `xxd`.
+> - **Status:** hand-derived. Run it and record Observed.
+> - **Units blended:** ordering and backtracking, tools as verifiers, peel loop logging.
+
+> [!question] Problem 3: Entropy and budget  
+> At depth 6 you have a 55-byte output. Shannon entropy reads 5.7 bits per byte and no table row fires. A teammate says "not near 8, so it's structured, keep peeling." You are at 31 decoder calls and 12 minutes without a new fingerprint. What do you do?
+
+> [!check]- Answer & Why
+>
+> - **Stop and re-triage.** The budget trigger (30 decoder calls, or 10 minutes without a new fingerprint) has already fired, whatever the depth.
+> - **The entropy claim is wrong.** 55 bytes cap entropy at log2(55), about 5.78 bits. A reading of 5.7 is almost the maximum, so nearly every byte is distinct. That fits an unknown residue and is not evidence of structure. The "near 8" stop rule cannot fire on a short blob, so entropy alone can pass a bad branch.
+> - **Action:**
+>   - Compute the printable ratio and check for a signature row.
+>   - Log depth, length and a sha256 prefix.
+>   - Restart from raw bytes with a new hypothesis. For example, if an earlier layer left its alphabet, consider a keyed layer with a 256-key search.
+> - **Units blended:** stop conditions, short-output entropy cap, timed re-triage.
+
+> [!question] Problem 4: Wrong extension, bad CRC, extra tail  
+> `notes.txt` starts with `89 50 4E 47 0D 0A 1A 08`. Your parser rejects a chunk with a CRC mismatch, and bytes follow the logical end of the file. Name the branches in order, what each one changes, and when you stop.
+
+> [!check]- Answer & Why
+>
+> - **S6:** magic at offset 0 beats the extension and the `file` verdict, so treat the file as its real type (a PNG-style container). Peel and re-run S1 on anything inside it.
+> - **S5:** use the chunk lengths to find the logical end, then carve the bytes after it into their own blob and re-identify them as a fresh peel with its own depth log. Carving copies bytes out and changes nothing.
+> - **S7:** the failed CRC points at the changed field. Edit the fewest bytes, here exactly one, and validate with the parser. "Looks fine" is not validation.
+> - **Order:** [Inference] do the non-destructive carve before the edit, so the original bytes stay intact for a retrace.
+> - **Stop:** when the parser accepts the repaired file, or when the budget trigger forces re-triage.
+> - **Units blended:** type lives in bytes, logical vs physical end, minimal repair.
+
+### Novel Transfer Challenge
+
+> [!question] Unfamiliar artifact: `relay.dat`  
+> `relay.dat` is 1,360 characters of only `[0-9a-f]`.
+>
+> - A teammate runs `base64 -d`. It exits 0 and writes 1,020 bytes, none of them printable.
+> - You hex-decode instead and get 680 printable bytes from `A–Z a–z 0–9 + /`, with no `=`, beginning `UEsD`.
+> - Base64-decoding that gives 510 bytes beginning `50 4B 03 04`.
+> - The parser's logical end (the EOCD) falls 40 bytes short of the physical end. Those 40 trailing characters are `A–Z 2–7` with `=` padding.
+> - `grep -a` finds a flag-shaped string in a stored member name at that layer.
+>
+> Give your dispatch order and predictions before any command, the stop conditions you write down first, what you do with the 40 bytes, and whether the grep hit ends the run.
+
+> [!check]- Answer & Why
+>
+> - **Layer 1 (predict before running):** hex.
+>   - 1,360 is even and the alphabet is the tight subset `[0-9a-f]`.
+>   - `base64 -d` runs because 1,360 is a multiple of 4, but its output is unrecognisable (no fingerprint, nothing printable). That shows the decoder could run and should not have.
+> - **Layers 2 and 3:**
+>   - `UEsD` is how base64 renders `PK\x03\x04`, so layer 2 is base64 (680 is a multiple of 4, and 680 characters give 510 bytes).
+>   - Layer 3 has magic at offset 0, so S6 applies: the type comes from the bytes. Re-identify and log depth, length and a sha256 prefix at each layer. Expected values are not results until Observed is logged.
+> - **Stop conditions, written before the first command:**
+>   - Stop at 30 decoder calls, at depth beyond the tighter limit (8 here, because the chain forked), or after 10 minutes with no new fingerprint. Then restart from raw bytes with a new hypothesis.
+>   - Stop on printable text with no row firing, or on entropy near 8 with no row firing.
+>   - A novice timebox for a chain like this is about 10 minutes once you rank candidates by habit.
+> - **The 40 trailing bytes (S5):**
+>   - Carve them out by the EOCD's logical end.
+>   - Re-identify them as a separate blob. `A–Z 2–7`, length 40 (a multiple of 8) and `=` padding match base32, so peel one layer and re-identify.
+> - **The grep hit:** it does not end the run.
+>   - The flag test is a substring test and can fire on a container (here, a stored member name).
+>   - Success is a parser or fingerprint agreement on the content. Log the hit as a candidate.
+>   - The carved tail is still unexplained, so keep going until the oracle agrees.
+> - **Tool use:** log your hand prediction first, then run Magic or `binwalk` as a verifier. If layer 1 disagrees, re-inspect with `xxd`. Tool output is not evidence of understanding.
+> - **Export to CTF 02/03/04/08:** identify by bytes, peel layers, repair minimal bytes, stop by the oracle.
 
