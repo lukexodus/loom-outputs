@@ -1,0 +1,8 @@
+# Test and debug topics — scratch content, not real learning topics.
+# These stay on the machine but are never published in this mirror.
+test_*/
+no_pause_test_topic/
+debug_topic/
+
+# Bulk legacy exports migrated to the constitutional layout; machine-local only.
+_legacy_archive/
