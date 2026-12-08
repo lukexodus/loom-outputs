@@ -1,0 +1,46 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 08 — Reverse Engineering — First Contact: Identify, Interrogate, Triage (part 2/4)",
+  "author_provider": "claude",
+  "critic_provider": "grok",
+  "verdict": "warn",
+  "confidence_score": 0.82,
+  "summary": "The unit is pedagogically strong for novices, with accurate magic-byte facts, correct hash/rename semantics, and well-handled misconceptions around extensions and BuildID. The primary technical gap is an incomplete container setup that omits the packages required to reproduce the demonstrated builds, plus a few residual unexplained terms that slightly exceed pure-novice calibration.",
+  "findings": [
+    {
+      "severity": "high",
+      "category": "technical_error",
+      "claim": "docker run ... debian:12 bash ... apt-get install -y file xxd  then  gcc t.c -o t_plain",
+      "critique": "Minimal debian:12 image does not contain gcc (or python3). The install line never adds build-essential or python3, so the subsequent compilation and .pyc steps fail with 'command not found'. The procedure as written is not reproducible inside the described container.",
+      "suggested_fix": "Either (a) extend the apt line to 'file xxd build-essential python3' and note that the package list is required only for the stand-in generation, or (b) move all stand-in creation to the host and mount the finished artifacts read-only, making the container steps purely identification.",
+      "section": "Conceptual Why + Worked Example / Step 1–2"
+    },
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "pie, BuildID, for GNU/Linux 3.2.0  ... Build details. Ignore them for now.",
+      "critique": "Telling a pure novice to 'ignore' three opaque tokens after they have already appeared in the first real output creates a small but real cognitive load. The terms are never given even a one-sentence gloss.",
+      "suggested_fix": "Add a single parenthetical: '(pie = position-independent executable; BuildID = a non-cryptographic build tag; the kernel version is the minimum the binary claims to need). You can safely ignore all three until later units.'",
+      "section": "Step 2 file output decoder table"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "ca fe ba be is also used by another format family, so the first four bytes alone can mislead.",
+      "critique": "The warning is correct but incomplete for a triage unit: it never states what the colliding family is or what the next diagnostic bytes look like, leaving the learner without an actionable recovery step beyond 'read the full line'.",
+      "suggested_fix": "Name the common collision (Mach-O fat binaries on some systems also begin with the same four bytes) and add the concrete recovery: 'If the rest of the line does not say \"Java class data\", treat the first four bytes as insufficient and fall back to xxd | head -2 plus the full file(1) verdict.'",
+      "section": "Boundary Conditions & Failure Modes / Magic collision"
+    },
+    {
+      "severity": "low",
+      "category": "misconception",
+      "claim": "A compatibility layer such as Wine is a free option, but [Unverified] it suffices for any given challenge.",
+      "critique": "Leaving an explicit [Unverified] flag in student-facing material without a clear 'do not rely on this' rule can be read by novices as permission to try Wine on an unknown PE, undermining the unit's own 'container first, never run' rule.",
+      "suggested_fix": "Replace the parenthetical with: 'Wine is outside the scope of this unit; treat every PE as static-analysis-only until a later unit explicitly revisits Windows binaries under controlled conditions.'",
+      "section": "Five-artifact sheet / Slot 5"
+    }
+  ],
+  "checked_at": "2026-12-07T11:48:17.951179+00:00",
+  "report_path": null,
+  "raw_critique": "JSON\n\n```\n{\n  \"verdict\": \"warn\",\n  \"confidence_score\": 0.82,\n  \"summary\": \"The unit is pedagogically strong for novices, with accurate magic-byte facts, correct hash/rename semantics, and well-handled misconceptions around extensions and BuildID. The primary technical gap is an incomplete container setup that omits the packages required to reproduce the demonstrated builds, plus a few residual unexplained terms that slightly exceed pure-novice calibration.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"category\": \"technical_error\",\n      \"section\": \"Conceptual Why + Worked Example / Step 1–2\",\n      \"claim\": \"docker run ... debian:12 bash ... apt-get install -y file xxd  then  gcc t.c -o t_plain\",\n      \"critique\": \"Minimal debian:12 image does not contain gcc (or python3). The install line never adds build-essential or python3, so the subsequent compilation and .pyc steps fail with 'command not found'. The procedure as written is not reproducible inside the described container.\",\n      \"suggested_fix\": \"Either (a) extend the apt line to 'file xxd build-essential python3' and note that the package list is required only for the stand-in generation, or (b) move all stand-in creation to the host and mount the finished artifacts read-only, making the container steps purely identification.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Step 2 file output decoder table\",\n      \"claim\": \"pie, BuildID, for GNU/Linux 3.2.0  ... Build details. Ignore them for now.\",\n      \"critique\": \"Telling a pure novice to 'ignore' three opaque tokens after they have already appeared in the first real output creates a small but real cognitive load. The terms are never given even a one-sentence gloss.\",\n      \"suggested_fix\": \"Add a single parenthetical: '(pie = position-independent executable; BuildID = a non-cryptographic build tag; the kernel version is the minimum the binary claims to need). You can safely ignore all three until later units.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Boundary Conditions & Failure Modes / Magic collision\",\n      \"claim\": \"ca fe ba be is also used by another format family, so the first four bytes alone can mislead.\",\n      \"critique\": \"The warning is correct but incomplete for a triage unit: it never states what the colliding family is or what the next diagnostic bytes look like, leaving the learner without an actionable recovery step beyond 'read the full line'.\",\n      \"suggested_fix\": \"Name the common collision (Mach-O fat binaries on some systems also begin with the same four bytes) and add the concrete recovery: 'If the rest of the line does not say \\\"Java class data\\\", treat the first four bytes as insufficient and fall back to xxd | head -2 plus the full file(1) verdict.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"misconception\",\n      \"section\": \"Five-artifact sheet / Slot 5\",\n      \"claim\": \"A compatibility layer such as Wine is a free option, but [Unverified] it suffices for any given challenge.\",\n      \"critique\": \"Leaving an explicit [Unverified] flag in student-facing material without a clear 'do not rely on this' rule can be read by novices as permission to try Wine on an unknown PE, undermining the unit's own 'container first, never run' rule.\",\n      \"suggested_fix\": \"Replace the parenthetical with: 'Wine is outside the scope of this unit; treat every PE as static-analysis-only until a later unit explicitly revisits Windows binaries under controlled conditions.'\"\n    }\n  ]\n}\n```"
+}

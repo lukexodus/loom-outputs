@@ -384,7 +384,299 @@ Next unit (ch00.it02): bit masks, shifts, and bit planes, which you will produce
 
 ## Bit Masks, Shifts, and Bit Planes (Produced, Not Read)
 
-> [Content pending]
+## Bit Masks, Shifts, and Bit Planes (Produced, Not Read)
+
+### Advance Organizer
+
+**Goal.** Take one byte, say which bit sits at position $k$, and write Python that packs a list of bits back into bytes in either direction. These are the two moves behind every "hidden in the low bits" technique. Later units ask where to look. This one is only about the arithmetic you will use once you get there.
+
+**Refresher.** An image is a grid of pixels (Images are pixel grids). In an 8-bit grayscale image each pixel is one byte, a whole number from 0 to 255. You also need to follow Python at audit level, meaning you can read a short loop and say what it does. This unit asks you to write one.
+
+**New words, defined now:**
+
+- **Bit:** one binary digit, 0 or 1. A byte is 8 of them.
+- **Bit position $k$:** counted from the right, starting at 0. The rightmost bit is position 0 and the leftmost is position 7.
+- **Weight:** the value a bit adds to the byte when it is 1. Position $k$ has weight $2^k$.
+- **LSB / MSB:** least and most significant bit, the rightmost (weight 1) and leftmost (weight 128).
+- **Mask:** a number with 1s only at the positions you care about. Combining it with a byte using AND (`&`) zeroes everything else.
+- **Shift (`>>`):** slide all bits right, dropping the ones that fall off the end.
+- **Bit plane:** bit $k$ of every pixel, collected into one grid. "Plane 0" is the LSB of every pixel.
+
+**Where this applies.** You have a pixel grid or a run of sample bytes, and you need to read one bit from each value. You also need it when a tool's output is a stream of bits that must become bytes.
+
+**Timebox: 30 minutes for a novice.** Stop and re-triage if your packing function still fails the known-answer test after 3 attempts. Do not keep editing code. Re-derive a 2-byte case on paper first (see Boundary Conditions).
+
+**Working rule for the whole unit.** Before every command, write one sentence saying what you expect and why you are running it. A line you cannot justify is a line you do not run.
+
+**Artifacts used.** Every artifact here is a real, public format artifact, not a made-up one. The PNG signature bytes come from the PNG specification (W3C / ISO 15948). The `%PDF-1.7` header comes from the PDF specification (ISO 32000). The characters come from ASCII. There is no retired challenge file in this unit, because locating the pixel data inside a real challenge image needs header reading. That is the next unit, and it would break the depth-over-coverage rule here.
+
+---
+
+> [!question] Entry Prediction  
+> The byte `0b10110101` is 181 in decimal. Count positions from the right, starting at 0. Without running anything, what is bit 4? Then say what you expect `181 & 16` to print. Why might a naive approach fail?
+
+> [!check]- Answer & Why  
+> Written with positions labeled, the byte is `1 0 1 1 0 1 0 1` for positions 7 down to 0. Bit 4 is **1**.
+>
+> `181 & 16` prints **16**, not 1. The mask for position 4 is $2^4 = 16$, so a 1 at that position survives as the value 16. A naive reader who expects 0 or 1 will mistake 16 for "true, but weird". The fix is to shift the bit down to position 0 before masking, or to compare the result with 0. Both appear in the worked example.
+
+---
+
+### Conceptual Why + Worked Example
+
+**Why masks work.** AND (`&`) keeps a bit only where both inputs have a 1. A mask with a single 1 at position $k$ throws away all other positions. Shifting right by $k$ then slides the survivor down to position 0, so the answer is exactly 0 or 1.
+
+$$
+\text{bit}_k(x) = (x \gg k)\ \&\ 1
+$$
+
+**Weights explain why the LSB is quiet.** Position $k$ adds $2^k$ when set. The LSB contributes 1 and the MSB contributes 128. Changing the LSB moves a value by 1 and changing the MSB moves it by 128.
+
+```
+(svg_diagram)
+```
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="(svg_diagram) Byte 0b10110101 with bit positions, values, weights, and the mask for bit 4" font-family="monospace" font-size="14" fill="currentColor" stroke="currentColor">  
+<title>(svg_diagram) Byte 0b10110101: bit positions, values, weights, and the mask for bit 4</title>  
+<text x="40" y="18" stroke="none">MSB (most significant)</text>  
+<text x="600" y="18" text-anchor="end" stroke="none">LSB (least significant)</text>  
+<g fill="none" stroke-width="1.5">  
+<rect x="40" y="60" width="60" height="40" /><rect x="110" y="60" width="60" height="40" />  
+<rect x="180" y="60" width="60" height="40" /><rect x="250" y="60" width="60" height="40" />  
+<rect x="320" y="60" width="60" height="40" /><rect x="390" y="60" width="60" height="40" />  
+<rect x="460" y="60" width="60" height="40" /><rect x="530" y="60" width="60" height="40" />  
+</g>  
+<g text-anchor="middle" stroke="none">  
+<text x="70" y="52">pos 7</text><text x="140" y="52">pos 6</text><text x="210" y="52">pos 5</text><text x="280" y="52">pos 4</text>  
+<text x="350" y="52">pos 3</text><text x="420" y="52">pos 2</text><text x="490" y="52">pos 1</text><text x="560" y="52">pos 0</text>  
+<text x="70" y="87" font-size="20">1</text><text x="140" y="87" font-size="20">0</text><text x="210" y="87" font-size="20">1</text><text x="280" y="87" font-size="20">1</text>  
+<text x="350" y="87" font-size="20">0</text><text x="420" y="87" font-size="20">1</text><text x="490" y="87" font-size="20">0</text><text x="560" y="87" font-size="20">1</text>  
+<text x="70" y="124">128</text><text x="140" y="124">64</text><text x="210" y="124">32</text><text x="280" y="124">16</text>  
+<text x="350" y="124">8</text><text x="420" y="124">4</text><text x="490" y="124">2</text><text x="560" y="124">1</text>  
+<text x="70" y="160">0</text><text x="140" y="160">0</text><text x="210" y="160">0</text><text x="280" y="160" font-weight="bold">1</text>  
+<text x="350" y="160">0</text><text x="420" y="160">0</text><text x="490" y="160">0</text><text x="560" y="160">0</text>  
+</g>  
+<text x="40" y="190" stroke="none" font-size="12">row 1: bit value · row 2: weight (2^pos) · row 3: mask 1&lt;&lt;4 = 0b00010000</text>  
+</svg>
+
+The diagram encodes three things: position (right to left), weight (doubling leftward), and a mask (a single 1 selecting one column). 181 is $128 + 32 + 16 + 4 + 1$, which matches the 1s in row 1.
+
+---
+
+**Worked example 1: reading one bit of a real byte.**
+
+*Reason before running:* the first byte of every PNG is `0x89`. I want to see how I isolate bit 3 of it, one step at a time, so I can trust the one-line formula later.
+
+```python
+# Base image: debian:bookworm-slim   Package: python3 (apt-get install -y python3)
+# Authoring capture: Ubuntu 24.04.5, Python 3.12.3. This code uses only integer
+# operations, so your pinned Debian python3 should print identical output [Inference].
+# Record your own `python3 --version` in your transcript.
+b = 0b10110101
+print("value", b, hex(b))
+for k in range(7, -1, -1):
+    print("bit", k, "=", (b >> k) & 1)
+
+p = bytes.fromhex("89504e470d0a1a0a")   # PNG signature, public spec
+x = p[0]                                  # 0x89 = 0b10001001
+mask = 1 << 3
+print("mask", f"{mask:08b}", "x&mask", f"{x & mask:08b}", "shifted", (x & mask) >> 3)
+```
+
+Observed output:
+
+```
+value 181 0xb5
+bit 7 = 1
+bit 6 = 0
+bit 5 = 1
+bit 4 = 1
+bit 3 = 0
+bit 2 = 1
+bit 1 = 0
+bit 0 = 1
+mask 00001000 x&mask 00001000 shifted 1
+```
+
+**Why each step.**
+
+- `1 << 3` builds the mask `00001000`, a single 1 at position 3.
+- `x & mask` zeroes every other position and leaves `00001000` because `0x89` has a 1 there.
+- `>> 3` slides that survivor to position 0, so the result is 1.
+- The loop confirms the diagram: bit 4 of 181 is 1, as predicted in the Entry Prediction.
+
+**Alternative rejected.** `format(b, '08b')[k]` also works, but string index 0 is the *leftmost* bit, which is position 7. It reverses the numbering and invites off-by-one errors. Arithmetic keeps position 0 on the right, consistent with the weights.
+
+---
+
+**Worked example 2: packing bits into bytes, in two orders.**
+
+A hidden message arrives as a long stream of bits, one from each pixel. To read it you must group 8 bits into a byte. **Which of the 8 bits is the most significant?** That choice is a parameter of whoever wrote the embedding tool. It is not a law of nature.
+
+- **MSB-first:** the first bit you read becomes position 7. Each new bit shifts the running value left.
+- **LSB-first:** the first bit you read becomes position 0. Each new bit goes one position further left.
+
+*Reason before running:* the ASCII letter `H` is `0x48 = 0b01001000`. If I feed those exact 8 bits through both packers, the one that returns `0x48` shows me what each order does, and the known-answer test tells me my code is right.
+
+```python
+# Same base image and package as above.
+def pack_msb_first(bits):
+    out = bytearray()
+    for i in range(0, len(bits) - len(bits) % 8, 8):
+        v = 0
+        for bit in bits[i:i+8]:
+            v = (v << 1) | bit        # make room on the right, drop bit in
+        out.append(v)
+    return bytes(out)
+
+def pack_lsb_first(bits):
+    out = bytearray()
+    for i in range(0, len(bits) - len(bits) % 8, 8):
+        v = 0
+        for j, bit in enumerate(bits[i:i+8]):
+            v |= bit << j             # j-th bit read lands at position j
+        out.append(v)
+    return bytes(out)
+
+H  = [0,1,0,0,1,0,0,0]
+hi = [0,1,0,0,1,0,0,0, 0,1,1,0,1,0,0,1]      # 'H' then 'i' (0x69), written MSB-first
+print("H msb", pack_msb_first(H).hex(), "H lsb", pack_lsb_first(H).hex())
+print("Hi msb", pack_msb_first(hi), "lsb", pack_lsb_first(hi).hex())
+assert pack_msb_first(hi) == b"Hi"           # known-answer test
+```
+
+Observed output:
+
+```
+H msb 48 H lsb 12
+Hi msb b'Hi' lsb 1296
+```
+
+**Reading the result.** The same 16 bits give `Hi` under one order and `0x12 0x96` under the other. `0x12` is 18, which is not a letter you would read as text. `0x96` is also outside ASCII's 0–127 range. The two functions agree on nothing, so a wrong order does not give *slightly* wrong text. It gives garbage.
+
+**Decision rule you can state:** if you do not know the embedder's order, pack both and compare against a known answer. Do not pick one and hope.
+
+---
+
+### Faded Example
+
+*Reason before running:* the second byte of `Hi` is `i = 0x69 = 0b01101001`. Fill the three blanks, then predict the byte from each packer before you check.
+
+```python
+bits = [0,1,1,0,1,0,0,1]
+
+# Step 1: read position 5 of the byte 0x69 (use arithmetic, not string slicing)
+pos5 = (0x69 >> ____) & ____
+
+# Step 2: MSB-first packing, loop body
+v = 0
+for bit in bits:
+    v = (v << 1) | ____
+
+# Step 3: LSB-first packing, loop body
+v = 0
+for j, bit in enumerate(bits):
+    v |= bit << ____
+```
+
+> [!question] Fill in the blanks, then predict  
+> (a) What are the blanks in Steps 1–3? (b) What does Step 2 produce? (c) What does Step 3 produce?
+
+> [!check]- Answer & Why  
+> (a) Step 1: `(0x69 >> 5) & 1`. Shift right by the position, then keep only the bottom bit. Step 2: `| bit`. Shift the running value left to make room, then put the new bit in position 0. Step 3: `bit << j`. The j-th bit read lands at position $j$.
+>
+> (b) **0x69, the letter `i`.** This matches the bits written MSB-first, so Step 2 reconstructs the original byte.
+>
+> (c) **0x96 (150).** The bits `0,1,1,0,1,0,0,1` read LSB-first land at positions 0 through 7, so the set bits are at positions 1, 2, 4, and 7, which is $2 + 4 + 16 + 128 = 150$. This matches the `1296` you saw earlier (the second byte is `96`).
+>
+> Position 5 of `0x69` is 1 (`0x69` is `0b01101001`).
+
+---
+
+### Boundary Conditions & Failure Modes
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Result is 16 or 128 instead of 1 | Masked without shifting | Add `>> k` before `& 1`, or compare with `!= 0` |
+| Reads the *wrong* bit | Counted positions from 1, or from the left | Positions start at 0 on the right |
+| Output is garbage text | Wrong packing order for this embedder | Pack both orders, compare with a known answer |
+| Last bits are missing | Total bit count is not a multiple of 8 | The code above drops the leftover bits. Pad or record how many were dropped |
+| Packer passes `H` but fails a longer test | Bug only visible with a second byte | Test at least 2 bytes, not 1 |
+
+**Failed path (wrong hypothesis): "flipping the LSB visibly changes a pixel."**  
+Test it with arithmetic. An 8-bit pixel can hold 256 values, so the largest change is 255. Flipping the LSB changes a value by 1:
+
+$$
+\frac{1}{255} \approx 0.0039 = 0.39\%
+$$
+
+Take pixel 200 (`0b11001000`). Flipping its LSB gives 201, which you cannot see. Flipping its MSB gives $200 \oplus 128 = 72$, a change of $128/255 \approx 50\%$, which is obvious. *Evidence that kills the hypothesis:* the LSB flip is 128 times smaller than the MSB flip. **Consequence:** you cannot find LSB-hidden data by looking, so you must read the plane numerically. That is why this unit exists.
+
+**Misconception 2: "bit order is a universal convention."** The `H` test above showed that both orders are valid and give different bytes. Whoever wrote the embedding tool chose one. Treat the order as a parameter you test, not an assumption you inherit.
+
+**Stop-and-re-triage trigger.** Your packing function still fails a known-answer test after 3 attempts. **Do this, not another tweak:** on paper, take two bytes, say `0x48` and `0x69`. Write their 16 bits in a row, then write what each packer should do to the first 8 of them, one bit at a time. Compare to your code line by line.
+
+**Limits of this unit.** Reading a plane is mechanical. Whether a plane contains a message is a separate question for later units. This unit does not tell you *which* bytes of a file are pixels or in what order the channels sit.
+
+---
+
+### Exit Check (Unassisted Problem & Transfer)
+
+*Reason before running:* the PDF header `%PDF-1.7` is 8 ASCII bytes. Working by hand first checks that you can predict before you compute.
+
+> [!question] Unassisted problem  
+> Take the 8 bytes of `%PDF-1.7` (`25 50 44 46 2D 31 2E 37`). Extract bit 0 of each byte to form a list of 8 bits (this is plane 0 of those bytes). **By hand,** predict the byte you get packing it MSB-first and the byte you get packing it LSB-first. Then write a Python function from scratch (no copying) that does both, and confirm your predictions.
+
+> [!check]- Answer & Why  
+> The low bits are the final binary digit of each byte. `0x25` is `00100101` so 1; `0x50` is `01010000` so 0; `0x44` is `01000100` so 0; `0x46` is `01000110` so 0; `0x2D` is `00101101` so 1; `0x31` is `00110001` so 1; `0x2E` is `00101110` so 0; `0x37` is `00110111` so 1.
+>
+> The bit list is `[1,0,0,0,1,1,0,1]`.
+>
+> - **MSB-first:** `10001101` = **0x8D** (141).
+> - **LSB-first:** positions 0, 4, 5, 7 are set, so $1 + 16 + 32 + 128 =$ **0xB1** (177).
+>
+> Observed output when run (Ubuntu 24.04.5, Python 3.12.3; your Debian image should match [Inference]): `pdf lsb plane [1, 0, 0, 0, 1, 1, 0, 1] 8d b1`.
+>
+> The two answers differ, which is the point: the order is a parameter. Note that this byte is not a message. It only exercises the mechanics.
+
+> [!question] Transfer  
+> The byte sequence is now the 8 PNG signature bytes `89 50 4E 47 0D 0A 1A 0A`, and you want **plane 1** (bit position 1), not plane 0. Predict the packed byte for both orders. Would the same code also work on the sample bytes of an 8-bit audio file? What would change?
+
+> [!check]- Answer & Why  
+> Bit 1 of each byte: `0x89` (`...1001`) gives 0; `0x50` (`...0000`) gives 0; `0x4E` (`...1110`) gives 1; `0x47` (`...0111`) gives 1; `0x0D` (`...1101`) gives 0; `0x0A` (`...1010`) gives 1; `0x1A` (`...1010`) gives 1; `0x0A` gives 1. The bit list is `[0,0,1,1,0,1,1,1]`.
+>
+> - **MSB-first:** `00110111` = **0x37** (55).
+> - **LSB-first:** positions 2, 3, 5, 6, 7 are set, so $4 + 8 + 32 + 64 + 128 =$ **0xEC** (236).
+>
+> Yes, the same code works on audio. Audio is amplitude sampled over time, and in an 8-bit file each sample is one byte. The code reads bits from bytes and does not care whether those bytes are pixels or samples. What changes is **where the bytes come from** and which bytes in the file hold samples. Finding that boundary requires reading the file's header, which is the next unit.
+
+---
+
+### Retention Anchors
+
+**Decision triggers**
+
+- You need bit $k$ of a byte: use `(x >> k) & 1`.
+- You are converting a bit stream to bytes with no known order: pack both and compare to a known answer before trusting either.
+- A command is about to run: write one sentence saying why, first.
+- Packing fails 3 times: stop, go to paper with 2 bytes.
+
+**Invariants**
+
+- Positions are counted from 0 at the right. Weight at position $k$ is $2^k$.
+- `x & mask` gives $0$ or $2^k$, never "1" unless $k=0$.
+- Same bits plus a different order gives a different byte.
+- LSB change $= 1$, MSB change $= 128$, on a 0–255 scale.
+
+**Common error traps**
+
+- Counting positions from the left, or starting at 1.
+- Forgetting the shift and reading 16 or 128 as "something is wrong".
+- Assuming an order because "that's how everyone does it".
+- Testing the packer on 1 byte only, so a shift bug in the second byte never shows.
+- Concluding that a plane holds a message just because you can extract it.
+
+**Next:** ch00.it03, *Reading a Binary Header by Offset*, which tells you where in a real file those pixel and sample bytes begin.
 
 ## Reading a Binary Header by Offset
 
@@ -685,7 +977,258 @@ A "next record" at offset 218,103,828 in a 206-byte file cannot be a real positi
 
 ## Entropy and Observed-vs-Expected Counting
 
-> [Content pending]
+## Entropy and Observed-vs-Expected Counting
+
+### Advance Organizer
+
+**Where you are.** You can already read a hexdump, identify a file by its magic bytes (CTF01), and unwrap nested gzip/zip layers. What you cannot yet do is look at a 35 KB or 3 MB file and say anything about its *contents* without reading it byte by byte. A hexdump of the 35,149-byte sample below is about 2,197 rows of 16 bytes. Nobody reads that in a competition.
+
+**The problem this unit solves.** You need one cheap measurement, taking seconds, that needs no knowledge of the file format and tells you which family of explanations to chase first. That measurement is **byte-frequency counting**, summarized as **Shannon entropy**.
+
+**Jargon, pre-trained:**
+
+- **Byte value**: a number 0–255, so there are 256 possible values.
+- **Histogram**: for each of the 256 values, a tally of how many times it appears in the file.
+- **Entropy (bits per byte)**: one number, 0 to 8, saying how evenly spread the tallies are. 0 means one value repeated forever. 8 means all 256 values are equally common.
+
+**Rule for this whole course.** No tool runs without a written reason line:
+
+```text
+REASON:    what I do not know yet
+PREDICT:   what I expect to see, as a number or ordering
+FALSIFIER: the observation that would prove my call wrong
+```
+
+**Timebox: 20 minutes** for a novice, including the prediction. **Stop and re-triage if** your predicted ordering below is wrong. A wrong ordering means your model of compression is the problem, not the tool, so go back to "Concrete-to-Abstract Model" before running anything else.
+
+> [!question] Entry Prediction  
+> Take one plain English text file (about 35 KB), a zip archive of that same file, a PNG image, and 32 KB straight from `/dev/urandom`. **Before reading further**, write down two things:
+>
+> 1. Rank the four from lowest to highest entropy, with a guess of the bits-per-byte for each (the scale is 0 to 8).
+> 2. Which pair do you think entropy will have the *hardest* time telling apart?
+>
+> > [!check]- Answer & Why  
+> > Expected ordering: text far below the other three, then zip and PNG near the top, with random at or just above them. Plain text uses few byte values (letters, space, newline), and a handful dominate, so the histogram is lopsided and entropy is low (about 4.6 observed below). A compressor's job is to squeeze out exactly that lopsidedness, so its output has a flat histogram, which is the same flat histogram random bytes have. The hardest pair is therefore **compressed vs random**, not text vs anything. If you ranked the zip *below* the text, you were likely thinking "zip is a container, so it keeps the text's patterns". That is the model of compression to repair.
+
+### Concrete-to-Abstract Model
+
+**Concrete: counting by hand.** Take four-byte inputs.
+
+| Input | Counts | Most common share | Entropy |
+| --- | --- | --- | --- |
+| `aaaa` | a:4 | 100% | 0 bits |
+| `abab` | a:2, b:2 | 50% each | 1 bit |
+| 256 distinct bytes once each | every value: 1 | 1/256 each | 8 bits |
+
+**Representational: the formula.** Let $n$ be the file length and $c_v$ the count of byte value $v$. Then
+
+$$
+p_v = \frac{c_v}{n}, \qquad H = -\sum_{v=0}^{255} p_v \log_2 p_v
+$$
+
+Values with $c_v = 0$ contribute nothing. Check the table: for `abab`, $H = -(0.5\cdot(-1) + 0.5\cdot(-1)) = 1$. For the flat case, $p_v = 1/256$ gives $H = 8$, the maximum for bytes.
+
+**Observed-vs-expected counting.** If a file were perfectly flat, every value would appear $n/256$ times. That is the **expected count**. The **observed count** is what you tally. Entropy is a compact way of saying how far observed strays from expected. Large gaps (some values hundreds of times over expectation, others at zero) mean low entropy. Small gaps mean near 8.
+
+**Abstract invariant.** Compression removes the gaps between observed and expected counts, because those gaps are the redundancy a compressor exploits. Therefore:
+
+> *Output that has been compressed well looks flat, whatever it was before.*
+
+This is why entropy can say "something compressed or random-like is here" but not "what kind".
+
+### The Instrument
+
+Everything below was run in the authoring sandbox. Treat the numbers as observations from this environment, with the caveats stated in the next block.
+
+```text
+Environment (observed, not Debian/Kali):
+  Ubuntu 24.04.5 LTS container
+  python3 3.12.3-0ubuntu2.1   zip 3.0-13ubuntu0.2   base-files 13ubuntu10.5
+```
+
+**Honest status.** The brief's pinned Debian/Kali image was not available where this unit was authored. The script uses only the Python standard library. [Unverified] on Kali, expect identical numbers for `text.txt`, and possibly third-decimal differences for `text.zip`/`text.txt.gz` if the zip or zlib build differs. `rand.bin` differs on every run by design.
+
+```python
+# entropy.py  -- stdlib only
+import sys, math
+from collections import Counter
+
+def entropy(data):
+    n = len(data)
+    counts = Counter(data)                      # byte value -> how many times it appears
+    return -sum((c/n) * math.log2(c/n) for c in counts.values())
+
+path = sys.argv[1]
+start = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+end   = int(sys.argv[3]) if len(sys.argv) > 3 else None
+data = open(path, "rb").read()[start:end]
+n = len(data)
+counts = Counter(data)
+print(f"{path} bytes={n} distinct_values={len(counts)} "
+      f"expected_per_value_if_uniform={n/256:.1f} "
+      f"min_seen={min(counts.values())} max_seen={max(counts.values())} "
+      f"entropy={entropy(data):.4f} bits/byte")
+```
+
+**Reading it (audit level).** `Counter(data)` builds the histogram. The `entropy` function applies the formula above. The `start`/`end` arguments slice the file by **byte offset**, the same offsets you used reading headers in ch00.it03. The printed `expected_per_value_if_uniform` is $n/256$. Note that `min_seen` is the minimum over values that *appear*, so absent values are not counted in it.
+
+### Worked Example: Four Artifacts, Six Numbers
+
+**Samples.** Public, reproducible files only:
+
+- `text.txt`: `/usr/share/common-licenses/GPL-3`, shipped by the `base-files` package (the GNU General Public License v3 text). `sha256 = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`.
+- `text.zip` and `text.txt.gz`: `zip -q -9 text.zip text.txt` and `gzip -k -9 text.txt`.
+- `rand.bin`: `head -c 32768 /dev/urandom > rand.bin`.
+- `grad.png`: a PNG built with the standard library only (script below).
+- `icon.png`: a 512×512 icon that happened to exist in this sandbox (`libreoffice-base.png`). It is **container-specific and optional**; skip it if you lack it.
+
+```python
+# make_grad.py -- exact code that produced grad.png (stdlib only)
+import zlib, struct, random
+random.seed(7)
+W=H=256
+raw=b''.join(b'\x00'+bytes(((x+random.randint(0,15))&255, (y+random.randint(0,15))&255, ((x+y)//2+random.randint(0,15))&255)[i] for x in range(W) for i in range(3)) for y in range(H))
+def ch(t,d): 
+    c=struct.pack('>I',len(d))+t+d
+    return c+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+png=b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',W,H,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw,9))+ch(b'IEND',b'')
+open('grad.png','wb').write(png)
+```
+
+`grad.png` observed `sha256 = 7a1a4f61bb90ed0a0c215bc64d87d03e9615d8125224a54c98cb1f4cbbe37ca2`. The PNG's pixel data is stored compressed by the same deflate method as gzip and zip, which matters in a moment. This script is only a way to get a PNG without downloading one; you do not need to understand its internals yet.
+
+**Reason line for the run.**
+
+```text
+REASON:    I have four files and no idea what is inside the compressed ones; I need a format-independent split.
+PREDICT:   text ~4-5; zip and PNG ~7.9+; random ~8.0
+FALSIFIER: zip or PNG landing near text's number means my compression model is wrong.
+```
+
+**Observed (Ubuntu 24.04.5 / Python 3.12.3):**
+
+```text
+text.txt     bytes=35149   distinct=76   expected=137.3  min_seen=1    max_seen=5835  entropy=4.5733
+text.txt.gz  bytes=12133   distinct=256  expected=47.4   min_seen=30   max_seen=68    entropy=7.9811
+text.zip     bytes=12272   distinct=256  expected=47.9   min_seen=31   max_seen=97    entropy=7.9791
+icon.png     bytes=22285   distinct=256  expected=87.1   min_seen=25   max_seen=1621  entropy=7.3285
+grad.png     bytes=182541  distinct=256  expected=713.1  min_seen=581  max_seen=856   entropy=7.9971
+rand.bin     bytes=32768   distinct=256  expected=128.0  min_seen=104  max_seen=154   entropy=7.9957
+```
+
+**Reading the evidence, step by step.**
+
+1. `text.txt`: only 76 of 256 values appear, so 180 values have observed count 0 against an expected 137.3. The top value (byte 32, the space character) appears 5835 times, about 42.5× its expected count. Both gaps lower entropy to 4.5733.
+2. `text.zip` and `text.txt.gz`: all 256 values appear and the biggest count is about 1.4–2× expected. Same 35,149 bytes of text underneath, yet entropy rose from 4.57 to about 7.98. The compressor consumed the lopsidedness.
+3. `grad.png` and `rand.bin`: 7.9971 vs 7.9957. By this measurement alone they are indistinguishable.
+4. `icon.png` at 7.3285 breaks the "compressed means about 8" shortcut. Byte `0x00` accounts for 1621 of 22285 bytes (about 7.3%), far above its expected 87.1. The cause is not established here. [Inference] the encoder left redundancy in the pixel data, or other content sits in the file. The lesson stands without the cause: **a PNG's number is a range, not a constant**.
+
+**Decision and rejected alternatives.**
+
+| Option | Why rejected here |
+| --- | --- |
+| Read the hexdump | About 2,197 rows for the 35 KB text file, and the information is in the *distribution*, which eyes cannot tally. |
+| Pick a tool by file name or hunch | No stated reason, so no way to know what the result excludes. |
+| Entropy first | Seconds to run, no format knowledge needed, splits the world into structured vs flat. |
+
+**Stop and re-triage if:** the zip or gz lands below about 6, or text above about 6. Either means the file is not what you assumed, so re-identify it by magic bytes (CTF01) before continuing.
+
+### Worked -> Faded Practice + Misconception Repair
+
+**Wrong hypothesis (named and killed).**
+
+> *"This file has entropy 7.98, so it is an encrypted payload."*
+
+**Evidence that kills it.** `text.zip` scored 7.9791 and is plainly not encrypted. `file text.zip` reports `Zip archive data, at least v2.0 to extract, compression method=deflate`, and `unzip -p text.zip` prints the license text starting with `GNU GENERAL PUBLIC LICENSE`; piping it through the script gives 35149 bytes at 4.5733, identical to the original. High entropy is what the PNG pixel data and ZIP data are *supposed* to look like. The hypothesis fails because entropy cannot distinguish "compressed" from "encrypted".
+
+**What entropy *can* license.** High entropy rules out plain readable content at that location. It does not name the cause. The residual question ("compressed, random, or encrypted?") is answered by format identification and unwrapping from CTF01, not by a second entropy run.
+
+**Setting a threshold, with its limit.** From the six observations, a working convention: on a sample of at least 4 KiB, **≥ 7.9 means "compressed or random-like"**, and **≤ 6 means "structured or plain"**. The gap between 6 and 7.9 means "mixed or lightly compressed; make no call yet". This is [Inference] drawn from six observations, not a universal law.
+
+**Sample size is a boundary.** Entropy of the first $m$ bytes of the *same* random file (`rand.bin`):
+
+| Slice length | Entropy | Largest possible |
+| --- | --- | --- |
+| 64 | 5.6639 | 6.0 ($\log_2 64$) |
+| 256 | 7.1480 | 8.0 |
+| 1024 | 7.8306 | 8.0 |
+| 4096 | 7.9600 | 8.0 |
+
+A slice of $m$ bytes cannot exceed $\log_2 m$, and small samples sag below 8 even when the data is random.
+
+```mermaid
+flowchart TD
+  A["Run entropy on a slice of 4 KiB or more"] --> B{"Bits per byte?"}
+  B -->|"6 or below"| C["Structured or plain content: read it, count repeated values"]
+  B -->|"between 6 and 7.9"| D["Mixed or lightly compressed: no call yet"]
+  B -->|"7.9 or above"| E["Compressed or random-like"]
+  E --> F["Cannot separate compressed from encrypted by entropy"]
+  F --> G["Next: magic bytes and unwrapping from CTF01"]
+```
+
+**Second misconception: entropy belongs to the whole file.** It belongs to *the bytes you hand the script*. `mix.bin` is `text.txt` followed by 8192 bytes of `rand.bin` (43,341 bytes):
+
+```text
+mix.bin  0 .. 43341   entropy=5.7249     <- whole file
+mix.bin  0 .. 35149   entropy=4.5733     <- text region
+mix.bin  35149 ..     entropy=7.9799     <- random tail
+```
+
+The whole-file 5.7249 sits in the gray zone and describes *neither* region. The same effect appears in `icon.png`: its first 64 bytes (PNG magic and header, the offset-0 structure from ch00.it03) score 4.8116 while the whole file scores 7.3285. That 64-byte figure is also capped at 6.0, so it is only a hint here.
+
+**Faded step 1.**
+
+> [!question]  
+> You run the script on the first 256 bytes of an unknown file and get 7.15. Using the threshold above, what do you write in your notes, and what do you run next?
+>
+> > [!check]- Answer & Why  
+> > Write "no call": a 256-byte slice has too little data, and the same random file scored 7.1480 at this size. Next, re-run on a slice of at least 4096 bytes (`python3 entropy.py FILE 0 4096`) before applying the 7.9 / 6 threshold. The failure mode is declaring "mostly random" because 7.15 sits "under 7.9" when the cause is sample size.
+
+**Faded step 2.**
+
+> [!question]  
+> A file's whole-file entropy is 5.72. Give two different internal layouts that could produce that number, and the single next measurement that tells them apart.
+>
+> > [!check]- Answer & Why  
+> > Layout 1: part plain, part compressed (like `mix.bin`: text then random bytes). Layout 2: everything uniformly "middling", such as lightly compressed data or text with a very uneven alphabet. The next measurement is entropy on separate slices by byte offset (for instance the first and second halves). A split into very different values supports layout 1, and two equal halves supports layout 2. One number cannot distinguish them.
+
+### Exit Check (Production & Transfer)
+
+> [!question]  
+> **Part A (causal).** Explain in two or three sentences why a zip of a 4.57-bits-per-byte text file has entropy near 7.98, using the words *observed count* and *expected count*.
+>
+> **Part B (transfer).** A teammate hands you `notes.dat` (6 KB, unknown type) and says: "Whole-file entropy is 7.99, so it's encrypted; we need a key." Write the reason line you would use for your next step and name one observation that would falsify "this is a compressed container".
+>
+> > [!check]- Answer & Why  
+> > **Part A.** Text has observed counts far from expected (180 values at zero, the space character at about 42.5× expected). Deflate compression exploits exactly those gaps, so its output has observed counts close to the expected $n/256$ for every value. Flat counts mean entropy near 8, no matter how lopsided the input was.
+> >
+> > **Part B.** One acceptable reason line: `REASON: entropy cannot tell compressed from encrypted; I need the format. PREDICT: magic bytes or a successful unwrap identifies a container. FALSIFIER: no recognizable magic bytes and every CTF01 unwrap attempt fails.` What kills "compressed container" is that falsifier. Even then the data is only *unexplained high-entropy data*, not proven encrypted. At 6 KB the sample is above 4 KiB, so the 7.99 itself is trustworthy. Skipping straight to "find the key" replaces an inference with a hope.
+> >
+> > **Timebox check.** If this took you more than 20 minutes in total, or your Entry Prediction ordering was wrong, re-read "Concrete-to-Abstract Model" before moving on.
+
+### Retention Anchors
+
+**Core primitives**
+
+- Byte-frequency histogram: 256 tallies, one per byte value.
+- Expected count under a flat file: $n/256$. Observed count: your tally.
+- $H = -\sum p_v\log_2 p_v$ with $p_v = c_v/n$, range 0–8 bits per byte.
+- Working threshold (a convention): on at least 4 KiB, ≥ 7.9 = compressed or random-like, ≤ 6 = structured, between = no call.
+
+**Causal edges**
+
+- Redundancy (lopsided counts) → low entropy.
+- Compression removes redundancy → flat counts → entropy near 8, so compressed data looks like random data.
+- Sample size caps the number: at most $\log_2 m$ for $m$ bytes, and small samples sag.
+
+**Boundary conditions**
+
+- High entropy cannot separate compressed from encrypted. Do not call "encrypted" from this number alone.
+- Entropy belongs to the slice you measured, not the file as a whole.
+- A PNG may sit anywhere from about 7.3 to about 8 (observed 7.3285 and 7.9971).
+- Observations here come from one Ubuntu 24.04.5 sandbox, not Debian/Kali. Re-run and record your own numbers in your transcript.
+
+**Next:** ch00.it05, Frequency Intuition.
 
 ## Frequency Intuition: Sampling, Sines, Spectrograms
 
@@ -1208,6 +1751,87 @@ What do you do? Rewrite row 2 so it can be falsified, using the thresholds from 
 
 **Next unit (ch01.it01):** once you have many valid rows, which one should you run first?
 
+## Chapter 0 Synthesis: Pretraining: Lab, Bits, Headers, Entropy, Frequency, Ledger
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    LAB["01 Lab: hash original sha256 → pin image digest → pin pkg versions → WHY line"]
+    BITS["02 Bits: bit k = (x>>k)&1; LSB weight 1, MSB weight 128; bit planes"]
+    HDR["03 Headers: signatures, offsets, endianness, length excludes header/CRC"]
+    ENT["04 Entropy: 256-bin histogram → H = -Σ p log2 p → threshold on ≥4 KiB"]
+    FREQ["05 Frequency: sine = wiggle; FFT bins; sr in header @24 LE; ceiling sr/2; spectrogram"]
+    LEDGER["06 Ledger: claim + reason + confirm + falsify + timebox, written BEFORE run"]
+
+    LAB -->|"evidence :ro, hash rechecked"| BITS
+    BITS -->|"byte order & packing bugs must be tested"| HDR
+    HDR -->|"where do data bytes begin?"| ENT
+    HDR -->|"where does the sample stream start?"| FREQ
+    BITS -->|"LSB carrier → bit planes"| ENT
+    BITS -->|"low bits hidden in samples"| FREQ
+    ENT -->|"high H ≠ encrypted (only not-compressible)"| LEDGER
+    FREQ -->|"carrier decides lens: tones→spectrogram, low bits→planes"| LEDGER
+    LAB -->|"thresholds from baseline, not result"| LEDGER
+    LEDGER -->|"row run → artifact → sharpen or falsify → next row"| LAB
+```
+
+**Reading the map:** the lab (01) is the spine — nothing else happens without a hash-first, `:ro` frame. Bits (02) and headers (03) are the two "where is the data" tools: 02 gives you the arithmetic to pull a bit out of a byte; 03 tells you which bytes are data. Entropy (04) and frequency (05) are the two "what does it look like" instruments — one statistical, one spectral. The ledger (06) is the control loop that makes all five falsifiable.
+
+### Side-by-Side Discrimination Table
+
+| Confusable pair | Use A when | Use B when | Shared failure mode |
+| --- | --- | --- | --- |
+| **Bit plane (02)** vs **Spectrogram (05)** | Carrier is pixel/sample low bits; you can name `(x>>k)&1`. | Carrier is tones/shapes in audible band; sr and bin width matter. | Neither *proves* a payload exists just because you can extract a pattern. |
+| **Entropy (04)** vs **Compression check** | You need "structured vs flat" on a slice ≥4 KiB. | You need to *name* the codec (magic bytes, header fields). | High H can't distinguish compressed from encrypted; small samples sag. |
+| **Header offset (03)** vs **Bit plane offset (02)** | You're locating *fields* (length, sr, data start) with explicit `>`/`<`. | You're locating *bits within a byte* with shifts/masks. | Counting from the wrong origin (left vs right; header-inclusive length). |
+| **`sha256` match (01)** vs **Correct analysis (06)** | You're proving the evidence is unchanged. | You're proving the claim is *supported* by a confirm artifact. | Treating integrity hash as proof of correctness. |
+| **WAV length field (03)** vs **WAV byte rate (03)** | You need chunk size (excludes header, pad if odd). | You need a sanity check (byte rate = sr × block align). | Reading numbers as printed instead of little-endian. |
+| **Threshold from baseline (06)** vs **Threshold from result (anti-pattern)** | You fixed the threshold *before* running (e.g., 0.383 for random). | You are rationalizing after seeing output. | Rounding an unresolved number to feel decisive. |
+| **One failed parse (06)** vs **Payload absent (06)** | You have one falsifier that fired. | You have *multiple* rows, at least one confirm artifact. | Concluding absence from a single negative. |
+
+### Interleaved Practice Set
+
+> [!question] **Q1 — Cross-unit: entropy + header + lab.**  
+> You receive `sample.bin`. `sha256` matches the case note. First 8 bytes are `89 50 4E 47 0D 0A 1A 0A` (PNG signature). You compute byte entropy over the whole file and get 7.94. A partner says: "7.94 is high, so the file is encrypted — we need to find the key." Using only Chapter 0 tools, what is wrong with that claim, and what is the correct next row in your ledger?
+>
+> [!check]- Answer & Why  
+> Two errors. (1) **Entropy cannot separate compressed from encrypted** (Unit 04 boundary condition). 7.94 is consistent with a PNG that is anywhere from ~7.3 to ~8 — the whole-file number is meaningless because entropy belongs to *the slice measured*. (2) The claim "we need the key" is a conclusion with no falsifier. Correct next row: **claim** "the PNG's IDAT-compressed data region is flat (H ≥ 7.9 on ≥4 KiB)"; **reason** "Unit 04: compressed payload looks random-like"; **confirm** "extract IDAT bytes via chunk walker (Unit 03, big-endian length excludes header/CRC) and recompute H on that slice"; **falsify** "IDAT H ≤ 7.5 → not compressed-like, re-triage"; **timebox** 5 min. Also recheck `sha256` after (Unit 01 invariant).
+
+> [!question] **Q2 — Cross-unit: bits + header + frequency.**  
+> A WAV parses cleanly. `sr` at offset 24 (little-endian) reads 44100. You suspect a tone at 30 kHz carrying data. Where do you look first, and what do you *predict* before running anything? Then, separately, you suspect LSB steganography in the sample values. Which lens do you switch to, and why?
+>
+> [!check]- Answer & Why  
+> Write the prediction *before* the run (Unit 03 + 06). **Prediction:** 30 kHz exceeds the ceiling sr/2 = 22.05 kHz, so it will alias to |30000 − 44100·round(30000/44100)| = |30000 − 44100| = **14,100 Hz**. If you see a confirmed line at ~14.1 kHz, that is the aliased 30 kHz tone (Unit 05 causal edge). **Row:** claim "a tone near 30 kHz is present, aliased to ~14.1 kHz"; confirm "spectrogram peak at ~14.1 kHz with bin width sr/N"; falsify "peak ≤ 2× away or absent → re-triage axis units". For LSB suspicion, **switch lens to bit planes (Unit 02)** — the carrier decides the lens: chosen tones → spectrogram; low bits → bit planes. Compute `(x>>0)&1` over the sample stream, pack bits both orders, compare against a known answer before trusting (Unit 02 invariant).
+
+> [!question] **Q3 — Cross-unit: entropy + ledger + timebox.**  
+> Row H2 (LSB plane, MSB-first packing) failed; row H3 (LSB plane, LSB-first packing) failed; row H4 (bit 1 plane, LSB-first) produced bytes with entropy 0.383 — matching your pre-run baseline for random bytes. Your timebox on H4 is 5 minutes and you are at minute 4. What do you do?
+>
+> [!check]- Answer & Why  
+> **Do not** conclude "payload absent" from H2/H3 (Unit 06 error trap: one failed parse ≠ proof of absence — H4 succeeded on the same file). **Do not** round 0.383 toward "probably text". The correct move: since H4 produced output whose entropy *matches the pre-run baseline* (0.383 for random bytes, Unit 06 invariant: thresholds from baseline, never from result), write the **next sharper row** — not a rounder number: claim "bit-1 plane carries a byte stream with H ≈ 0.383"; reason "matches pre-run random baseline"; confirm "dump first 64 bytes as hex + check for known signature"; falsify "H differs by >0.1 from 0.383 on a fresh slice → re-triage". Recheck `sha256` (Unit 01). Two rows without falsifiers, or a spent timebox → **stop and re-triage** (Unit 06 decision trigger).
+
+> [!question] **Q4 — Cross-unit: header + bits + lab.**  
+> You are about to run a chunk walker on a PNG. Before the run, you must (a) state the WHY line, (b) write the field-layout prediction, and (c) name one arithmetic sanity check. Give all three, and name the endianness you will use.
+>
+> [!check]- Answer & Why  
+> (a) **WHY:** "Locate the IDAT region so I can measure entropy on the compressed slice rather than the whole file (Unit 04)." (b) **Field layout from format:** 8-byte signature, then repeating [4-byte length (data only, excludes length/type/CRC)][4-byte type][length bytes data][4-byte CRC]. (c) **Sanity check:** walk to `IEND` and confirm the final offset equals file size; or re-derive first-chunk length from the on-screen bytes. **Endianness: big-endian (`>`)** — Unit 03 invariant. Write this *before* running (Unit 03 error trap: running the walker before writing the prediction removes your only feedback signal). Evidence `:ro`, hash rechecked after (Unit 01). If predicted offset is wrong once → recheck byte order; wrong twice → stop and re-triage.
+
+### Novel Transfer Challenge
+
+> [!question] **Novel scenario — unseen format, all six units.**  
+> A colleague hands you `mystery.dat` and a case note claiming "audio file with a hidden image in the spectrogram." You have: the file, a `sha256`, and nothing else. You are on a 30-minute clock. Design your *entire* first-pass plan as a ledger — at least three rows — naming for each row the claim, the confirm artifact, the falsify artifact, the timebox, and which Unit's primitive or invariant it rests on. You must also state one thing you will **refuse** to conclude, and why.
+>
+> [!check]- Answer & Why  
+> **Row 0 (pre-run, Unit 01):** Hash the original on the host; mount `:ro`; record image digest + package versions. *Confirm:* pre/post sha256 identical. *Falsify:* hash mismatch → stop, do not analyze. *Timebox:* 5 min. Invariant: evidence and output in separate folders.
+>
+> **Row 1 (Unit 03):** Claim "signature identifies the container and its endianness." *Confirm:* first 8–12 bytes match a known magic (e.g., `52 49 46 46 ... 57 41 56 45` → WAV, little-endian; `89 50 4E 47` → PNG, big-endian). *Falsify:* no known magic → re-triage as "unknown container", do not guess endianness. *Timebox:* 5 min. Invariant: read integers with explicit `>` or `<`; sanity-check with arithmetic from the header's own fields (e.g., byte rate = sr × block align).
+>
+> **Row 2 (Unit 04):** Claim "the whole-file entropy is uninformative; a ≥4 KiB slice is flat (H ≥ 7.9) or structured (≤ 6)." *Confirm:* 256-bin histogram on a named slice (e.g., data chunk), H computed with p_v = c_v/n. *Falsify:* H in the 6–7.9 no-call band → do not call compressed/encrypted; write a sharper slice. *Timebox:* 5 min. Boundary: high H ≠ encrypted.
+>
+> **Row 3 (Unit 05):** Claim "the header's sr (at offset 24 for WAV, LE) sets ceiling sr/2; a hidden image would appear as a structured pattern of tones, not a file-stored image." *Confirm:* spectrogram peak/line positions within 2× of prediction; `identical pixels: False` when you regenerate the spectrogram (proves the picture is computed, not stored). *Falsify:* predicted line positions off by >2× → recheck axis units first, stop and re-triage. *Timebox:* 10 min. Refuted misconception: a spectrogram is not an image stored in the file.
+>
+> **Refuse to conclude:** that the file is "encrypted" from high entropy alone (Unit 04 boundary), and that the payload is "absent" from one failed parse (Unit 06 error trap — H2/H3 failed, H4 succeeded on the same plane). Also refuse to treat a matching sha256 as proof the analysis is right (Unit 01 error trap). After each run: recheck sha256; if two rows lack falsifiers or a timebox is spent → stop and re-triage.
+
 
 # The Fixed Sweep: Ordering by Information Gain per Second
 
@@ -1319,7 +1943,7 @@ cp "picoCTF2019_writeup/Forensics/Glory of the Garden/garden.jpg" evidence/garde
 cd evidence
 
 # timing helper: runs a command, prints its wall-clock seconds, shows the first lines of output
-t() { local s=$(date +\%s.\%N); ''$@" > /tmp/out.txt 2>&1; local e=$(date +\%s.\%N); printf '\%-28s \%.3f s\n' ''$*" "$(echo ''$e - $s" | bc)"; head -c 300 /tmp/out.txt | head -4; }
+t() { local s=$(date +%s.%N); "$@" > /tmp/out.txt 2>&1; local e=$(date +%s.%N); printf '%-28s %.3f s\n' "$*" "$(echo "$e - $s" | bc)"; head -c 300 /tmp/out.txt | head -4; }
 
 t sha256sum garden_a.jpg
 t file garden_a.jpg
@@ -1428,7 +2052,7 @@ What matters is that the first two cases differ in the *data* (different hashes,
 > [!question] Discrimination  
 > Three lines appear in a teammate's transcript (commands only, no outputs):  
 > (a) `sha256sum sample.bin # pin the copy before anything else`  
-> (b) `for w in $(cat words.txt); do steghide extract -sf sample.bin -p ''$w"; done`  
+> (b) `for w in $(cat words.txt); do steghide extract -sf sample.bin -p "$w"; done`  
 > (c) `file sample.bin # gates every format-specific tool`  
 > Which line carries the roulette signature, and what do you do?
 >
@@ -5035,7 +5659,335 @@ ch pl  ones head  tail  vert
 
 ## Statistical Detection of LSB Replacement
 
-> [Content pending]
+## Statistical Detection of LSB Replacement
+
+### Advance Organizer
+
+**Where you are.** Chapter 3 covers images stored losslessly (PNG, BMP), where every pixel value survives exactly as written. In `ch03.it01` you built an LSB (least-significant-bit) extractor. It reads the lowest bit of each colour value, packs the bits into bytes, and checks whether anything sensible comes out. That extractor answers "what is hidden?", but only after you already suspect something is hidden.
+
+**The problem this unit solves.** The sweep has a gap between "the file parses cleanly" and "run the extractor". You need a cheap, reasoned probe that says whether the LSB plane has been overwritten with random-looking bits. It also has to say which part of the image was overwritten, so you don't burn your timebox on extraction attempts against a clean file.
+
+**Refresher (one line each).**
+
+- `ch00.it04`: you compare observed counts to expected counts and judge the gap against a stated threshold.
+- `ch03.it01`: LSB replacement overwrites bit 0 of each colour value in scan order, so a value `2k` can become `2k+1` and the reverse.
+
+**Three new ideas (budget: 3 of 4).**
+
+1. Pairs-of-values equalisation.
+2. A chi-square score built from expected-vs-observed counts. The code is provided and you only interpret it.
+3. False positives from noisy, compressed, or dithered sources.
+
+**Environment, stated honestly.** I ran every command below on **Ubuntu 24.04.5** with Python 3.12.3, numpy 2.5.4, Pillow 13.0.0 and scikit-image 0.26.0 (the shell here has no Kali image). On Debian or Kali the equivalent packages are `python3-numpy` and `python3-pil`. scikit-image is used only as a source of public carrier images, so install it with `pip` inside your container, version-pinned as you did in CTF00. [Unverified] I did not run this on a Kali image, so confirm versions in yours.
+
+**Artifact policy for this unit.** I could not re-run a retired challenge file here, so no challenge output is quoted. The carriers are public sample images that ship with scikit-image:
+
+- the NASA astronaut photo (public domain, from the NASA Great Images database)
+- Chelsea the cat (CC0)
+- a CC0 gravel texture
+
+The three variants (clean, embedded, noisy) are produced by the scripts below, and every number is real output. For transfer practice, apply the same sweep to any retired CTF PNG you have archived.
+
+---
+
+> [!question] Entry Prediction  
+> Take an untouched photo and overwrite the lowest bit of its first 10% of pixel values with random bits. Look only at the counts of "how many values equal 100" and "how many equal 101".  
+> **Predict:** before embedding, would those two counts usually be close or far apart? After embedding, would they be closer or farther apart? Commit to an answer and a one-sentence reason.
+>
+> > [!check]- Answer & Why  
+> > Before embedding they are usually far apart, because the pixel values of a natural photo are not smooth at single-value resolution. After embedding they are close, because the new LSBs are random. Each pixel whose value was 100 or 101 now has a 50/50 chance of landing on either one, so the two counts are pulled toward their shared average. That pull toward equality is the signal this unit measures.
+
+---
+
+### Concrete-to-Abstract Model
+
+**Concrete case.** Say your image has 4,000 pixels with red value 100 and 3,000 with red value 101. That is 7,000 pixels in the pair (100, 101). LSB replacement rewrites the last bit of every pixel it touches. A touched pixel in that pair becomes 100 or 101 with equal probability, whatever it was before. If every pixel were touched, the counts would drift to about 3,500 and 3,500. Untouched images have no such pull, so 4,000 vs 3,000 can persist.
+
+The same holds for every pair `(0,1), (2,3), (4,5) … (254,255)`. Values differing only in the lowest bit are the same *pair of values*, and replacement can only move a pixel within its own pair.
+
+**Structural picture.**
+
+```mermaid
+flowchart LR
+  A["Pixel value v in pair (2k, 2k+1)"] --> B{"LSB replaced<br/>with a random bit?"}
+  B -- "no, untouched" --> C["Counts of 2k and 2k+1<br/>keep their natural gap"]
+  B -- "yes" --> D["Each pixel lands on 2k or 2k+1<br/>with probability 1/2"]
+  D --> E["Counts of 2k and 2k+1<br/>pulled toward the pair average"]
+  C --> F["Score ratio is large<br/>(pairs unequal)"]
+  E --> G["Score ratio is near 1<br/>(pairs equal)"]
+```
+
+**From picture to number.** For each pair, the *expected* count under "fully randomised" is the pair's average, `(a + b) / 2`, where `a` is the count of `2k` and `b` is the count of `2k+1`. The **chi-square** (written χ², pronounced "kai-square") contribution of one pair is
+
+$$
+\frac{(a-e)^2}{e} + \frac{(b-e)^2}{e} \;=\; \frac{(a-b)^2}{a+b}, \qquad e=\frac{a+b}{2}.
+$$
+
+Read that formula in words: the gap between the two counts, squared, divided by their sum. If the two counts differ only by random 50/50 splitting, this term averages about 1. We divide the total by the number of pairs to get the **ratio**:
+
+$$
+\text{ratio} = \frac{\chi^2}{\text{number of pairs scored}}.
+$$
+
+**The invariant.**
+
+- Pairs equalised by random LSBs give a ratio near **1**.
+- Naturally unequal pairs give a ratio **much greater than 1**.
+
+You don't need hypothesis-test machinery. You need a baseline, an observed value, and a stated threshold.
+
+**Thresholds for this unit** (my working rule from the runs below, not a standard): ratio ≤ 1.5 means *equalised, flag it*. Ratio ≥ 5 means *unequal, no evidence of randomised LSBs here*. In between means *inconclusive*.
+
+---
+
+### Worked → Faded Practice + Misconception Repair
+
+#### Step 0: where this probe sits and why it runs now
+
+Your sweep order from CTF00 and CTF01 comes first: file type and magic bytes, `exiftool` and `strings`, declared length vs actual size, and an entropy-by-offset map. Run this probe *after* those, and only on a lossless carrier.
+
+**Stated reason before running (Roulette check).** Visually inspecting the LSB bit-plane is ambiguous on a noisy photo, because the plane looks like static whether or not anything was embedded. A pair-equalisation score gives a number you can compare against a baseline, and it takes seconds. **Alternatives rejected:** blindly running an extractor (needs unknown settings and gives no signal on failure), and staring at a Stegsolve plane (cheap but not quantitative).
+
+**Timebox:** 15 minutes for a novice. **Stop and re-triage if:** the score is inconclusive on the first 10% of pixels *and* on the full image. Then go back to your hypothesis ledger rather than loop here.
+
+#### Step 1: the provided detector
+
+Save as `chi_lsb.py`. You read it; you don't write it. It splits each colour channel into value pairs, scores them, and prints a ratio for three regions: the first 10% of pixels (sequential embedding starts at pixel 0), the last 10% (a within-image baseline), and the full image.
+
+```python
+#!/usr/bin/env python3
+import sys
+import numpy as np
+from PIL import Image
+
+def pair_score(values):
+    counts = np.bincount(values, minlength=256).astype(np.float64)
+    even, odd = counts[0::2], counts[1::2]          # pair k = (2k, 2k+1)
+    total = even + odd
+    keep = total >= 10                              # skip pairs with too few pixels
+    e, o, t = even[keep], odd[keep], total[keep]
+    chi2 = float(((e - o) ** 2 / t).sum())          # (a-b)^2 / (a+b), summed over pairs
+    pairs = int(keep.sum())
+    return chi2, pairs, (chi2 / pairs if pairs else float("nan"))
+
+def regions(n):
+    return (("first 10%", slice(0, n // 10)),
+            ("last 10%", slice(n - n // 10, n)),
+            ("full", slice(0, n)))
+
+def sweep(path):
+    img = np.array(Image.open(path).convert("RGB"))
+    h, w, _ = img.shape
+    flat = [img[:, :, c].reshape(-1) for c in range(3)]   # row-major scan order
+    print(f"{path}: {w}x{h} RGB")
+    print(f"{'region':<11}{'ratio R':>9}{'ratio G':>9}{'ratio B':>9}{'pairs R':>9}")
+    for label, sl in regions(w * h):
+        rs = [pair_score(p[sl]) for p in flat]
+        print(f"{label:<11}{rs[0][2]:>9.2f}{rs[1][2]:>9.2f}{rs[2][2]:>9.2f}{rs[0][1]:>9d}")
+
+if __name__ == "__main__":
+    sweep(sys.argv[1])
+```
+
+#### Step 2: build your own embedded image (the "known-guilty" control)
+
+You need an image where you know the answer. This script writes a clean carrier, then three embedded copies. Payload bits are written MSB-first into the LSBs in row-major, R,G,B order, exactly the convention you extracted with in `ch03.it01`. The payloads are random bytes from a seeded generator, standing in for an encrypted payload; plain ASCII text has less random LSBs and would be a weaker test.
+
+```python
+# make_variants.py
+import numpy as np, random
+from PIL import Image
+from skimage import data
+
+def save(a, name): Image.fromarray(a.astype(np.uint8), "RGB").save(name)
+
+def embed(img, payload):
+    flat = img.reshape(-1).copy()
+    bits = np.unpackbits(np.frombuffer(payload, dtype=np.uint8))   # MSB-first
+    flat[:len(bits)] = (flat[:len(bits)] & 0xFE) | bits
+    return flat.reshape(img.shape)
+
+base = data.astronaut()                       # 512x512x3, NASA photo
+save(base, "A_clean.png")
+cap = base.size // 8                          # 98304 bytes of capacity
+rng = random.Random(1234)
+save(embed(base, rng.randbytes(cap)),      "B_full.png")    # all LSBs replaced
+save(embed(base, rng.randbytes(cap // 10)), "B_tenth.png")  # first 10% of pixels
+save(embed(base, rng.randbytes(256)),      "B_short.png")   # 256 bytes only
+```
+
+I checked the embedder by reading the first 2,048 LSBs back out of `B_short.png`, packing them MSB-first, and comparing with the payload. Result: `roundtrip match: True 256`. SHA-256 prefixes of the files I generated, so you can confirm your build matches:
+
+| file | sha256 (first 16 hex) |
+| --- | --- |
+| `A_clean.png` | `2418889d0d83962d` |
+| `B_full.png` | `218c944b7c97538e` |
+| `B_tenth.png` | `5d2dbbcec26b73aa` |
+| `B_short.png` | `3c042499fec48aa9` |
+
+If your hashes differ, a library version differs. Use the pinned versions above.
+
+#### Step 3: run the sweep, read the table
+
+Observed output on `A_clean.png`:
+
+```
+A_clean.png: 512x512 RGB
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       2.32     3.40     4.87      118
+last 10%       58.80    49.52    49.50      128
+full          184.07   149.91   119.15      128
+```
+
+Observed output on `B_full.png` (every LSB replaced):
+
+```
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       0.93     1.10     0.96      118
+last 10%        1.12     1.17     0.89      128
+full            1.08     1.12     0.94      128
+```
+
+**Reading the decision.** The clean photo scores 119 to 184 on the full image, far above the threshold of 5, so the pairs are unequal. The fully embedded copy scores about 1 in every region, so the pairs are equalised. The same photo, with only its LSBs overwritten, moved from over 100 to about 1. That large gap is the detector's whole power.
+
+Now the partial embed, `B_tenth.png`, where only the first 10% of pixels was overwritten:
+
+```
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       0.93     1.11     1.01      118
+last 10%       58.80    49.52    49.50      128
+full          184.31   151.88   121.47      128
+```
+
+**The full-image row looks clean (184, 152, 121).** Only the first-10% row gives it away (about 1). If you ran only the full-image probe, you would miss a payload that fills the first tenth of the image. This is why the sweep reports the prefix region separately and keeps a "last 10%" baseline. A noisy prefix beside a structured tail is the signature of sequential embedding you saw in bit-plane images.
+
+#### Step 4: hypothesis ledger entry
+
+| Claim | Supporting artifact | Falsifying artifact |
+| --- | --- | --- |
+| LSBs in the first 10% of pixels were overwritten with random-looking bits | prefix ratio ≈ 1.0 on all channels while tail ratio ≈ 50 | a prefix ratio ≥ 5, or a clean-control image with a prefix ratio ≈ 1 |
+
+The ledger entry already hints at the trap, since the falsifier names a clean control. That leads to the failed path.
+
+#### The failed path: the strongest-looking score can be wrong
+
+Wrong hypothesis: **"A ratio near 1 proves a payload."**
+
+Run the same sweep on `D_chelsea.png` (Chelsea the cat, a CC0 photo that was never embedded):
+
+```python
+# make_d.py
+from PIL import Image
+import numpy as np
+from skimage import data
+Image.fromarray(data.chelsea(), "RGB").save("D_chelsea.png")
+g = data.gravel()
+Image.fromarray(np.stack([g]*3, -1), "RGB").save("D_gravel.png")
+```
+
+Observed:
+
+```
+D_chelsea.png: 451x300 RGB
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       1.48     1.26     1.58       75
+last 10%        1.95     2.08     1.56       61
+full            1.83     3.07     2.61      105
+
+D_gravel.png: 512x512 RGB
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       0.88     0.88     0.88      102
+last 10%        1.09     1.09     1.09      107
+full            1.46     1.46     1.46      114
+```
+
+(The gravel texture is grayscale, so I replicated it into R, G and B. That is why its three columns match.)
+
+Both images are untouched. Yet `D_gravel` scores **0.88 in its first 10%**, which sits inside the "equalised" band, and its full-image 1.46 also falls under the 1.5 flag line. A "flag" here would be a false alarm. SHA-256 prefixes: `D_chelsea.png` `9540e8d656047041`, `D_gravel.png` `86707575b7515ff7`.
+
+**Why it happens.** Fine grain, smoothing from resizing or compression, and added noise make the histogram smooth at single-value resolution. The gravel source was rescaled before saving, which smooths its histogram. Smooth histograms look like randomised pairs. A "dithered" image (noise deliberately added before rounding to hide banding) behaves the same way. The detector only measures the shape of the histogram. It never tests whether anyone embedded anything.
+
+> [!question] Faded Step  
+> `A_clean.png` scores 2.32, 3.40 and 4.87 on its first 10%, which are all under 5 and partly under 1.5, yet that image is untouched. Meanwhile `B_full.png` scores 0.93 to 1.10 on the same region. Using only the numbers above, state (a) why the clean prefix is low-ish, and (b) the one extra comparison that tells the two apart.
+>
+> > [!check]- Answer & Why  
+> > (a) The first 10% of the astronaut image is mostly dark space, so it contains only 26,214 pixels per channel concentrated in a few dark values, and the pair gaps there are small relative to counting noise. Small samples hide natural unevenness. (b) Compare the prefix with the same image's last 10% and with the full image. The clean image climbs from ~2–5 in the prefix to ~50 in the tail and 119–184 overall. `B_full` stays at about 1 in every region. A prefix that is low *and* a tail that is high suggests sequential embedding, but it can also be a dark, smooth prefix as here. Only the control and the later steps (extractor, plausibility check) settle it.
+
+#### The second misconception: low score means clean
+
+Wrong hypothesis: **"If the detector says ratio ≫ 1, the image is clean."**
+
+Run the sweep on `B_short.png`, where only 256 bytes (2,048 bits, about 683 pixels per channel) were embedded:
+
+```
+region       ratio R  ratio G  ratio B  pairs R
+first 10%       2.28     3.40     4.80      118
+last 10%       58.80    49.52    49.50      128
+full          184.07   149.98   119.16      128
+```
+
+Those numbers are almost identical to the clean image (2.32, 3.40, 4.87 on the prefix). A 256-byte payload leaves no visible trace at this granularity. Even a prefix sized to match, the first 683 pixels, only gives noisy numbers:
+
+| prefix length | `A_clean` ratio R,G,B | `B_short` ratio R,G,B | pairs scored (R) |
+| --- | --- | --- | --- |
+| 683 px | 1.36, 0.84, 0.82 | 0.85, 1.11, 0.89 | 24 |
+| 2,000 px | 1.10, 1.65, 1.34 | 1.09, 1.13, 0.98 | 41 |
+
+With only 24 to 41 pairs of data, clean and embedded land in the same range and neither is conclusive. This follows from what a null result is: **a null result is bounded by the probes you actually ran.** It means "no evidence at these regions with this probe", never "clean".
+
+#### Decision table for this probe (branch table)
+
+| Observation | Next step |
+| --- | --- |
+| Prefix ratio ≤ 1.5, tail ratio ≥ 5, a control image scores differently | Treat "LSB replacement in the prefix" as live. Record it in the ledger and move on to extraction (next unit). |
+| Full-image ratio ≤ 1.5 | Run a texture/dither check first. Is the image visibly grainy, resized or smoothed? If yes, do not flag; if no, treat as live. |
+| Both prefix and full ratio ≥ 5 | No evidence for LSB replacement here. Record the bounded null; go to the next probe (chunk walk, trailing data) rather than concluding "clean". |
+| Prefix and full both between 1.5 and 5 | Inconclusive. **Stop and re-triage.** Do not run the same probe again. |
+
+---
+
+### Exit Check (Production & Transfer)
+
+> [!question] Explain  
+> In your own words, explain why a score near 1 appears when LSBs are replaced with random bits, and why the same score can also appear on an untouched photo. Name the single quantity the detector actually measures.
+>
+> > [!check]- Answer & Why  
+> > Random LSBs split every pixel in a value pair 50/50, so the two counts in each pair move toward their average and each pair contributes about 1 to the score. An untouched photo can have the same near-equal counts if noise, resizing or dithering smooths its histogram, so the pairs are equal for natural reasons. The detector measures only how equal the counts in each value pair are. It cannot tell *why* they are equal.
+
+> [!question] Transfer  
+> You receive an unknown RGB PNG. The sweep gives: first 10% ratios 1.0, 1.1, 0.9; last 10% ratios 1.2, 1.3, 1.1; full ratios 1.1, 1.2, 1.0. The image visibly looks like a grainy photo, and `exiftool` shows it was exported from an editor. (a) Do you flag a payload? (b) Which probe or comparison do you run next, and what is the stated reason? (c) After that, the timebox hits 15 minutes with no extractable payload. What do you write in the coverage ledger?
+>
+> > [!check]- Answer & Why  
+> > (a) Not yet. The ratio is about 1 everywhere, including the tail, which is where a sequential embed would be absent. Uniform equalisation across the whole image matches either full-capacity embedding or a grainy, smoothed or dithered source, and the grain plus editor export favours the false-positive reading. It is exactly the `D_gravel` pattern. (b) Compare against a control: take a similar untouched image, or run a quick LSB bit-plane view, and also run your `ch03.it01` extractor on the default R,G,B order and check the plausibility of what comes out (magic bytes, printable ratio, flag shape). The reason is that the detector has hit its limit (it measures equality, not intent), so only an extraction result can raise or lower confidence. (c) Write something like: "pair-equalisation ratio ≈ 1 on all regions; image is grainy; default-order extraction not plausible; payload not found, not excluded; coverage = LSB, 1 bit, R,G,B, row-major only." Then re-triage to other carriers (trailing data, chunk walk, metadata), because the null is bounded by the probes run.
+
+---
+
+### Retention Anchors
+
+**Core primitives**
+
+- Value pair `(2k, 2k+1)`: LSB replacement can only move a pixel within its pair.
+- Expected count under full replacement is `(a+b)/2`. The per-pair contribution is `(a−b)²/(a+b)`.
+- Ratio = χ² ÷ number of pairs scored, with a baseline of about 1 for random LSBs. Working thresholds: ≤ 1.5 flag, ≥ 5 unequal, between = inconclusive.
+- Regions to report: first 10% (sequential starts here), last 10% (baseline), full.
+
+**Causal edges**
+
+- Random LSBs → counts in each pair pulled to equality → ratio near 1.
+- Natural photo → unequal pairs → ratio ≫ 1 (clean astronaut: 119 to 184 full image).
+- Smoothing, resizing, grain or dither → smooth histogram → ratio near 1 without any payload (gravel prefix 0.88, full 1.46).
+- Prefix-only embed → full-image score still large (184 / 152 / 121) → prefix region must be scored separately.
+
+**Boundary conditions**
+
+- A high-looking score never proves a payload. Always compare with a control or baseline.
+- A low-looking score never proves a clean file. Short payloads (here 256 bytes) are indistinguishable from the clean image, and a short prefix leaves too few pairs to decide.
+- Applies to lossless carriers only. Do not run it on JPEG; that is a later chapter.
+- Sample size matters: with 24 to 41 pairs the score is noise.
+
+**Time rule.** Timebox 15 minutes. Stop and re-triage if both the first-10% region and the full image come back inconclusive. Update the hypothesis ledger and coverage ledger instead of re-running.
+
+**Next unit (`ch03.it04`).** When this probe says "live", you still have to choose extraction settings, so the next unit is a bounded search over them, judged by whether the output looks like a real payload.
 
 ## Bounded Parameter Search with a Plausibility Oracle
 
@@ -5332,7 +6284,333 @@ Apply the oracle from Step 5. Which lines pass, which cell do you extract, and w
 
 ## Palette and Alpha Carriers
 
-> [Content pending]
+## Palette and Alpha Carriers
+
+### Advance Organizer
+
+**Where you are.** Chapter 3 is about hiding data in the pixels of lossless images (formats that keep every pixel value exactly). In `ch03.it01` you wrote an extractor that reads the least significant bit (LSB) of the red, green and blue values of each pixel. That works when each pixel *stores* its three colour numbers. In `ch02.it01` you learned that a PNG is a list of chunks, each with length, type, data and CRC32, ending at IEND.
+
+**The problem this unit solves.** Some PNG and GIF files do not store colour per pixel, and some store a fourth number (alpha) that no screen shows. If you run an RGB-LSB extractor on those files, you get noise or nothing, and you may wrongly decide the file is clean. This unit teaches you to read the file's colour type first, and from it decide which carrier classes exist.
+
+**Four terms, defined now:**
+
+- **Truecolour pixel:** the file stores R, G, B numbers for every pixel. PNG colour type 2.
+- **Alpha:** a fourth number per pixel, 0 to 255, for opacity. 0 is fully transparent (invisible on any background), 255 is fully opaque. PNG colour type 6 is RGB plus alpha ("RGBA").
+- **Indexed (palette) pixel:** the pixel stores a small *index number*, not a colour. A separate table (the **palette**) maps index → colour. PNG colour type 3, and GIF.
+- **Index stream:** the sequence of index numbers, one per pixel, in scan order.
+
+**Timebox: 20 minutes** for a novice. **Stop and re-triage if** alpha is constant *and* the palette has no duplicate-looking entries (details in the procedure below).
+
+> [!question] Entry Prediction  
+> A PNG is 100% transparent: every pixel has alpha 0. You open it in an image viewer and see nothing. Does that tell you the file's RGB values are all zero?  
+> Commit to yes or no and give one reason before opening the answer.
+>
+> > [!check]- Answer & Why  
+> > **No.** Alpha controls how much of a pixel's colour is *shown*. It does not erase the stored colour numbers. A viewer multiplies the colour by the opacity at display time; at alpha 0 the result is invisible whatever R, G, B hold. The numbers are still sitting in the decompressed data. The "Concrete" section below shows a real challenge that was solved this way.
+
+---
+
+### Concrete-to-Abstract Model
+
+**Concrete case: ångstromCTF 2021, "Fish" (retired).** The challenge text says the fish dinner "has turned transparent." The public writeup (CTFtime writeup 27431) states the image appears completely transparent, that `pngcheck` and `strings` showed nothing useful, and that loading it in StegOnline and switching to the "Full Red" view (the writeup says Green or Blue also work) displayed the flag as readable text. The writeup gives no tool output beyond that, so this unit does not reproduce any.
+
+Read that carefully for the lesson: the writeup shows RGB planes of a transparent image carried visible content. This is the opposite of the belief that transparent pixels carry nothing.
+
+**A second real artifact, for contrast: San Diego CTF 2022, "Free Flag" (retired).** Per CTFtime writeup 34120, the first-row pixels have tiny values (for example `(3, 2, 1, 2)`, each channel 0 to 3), and the solver recovered text by building a lookup table from pixel value to character, not by taking LSBs. This shows the same idea from another side: the carrier is *the pixel value as a whole*, and your extractor parameters (here, "value → character map") come from observing the file, not from a default.
+
+**Representational model: where each carrier lives, by PNG colour type.** Colour type is one byte in the IHDR chunk, at file offset 25 (8-byte signature, then 4 length + 4 type + 4 width + 4 height + 1 bit depth, then colour type).
+
+| Colour type (IHDR byte) | Stored per pixel | Carriers that **exist** | Carriers **excluded** |
+| --- | --- | --- | --- |
+| 2 (RGB) | R, G, B | RGB LSB planes | alpha plane; palette; index stream |
+| 6 (RGBA) | R, G, B, A | RGB LSB planes; **alpha LSB plane**; **RGB bytes under alpha 0** | palette; index stream |
+| 3 (indexed) | one index | **index stream**; **palette entry values and order**; palette's per-entry transparency (the `tRNS` chunk) | per-pixel RGB LSB planes; per-pixel alpha plane |
+
+**Invariant.** *The file's colour type decides which carrier classes can exist. Run only the extractors the colour type allows, and run all of them.*
+
+(svg_diagram)
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="(svg_diagram) Colour type decides which carrier classes exist">  
+<title>(svg_diagram) Colour type decides which carrier classes exist</title>  
+<rect x="10" y="10" width="190" height="46" fill="none" stroke="currentColor" />  
+<text x="105" y="38" text-anchor="middle" font-size="14" fill="currentColor">IHDR byte 25: colour type</text>  
+<line x1="105" y1="56" x2="105" y2="80" stroke="currentColor" />  
+<line x1="45" y1="80" x2="565" y2="80" stroke="currentColor" />  
+<line x1="45" y1="80" x2="45" y2="100" stroke="currentColor" />  
+<line x1="305" y1="80" x2="305" y2="100" stroke="currentColor" />  
+<line x1="565" y1="80" x2="565" y2="100" stroke="currentColor" />  
+<rect x="5" y="100" width="170" height="130" fill="none" stroke="currentColor" />  
+<text x="90" y="122" text-anchor="middle" font-size="13" fill="currentColor">2 = RGB</text>  
+<text x="90" y="150" text-anchor="middle" font-size="12" fill="currentColor">RGB LSB planes</text>  
+<text x="90" y="190" text-anchor="middle" font-size="12" fill="currentColor">no alpha, no index</text>  
+<rect x="215" y="100" width="180" height="130" fill="none" stroke="currentColor" />  
+<text x="305" y="122" text-anchor="middle" font-size="13" fill="currentColor">6 = RGBA</text>  
+<text x="305" y="150" text-anchor="middle" font-size="12" fill="currentColor">RGB LSB + alpha LSB</text>  
+<text x="305" y="170" text-anchor="middle" font-size="12" fill="currentColor">+ RGB under alpha 0</text>  
+<text x="305" y="205" text-anchor="middle" font-size="12" fill="currentColor">no palette, no index</text>  
+<rect x="445" y="100" width="190" height="130" fill="none" stroke="currentColor" />  
+<text x="540" y="122" text-anchor="middle" font-size="13" fill="currentColor">3 = indexed</text>  
+<text x="540" y="150" text-anchor="middle" font-size="12" fill="currentColor">index stream + palette order</text>  
+<text x="540" y="170" text-anchor="middle" font-size="12" fill="currentColor">+ tRNS per-entry alpha</text>  
+<text x="540" y="205" text-anchor="middle" font-size="12" fill="currentColor">no per-pixel RGB or alpha</text>  
+</svg>
+
+---
+
+### Worked → Faded Practice + Misconception Repair
+
+**Environment (state this in your transcript first).** Base image: a pinned Debian or Kali image, as in earlier units. Packages: `python3` plus Pillow (`python3-pil` from Debian, or `pip install pillow` pinned to the version you record). Evidence mounted read-only, `sha256sum` before and after.
+
+**Honesty note on the outputs below.** I could not download the retired challenge files in this session. The outputs below were *really run* on two small teaching samples I generated with a script (shown in full). They are **not** CTF artifacts and contain plain words, not flags. They ran on Ubuntu 24.04, Python 3.12.3, Pillow 13.0.0, not on a pinned Debian image, so record your own versions and expect the same logic, not necessarily identical warning text. Pillow printed deprecation warnings for `getdata()`; I suppressed them in the extractor.
+
+**Free equivalents (labelled).** StegOnline (free web tool, used in the Fish writeup) and Stegsolve (free Java tool) view planes by eye. A Pillow script does the same reproducibly. All are free; none is licensed.
+
+#### Worked example 1: transparent pixels hide data (RGBA, colour type 6)
+
+**Step 1: read colour type, and why.** It costs one command and rules whole carrier classes in or out. Alternatives rejected: running a LSB extractor first (it ignores colour type and can mislead).
+
+```
+$ od -An -tu1 -j24 -N2 rgba_demo.png
+    8   6
+```
+
+Bit depth 8, colour type 6 → RGBA. Carriers that exist: RGB LSB, alpha LSB, RGB under alpha 0. Palette and index stream are excluded.
+
+**Step 2: look at alpha, and why.** If alpha is constant 255 there is no transparent region to hide data in. If it has 0 values, those pixels are suspect.
+
+```
+$ python3 probe_color.py rgba_demo.png
+mode: RGBA size: (16, 2)
+alpha extrema: (0, 255)
+alpha==0 pixels: 16 of 32
+distinct RGB among alpha==0: [(0, 0, 0), (45, 45, 45), (65, 65, 65), (69, 69, 69), (72, 72, 72), (76, 76, 76), (79, 79, 79), (80, 80, 80)]
+```
+
+**Decision.** An invisible region should be uniform: all `(0,0,0)` or all one colour. Here the alpha-0 pixels have **seven non-black distinct values**. That falsifies "transparent pixels carry nothing," and it is the artifact that triggers extraction.
+
+**Step 3: extract in scan order, and why.** Scan order (row by row, left to right) is an extractor parameter, as you learned in `ch03.it01`. Start with the most common choice.
+
+```
+$ python3 extract.py rgba_demo.png
+alpha0 red bytes: b'HELLO-ALPHA\x00\x00\x00\x00\x00'
+printable prefix: b'HELLO-ALPHA'
+```
+
+**Plausibility check.** Printable ratio 100% on the prefix, followed by `\x00` padding that acts as a terminator. That is a pass.
+
+#### Worked example 2: identical-looking palette entries (indexed, colour type 3)
+
+**Step 1: colour type.**
+
+```
+$ od -An -tu1 -j24 -N2 pal_demo.png
+    8   3
+```
+
+Colour type 3. Per-pixel RGB LSB is excluded: the pixel stores an *index*, and the colour comes from the table.
+
+**Step 2: palette and index stream.**
+
+```
+$ python3 probe_color.py pal_demo.png
+mode: P size: (16, 1)
+first 4 palette entries: [(255, 0, 0), (255, 0, 0), (0, 0, 255), (0, 0, 255)]
+index stream: [0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1]
+RGB-rendered distinct colours: [(255, 0, 0)]
+```
+
+**Decision.** Entries 0 and 1 are the same red; 2 and 3 are the same blue. A viewer shows one red region. But the **index stream mixes 0 and 1**, a difference the screen never shows. Duplicate palette entries that are used in a pattern are the trigger.
+
+**Step 3: extract the index stream (not the rendered colour).**
+
+```
+$ python3 extract.py pal_demo.png
+index&1 bits: 0100100001101001
+packed MSB-first: b'Hi'
+```
+
+**Why the wrong carrier fails.** Running the old RGB-LSB habit on the *rendered* image:
+
+```
+R LSBs: 1111111111111111
+```
+
+Every red value is 255, so every LSB is 1. The data is gone from view because rendering collapsed index 0 and index 1 into the same colour.
+
+**Evidence preserved.**
+
+```
+e278ab07…e86b  rgba_demo.png   (same before and after)
+96476758…b07d  pal_demo.png    (same before and after)
+```
+
+#### Faded step (your turn)
+
+> [!question] Faded Step  
+> A GIF's palette has these first entries: `0:(10,10,10)`, `1:(10,10,10)`, `2:(200,50,50)`, `3:(200,50,50)`. The index stream uses 0, 1, 2, 3 in an irregular pattern, and the image displays only two colours. Name (a) the carrier class you would extract, (b) one probe you would run first and why, and (c) the stop-and-re-triage condition.
+>
+> > [!check]- Answer & Why  
+> > **(a)** The index stream (and, secondarily, the palette order). Rendered colours collapse to two, but the stream distinguishes four indices; that gap is where data can sit. **(b)** Count how often each index occurs and look at whether the 0/1 and 2/3 choices look patterned rather than structured like image content. This is a cheap, bounded read that decides whether extraction is worth running. **(c)** If every duplicate-looking pair is used in only one of its two indices (so the stream has no choice to encode), or there are no duplicates at all, the palette carries nothing and you move to the next carrier class in the sweep rather than keep trying parameters.
+
+#### Misconception repair
+
+**Wrong hypothesis 1:** "Fully transparent pixels carry no information."  
+**Killed by:** dumping the RGB values of alpha-0 pixels (Worked example 1, Step 2) and finding **non-constant** values: seven distinct non-black values in the teaching sample, and, in the retired Fish challenge, a flag visible in the colour planes of an image that looks empty.  
+**Why it feels true:** the screen shows nothing, so people equate "not displayed" with "not stored."
+
+**Wrong hypothesis 2:** "Two identical-looking palette colours are the same entry."  
+**Killed by:** printing palette entries and the index stream together (Worked example 2, Step 2). Entries 0 and 1 hold the same RGB but are different *indices*; the stream distinguishes them.  
+**Why it feels true:** the viewer shows one colour, and people treat the displayed colour as the identity.
+
+**Stop and re-triage if** alpha is constant *and* the palette has no duplicate-looking entries. At that point neither carrier exists in this file, so return to the sweep's earlier branch table (for example, trailing data after IEND, or text chunks) rather than guessing more parameters. A null result here is bounded by the probes you ran: write them in your coverage ledger.
+
+---
+
+### Exit Check (Production & Transfer)
+
+> [!question] Exit Check 1: Causal explanation  
+> Explain, in two or three sentences, why an RGB-LSB extractor finds nothing in an indexed PNG even when the file does hide data. Name the numbers that are actually stored.
+>
+> > [!check]- Answer & Why  
+> > In an indexed PNG each pixel stores an *index*, and colours come from a palette lookup. An RGB-LSB extractor on the rendered image reads the palette's colour values, and two different indices with identical colours produce identical LSBs, so the difference is erased (in the sample, every red LSB was 1). The hidden data sits in the index values or palette order, which only the index stream shows.
+
+> [!question] Exit Check 2: Transfer  
+> You receive `x.png`. Byte 25 of the file is `6`. `alpha extrema` prints `(255, 255)`. Which carrier classes from this unit are still possible, which are excluded, and what do you do next?
+>
+> > [!check]- Answer & Why  
+> > Colour type 6 excludes palette and index stream. Constant alpha 255 means there are no transparent pixels, so "RGB under alpha 0" has no region to hide in; the alpha LSB plane carries nothing either, because a constant plane has no variation. What remains from this chapter is the RGB LSB planes from `ch03.it01`, so you run that extractor next, with the bounded parameter grid you already know. Record the alpha and palette probes in the coverage ledger as completed nulls.
+
+---
+
+### Retention Anchors
+
+**Core primitives**
+
+- Colour type is IHDR byte 25: `2` RGB, `3` indexed, `6` RGBA.
+- Alpha 0 hides the pixel from view but does **not** zero its RGB bytes.
+- In indexed files the stored pixel is an index; the palette maps it to a colour.
+
+**Causal edges**
+
+- Colour type → which carrier classes exist → which extractors are worth running.
+- Rendering collapses duplicate palette colours → LSBs of rendered colour look identical → the difference lives only in the index stream.
+- Non-constant RGB under alpha 0 → a region the viewer never shows but the file stores → extract in scan order and check printable ratio.
+
+**Boundary conditions**
+
+- Constant alpha plus no duplicate-looking palette entries means stop and re-triage (20-minute timebox).
+- A null result covers only the probes you ran; log them.
+- Retired artifacts cited: ångstromCTF 2021 Fish (CTFtime writeup 27431) and SDCTF 2022 Free Flag (CTFtime writeup 34120). The sample files and outputs above are my own teaching builds, labelled as such.
+
+**Next:** `ch04.it01`, why pixel LSB does not survive JPEG.
+
+## Chapter 3 Synthesis: Image Pixel Domain: LSB in Lossless Carriers
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+  A["IHDR colour type, byte 25"] -->|"2 RGB, 6 RGBA"| B["Channel planes: R, G, B, A"]
+  A -->|"3 indexed"| C["Index stream, not rendered colour"]
+  A -->|"6 with alpha 0"| D["Hidden RGB under alpha 0"]
+  B --> E["Bit planes 0 to 7: head vs tail vs vertical"]
+  E --> F["Position of noise gives region and channel"]
+  B --> G["Chi-square ratio: first 10%, last 10%, full"]
+  G --> H["1.5 or less flag, 5 or more unequal, between inconclusive"]
+  F --> I["Hypothesis: channel, scan, bit order, framing"]
+  H --> I
+  C --> I
+  D --> I
+  I --> J["Write parameter list and N"]
+  J --> K["Own extractor: pixel outer loop, channel inner loop"]
+  K --> L["Plausibility oracle: magic bytes, printable ratio, flag shape"]
+  L -->|"pass"| M["Check whole output, compare extracted bytes"]
+  L -->|"near miss"| N["One parameter slightly off: bit packing, half a byte"]
+  N --> J
+  L -->|"all N cells fail"| O["Report k of N, update ledgers, re-triage"]
+  O --> A
+  K -.->|"known-answer test fails 3 times"| P["2x2 image: embedder and extractor must agree"]
+  P --> K
+  H -.->|"smoothing, resize, grain give ratio near 1 with no payload"| Q["False flag: compare with a control"]
+  E -.->|"hopper.png head 0.50, tail 0.49, nothing embedded"| R["Noise existing is not a payload"]
+```
+
+### Side-by-Side Discrimination Table
+
+| Contrast | Choose A when | Choose B when | Failure mode to avoid |
+| --- | --- | --- | --- |
+| **Noise *existence* vs noise *position*** (bit planes) | A: never. Existence alone is not evidence. | B: plane 0 is noise-like only in a leading stretch (sequential), or along a row with rows repeating (tiled). | Reading a noisy plane as a payload. `hopper.png` scored head 0.50, tail 0.49 with nothing embedded. |
+| **Bit-plane inspection vs χ² ratio** | Planes: first and cheap. They show *where* and *which channel* (R, G, B, A, planes 0 to 7). | χ²: you need a number per region (first 10%, last 10%, full). | Scoring only the full image. A prefix-only embed still gives large full-image values (184 / 152 / 121). |
+| **Low ratio (≤ 1.5) vs high ratio (≥ 5)** | Low: a flag worth extracting from. | High: pairs are unequal, so the region looks natural. | Treating either as proof. Smoothing, resizing, grain or dither give a low ratio with no payload (gravel: 0.88 prefix, 1.46 full). A 256-byte payload is indistinguishable from the clean image. |
+| **Declared length too big vs plausible length, low printable ratio** | Too big for the file: a wrong parameter (channel, scan, bit order or framing). | Plausible length but low printable ratio: bit packing. | Widening the grid at random instead of fixing the named parameter. |
+| **Colour type 2 / 6 vs 3** (IHDR byte 25) | 2 or 6: carrier is the channel bytes. In 6, alpha 0 hides a pixel but does not zero its RGB. | 3: the stored pixel is an index. Rendering collapses duplicate palette colours, so the difference lives only in the index stream. | Extracting from rendered colours of an indexed file. `convert("RGB")` also silently drops alpha. |
+| **Library or tool vs own extractor** | Tool: only when you can state which artifact justifies it. | Own byte-level extractor: the tool rejects the file, or header and file length disagree. | Tool roulette, running a tool with no stated reason. |
+| **Zero-length / 50% printable output vs real null** | Real null: every one of the N cells ran and failed the same stated oracle. Report "k of N cells tried". | Not a null: an empty output (a zero byte can start a zero-filled stream) or a 50% printable near miss (often half a byte off). | Declaring "no payload" from one cell. A failed extraction never proves nothing is hidden. |
+
+### Interleaved Practice Set
+
+*Scenario files and numbers below are constructed for practice. They are not retired challenge artifacts.*
+
+> [!question] **Problem 1: The noisy plane**  
+> A truecolour PNG with an alpha channel (IHDR byte 25 = `6`) has an obviously noise-like plane 0 in R, G and B across the whole image. The alpha plane is constant. A teammate says: "Noisy LSB plane, so there's a payload. Run `zsteg`." What do you do instead, and in what order?
+>
+> > [!check]- Answer & Why
+> >
+> > 1. **Do not run the tool yet.** Noise existing is not the evidence. `hopper.png` had head 0.50 and tail 0.49 with nothing embedded. A tool run you cannot justify with an artifact is roulette.
+> > 2. **Compare head vs tail vs vertical** in each of R, G and B plane 0, and check plane 1 too. Position carries the evidence. Uniform noise everywhere supports "natural or grain" more than "payload".
+> > 3. **Score χ² on the first 10%, last 10% and full image,** with the last 10% as baseline. If first and full are both inconclusive, stop within the timebox and re-triage.
+> > 4. **Alpha is constant**, so the alpha-carrier class is unpromising for now. Log that as a probe run, not as proof of absence.
+> >
+> > Common wrong answer: "the plane is noisy, so extract from it."
+
+> [!question] **Problem 2: Reading the scores, then the header**  
+> On another RGB PNG, χ² ratios are: first 10% = 1.1, last 10% = 6.3, full = 5.6. You extract sequentially from the first 10% region in R and read a 32-bit length header of about 3,000,000 bytes, but the whole file is ~40 KB. (a) What do the scores suggest? (b) What does the header tell you, and what is your next step?
+>
+> > [!check]- Answer & Why  
+> > **(a)** The first 10% is at the flag level (≤ 1.5), the last 10% baseline is unequal (≥ 5), and the full image is dominated by the clean remainder. This pattern fits a prefix-only embed, which is why the prefix must be scored separately. It is still only a flag, not proof, so you need a control or baseline (the last 10% serves).
+> >
+> > **(b)** A declared length bigger than the file means a **wrong parameter**, not "no payload". Write the parameter list (channel, scan, bit order, framing) and its size N *before* running anything, then run each cell through one oracle with stated thresholds (magic bytes, printable ratio, flag shape). Pixel outer loop, channel inner loop. Report any miss as "k of N cells tried".
+
+> [!question] **Problem 3: A grid with two odd cells**  
+> You define a grid of 12 cells: channel {R, G, B} × bit order {MSB-first, LSB-first} × scan {row-major, column-major}. After running them: ten cells fail clearly; one produces a stream that starts with zero bytes, so its declared length is 0; one produces a plausible declared length with a 52% printable ratio. Your teammate says "zero length means the cell found nothing, and 52% is basically a hit, so submit." Respond.
+>
+> > [!check]- Answer & Why
+> >
+> > - **Zero length is not "nothing."** A zero byte can be the first byte of a zero-filled stream, so that cell stays unresolved rather than counting as a null.
+> > - **52% is a near miss, not a hit.** Plausible length with a low printable ratio is the bit-packing signature, and near misses usually mean one parameter is slightly off (here by half a byte). Adjust the bit-packing or offset of that cell and re-run the oracle.
+> > - Do **not** submit. One correct-looking stretch is not a pass: check the whole output against the oracle.
+> > - If, after fixing, every cell has run with no pass, re-triage and update the ledgers. Report the result as "k of 12 cells tried", never "no payload".
+
+> [!question] **Problem 4: Your own extractor keeps failing**  
+> You wrote both an embedder and an extractor. The known-answer test fails 3 times. A colleague also reports that the re-encoded PNG hash on their machine differs from yours and wants to conclude the extraction is broken. What do you do?
+>
+> > [!check]- Answer & Why
+> >
+> > - After 3 failed known-answer tests, **shrink to a 2×2 image** where you can inspect every bit by hand.
+> > - Check that embedder and extractor **agree on channel, scan, bit order and framing**, and that both use pixel outer loop, channel inner loop.
+> > - Check for the `convert("RGB")` trap: it silently drops alpha, so an embedder that used RGBA and an extractor that converted to RGB disagree.
+> > - **Do not compare PNG hashes across machines.** Compare the *extracted bytes*. A different PNG hash does not show a different payload.
+> > - "One correct byte" is not a pass. Check the whole output.
+
+### Novel Transfer Challenge
+
+> [!question] **A tail-heavy transparent PNG**  
+> You get a PNG (IHDR colour type `6`) of a logo on a transparent background. Rows in the bottom band of the image have alpha 0 but non-constant RGB values. Bit-plane 0 of R, G and B looks smooth in the top part of the image and noise-like only in that bottom band, and the rows in the band do not repeat. χ² ratios are: first 10% = 6.8 (unequal), last 10% = 1.2 (flag level), full = 5.2. Nobody tells you the embedding scheme.
+>
+> (a) A colleague concludes "the first 10% is unequal and the full image is ≥ 5, so it's clean." What is wrong with that reading? (b) Which of this chapter's assumptions about the baseline fails here? (c) Write your next steps, including what you will and will not claim at the end.
+>
+> > [!check]- Answer & Why  
+> > **(a)** A high-looking score never proves a clean file, and a payload can sit somewhere other than the start. The last 10% is the one at the flag level, and the bit-plane picture independently puts the noise in the bottom band. Position carries the evidence, and here position points to the tail.
+> >
+> > **(b)** [Inference] The unit treats the last 10% as the *baseline*. That works when the payload is sequential from the start. If the payload sits at the tail, the baseline region is the one that is contaminated, so the usual reading of "last 10% ≈ 1 means clean" is reversed. This tail-payload case is a transfer of the method, not something the unit states directly.
+> >
+> > **(c)**
+> >
+> > 1. **Do not call it a payload yet.** Non-constant RGB under alpha 0 is a stored but invisible region, and noise there could also be leftover data from how the logo was made. It could be natural, as with `hopper.png`'s noise with nothing embedded. Compare against a control or a region you have reason to think is clean.
+> > 2. **Write the parameter list and N before extracting:** channel {R, G, B} × bit order × scan, plus framing. Also check plane 1 for the same pattern, since a second plane with the same pattern means two low bits are used.
+> > 3. **Extract with your own byte-level extractor** over the band in scan order, pixel outer loop, channel inner loop. Verify the extractor on a 2×2 known-answer image first.
+> > 4. **Judge every cell with one oracle** (magic bytes, printable ratio, flag shape).
+> > 5. **Report honestly.** A pass means the whole output checks out. If all N cells fail, report "k of N cells tried", log the probes you ran in the coverage ledger, and re-triage. Do not write "nothing hidden".
 
 
 # JPEG and the Lossy Domain
@@ -5705,7 +6983,398 @@ A null result from step 4 on a true JPEG only means "not in decoded pixel LSBs,"
 
 ## Coefficient-Domain Embedding Families and Their Signals
 
-> [Content pending]
+## Coefficient-Domain Embedding Families and Their Signals
+
+### Advance Organizer
+
+**Where you are.** Chapter 4 (JPEG and the Lossy Domain), unit 22 of 36. In the bounded sweep you already have the structure probes behind you: signature and type, metadata, strings, and nothing hiding after the end-of-image marker `FFD9`. This unit adds the first *statistical* probe that works inside a JPEG.
+
+**Two refreshers.**
+
+- ch04.it01: JPEG rounds frequency numbers (quantisation), which erases pixel LSBs, so JPEG-aware tools write into the numbers that survive the rounding.
+- ch03.it03: LSB replacement equalises the counts of paired values $(2k, 2k+1)$, and a chi-square statistic scores how equal they are.
+
+**Terms you need, defined once.**
+
+- A JPEG stores each 8×8 pixel block as 64 integers called **coefficients**. Each one says how much of one wave pattern is in the block.
+- Slot 0 is the **DC** coefficient (the block's average brightness). The other 63 are **AC** coefficients.
+- Most AC coefficients are 0 or ±1.
+- A **coefficient histogram** is a count of how many AC slots in the whole image hold each value. We read the bins $-4 \dots +4$.
+
+**Problem solved.** A JPEG arrives with nothing in its structure. You need a one-minute probe that tells you whether to look harder inside the coefficients, and you must know what that probe cannot tell you. Every probe starts with a stated reason: *"Because ⟨artifact⟩, I run ⟨probe⟩, expecting outcome A, B or C."* A probe run without that line is the roulette signature.
+
+> [!question] Entry Prediction  
+> A tool overwrites the LSB of AC coefficients with payload bits, skipping the values 0 and 1. It embeds 2,400 bytes. You compare the stego JPEG with its clean twin (the same photo, no payload).  
+> (a) Does the ch03.it03 pair test on **decoded pixels** score the two files differently?  
+> (b) In the coefficient histogram, which bins trade counts with each other, and does the bin for $+1$ move?
+>
+> Commit to an answer before opening the check.
+>
+> > [!check]- Answer & Why  
+> > (a) No. Both files score the same, within about 1%. A coefficient edit is spread across all 64 pixels of the block as small fractional shifts, then rounded. It never produces the "pair of pixel values becomes equal" pattern the pixel test looks for.  
+> > (b) The pairs $(2k, 2k+1)$ trade counts, such as $(-2,-1)$ and $(2,3)$. The tool skips 0 and 1, so the 0 bin and the $+1$ bin never move. The $-1$ bin does move, because $-1$ is not skipped, so the histogram loses its left-right mirror symmetry around 0. Both are measured below.
+
+---
+
+### Concrete-to-Abstract Model
+
+#### Concrete: what a clean histogram looks like
+
+The cover is a 512×512 public-domain NASA photo saved as JPEG at quality 75, which gives 4,096 blocks and $4096 \times 63 = 258{,}048$ AC slots. Observed counts, all AC-luma:
+
+| bin | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cover.jpg | 1084 | 1726 | 3231 | 9994 | 216148 | 9834 | 3267 | 1720 | 1095 |
+
+Three properties of the clean file matter later:
+
+1. The 0 bin dominates (83.8% of slots).
+2. Counts fall steadily away from 0.
+3. The left and right sides mirror each other: $-1$ is 9994 and $+1$ is 9834.
+
+#### Representational: four rules, four footprints
+
+| Family | Rule (what the tool does) | What it conserves | Footprint in the histogram |
+| --- | --- | --- | --- |
+| **JSteg** | Overwrites the LSB of every AC coefficient except 0 and 1, in order | The sum of each pair $(2k,2k+1)$ | Pair equalisation; mirror symmetry broken at $\pm1$, $\pm2$ |
+| **F5** | Lowers a coefficient's *magnitude* by 1 to flip its parity. A coefficient that reaches 0 ("shrinkage") is skipped and the bit is re-embedded | Nothing | 0 bin grows, $\pm1$ bins shrink |
+| **steghide** | Swaps coefficient *values* between positions, chosen by a matching algorithm | Bin counts (a swap only permutes values) | Almost none |
+| **OutGuess** | Embeds at key-chosen random positions, then uses the leftover coefficients to repair the histogram | Bin counts, approximately | Almost none |
+
+```mermaid
+flowchart TD
+  A["AC-luma histogram, bins -4..+4"] --> B{"Mirror-symmetric about 0?<br/>z = (L-R)/sqrt(L+R) for v=1,2"}
+  B -- "|z| > 4 at v=1 or v=2" --> C["Pair equalisation or magnitude shrinkage<br/>JSteg-style or F5-style: coefficient-domain payload likely"]
+  B -- "|z| <= 4" --> D{"Clean twin available?"}
+  D -- "yes: compare bins" --> E["0 bin up and +-1 down: F5-style<br/>Bins identical: steghide/OutGuess-class OR clean"]
+  D -- "no" --> F["First-order null. NOT clean.<br/>Log the bounds, fall through to the passphrase-gated probe"]
+  E --> F
+```
+
+**Invariant.** Every coefficient-domain rule is bookkeeping on histogram bins. The signal sits in whichever bin counts the rule does *not* conserve. A rule that conserves all of them (swap, repair) leaves nothing for a first-order histogram to see.
+
+---
+
+### Worked → Faded Practice + Misconception Repair
+
+#### Provenance and environment (read before trusting any number)
+
+> **Provenance.** I did not fetch a retired CTF challenge for this unit. The artifact is a lab pair built from `skimage.data.astronaut()`, a NASA photo in the public domain, so the ground truth is known. Before this becomes a graded task, swap in a retired challenge JPEG and re-record the transcript `[Unverified: no specific retired JPEG using these tools was located]`.  
+> **Environment.** Everything below was observed on Ubuntu 24.04.5 LTS, not on your pinned Debian/Kali image. Package names are the same. Re-run in your pinned image and treat *your* transcript as the unit of record. Your cover hash may differ if your libjpeg build differs.  
+> **Free equivalents.** Everything here is free (`steghide`, `outguess`, Python packages). No licensed tool is needed.
+
+**Build the lab** (observed versions: steghide 0.5.1-15, outguess 1:0.4-2, Python 3.12.3, jpeglib 1.0.2, numpy 2.5.4, Pillow 13.0.0.post1, scikit-image 0.26.0, scipy 1.18.1):
+
+```bash
+apt-get install -y steghide outguess
+pip install --break-system-packages jpeglib scikit-image numpy pillow scipy
+
+python3 - <<'EOF'
+from skimage import data; from PIL import Image
+Image.fromarray(data.astronaut()).save("cover.jpg", quality=75, subsampling=0)
+import random; random.seed(1)
+w="the quick brown fox jumps over lazy dog field notes lab payload sample text".split()
+open("short.txt","w").write(" ".join(random.choice(w) for _ in range(30))[:200])
+open("long.txt","w").write(" ".join(random.choice(w) for _ in range(1500))[:6000])
+EOF
+head -c 2400 long.txt > mid.txt
+sha256sum cover.jpg                  # before: record it
+```
+
+```text
+5a03c6cfec5ef0e42bb6a734ab6c8015b728ccd412d07ebffbcb0738fe748574  cover.jpg
+```
+
+```bash
+steghide embed -cf cover.jpg -ef mid.txt -sf st_mid.jpg -p lab -f     # also short.txt -> st_short.jpg, long.txt -> st_long.jpg
+outguess -k lab -d mid.txt cover.jpg og_mid.jpg
+```
+
+```text
+Correctable message size: 19920 bits, 48.38%
+Total bits changed: 18524 (change 9487 + bias 9037)
+Writing og_mid.jpg....
+```
+
+OutGuess refused the 6,000-byte payload. It printed `Extracting usable bits: 41177 bits`, then `steg_embed: message larger than correctable size 48000 > 19920`, exited with code 1, and left a 0-byte file. It reserves about half its capacity to repair the histogram.
+
+JSteg and F5 are not in the Debian/Ubuntu archive, so `sims.py` is my own minimal re-implementation. It is not the original tools: AC-luma only, sequential order, raw (unencrypted) ASCII payload, no matrix encoding for F5. Read it, do not write it:
+
+```python
+# sims.py — lab re-implementations (NOT the original tools). AC-luma only, sequential order.
+import numpy as np, jpeglib
+def bits_of(path):
+    b = open(path,'rb').read()
+    return [(byte >> (7-i)) & 1 for byte in b for i in range(8)]   # MSB-first
+def jsteg(cover, payload, out):
+    j = jpeglib.read_dct(cover); c = j.Y.copy()
+    flat = c.reshape(-1, 64)                      # one row per block; index 0 = DC
+    bits = bits_of(payload); k = 0
+    for blk in range(flat.shape[0]):
+        for z in range(1, 64):
+            v = int(flat[blk, z])
+            if v in (0, 1): continue              # JSteg skips 0 and 1
+            if k >= len(bits): break
+            flat[blk, z] = (v & ~1) | bits[k]; k += 1
+        if k >= len(bits): break
+    j.Y = flat.reshape(c.shape); j.write_dct(out); return k, len(bits)
+def f5ish(cover, payload, out):
+    j = jpeglib.read_dct(cover); c = j.Y.copy()
+    flat = c.reshape(-1, 64)
+    bits = bits_of(payload); k = 0; shrunk = 0
+    for blk in range(flat.shape[0]):
+        for z in range(1, 64):
+            v = int(flat[blk, z])
+            if v == 0: continue
+            if k >= len(bits): break
+            lsb = (v & 1) if v > 0 else 1 - (abs(v) & 1)
+            if lsb != bits[k]:
+                v = v - 1 if v > 0 else v + 1     # decrement magnitude
+                flat[blk, z] = v
+                if v == 0: shrunk += 1; continue  # shrinkage: re-embed same bit next
+            k += 1
+        if k >= len(bits): break
+    j.Y = flat.reshape(c.shape); j.write_dct(out); return k, len(bits), shrunk
+if __name__ == "__main__":
+    print("jsteg short", jsteg("cover.jpg","short.txt","js_short.jpg"))
+    print("jsteg mid  ", jsteg("cover.jpg","mid.txt","js_mid.jpg"))
+    print("f5ish short", f5ish("cover.jpg","short.txt","f5_short.jpg"))
+    print("f5ish mid  ", f5ish("cover.jpg","mid.txt","f5_mid.jpg"))
+```
+
+```text
+jsteg short (1328, 1328)
+jsteg mid   (19200, 19200)
+f5ish short (1328, 1328, 466)
+f5ish mid   (19200, 19200, 6125)
+```
+
+The probe tool, also audit-level. `ac()` flattens the AC slots, `cmd_hist` prints bin counts, `cmd_sym` is the mirror test, `cmd_pixel` is the ch03.it03 test on decoded pixels, and `cmd_pairs` is the pair test restricted to the touched blocks (a lab-only luxury):
+
+```python
+# cf.py
+import sys, numpy as np, jpeglib
+from PIL import Image
+from scipy.stats import chi2
+
+def ac(path, nblocks=None):
+    """All luma AC coefficients (the 63 non-[0][0] slots of every 8x8 block), as one flat array."""
+    y = jpeglib.read_dct(path).Y.astype(np.int64).reshape(-1, 64)   # one row per block; column 0 = DC
+    return y[:nblocks, 1:].ravel()
+
+def pairs_stat(ev, od):
+    """Sum of (a-b)^2/(a+b) over value pairs (2k,2k+1). Small = equalised, large = natural."""
+    a, b = np.asarray(ev, float), np.asarray(od, float)
+    k = (a + b) >= 10
+    return float((((a - b) ** 2) / (a + b))[k].sum()), int(k.sum())
+
+def cmd_hist(files):
+    print("file".ljust(14), *[f"{v:>7}" for v in range(-4, 5)], "  nonzero")
+    for f in files:
+        c = ac(f)
+        print(f.ljust(14), *[f"{int((c == v).sum()):>7}" for v in range(-4, 5)], f"{int((c != 0).sum()):>9}")
+
+def cmd_pixel(files):                      # ch03.it03 test, applied to decoded pixels (R channel)
+    for f in files:
+        r = np.asarray(Image.open(f).convert("RGB"))[:, :, 0].ravel()
+        h = np.bincount(r, minlength=256)
+        s, df = pairs_stat(h[0::2], h[1::2])
+        print(f.ljust(14), f"pixel-R stat={s:9.1f}  pairs(df)={df}")
+
+def cmd_pairs(cover, files):               # same test on coefficient pairs, only inside the touched prefix
+    for f in files:
+        a = jpeglib.read_dct(cover).Y.reshape(-1, 64); b = jpeglib.read_dct(f).Y.reshape(-1, 64)
+        nb = int(np.where((a != b).any(axis=1))[0].max()) + 1
+        out = []
+        for p in (cover, f):
+            c = ac(p, nb)
+            ev = [int((c == 2*k).sum())   for k in range(-4, 4) if k != 0]
+            od = [int((c == 2*k+1).sum()) for k in range(-4, 4) if k != 0]
+            out.append(pairs_stat(ev, od))
+        print(f.ljust(14), f"blocks touched={nb:5d}/4096  cover stat={out[0][0]:8.1f}  this file stat={out[1][0]:8.1f}")
+
+def cmd_sym(files):                        # sign-symmetry check: z_v = (L-R)/sqrt(L+R), L=count(-v), R=count(+v)
+    print("file".ljust(14), *[f"z(v={v})".rjust(8) for v in (1, 2, 3, 4)], "  verdict (flag if |z1| or |z2| > 4)")
+    for f in files:
+        c = ac(f); z = []
+        for v in (1, 2, 3, 4):
+            L, R = int((c == -v).sum()), int((c == v).sum()); z.append((L - R) / np.sqrt(L + R))
+        flag = "FLAG" if max(abs(z[0]), abs(z[1])) > 4 else "no flag"
+        print(f.ljust(14), *[f"{x:8.2f}" for x in z], " ", flag)
+
+{"hist": lambda a: cmd_hist(a), "pixel": lambda a: cmd_pixel(a), "pairs": lambda a: cmd_pairs(a[0], a[1:]), "sym": lambda a: cmd_sym(a)}[sys.argv[1]](sys.argv[2:])
+```
+
+*Why the flag rule is* $|z| > 4$. For bin counts $L$ and $R$ on the two sides of 0, $z = (L-R)/\sqrt{L+R}$ is how many "noise units" apart they are. The clean cover scores $|z| \le 1.14$. Four is a deliberately wide margin. It was set by reading one clean image, so treat it as a starting threshold, not a law `[Unverified generality]`.
+
+---
+
+#### Worked example: the null result that is not "clean"
+
+**Reason line.** *Because `st_mid.jpg` is a valid JPEG with a clean structure sweep, I run the histogram probe, expecting (A) a mirror-broken histogram, (B) a zero-bin spike, or (C) nothing. Timebox: 20 minutes in total; this probe takes about 1 minute to run and about 4 to read.*
+
+**Step 1: run it.**
+
+```bash
+python3 cf.py hist cover.jpg st_mid.jpg og_mid.jpg js_mid.jpg f5_mid.jpg
+```
+
+```text
+file                -4      -3      -2      -1       0       1       2       3       4   nonzero
+cover.jpg         1084    1726    3231    9994  216148    9834    3267    1720    1095     41900
+st_mid.jpg        1090    1718    3227   10000  216148    9834    3267    1713    1104     41900
+og_mid.jpg        1098    1712    3187   10034  216155    9827    3270    1722    1119     41893
+js_mid.jpg        1353    1457    5610    7615  216148    9834    2945    2042    1044     41900
+f5_mid.jpg         972    1606    2623    8188  222273    7495    2921    1455    1039     35775
+```
+
+**Step 2: read the steghide row.** The 0 bin and the nonzero total are identical to the cover. No bin differs by more than 9 counts. That is outcome C, which is exactly what a rule that swaps values predicts.
+
+**Step 3: run the mirror test.**
+
+```bash
+python3 cf.py sym cover.jpg st_mid.jpg og_mid.jpg js_mid.jpg f5_mid.jpg
+```
+
+```text
+file             z(v=1)   z(v=2)   z(v=3)   z(v=4)   verdict (flag if |z1| or |z2| > 4)
+cover.jpg          1.14    -0.45     0.10    -0.24   no flag
+st_mid.jpg         1.18    -0.50     0.09    -0.30   no flag
+og_mid.jpg         1.47    -1.03    -0.17    -0.45   no flag
+js_mid.jpg       -16.80    28.81    -9.89     6.31   FLAG
+f5_mid.jpg         5.53    -4.00     2.73    -1.49   FLAG
+```
+
+**Step 4: decide, and write the bound.** `st_mid.jpg` gets "no flag". That does **not** mean clean, because steghide's rule conserves exactly what this probe measures. The ledger line reads: *"Coefficient first-order: null. Bounded by: AC-luma only, whole image, bins −4…+4, z-threshold 4. Not run: chroma, second-order statistics, any reference comparison."* Then you fall through to the passphrase-gated probe (ch04.it03). You do not stop at "clean".
+
+**Step 5: ground truth, for the lab only.** Extract with the known lab passphrase and compare hashes:
+
+```bash
+steghide extract -sf st_mid.jpg -p lab -xf back_st.txt -f
+outguess -k lab -r og_mid.jpg back_og.txt
+sha256sum mid.txt back_st.txt back_og.txt | cut -c1-16,65-
+```
+
+```text
+wrote extracted data to "back_st.txt".
+Steg retrieve: seed: 144, len: 2400
+d418e3900a0280f9  mid.txt
+d418e3900a0280f9  back_st.txt
+d418e3900a0280f9  back_og.txt
+```
+
+Both payloads are byte-identical to the original. A file with a "no flag" histogram carried 2,400 bytes. That is the falsifying artifact for "no anomaly means no payload".
+
+**Alternatives rejected at Step 4:** concluding "clean" (killed by Step 5); running `steghide extract` with random guesses right now (roulette, since no passphrase plan exists yet; ch04.it03 builds a bounded one).
+
+---
+
+#### Faded practice
+
+> [!question] Faded step A: name the family from counts alone  
+> You are handed one unlabeled file with no twin. Its AC-luma counts are: $-2$: 5610, $-1$: 7615, $+1$: 9834, $+2$: 2945.
+>
+> 1. Compute $z_1 = (L-R)/\sqrt{L+R}$ for $v=1$ and the same for $v=2$.
+> 2. Does the flag rule fire?
+> 3. Which rule from the family table fits, and which bin pair do you tell the team is the evidence?
+>
+> > [!check]- Answer & Why
+> >
+> > 1. $z_1 = (7615-9834)/\sqrt{17449} = -2219/132.1 \approx -16.8$ and $z_2 = (5610-2945)/\sqrt{8555} = 2665/92.5 \approx +28.8$. These match the `js_mid.jpg` row in the transcript.
+> > 2. Yes, both are far above 4.
+> > 3. JSteg-style pair equalisation. The $(-2,-1)$ pair is traded: $-2$ gained 2,379 and $-1$ lost 2,379. The $+1$ bin is untouched at 9834, so the right side stays put while the left side changes. That one-sided movement is what breaks the mirror. A file with no twin still gives itself away because a clean photo mirrors itself, and the twin is only needed when the signal is subtle.
+
+> [!question] Faded step B: the short payload  
+> `js_short.jpg` carries 166 bytes using the same JSteg-style rule. Its $z$ values are $v=1$: $-0.18$, $v=2$: $+2.27$, $v=3$: $-1.04$, $v=4$: $+0.77$.
+>
+> 1. Does the flag rule fire?
+> 2. Cover-versus-stego bin differences are only a few hundred counts. What does the unit's stated threshold force you to write in the ledger?
+> 3. What is the next move?
+>
+> > [!check]- Answer & Why
+> >
+> > 1. No. Both $|z_1|$ and $|z_2|$ are below 4 (the largest is 2.27 at $v=2$, about two noise units, which is within the range a clean file can produce).
+> > 2. "No anomaly at threshold 4" and a bound: the whole-image test has a **detection limit**. 166 bytes is 1,328 bits, about 4.1% of the 32,066 usable slots (all AC values except 0 and $+1$). It touched 291 of 4,096 blocks. Averaging over all 4,096 blocks dilutes a signal that lives in the first 7% of them.
+> > 3. Fall through to ch04.it03. In the lab, the pair statistic restricted to the touched blocks drops from 240.5 (cover) to 9.3, a clear signal. In a real challenge you do not know which blocks were touched, so that restricted test cannot be run as written. Sliding a window of blocks across the file to find such a region is an extension I did not run `[Unverified]`.
+
+---
+
+#### Misconception repair
+
+**Wrong hypothesis: "A pixel-domain chi-square test will find coefficient-domain stego."** Kill it with data. Same files, same ch03.it03 test, decoded R channel:
+
+```bash
+python3 cf.py pixel cover.jpg st_short.jpg st_mid.jpg js_short.jpg js_mid.jpg f5_mid.jpg
+```
+
+```text
+cover.jpg      pixel-R stat=  22235.3  pairs(df)=128
+st_short.jpg   pixel-R stat=  22236.8  pairs(df)=128
+st_mid.jpg     pixel-R stat=  21269.5  pairs(df)=128
+js_short.jpg   pixel-R stat=  22198.5  pairs(df)=128
+js_mid.jpg     pixel-R stat=  22068.7  pairs(df)=128
+f5_mid.jpg     pixel-R stat=  21973.9  pairs(df)=128
+```
+
+The clean cover scores 22235.3, and `st_short.jpg` (stego) scores 22236.8. Every file, with or without payload, sits near 22,000 against 128 pairs. No file looks equalised and none stands out. The test has no information about these payloads. `js_mid.jpg`, which has 60% of its usable slots overwritten, scores 22068.7, within 1% of the clean file. This is why the pixel test is the rejected alternative in the sweep.
+
+**Wrong belief: "No histogram anomaly means no payload."** Killed by Step 5 above: the steghide file with a clean-looking histogram returned 2,400 identical bytes. A null result is bounded by the probes you ran, and this probe cannot see swap-based or repair-based rules.
+
+**A side note on OutGuess.** The `og_mid.jpg` bins differ from the cover by up to 44 counts, but OutGuess also re-encodes the JPEG (its output has 4:2:0 chroma subsampling, while the cover is 4:4:4). Some of that difference comes from the re-encode, not the payload. I did not separate the two.
+
+**Honest limits of the simulations.** My payloads are raw ASCII, so bit values are biased (every byte's top bit is 0). Real steghide and OutGuess encrypt, which makes bits uniform. The $\pm1$ asymmetry in `f5_mid.jpg` ($z=5.53$) may be partly that bias `[Inference]`. Real F5 also uses matrix encoding, which changes fewer coefficients per bit, so real F5 footprints should be smaller than my numbers `[Inference]`.
+
+**Timebox table for a novice (20 minutes total).**
+
+| Step | Minutes | Stop and re-triage if |
+| --- | --- | --- |
+| Install tools or confirm the pinned image works | 5 | Install fails twice: stop, report the error |
+| `hist` + `sym`, read both | 5 | Both show "no flag": fall through now, do not stare longer |
+| If FLAG: identify the pair or bin that moved | 5 | You cannot name a bin pair: log "anomaly, unattributed" and move on |
+| Write the ledger line with its bounds | 3 |  |
+| Reserve | 2 | The 20-minute total is reached: fall through to ch04.it03 regardless |
+
+---
+
+### Exit Check (Production & Transfer)
+
+> [!question] Exit Check  
+> A teammate says: "I ran the pixel chi-square on this stego JPEG and the score matched a clean photo, so it's clean."  
+> (a) In two sentences, explain *causally* why that test is blind here, and why the histogram probe is also blind to a steghide payload.  
+> (b) A new JPEG's mirror test gives $z_1 = -0.3$, $z_2 = +0.8$ and an unremarkable 0 bin. Write the ledger entry and the next action.  
+> (c) Name one bin signal that would distinguish a JSteg-style file from an F5-style file *if you have a clean twin*.
+>
+> > [!check]- Answer & Why  
+> > (a) A coefficient edit is spread over all 64 pixels of a block as fractional shifts and then rounded, so the pairs-of-pixel-values pattern never forms; the pixel test cannot see it (clean file 22235.3, `js_mid` 22068.7). The histogram probe checks bin counts, and steghide's value swaps conserve those counts by construction (0 bin and nonzero total identical to the cover), so no bin moves enough to flag.  
+> > (b) "Coefficient first-order, AC-luma, whole image, $|z|$ threshold 4: no flag. Not run: chroma, second-order, any reference comparison. Payload not excluded." Next action: the passphrase-gated probe, ch04.it03. Do not conclude clean.  
+> > (c) With a twin: JSteg-style conserves the 0 bin and the $+1$ bin and moves counts between the two members of a pair, so $\Delta(-2) = -\Delta(-1)$ (here $+2379$ and $-2379$). F5-style grows the 0 bin by the shrinkage count (here $+6125$, matching the 6,125 shrunk coefficients exactly) and lowers the nonzero total by the same amount ($41900 \to 35775$). A conserved pair versus a growing zero bin separates them.
+
+---
+
+### Retention Anchors
+
+**Core primitives**
+
+- AC-luma coefficient histogram over bins $-4 \dots +4$ (0 bin, nonzero total, $\pm1$, $\pm2$).
+- Mirror test $z_v = (L-R)/\sqrt{L+R}$, flag rule $|z_1|$ or $|z_2| > 4$.
+- Pair statistic $\sum (a-b)^2/(a+b)$ over $(2k,2k+1)$; small means equalised.
+- Ledger line with its bounds, and a reason line before every probe.
+
+**Causal edges**
+
+- JSteg-style rule (skips 0 and 1, overwrites LSBs) → pair equalisation → one-sided bin movement → broken mirror.
+- F5-style rule (magnitude −1, shrinkage re-embeds) → zero bin gains exactly the shrinkage count → nonzero total falls by the same number.
+- steghide's value swaps and OutGuess's repair step → first-order counts conserved → no flag.
+- Decoded pixels are rounded blends of 64 coefficients → no pixel-pair pattern → pixel chi-square scores stego like clean.
+
+**Boundary conditions**
+
+- A short payload is diluted across the whole image (166 bytes: $|z| \le 2.27$, no flag). Position matters, and the lab trick of testing only the touched prefix is not available in a real challenge.
+- "No flag" bounds the probe, not the file: a steghide payload sat under a clean histogram.
+- Results here are AC-luma only, one cover image, one threshold, simulated JSteg and F5, observed on Ubuntu 24.04.5 rather than your pinned Debian/Kali image.
+- Stop and re-triage at 20 minutes or at a double "no flag": fall through to the passphrase-gated probe rather than conclude clean.
+
+**Next:** ch04.it03, Passphrase-Gated Extraction Within a Timebox in JPEG and the Lossy Domain.
 
 ## Passphrase-Gated Extraction Within a Timebox
 
@@ -5821,10 +7490,6 @@ Retired challenge: TryHackMe "Lucky Panther." You're handed `luckypanther.jpg`. 
 - **Error trap:** reading a steghide decode failure ("corrupted," "can not uncompress") as proof of no payload. It is proof of a wrong passphrase only — the Brooklyn Nine Nine case is the stored counterexample.
 - **Timebox:** 15 minutes of wordlist wall-clock time per file. Expiry or exhaustion is the re-triage trigger, not a reason to keep extending the same list.
 - **Next unit (ch04.it04):** Error Level Analysis — a JPEG recompression-artifact detector for *edits*, explicitly not a payload detector, so it will not substitute for anything in this unit's sweep.
-
-
-
-Create a doc
 
 ## Error Level Analysis: What It Can and Cannot Tell You
 
@@ -6145,6 +7810,93 @@ Reading across rows: `orig.jpg` and `payload.jpg` are indistinguishable to ELA, 
 - **Habit:** state the reason before every tool; resave quality is a bounded parameter (q90, q75); the timebox is 10 minutes; a null result is bounded by the probes you ran.
 
 **Next:** ch05.it01 starts the audio side of the sweep.
+
+## Chapter 4 Synthesis: JPEG and the Lossy Domain
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    A["Challenge file arrives<br/>magic bytes = JPEG?"] --> B{"Tier 0 container probes<br/>file / strings / EOI tail"}
+    B -->|"appended bytes or COM"| B1["Carrier is container-level<br/>ELA blind to this — use byte forensics"]
+    B -->|"clean true JPEG"| C["Where was payload written<br/>relative to last lossy step?"]
+
+    C -->|"before last save<br/>pixel LSB write"| D["ch04.it01: rounding erases ±1<br/>decoder spreads ~4–5 levels<br/>extracted bits ≈ coin flip (47%)"]
+    C -->|"after / inside scan<br/>coefficient write"| E["ch04.it02: read stored DCT<br/>coefficients directly"]
+
+    D -.->|"refuted path"| D1["PNG→JPEG→PNG<br/>does NOT preserve LSB"]
+
+    E --> F{"Coefficient histogram<br/>AC-luma bins -4..+4"}
+    F -->|"pair equalisation<br/>one-sided bin move<br/>|z1| or |z2| > 4"| F1["JSteg-style family<br/>structural signal"]
+    F -->|"zero bin gains = shrinkage<br/>nonzero total falls"| F2["F5-style family<br/>structural signal"]
+    F -->|"first-order counts conserved<br/>no flag"| F3["steghide / OutGuess<br/>swap or repair hides counts"]
+
+    F3 --> G{"steghide --info /<br/>stegseek --seed<br/>passphrase prompt?"}
+    G -->|"yes"| H["ch04.it03: ordered extraction<br/>empty → context-derived → wordlist<br/>VALIDATE by file header, not exit msg<br/>15-min timebox per file"]
+    G -->|"no"| I["Stop at 20 min / double no-flag<br/>re-triage, do not declare clean"]
+
+    H --> H1["Wrong-passphrase decode error<br/>≠ no payload (BN99 counterexample)"]
+
+    A --> J["ch04.it04: ELA — EDIT detector only"]
+    J -->|"differing compression history<br/>ratio ≥ 2.0, compact"| J1["evidence of splice/edit"]
+    J -->|"uniform ELA"| J2["NOT proof unedited<br/>splice_quiet 0.94/0.92/0.81"]
+    J -->|"payload.jpg == orig.jpg"| J3["refuted: bright ≠ hidden data"]
+
+    J1 --> K["State reason before every tool<br/>resave q90/q75 bounded param<br/>10-min ELA timebox"]
+    I --> K
+    H1 --> K
+    K --> L["Next: ch05.it01 audio sweep"]
+```
+
+The map encodes the chapter's spine: **the lossy step is a one-way gate for pixel-domain edits but a stable floor for coefficient-domain edits.** Everything in it01 (rounding erases LSBs) sets up why it02 works (integers survive). it02's histogram families split into "structural signal" (JSteg, F5) and "counts conserved" (steghide, OutGuess), and the conserved families are exactly what it03's passphrase gate exists to catch. it04 sits off to the side deliberately — ELA is an *edit* lens, wired into the same reason-before-tool / bounded-parameter / timebox habit but never into the payload path.
+
+### Side-by-Side Discrimination Table
+
+| Confusable pair | Use A when… | Use B when… | A's failure mode | B's failure mode |
+| --- | --- | --- | --- | --- |
+| **Pixel-LSB extract (it01) vs. coefficient read (it02)** | File is PNG/BMP (never lossy) | File is a true JPEG and payload must post-date last save | On JPEG: ~47% bit flip, garbage output | On PNG: no DCT coefficients to read; wrong domain |
+| **JSteg-family signal vs. F5-family signal (it02)** | Mirror test flags: one-sided bin movement, `|z1|`/`|z2|` > 4 | Zero bin gains exactly the shrinkage count and nonzero total drops by same | Short payload diluted → `|z|` ≤ 2.27, no flag (false clean) | Same dilution problem; needs magnitude histogram, not just mirror |
+| **Histogram "no flag" vs. file is clean (it02/it03)** | Probe ran on full image, threshold stated, payload longer than dilution floor | `steghide --info` returns no embedded data | "No flag" only bounds the probe, not the file (steghide sat under clean hist) | `--info` can miss non-steghide payloads |
+| **steghide decode error = wrong pass vs. no payload (it03)** | Tool says "corrupted"/"can not uncompress" | `file` on output shows no valid header AND `--info` was negative | Treating error as "no payload" (BN99 counterexample) | Declaring clean without a header check |
+| **ELA bright = payload vs. edit (it04)** | Never — this inference is refuted | Region shows ratio ≥ 2.0 and compact → *edit* evidence | `payload.jpg` identical to `orig.jpg`; pure false positive | — |
+| **ELA uniform = unedited vs. no signal (it04)** | Never — refuted | splice_quiet 0.94/0.92/0.81 shows uniform-but-edited | Missing a quiet splice entirely | — |
+| **ELA vs. Tier 0 for appended/COM bytes (it04 vs. it01 container)** | Appended bytes or COM segment suspected | Edit/splice history in question | ELA identical on appended payload (decoder skips it) | Tier 0 blind to recompression-history edits |
+
+**Rule of thumb:** ask *what domain the payload lives in* (pixels / coefficients / container bytes / edit history), then pick the lens. Never run a pixel extractor on a true JPEG, and never run ELA hoping to find a payload.
+
+### Interleaved Practice Set
+
+> [!question]  
+> **Q1 — Mixed triage.** A challenge hands you `mystery.jpg`. `file` confirms JPEG, `strings` shows a clean EOI with 400 trailing bytes after it. A teammate runs an LSB pixel extractor and gets ~48% ones. They conclude "no payload, LSB failed." Using at least two units, explain what is wrong with their reasoning and what you do next.
+
+> [!check]- Answer & Why  
+> **Wrong on two counts.** (1) *it01:* a pixel-LSB extractor on a true JPEG is expected to return ~coin-flip bits (≈47% flipped in the lab) because DCT rounding erases ±1 pixel edits and the decoder spreads them ~4–5 levels — the garbage output is *predicted*, not evidence of absence. (2) *it04/it01 container:* the 400 bytes after EOI are the real lead — appended data is skipped by the decoder, so ELA would be identical and pixel extraction irrelevant. **Next:** carve the 400 trailing bytes (`dd`/`binwalk`), `file` them, and check for a payload container. State the reason before each tool; if the tail is a second file, you never needed the pixel domain at all.
+
+> [!question]  
+> **Q2 — Histogram reading.** You decode the AC-luma coefficient histogram of `maybe.jpg` over bins −4…+4. The zero bin is normal, but the ±1 and ±2 bins show one-sided movement and your mirror test gives `|z1| = 5.8`. Nonzero total is unchanged. Which embedding family does this fit, which does it *not* fit, and what single check separates the two?
+
+> [!check]- Answer & Why  
+> **Fits JSteg-style** (skips 0/1, overwrites LSBs → pair equalisation → one-sided bin movement → broken mirror, `|z1| > 4`). **Does not fit F5-style** — F5 would show the zero bin *gaining* exactly the shrinkage count with nonzero total *falling* by the same number; here nonzero total is unchanged. **Separating check:** compare zero-bin count and nonzero total against the clean baseline — F5's magnitude−1 shrinkage has a signature (zero up, nonzero down) that JSteg's LSB overwrite does not produce. Also confirm the flag isn't a short-payload dilution artifact (166-byte payload only reached `|z| ≤ 2.27` in the lab) by checking whether the whole image or only a prefix was measured.
+
+> [!question]  
+> **Q3 — Passphrase gate under time pressure.** `steghide --info cover.jpg` prompts for a passphrase. You try empty (fails), then a context-derived guess from the challenge title (fails). You have a 10M-word list. A teammate says "just run the big list, it's only 10 minutes." What does the chapter's procedure say, and what is the *validation* step you must not skip?
+
+> [!check]- Answer & Why  
+> **Order is invariant:** empty → context-derived → *bounded* wordlist. The big list is roulette with a bigger list, not a shortcut; running it before exhausting context-derived candidates inverts the order. The 15-minute wall-clock timebox per file applies; expiry or exhaustion is a **re-triage trigger**, not a reason to extend the same list. **Validation:** never trust the tool's "wrote extracted data"/"Found passphrase" line — run `file` on the output path and confirm a valid header. Also: a "corrupted"/"can not uncompress" decode error is proof of a *wrong passphrase only*, not of no payload (Brooklyn Nine Nine counterexample). If the timebox expires, stop and re-triage rather than conclude clean.
+
+> [!question]  
+> **Q4 — ELA interpretation.** You run ELA at q90 on `suspect.jpg`. The top-left region shows a ratio of 2.4 and is compact; the rest is uniform. A teammate says "the bright region is where the payload is hidden." Correct them, and say what the bright region *actually* licenses you to conclude — and what it does not.
+
+> [!check]- Answer & Why  
+> **Refuted inference.** "Bright ELA = hidden data" is killed by `payload.jpg` being identical to `orig.jpg` under ELA — a payload does not change recompression error. ELA is **edit evidence about differing compression history, never payload evidence.** The bright, compact region at ratio ≥ 2.0 (lab threshold, [Inference]) licenses: *that region has a different compression history — likely spliced/edited.* It does **not** license: "no payload elsewhere" (uniform ELA ≠ unedited — splice_quiet 0.94/0.92/0.81) and it does **not** find appended/COM bytes (decoder skips them → ELA identical). **Habit:** state reason before the tool, resave quality q90 is a bounded parameter, 10-minute timebox; a null result is bounded by the probes you ran.
+
+### Novel Transfer Challenge
+
+> [!question]  
+> **Transfer.** A CTF gives you `final.jpg` (magic bytes JPEG, clean EOI, no trailing bytes). Tier 0 is clean. You run ELA at q75: one corner block is bright and compact (ratio 2.1), everything else uniform — you conclude the corner was spliced in and move on to pixel-LSB extraction on the corner, which returns noise. Re-triage the whole file using all four units: what did you do wrong, what two payload domains are still unexamined, and what is your ordered next-step plan with timeboxes and validation rules?
+
+> [!check]- Answer & Why  
+> **What went wrong:** (1) *it04* — ELA bright = *edit* evidence, not payload evidence; concluding "splice → payload is here" conflates two lenses. (2) *it01* — pixel-LSB on a true JPEG returns noise *by design* (~47% flip); the corner's noise is predicted, not exculpatory or incriminating. The splice conclusion itself may be sound (ratio 2.1, compact, [Inference]) but it is orthogonal to payload location. **Two unexamined domains:** *coefficient domain (it02)* and *passphrase-gated coefficient payloads (it03)* — both sit inside the scan and are invisible to ELA and to pixel extractors. **Ordered plan:** (a) decode AC-luma coefficient histogram, run mirror test and zero-bin/nonzero-total check — flag JSteg/F5 families or note "no flag bounds the probe, not the file"; (b) if steghide/OutGuess suspected (counts conserved), run `steghide --info` / `stegseek --seed`; (c) if passphrase prompt, ordered extraction empty → context-derived → bounded wordlist, 15-min timebox, **validate each output with `file`**, treat decode errors as wrong-pass only. Re-triage triggers: 20-minute mark or double "no flag" → fall through to passphrase-gated probe, do not declare clean. ELA's 10-minute timebox already spent; do not re-run it.
 
 
 # Audio Carriers: Structure, Spectrogram, Samples, Signals
@@ -7064,7 +8816,284 @@ Generated fixture `toy_diff.wav` (not a CTF artifact; sha256 begins `4a57080df0e
 
 ## Encoded Signals: DTMF, Morse, and SSTV
 
-> [Content pending]
+## Encoded Signals: DTMF, Morse, and SSTV
+
+### Advance Organizer
+
+**Position.** Chapter 5 (audio carriers), unit 4 of 8. You can already read a spectrogram (ch05.it02: time on x, frequency on y, brightness as energy). This unit adds three *encodings*: signals a person deliberately generated so a machine can read them.
+
+**Problem solved.** The roulette habit is to run `multimon-ng`, then a web decoder, then Audacity, and hope something prints. Here you recognise the encoding from its spectrogram shape first, then run one decoder with a stated reason.
+
+**Concepts introduced (3):**
+
+- **DTMF dual-tone pairs:** each keypad symbol is two sine waves played at once, one from a low "row" group and one from a high "column" group.
+- **On-off keying (OOK) and Morse timing:** one tone is switched on and off; the *durations* carry the data.
+- **SSTV line-scan structure:** an image sent as sound, one scan line at a time, with brightness encoded as pitch.
+
+**Timebox for a novice: 20 minutes** for the whole procedure. **Stop and re-triage if** the spectrogram matches none of the three signatures below.
+
+**Refresher (ch05.it02).** A spectrogram plots energy by time and frequency, so a steady tone is a horizontal line. A sampled recording can only represent frequencies up to half its sample rate (the Nyquist ceiling).
+
+> [!question] Entry Prediction  
+> A WAV is 30 s long, mono, 44.1 kHz. You see short bursts of beeps. In the spectrogram, each burst shows **two** horizontal lines at the same time, one near 0.7–0.9 kHz and one near 1.2–1.7 kHz. Before reading on, predict (a) whether this is noise and (b) how many distinct burst "shapes" you would need to carry 16 different symbols.
+>
+> > [!check]- Answer & Why  
+> > (a) Not noise. Noise fills a *band* of frequencies with no stable lines. Two narrow, stable lines per burst means two deliberately generated sine waves. (b) With one line from a group of 4 low frequencies and one from a group of 4 high frequencies, there are $4 \times 4 = 16$ combinations. That is exactly one hex digit ($2^4 = 16$) per burst. This is the structure we verify below.
+
+### Concrete-to-Abstract Model
+
+**Concrete case.** I ran this on a real retired challenge: **BSidesSF 2022 CTF, "dual-type-multi-format"** (forensics). The public writeup is ctftime.org/writeup/34408 and the file is `hello.webp` from github.com/danieltaylor/ctf-writeups (`bsidessf-22/dual-type-multi-format/`).
+
+**Environment (observed).** Ubuntu 24.04.5 container, `multimon-ng 1.3.0+dfsg-1` and `sox 14.4.2+git20190427-4build4` via `apt-get install -y multimon-ng sox`. On a pinned Debian or Kali image, use the same package names and pin the version printed by `apt-cache policy multimon-ng`. [Unverified] that Debian or Kali ship the same versions. Mount the evidence read-only and `sha256sum` it before and after, as in ch00.
+
+```bash
+curl -sSL -o hello.webp https://github.com/danieltaylor/ctf-writeups/raw/main/bsidessf-22/dual-type-multi-format/hello.webp
+sha256sum hello.webp
+# observed: 005c0e9309f6803823eecfdf1af9a481e81ad69fbf00d0c62b40f6a78f9618a0  hello.webp
+file hello.webp
+# observed: RIFF (little-endian) data, Web/P image, VP8 encoding, 680x540, ...
+```
+
+**Getting to the audio (revision, not new).** The WebP header says its `VP8`  chunk has length `ee3b 0000`, which is little-endian `0x3bee`. The chunk data starts at offset `0x14`, and `0x14 + 0x3bee = 0x3c02`. `xxd -s 0x3bf0 -l 64 hello.webp` shows `RIFF....WAVEfmt` starting exactly at `0x3c02`. The embedded WAV declares `0x00286014 = 2,646,036` bytes. Then $2{,}646{,}036 + 8 + 15{,}362 = 2{,}661{,}406$, the whole file size.
+
+```bash
+dd if=hello.webp of=carved.wav bs=1 skip=$((0x3c02)) status=none
+file carved.wav
+# observed: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 44100 Hz
+soxi carved.wav | grep -E "Sample Rate|Duration"
+# observed: Sample Rate : 44100 / Duration : 00:00:30.00 = 1323000 samples
+```
+
+**Three signatures (the decision).** Pick the row that matches *before* you choose a decoder.
+
+|  | DTMF | Morse (OOK) | SSTV |
+| --- | --- | --- | --- |
+| Spectrogram | Two lines at once per burst, from two fixed groups | One line, switched on and off | Continuous wavering band 1.5–2.3 kHz, repeating 1.2 kHz dips |
+| Timing | Equal-length bursts, equal gaps | Two burst lengths, ratio 1:3 | Long: minutes, not seconds |
+| Carries | One of 16 symbols per burst | Letters from burst length and gap length | One image line per repeat |
+
+```mermaid
+flowchart TD
+  A[Spectrogram of suspect audio] --> B{Lines per burst?}
+  B -- two at once --> C{Matches 697-941 Hz plus 1209-1633 Hz?}
+  C -- yes --> D[DTMF: multimon-ng -a DTMF]
+  C -- no --> X[Re-triage]
+  B -- one, on/off --> E{Two burst lengths, ratio about 1:3?}
+  E -- yes --> F[OOK Morse: multimon-ng -a MORSE_CW]
+  E -- no --> X
+  B -- continuous band, minutes long --> G{1200 Hz pulse repeats each line?}
+  G -- yes --> H[SSTV: file-based decoder]
+  G -- no --> X
+```
+
+**Invariant:** the *shape* of the spectrogram picks the decoder. The decoder never picks the interpretation of the signal.
+
+### Worked → Faded Practice + Misconception Repair
+
+**Step 1: look first. Reason:** the sweep order is by information gain per second. One spectrogram image separates all three signatures in about 5 s, which is cheaper than any decoder run.
+
+```bash
+sox carved.wav -n trim 0 6 spectrogram -x 900 -y 513 -z 80 -o spec_dtmf.png
+```
+
+*Observed:* eight bursts in 6 s, each with exactly two bright lines, all below about 2 kHz. Burst length measured at 0.57 s with 0.18 s gaps (segmenting by energy in Python).
+
+**Step 2: name the pairs. Reason:** the standard keypad grid turns each pair into one symbol, so you can verify the decoder instead of trusting it.
+
+|  | 1209 Hz | 1336 Hz | 1477 Hz | 1633 Hz |
+| --- | --- | --- | --- | --- |
+| **697 Hz** | 1 | 2 | 3 | A |
+| **770 Hz** | 4 | 5 | 6 | B |
+| **852 Hz** | 7 | 8 | 9 | C |
+| **941 Hz** | `*` | 0 | `#` | D |
+
+I measured the first four bursts with an FFT: 770+1209 → `4`, 697+1477 → `3`, 770+1336 → `5`, 770+1209 → `4`.
+
+**Step 3: decode. Reason:** the pairs match the grid, so DTMF is the hypothesis that fits.
+
+```bash
+multimon-ng -t wav -a DTMF carved.wav 2>/dev/null | grep '^DTMF:' | sed 's/DTMF: //' | tr -d '\n'
+# observed (40 symbols): 4354467B6469616C5#665#666#725#666C61677D
+```
+
+An independent Goertzel decoder I wrote agreed on the first 39 symbols. My segmenter did not close the 40th burst, which runs to the end of the file.
+
+**Step 4: payload plausibility.** The symbols include `B`, `C`, `D`, which are 1633 Hz column symbols, and `#`. Every keypad symbol is one 4-bit value, so read pairs as hex bytes. `43 54 46 7B` is `CTF{`, a flag shape. Replacing `#` with `F` gives:
+
+```bash
+echo 4354467B6469616C5F665F666F725F666C61677D | xxd -r -p
+# observed: CTF{dial_f_for_flag}
+```
+
+The `#`→`F` choice is the challenge's own convention, taken from the writeup: it says `F` sits where `#` sits on the keypad in the image. Its support here is that `5F` is `_` and the result is printable. This file contains no `*`, so `*`→`E` is not exercised. [Inference] by symmetry only.
+
+**Failed path.** The writeup's author tried the keypad as a *cipher* (a cipher-identifier site ranked Nihilist first) because the phone image said "The Matrix". That hypothesis was killed by the hex plausibility oracle: every symbol is a valid hex digit, the length is even, and the first four bytes decode to `CTF{`. Their browser DTMF decoder also *dropped the 1633 Hz tones*. The same writeup gives `435446764696165#665#666#725#66661677` as that decoder's output, with `B`, `C`, `D` missing. The writeup says they found the gap by marking missing tones on a spectrogram. A decoder's alphabet is a probe limit, so a partial decode is not a verdict.
+
+> [!question] Faded step  
+> Positions 17–24 of the multimon-ng output are `5#665#66`. Apply the `#`→`F` mapping and decode these four bytes. Then say what would have gone wrong if you had *deleted* `#` instead.
+>
+> > [!check]- Answer & Why  
+> > `5F 66 5F 66` → `_ f _ f`. Deleting `#` leaves `5665 66`: the string length becomes odd, and `56` is `V`, so the bytes drift and stop forming `CTF{...}`. The plausibility oracle (flag shape, even length, printable bytes) rejects the deletion and accepts `F`.
+
+**Morse (introduced, not worked on a retired artifact).** Standard timing: dot = 1 unit, dash = 3, gap inside a letter = 1, gap between letters = 3, gap between words = 7. $t_{unit} = 1.2/\text{wpm}$ seconds, so 20 wpm gives 0.06 s.
+
+I generated my own 20 wpm "CTF" tone file at 700 Hz. It is **synthetic, not a challenge**, and exists only to verify command syntax.
+
+```bash
+multimon-ng -t wav -a MORSE_CW morse_ctf.wav
+# observed final line: CTF
+```
+
+Its spectrogram showed a single line with bursts of two lengths (short ≈ 0.06 s, long ≈ 0.18 s).
+
+**SSTV (introduced, not worked on a retired artifact).** Each image line begins with a 1200 Hz sync pulse, then brightness maps to pitch (1500 Hz black to 2300 Hz white). Before the lines there is a header: a ~1900 Hz leader, then low-rate bits at 1100 or 1300 Hz.
+
+I verified file-based decoding with a **synthetic** Martin M1 file generated by `pysstv 0.5.10` (320×256), decoded with PyPI `sstv 0.2.0`:
+
+```python
+import sstv
+imgs = sstv.decode_from_wav("sstv_test.wav")
+# observed: 1 image, size (320, 256), mode Mode.MARTIN_1, complete True
+```
+
+The WAV was 10,160,698 bytes at 44.1 kHz, 16-bit mono, about 115 s. That is the "minutes long" signature. **Environment-limited:** QSSTV is a GUI that needs a sound card or loopback for live receive [Inference], so use the file-based decoder above. The `sstv` package put no CLI on `PATH` in my run.
+
+> [!question] Misconception repair  
+> Someone says: "I hear beeps and a hum, so it's noise. I'll run a decoder anyway and see." Name the wrong hypothesis, the artifact that kills it, and the better first move.
+>
+> > [!check]- Answer & Why  
+> > Wrong hypothesis: "beeps and hum are noise." The spectrogram above kills it: two stable lines per burst, at keypad group frequencies. The better first move is to look at the spectrogram and match a signature, then pick one decoder with a stated reason. Running a decoder first fits the signal to the tool. That is the roulette signature this chapter exists to remove.
+
+### Exit Check (Production & Transfer)
+
+> [!question] Exit Check  
+> (1) In two or three sentences, explain *causally* why DTMF can carry 16 symbols but a single-tone Morse signal cannot do so by pitch alone. (2) New audio is 3 min long. The spectrogram shows a continuous band wandering between about 1.5 and 2.3 kHz, with a sharp dip to 1.2 kHz about every 0.45 s. Which signature is it, what decoder class do you use, and what does the timebox tell you if the dips are absent?
+>
+> > [!check]- Answer & Why  
+> > (1) DTMF uses *two* simultaneous frequencies chosen from groups of four each, so the number of distinguishable symbols is the product, $4 \times 4 = 16$. A single Morse tone has one frequency, so information must go into timing (dot/dash, gap length), not pitch. (2) This is SSTV: long duration, brightness-as-pitch band, and a repeating 1200 Hz sync dip that is the line period. Use a file-based SSTV decoder, because live-audio tools need a loopback in a container. If the dips are absent, you do not have the line-scan structure. The pattern matches none of the three signatures, so stop and re-triage (back to metadata and spectrogram features) rather than forcing the signal into a decoder. If three minutes pass without a signature match, stop and re-triage anyway.
+
+### Retention Anchors
+
+- **Core primitives.** DTMF symbol = one row frequency + one column frequency (697/770/852/941 Hz and 1209/1336/1477/1633 Hz). Morse = on/off durations at 1:3 ratio. SSTV = 1200 Hz sync per line, brightness = 1500–2300 Hz.
+- **Causal edges.** Spectrogram shape → signature → one decoder. Decoded output → plausibility check (hex pairs, printable ratio, flag shape) → accept or kill the hypothesis. Partial output → check the decoder's alphabet before blaming the signal.
+- **Boundary conditions.** Some decoders drop the 1633 Hz column, so a missing `A`–`D` is a probe limit. Mapping `#`→`F` was this challenge's convention, so state your mapping and check it with the oracle. Environment-limited tools need a file-based substitute.
+- **Provenance limits.** The DTMF worked example uses a real retired challenge. The Morse and SSTV audio were generated here to verify syntax only. A worked example on a retired Morse or SSTV challenge should be a follow-up unit. [Unverified] on Debian or Kali package versions.
+- **Timebox.** 20 minutes overall. Re-triage if no signature matches.
+
+## Chapter 5 Synthesis: Audio Carriers: Structure, Spectrogram, Samples, Signals
+
+*Scope: novice calibration, about 25 minutes. Every offset and decode below is computed by hand from the stated layout. No command is run and no tool output is shown. Scenarios P1, P3, P4 and the transfer challenge are constructed for practice. The DTMF burst pairs in P2 are chosen to exercise the frequency table, not taken from a retired artifact.*
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+graph TD
+    A["Audio file arrives"] --> B["Walk RIFF chunks by len, honor pad byte"]
+    B -->|"metadata before data moves sample start"| C["Locate fmt fields and data chunk"]
+    B -->|"riff_len plus 8 is smaller than file size"| D["Bytes outside container: carve and test"]
+    C --> E["Spectrogram with a stated reason"]
+    C --> F["Sample probes with a bit-level hint"]
+    E -->|"music only"| G["Change one parameter: window or range"]
+    G -->|"delta t times delta f equals 1"| E
+    E -->|"two simultaneous tones per burst"| H["DTMF decoder"]
+    E -->|"one tone keyed on and off at 1 to 3"| I["Morse decoder"]
+    E -->|"1200 Hz sync plus 1500 to 2300 Hz sweep"| J["SSTV decoder"]
+    F -->|"lossless 16-bit PCM"| K["Probe 1: grid of unit by channel, byte included"]
+    K -->|"null, or lossy carrier, with channel hint"| L["Probe 2: L minus R"]
+    L -->|"speech-like but unintelligible"| M["Reverse frames, then rate change"]
+    H --> N["Plausibility check on decoded output"]
+    I --> N
+    J --> N
+    K --> N
+    M --> N
+    D --> N
+    N -->|"fails or too short"| O["Kill hypothesis, log probe, re-triage"]
+    N -->|"passes"| P["Accept finding, record mapping and probes run"]
+    O -->|"timebox spent"| Q["Report null bounded by probes actually run"]
+```
+
+### Side-by-Side Discrimination Table
+
+| Contrast | Reach for the first when | Reach for the second when | Failure mode if confused |
+| --- | --- | --- | --- |
+| **Chunk walk** vs **carve / `binwalk`-style scan** | Always first on a WAV. Walk by `len`, add the pad byte for odd lengths. | The walk itself shows a concrete trigger, such as `riff_len + 8` < file size. | Scanning after a clean walk with no trigger is roulette. Skipping the walk means trusting the 44-byte assumption. |
+| **Spectrogram** vs **Sample probes** | You have audio, a clean walk and a stated reason. The picture is computed from samples, never stored. | You have a bit-level or channel hint on lossless 16-bit PCM. | Reading a flat 15.5 kHz line as a payload. Running sample probes with no hint. |
+| **Wide window (sharp in time)** vs **Long window (sharp in frequency)** | You need to see when a short event starts or stops. | You need to separate close frequencies, such as a glyph edge or the 697 and 770 Hz rows. | One render and "nothing found". Changing window and range at once, so you can't tell which helped. |
+| **Probe 1 (sample/byte LSB grid)** vs **Probe 2 (L − R)** | Lossless 16-bit PCM plus a bit-level hint. | Stereo with a channel hint, a null Probe 1, or a lossy carrier. | Reusing the image extractor unchanged. Forgetting **byte** as a grid unit. Trusting a short printable string. |
+| **Reverse frames** vs **Reverse bytes** vs **Rate change** | Speech-like but unintelligible: reverse **frames** first (one sample per channel moves together). | Still unintelligible after reversal: change the playback rate. The sample bytes stay identical. | Reversing bytes swaps the low and high byte inside each sample and corrupts the data. |
+| **DTMF** vs **Morse** vs **SSTV** | DTMF: each symbol is one row tone plus one column tone, simultaneous. | Morse: a single tone keyed on/off, durations 1:3. SSTV: a 1200 Hz sync per line, with brightness 1500–2300 Hz between. | Sending a one-tone signal to a DTMF decoder. Blaming the signal when the decoder's alphabet is the limit (some drop the 1633 Hz column, so `A`–`D` vanish). |
+| **Duration check** vs **Layout check** | Duration, $\text{data\_len}/\text{byte\_rate}$, only sanity-checks the `fmt` fields. | Layout is confirmed only by walking chunk lengths and comparing the logical end ($8+\text{riff\_len}$) with the file size. | A near-match on duration is insensitive and cannot confirm layout. |
+
+### Interleaved Practice Set
+
+> [!question] **Problem 1: Offsets under a metadata chunk**  
+> A stereo, 16-bit PCM WAV has chunks in this order: `fmt`  (len 16), `LIST` (len 27), `data`. A hint says the payload sits in the least significant bit of the **right** channel.  
+> (a) At what file offset do the samples start?  
+> (b) What does a tool that assumes a 44-byte header read instead?  
+> (c) At what file offset is the byte whose bit 0 carries the right-channel LSB of sample $n=3$?  
+> (d) A teammate's walk reports a garbage chunk id and a huge length right after the `LIST` chunk. What most likely happened?
+
+> [!check]- Answer & Why
+>
+> - **(a)** The RIFF header takes 12 bytes. The `fmt`  chunk takes $8+16=24$, so `LIST` starts at 36. Its body is 27 bytes, which is odd, so there is 1 pad byte. The next chunk starts at $36+8+27+1=72$, and the samples start at $72+8=80$.
+> - **(b)** The 44-byte assumption starts reading 36 bytes too early, inside the `LIST` metadata and the `data` header. Those bytes are treated as samples, so any extractor output is garbage. A metadata chunk before `data` moves the sample start, which breaks the 44-byte assumption.
+> - **(c)** With $C=2$, the offset within `data` is $n\cdot 2C+2c = 3\cdot 4+2\cdot 1=14$. The file offset is $80+14=94$. The low byte comes first, so byte 94 is the low byte, and its bit 0 is the LSB.
+> - **(d)** The walk skipped the pad byte after the odd-length `LIST` body. It read the next id at offset 71 instead of 72, so it landed off the chunk boundary.
+
+> [!question] **Problem 2: A spectrogram that is almost readable**  
+> A file with a clean RIFF walk is rendered as a spectrogram. You see short bursts, each with two simultaneous horizontal lines: (770 Hz, 1336 Hz), (697 Hz, 1209 Hz), (941 Hz, 1477 Hz). A thin line at 15.5 kHz runs through the whole file. In your first render (10 ms window) the lines in each burst look about 100 Hz thick, and the 697 and 770 Hz rows merge in other bursts.  
+> (a) Which decoder family do you reach for, and why?  
+> (b) What do the three bursts decode to, and should you accept a mapping from them?  
+> (c) What do you do with the 15.5 kHz line?  
+> (d) What single change fixes the merging, and what limits how far you can push it?
+
+> [!check]- Answer & Why
+>
+> - **(a)** DTMF. Each burst has exactly one row frequency and one column frequency, simultaneously. The spectrogram shape gives the signature, which selects one decoder.
+> - **(b)** 770 Hz + 1336 Hz = `5`, 697 Hz + 1209 Hz = `1`, and 941 Hz + 1477 Hz = `#`. That gives `5 1 #`. Three symbols are far too few for the plausibility check (hex pairs, printable ratio, flag shape). Any `#`→`F`-style mapping is a convention you must state and check against the oracle, not a fact. Do not accept it yet.
+> - **(c)** Log it and measure it, but do not treat it as a payload. A flat line is the named error trap, and a constant line carries no symbols to decode.
+> - **(d)** Lengthen the window, and say why. Since $\Delta t\cdot\Delta f=1$, a 10 ms window blurs about 100 Hz, which is more than the 73 Hz gap between 697 and 770. A window around 20–30 ms blurs about 33–50 Hz. The limit is burst length: once the window exceeds the burst, you lose when each symbol starts and stops. Change the window only, not the range at the same time, so you can attribute the result.
+
+> [!question] **Problem 3: Probes, playback and the word "empty"**  
+> A lossless stereo 16-bit file arrives with a hint that "the two channels disagree." Probe 1 (grid of unit × channel, including byte) is null. Probe 2 (L − R) gives a difference signal at about 2% of the peak. After amplifying it, it sounds speech-like but is unintelligible. Four teammates propose: (i) reverse the **bytes** of the difference signal, (ii) re-run Probe 1 on the other channel, (iii) reverse the **frames**, then try a rate change, (iv) declare the file clean. Rank them and justify.
+
+> [!check]- Answer & Why
+>
+> - **Best order: (iii).** A ratio under 5% means amplify and inspect, not "empty", and you already did that. Speech-like but unintelligible means reverse frames, then change the rate. A rate change leaves the sample bytes identical, so it only changes playback.
+> - **(i) is wrong.** Reversing bytes swaps the low and high byte inside each sample, which is the named error trap. Reversal operates on frames.
+> - **(ii) is roulette.** Probe 1's grid already covered both channels. Repeating it adds no new information, and no new reason supports it.
+> - **(iv) is premature.** "Clean" would only mean "none found by these probes." If no transform produces anything intelligible, stop and re-triage against the difference signal's loudness. A loud difference with no pass is a trigger to go back, not to conclude.
+
+> [!question] **Problem 4: The duration that "confirms" everything**  
+> A 44.1 kHz stereo 16-bit WAV has a clean-looking walk, but `riff_len + 8` = 1,000,000 while the file is 1,000,412 bytes. A colleague says: "Duration from `data_len / byte_rate` matches the expected length, so the layout is fine and there's nothing more to find."  
+> (a) What does the size mismatch mean?  
+> (b) Evaluate the colleague's claim with numbers.  
+> (c) What is your next probe, and why is it not roulette?  
+> (d) If the next probe identifies nothing, what do you log?
+
+> [!check]- Answer & Why
+>
+> - **(a)** 412 bytes sit outside the container's logical end ($8+\text{riff\_len}$), starting at offset 1,000,000. That is a finding about the file, not noise.
+> - **(b)** $\text{byte\_rate}=44100\cdot2\cdot2=176{,}400$ bytes/s, so 412 bytes is about 2.3 ms. A duration check cannot see a shift that small. A near-match on duration is insensitive and never confirms layout. The mismatch is visible only by comparing the logical end with the file size.
+> - **(c)** Carve the trailing 412 bytes and test them. That means inspecting the opening bytes for a recognizable signature and then testing the hypothesis that fits. It is justified by a concrete trigger from the walk. Scanning with no trigger after a *clean* walk would be roulette. Here the walk did not come out clean.
+> - **(d)** Log the offset and length of the trailing region, the probes run on it, and "no identification by these probes." A null result is bounded by the probes actually run, so it does not prove the region is empty.
+
+### Novel Transfer Challenge
+
+> [!question] **A constructed file you have not seen before**  
+> *Provenance: this audio and layout are constructed here to check reasoning only. They are not a retired challenge.*  
+> A mono, 16-bit, 8,000 Hz WAV has chunks in this order: `fmt`  (len **18**), `LIST` (len **21**), `data`. A clean RIFF walk accounts for the whole file, with no trailing bytes. You have no bit-level or channel hint. A first spectrogram shows a single steady tone around 700 Hz, switched on and off. On-times are 60 ms or 180 ms, and gaps are 60 ms or 180 ms. The opening sequence is: on 60, gap 60, on 180, gap 60, on 60, gap 60, on 60, **gap 180**, on 180, gap 60, on 180, gap 60, on 180.  
+> (a) At what file offset do the samples start, and what is the offset of sample $n$?  
+> (b) You first suspect DTMF. What kills that hypothesis, and which family fits instead?  
+> (c) Decode the opening sequence. Should you accept it as a finding?  
+> (d) Should you run a sample-LSB probe? State what you log, your stop condition and your timebox.
+
+> [!check]- Answer & Why
+>
+> - **(a)** RIFF header is 12 bytes. The `fmt`  chunk takes $8+18=26$, so `LIST` starts at 38. Its 21-byte body is odd, so add 1 pad byte: $38+8+21+1=68$ is the `data` header, and the samples start at $68+8=76$. The `fmt`  length of 18 matters here: assuming 16 would put the expected `LIST` header at 36 and read garbage. For mono 16-bit ($C=1$, $c=0$), sample $n$ is at $76+2n$. The byte rate is $8000\cdot1\cdot2=16{,}000$, so duration is $\text{data\_len}/16{,}000$.
+> - **(b)** Each burst contains **one** tone, not a row tone plus a column tone, so the DTMF signature fails. A single tone keyed on and off with 60 ms vs 180 ms on-times (a 1:3 ratio) is a Morse signature. There is also no 1200 Hz sync pulse and no sweep between 1500 and 2300 Hz, so SSTV does not fit either. To resolve 60 ms elements, a window of roughly 10–20 ms is enough, since $\Delta t\cdot\Delta f=1$ and the tone is a single line.
+> - **(c)** Take 60 ms as a dit and 180 ms as a dah. The 60 ms gaps separate elements within a letter, and the 180 ms gap (3 units) separates letters. The sequence is `.-..` then `---`, which reads `L` and `O`. Two letters are far too short to accept. Like five bytes of noise that scored 80% printable, a short readable result proves nothing. State your mapping, keep decoding the rest, and apply the plausibility check to the longer output before accepting anything.
+> - **(d)** No. Nothing in the scenario gives a bit-level hint, so Probe 1 would be a probe with no stated reason, which is roulette. Log: the sample offset (76), the signature that matched (Morse), the DTMF hypothesis killed and why, and the partial decode with its limits. Stop and re-triage if the full decode fails the plausibility check or no signature matches. Timebox the whole task at 20 minutes. If it runs out, report a null bounded by the probes actually run.
 
 
 # Documents: PDF, OOXML, and Text-Level Hiding
@@ -7167,7 +9196,7 @@ Each line is `byte-offset:text`. The two `xref` lines are two indexes, and the s
 dd if=annotation-line-without-appearance.pdf bs=1 skip=12325 count=140 2>/dev/null | tr -d '\r'
 # observed (first line):
 # 1 0 obj
-# \<\</Type/Page/Parent 4 0 R/Resources 11 0 R/MediaBox[0 0 612 792]/Group<</S/Transparency/CS/DeviceRGB/I true\>\>/Contents 2 0 R>>
+# <</Type/Page/Parent 4 0 R/Resources 11 0 R/MediaBox[0 0 612 792]/Group<</S/Transparency/CS/DeviceRGB/I true>>/Contents 2 0 R>>
 ```
 
 The offset landed exactly on `1 0 obj`, so the entry is trustworthy.
@@ -7284,7 +9313,7 @@ Object 1 resolves to 13323 (the new copy), not 12325 (the old one). That is "new
 
 ```bash
 # env: sandbox · Python 3.13.18 (zlib 1.3)
-python3 -I - annotation-line-without-appearance.pdf \<\<'EOF'
+python3 -I - annotation-line-without-appearance.pdf <<'EOF'
 import sys, zlib
 d = open(sys.argv[1], 'rb').read()
 print(repr(d[19:19+45]))                                   # obj 2 sits at byte 19 (from the xref)
@@ -7298,7 +9327,7 @@ print("decompressed length:", len(out))
 print(out.decode('latin-1'))
 EOF
 # observed:
-# b'2 0 obj\n<</Length 3 0 R/Filter/FlateDecode\>\>\n'
+# b'2 0 obj\n<</Length 3 0 R/Filter/FlateDecode>>\n'
 # stream starts at 71 endstream at 241 raw bytes between: 170
 # raw[:2] = 789c (78 9c = zlib header)
 # decompressed length: 251
@@ -7496,35 +9525,35 @@ out = bytearray(); offs = {}
 def obj(n, body):
     offs[n] = len(out); out.extend(f"{n} 0 obj\n".encode() + body + b"\nendobj\n")
 def stream(d, raw):
-    return b"\<\< " + d + b" /Length " + str(len(raw)).encode() + b" \>\>\nstream\n" + raw + b"\nendstream"
+    return b"<< " + d + b" /Length " + str(len(raw)).encode() + b" >>\nstream\n" + raw + b"\nendstream"
 out.extend(b"%PDF-1.4\n")
-obj(1, b"\<\< /Type /Catalog /Pages 2 0 R \>\>")
-obj(2, b"\<\< /Type /Pages /Kids [3 0 R] /Count 1 \>\>")
-obj(3, b"\<\< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R \>\> >> >>")
+obj(1, b"<< /Type /Catalog /Pages 2 0 R >>")
+obj(2, b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
+obj(3, b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>")
 c1 = b"BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET\nBT /F1 12 Tf 72 650 Td (DRAFT - admin pw: flag{rev1_deleted_text}) Tj ET"
 obj(4, stream(b"", c1))
-obj(5, b"\<\< /Type /Font /Subtype /Type1 /BaseFont /Helvetica \>\>")
+obj(5, b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
 xref1 = len(out)
 rows = [b"0000000000 65535 f \n"] + [f"{offs[i]:010d} 00000 n \n".encode() for i in range(1, 6)]
 out.extend(b"xref\n0 6\n" + b"".join(rows))
-out.extend(b"trailer\n\<\< /Size 6 /Root 1 0 R \>\>\nstartxref\n" + str(xref1).encode() + b"\n%%EOF\n")
+out.extend(b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + str(xref1).encode() + b"\n%%EOF\n")
 # ---- Revision 2: incremental update ----
 o2 = {}
 def obj2(n, body):
     o2[n] = len(out); out.extend(f"{n} 0 obj\n".encode() + body + b"\nendobj\n")
-obj2(1, b"\<\< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] \>\> >> >>")
+obj2(1, b"<< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] >> >> >>")
 c2 = (b"0 g BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET\n"
       b"1 g BT /F1 12 Tf 72 650 Td (flag{white_on_white_text}) Tj ET")
 obj2(4, stream(b"", c2))
-obj2(6, b"\<\< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R \>\> >>")
+obj2(6, b"<< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R >> >>")
 emb = zlib.compress(b"attachment says: flag{embedded_stream}\n")
 obj2(7, stream(b"/Type /EmbeddedFile /Filter /FlateDecode", emb))
-obj2(8, b"\<\< /S /JavaScript /JS (app.alert\\(\"static inspection only\"\\);) \>\>")
+obj2(8, b"<< /S /JavaScript /JS (app.alert\\(\"static inspection only\"\\);) >>")
 xref2 = len(out)
 out.extend(b"xref\n1 1\n" + f"{o2[1]:010d} 00000 n \n".encode()
            + b"4 1\n" + f"{o2[4]:010d} 00000 n \n".encode()
            + b"6 3\n" + b"".join(f"{o2[i]:010d} 00000 n \n".encode() for i in (6, 7, 8)))
-out.extend(b"trailer\n\<\< /Size 9 /Root 1 0 R /Prev " + str(xref1).encode() + b" \>\>\nstartxref\n" + str(xref2).encode() + b"\n%%EOF\n")
+out.extend(b"trailer\n<< /Size 9 /Root 1 0 R /Prev " + str(xref1).encode() + b" >>\nstartxref\n" + str(xref2).encode() + b"\n%%EOF\n")
 open("practice.pdf", "wb").write(out)
 ```
 
@@ -7599,7 +9628,7 @@ Three things stand out: an embedded file (object 7), JavaScript (object 8), and 
 
 ```bash
 $ for end in $(grep -a -b -o '%%EOF' practice.pdf | cut -d: -f1); do
-    n=$((end+6)); head -c $n practice.pdf > rev_$n.pdf; echo ''rev_$n.pdf bytes=$n"; done
+    n=$((end+6)); head -c $n practice.pdf > rev_$n.pdf; echo "rev_$n.pdf bytes=$n"; done
 rev_686.pdf bytes=686
 rev_1483.pdf bytes=1483
 $ qpdf --check rev_686.pdf     # verdict line shown; qpdf prints a few more lines
@@ -7621,33 +9650,33 @@ $ pdftotext -layout rev_1483.pdf -
 Public notice: office closed Friday.
 
 flag{white_on_white_text}
-$ cmp -n 686 rev_686.pdf practice.pdf; echo ''cmp exit=$?"
+$ cmp -n 686 rev_686.pdf practice.pdf; echo "cmp exit=$?"
 cmp exit=0
 $ tail -c +687 practice.pdf | grep -a -v -P '^\x78'   # drops the compressed stream line; trimmed below
 1 0 obj
-\<\< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] \>\> >> >>
+<< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] >> >> >>
 endobj
 4 0 obj
-\<\<  /Length 132 \>\>
+<<  /Length 132 >>
 stream
 0 g BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET
 1 g BT /F1 12 Tf 72 650 Td (flag{white_on_white_text}) Tj ET
 endstream
 endobj
 6 0 obj
-\<\< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R \>\> >>
+<< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R >> >>
 endobj
 7 0 obj
-\<\< /Type /EmbeddedFile /Filter /FlateDecode /Length 47 \>\>
+<< /Type /EmbeddedFile /Filter /FlateDecode /Length 47 >>
 stream
 endstream
 endobj
 8 0 obj
-\<\< /S /JavaScript /JS (app.alert\("static inspection only"\);) \>\>
+<< /S /JavaScript /JS (app.alert\("static inspection only"\);) >>
 endobj
 [xref subsections omitted]
 trailer
-\<\< /Size 9 /Root 1 0 R /Prev 503 \>\>
+<< /Size 9 /Root 1 0 R /Prev 503 >>
 startxref
 1301
 %%EOF
@@ -7710,10 +9739,10 @@ obj 8 0
  Type: 
  Referencing: 
 
-  \<\<
+  <<
     /S /JavaScript
     /JS '(app.alert\\("static inspection only"\\);)'
-  \>\>
+  >>
 $ python3 pdf-parser.py -o 7 -f -d /tmp/emb.bin practice.pdf >/dev/null; sha256sum /tmp/emb.bin
 a91aec560d4c53e0304d9fbcadf15ed079bae39c0ff06d6cb264b403d8e2ad9c  /tmp/emb.bin
 ```
@@ -9090,17 +11119,17 @@ The script is for *reading*, as you can follow the logic without writing it. It 
 CAP=6
 : > ledger.txt
 cur=$1
-for depth in $(seq 0 ''$CAP"); do
-  h=$(sha256sum ''$cur" | cut -d' ' -f1)
+for depth in $(seq 0 "$CAP"); do
+  h=$(sha256sum "$cur" | cut -d' ' -f1)
   if grep -q "^$h" ledger.txt; then
     echo "depth=$depth REPEAT ${h:0:12}  -> STOP, re-triage"; exit 3
   fi
   echo "$h  $cur" >> ledger.txt
-  echo "depth=$depth ${h:0:12} $(file -b ''$cur" | cut -c1-30)"
-  case "$(file -b --mime-type ''$cur")" in
-    application/zip)  rm -rf "L$depth''; mkdir ''L$depth"; unzip -q -o "$cur'' -d ''L$depth"
-                      cur=$(find ''L$depth" -type f | head -1) ;;
-    application/gzip) gunzip < "$cur'' > ''L$depth.out"; cur="L$depth.out" ;;
+  echo "depth=$depth ${h:0:12} $(file -b "$cur" | cut -c1-30)"
+  case "$(file -b --mime-type "$cur")" in
+    application/zip)  rm -rf "L$depth"; mkdir "L$depth"; unzip -q -o "$cur" -d "L$depth"
+                      cur=$(find "L$depth" -type f | head -1) ;;
+    application/gzip) gunzip < "$cur" > "L$depth.out"; cur="L$depth.out" ;;
     *) echo "depth=$depth not a peelable container -> branch table"; exit 0 ;;
   esac
 done

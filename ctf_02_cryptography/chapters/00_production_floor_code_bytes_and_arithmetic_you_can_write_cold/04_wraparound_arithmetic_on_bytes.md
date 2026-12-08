@@ -195,7 +195,7 @@ print("mod256    :", [hex((ord(c) + 13) % 256) for c in "cvpbPGS"])
 mod256    : ['0x70', '0x83', '0x7d', '0x6f', '0x5d', '0x54', '0x60']
 ```
 
-Only the first and fourth bytes (0x70 `p` and 0x6f `o`) match the expected letters. The second is 0x83, which is not a printable character. The wrap must match the size of the thing being wrapped. Letters wrap at 26, bytes at 256.
+Only the first, fourth, and sixth bytes (0x70 `p`, 0x6f `o`, and 0x54 `T`) match the expected letters. The second is 0x83, which is not a printable character. The wrap must match the size of the thing being wrapped. Letters wrap at 26, bytes at 256.
 
 ### Exit Check (Production & Transfer)
 

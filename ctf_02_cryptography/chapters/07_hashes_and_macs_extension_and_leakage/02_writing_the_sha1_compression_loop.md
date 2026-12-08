@@ -60,7 +60,7 @@ M  = 0xFFFFFFFF                      # 32-bit mask: same job as MT19937's maskin
 IV = (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)  # RFC default
 
 def rotl(x, n):                      # rotate, NOT shift: bits wrapping off the top re-enter the bottom
-    return ((x \<\< n) | (x \>\> (32 - n))) & M
+    return ((x << n) | (x >> (32 - n))) & M
 
 def schedule(block):
     w = list(struct.unpack(">16I", block))      # big-endian words (CTF01 struct/endianness)

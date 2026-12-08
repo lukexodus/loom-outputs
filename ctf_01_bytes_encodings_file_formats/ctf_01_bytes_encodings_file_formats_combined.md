@@ -1958,7 +1958,7 @@ Entropy = 5.006107 bits per byte.
 
 ```bash
 # Base image observed: Ubuntu 24.04.5. gzip 1.12, python3 3.12.3
-$ gzip -t ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz; echo ''exit=$?"
+$ gzip -t ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz; echo "exit=$?"
 exit=0
 $ gzip -l ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz
          compressed        uncompressed  ratio uncompressed_name
@@ -1988,7 +1988,7 @@ $ xxd -l 8 auth.raw
 00000000: 8d56 6d4f eb36 14fe                      .VmO.6..
 $ file -b auth.raw
 data
-$ gzip -dc < auth.raw > /dev/null; echo ''exit=$?"
+$ gzip -dc < auth.raw > /dev/null; echo "exit=$?"
 gzip: stdin: not in gzip format
 exit=1
 $ python3 -c "import zlib; print(zlib.decompress(open('auth.raw','rb').read(), -15)[:19])"
@@ -2863,7 +2863,7 @@ The number of `=` is $(3 - n \bmod 3) \bmod 3$. So `=` records $n \bmod 3$.
 
 ```bash
 # env: Ubuntu 24.04.5 | coreutils 9.4-3ubuntu6.3 (base64)
-for s in f fo foo foob fooba foobar; do printf '%-7s -> ' "$s''; printf '\%s' ''$s" | base64; done
+for s in f fo foo foob fooba foobar; do printf '%-7s -> ' "$s"; printf '%s' "$s" | base64; done
 ```
 
 ```text
@@ -2879,14 +2879,14 @@ These match the RFC 4648 §10 test vectors (Block 1). [ietf](https://www.ietf.or
 
 **Alphabet variants.** The URL-and-filename-safe alphabet is identical except for the last two symbols: index 62 is `-` instead of `+`, and index 63 is `_` instead of `/`. The RFC names it base64url and says it should not be called plain "base64". The reason connects to ch02.it01: `+` (0x2B), `/` (0x2F) and `=` (0x3D) are awkward inside URLs and file names. The RFC notes that `=` is usually percent-encoded in a URI, or skipped when the data length is known. [www.ietf.org +2](https://www.ietf.org/rfc/rfc4648.txt)
 
-**Spiral link: bytes in Python (ch00.it03).** Read and audit this excerpt. Indexing `bytes` gives ints, `\<\<` places each byte, and `& 63` is a mask keeping 6 bits.
+**Spiral link: bytes in Python (ch00.it03).** Read and audit this excerpt. Indexing `bytes` gives ints, `<<` places each byte, and `& 63` is a mask keeping 6 bits.
 
 ```python
 # env: Ubuntu 24.04.5 | Python 3.12.3 (excerpt of the script I ran)
 T = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 b = b"foo"
 n = (b[0] << 16) | (b[1] << 8) | b[2]
-idx = [(n \>\> 18) & 63, (n >> 12) & 63, (n >> 6) & 63, n & 63]
+idx = [(n >> 18) & 63, (n >> 12) & 63, (n >> 6) & 63, n & 63]
 print(hex(n), idx, "".join(T[i] for i in idx))
 ```
 
@@ -3055,7 +3055,7 @@ The JWS example in RFC 7515 gives a signature value of `dBjftJeZ4CVP-mB92K27uhbU
 SIG='dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'
 printf '%s' "$SIG" | wc -c
 printf '%s' "$SIG" | base64 -d | xxd
-S2=$(printf '\%s' ''$SIG" | tr '_-' '/+')=
+S2=$(printf '%s' "$SIG" | tr '_-' '/+')=
 printf '%s' "$S2" | base64 -d | xxd
 printf '%s' "$S2" | base64 -d | wc -c
 ```
@@ -3169,8 +3169,6 @@ base64: invalid input
 **Next:** ch02.it03 (Base32 and Fingerprinting Across Bases).
 
 ## Base32 and Fingerprinting Across Bases
-
-Choosing where to add a prediction prompt
 
 ## Base32 and Fingerprinting Across Bases
 
@@ -4312,7 +4310,7 @@ $ head -c 16 sample.gz | xxd
 00000000: 1f8b 0800 0000 0000 0203 ed59 db72 dbc8  ...........Y.r..
 $ tail -c 8 sample.gz | xxd
 00000000: 5a18 a6ca 721d 0000                      Z...r...
-$ gzip -t sample.gz; echo ''rc=$?"
+$ gzip -t sample.gz; echo "rc=$?"
 rc=0
 ```
 
@@ -4460,7 +4458,7 @@ CRC match: True | ISIZE match: True
 ```bash
 # image: Ubuntu 24.04.5 | gzip 1.12-1ubuntu3.2 | outputs observed
 $ cp sample.gz blob
-$ gunzip blob; echo ''rc=$?"
+$ gunzip blob; echo "rc=$?"
 gzip: blob: unknown suffix -- ignored
 rc=2
 $ gzip -dc blob | wc -c
@@ -4514,7 +4512,7 @@ You are handed `trunc8.gz`: `sample.gz` with its last 8 bytes cut off. The data 
 ```bash
 # image: Ubuntu 24.04.5 | gzip 1.12-1ubuntu3.2 | observed
 $ head -c -8 sample.gz > trunc8.gz
-$ gzip -t trunc8.gz; echo ''rc=$?"
+$ gzip -t trunc8.gz; echo "rc=$?"
 gzip: trunc8.gz: unexpected end of file
 rc=1
 $ head -c 10 trunc8.gz | xxd
@@ -4577,7 +4575,7 @@ $ printf 'first\n' | gzip -n > m1.gz; printf 'second\n' | gzip -n > m2.gz
 $ cat m1.gz m2.gz > multi.gz
 $ file multi.gz
 multi.gz: gzip compressed data, from Unix, original size modulo 2^32 7
-$ gzip -t multi.gz; echo ''rc=$?"
+$ gzip -t multi.gz; echo "rc=$?"
 rc=0
 $ gzip -dc multi.gz
 first
@@ -4590,7 +4588,7 @@ CRC match: False | ISIZE match: False
 $ cp sample.gz junk.gz; printf 'JUNK' >> junk.gz
 $ tail -c 8 junk.gz | xxd
 00000000: 721d 0000 4a55 4e4b                      r...JUNK
-$ gzip -t junk.gz; echo ''rc=$?"
+$ gzip -t junk.gz; echo "rc=$?"
 gzip: junk.gz: decompression OK, trailing garbage ignored
 rc=2
 $ gzip -dc junk.gz | wc -c
@@ -4907,10 +4905,6 @@ start = 30 + nl + xl
 **Spiral links:** gzip anatomy (ch03.it02), byte histograms and entropy (ch01.it02), magic numbers and signature tables (ch01.it01).
 
 ## Archives vs Compressors: tar, ar and Outermost-First Peeling
-
-Tool runs are mostly done; one last check on `ar`, then I'm writing the unit.
-
-Ran 2 commands
 
 ## Archives vs Compressors: tar, ar and Outermost-First Peeling
 
@@ -7993,7 +7987,7 @@ Read it as a decision table:
 ```bash
 printf 'y\n' | zip -FF cut.zip --out fixed.zip     # zip 3.0-13ubuntu0.2
 unzip -t fixed.zip
-for f in Apache-2.0 MPL-2.0 GPL-2; do printf "$f: ''; unzip -p fixed.zip $f | wc -c; done
+for f in Apache-2.0 MPL-2.0 GPL-2; do printf "$f: "; unzip -p fixed.zip $f | wc -c; done
 ```
 
 ```
@@ -8742,7 +8736,7 @@ Rule 1 is a substring test, so the stop-line payload may still be wrapped. Recor
 gzip -n -c flag.txt > core.gz
 T="tar --format=ustar --mtime=2000-01-01T00:00Z --owner=0 --group=0"
 $T -cf n0.tar core.gz
-for i in $(seq 1 15); do cp n$((i-1)).tar next.tar; echo "filter $i'' > filter.txt; $T -cf n$i.tar next.tar filter.txt; done
+for i in $(seq 1 15); do cp n$((i-1)).tar next.tar; echo "filter $i" > filter.txt; $T -cf n$i.tar next.tar filter.txt; done
 python3 peel.py n15.tar   # n15.tar: 163,840 bytes, sha256 prefix 691c06438677c3a4
 ```
 

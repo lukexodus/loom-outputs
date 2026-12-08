@@ -1,0 +1,62 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 08 — Reverse Engineering — Pretraining: Bytes, Bits, Integers and a Solver You Can Write (part 1/2)",
+  "author_provider": "claude",
+  "critic_provider": "deepseek",
+  "verdict": "warn",
+  "confidence_score": 0.82,
+  "summary": "The curriculum is technically strong and pedagogically well-structured for a novice audience, with accurate math, correct code, and explicit boundary conditions. However, there are a few prerequisite leaps (e.g., 'nibble' is used without definition, and Python bytes-literal behavior is assumed), one technically imprecise claim about signed overflow, and a missing misconception about endianness applying to multi-byte values only. These are fixable with targeted edits.",
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "One hex digit (0–9, then a–f for ten to fifteen) names one of 16 patterns, which is 4 bits.",
+      "critique": "The term 'nibble' (4 bits) is never introduced, yet the curriculum later uses 'high nibble' and 'low nibble' in the Faded Example of Unit 02 without definition. A novice is expected to infer the term from context, which violates P6 (expertise calibration).",
+      "suggested_fix": "Add a one-sentence definition: 'A group of 4 bits is called a nibble; one hex digit names one nibble.' Use the term consistently afterward.",
+      "section": "01_bytes_hex_and_ascii_by_hand — Conceptual Why + Worked Example"
+    },
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "In `bytes(c ^ 0x58 for c in ct)`, looping over a `bytes` object hands you each byte as a plain number, so you can XOR it.",
+      "critique": "This is the first time the curriculum relies on Python's bytes-iteration semantics, and it is asserted rather than demonstrated. A novice with only shell fluency (the stated prerequisite) may not know that iterating `bytes` yields integers, not one-character strings. The same assumption recurs in the exit-check lambda. This is a P3 leap.",
+      "suggested_fix": "Add a short observed console block: `python3 -c \"print(list(b'p'))\"` → `[112]`, and state explicitly that iterating `bytes` yields ints in Python 3 (unlike Python 2).",
+      "section": "02_bitwise_operations_and_the_xor_involution — Worked Example, part 1"
+    },
+    {
+      "severity": "medium",
+      "category": "technical_error",
+      "claim": "Line 3: The sum is `0x80000000`, which still fits in 32 bits, so **no bits were dropped**. The top bit became 1, and the signed rule gives ... The 'overflow' here is a sign flip of the reading, not lost bits.",
+      "critique": "Calling this 'overflow' is technically imprecise. In two's-complement arithmetic, `0x7FFFFFFF + 1 → 0x80000000` is signed overflow (the result is out of range for i32), even though no bits are lost. The FAA AD's 248-day limit is caused by a signed overflow that flips the sign, not by unsigned wraparound. The text conflates 'no bits dropped' with 'not overflow', which can mislead a novice into thinking overflow only means wraparound past 0xFFFFFFFF.",
+      "suggested_fix": "Clarify: 'This is signed overflow: the mathematical result 2^31 is out of range for i32, so the signed reading flips to negative. No bits are lost because the bit pattern 0x80000000 is still representable as u32. Unsigned wraparound to zero happens later, at 0xFFFFFFFF + 1.'",
+      "section": "03_fixedwidth_integers_and_littleendian_layout — Worked Example 1, hand trace"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Endianness. Byte order is a convention fixed by the processor family. x86-64 and ARM in its usual Linux configuration are little-endian.",
+      "critique": "The unit states that endianness applies only to multi-byte values ('Byte order applies only to values made of several bytes. A single byte has none.') but does not address the common novice misconception that endianness applies to bit order within a byte, or that ASCII strings are automatically 'endian-swapped.' The contrasting-cases table's non-example touches this, but the misconception is not explicitly refuted as a named failed path.",
+      "suggested_fix": "Add a named misconception: 'Endianness reverses bits inside a byte.' Refute with: `0xEF` is always `11101111`; `xxd` never prints `F7`. Endianness only orders whole bytes.",
+      "section": "03_fixedwidth_integers_and_littleendian_layout — First-Principles Mechanism & Misconceptions"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Key byte is `0x00` | Data already readable | XOR with zero flips nothing | Check for it, then move on",
+      "critique": "This row is correct but incomplete: it does not warn that a zero key byte in a repeating-key XOR means that position of the plaintext is left in the clear, which is a common trap when the key contains a null byte. The table treats it as a benign 'move on' case rather than a signal that the key may be wrong or that the ciphertext may be partially plaintext.",
+      "suggested_fix": "Expand the row: 'A zero key byte means that ciphertext byte equals the plaintext byte. If the surrounding bytes decode to garbage, a zero key byte is more likely a wrong key than a real zero.'",
+      "section": "02_bitwise_operations_and_the_xor_involution — Boundary Conditions & Failure Modes"
+    },
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "apt-get update && apt-get install -y vim-common python3   # xxd is expected in vim-common on bookworm [Unverified here]",
+      "critique": "On Debian 12 (bookworm), `xxd` is provided by the `xxd` package, not `vim-common`. The author flags this as unverified, but a novice following the command may find `xxd` missing. Unit 03 correctly installs `xxd` directly, creating an inconsistency.",
+      "suggested_fix": "Change the install command to `apt-get install -y xxd python3` and note that on some distributions `xxd` ships in `vim-common`.",
+      "section": "01_bytes_hex_and_ascii_by_hand — Environment"
+    }
+  ],
+  "checked_at": "2026-12-07T11:14:59.601285+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"warn\",\n  \"confidence_score\": 0.82,\n  \"summary\": \"The curriculum is technically strong and pedagogically well-structured for a novice audience, with accurate math, correct code, and explicit boundary conditions. However, there are a few prerequisite leaps (e.g., 'nibble' is used without definition, and Python bytes-literal behavior is assumed), one technically imprecise claim about signed overflow, and a missing misconception about endianness applying to multi-byte values only. These are fixable with targeted edits.\",\n  \"findings\": [\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"01_bytes_hex_and_ascii_by_hand — Conceptual Why + Worked Example\",\n      \"claim\": \"One hex digit (0–9, then a–f for ten to fifteen) names one of 16 patterns, which is 4 bits.\",\n      \"critique\": \"The term 'nibble' (4 bits) is never introduced, yet the curriculum later uses 'high nibble' and 'low nibble' in the Faded Example of Unit 02 without definition. A novice is expected to infer the term from context, which violates P6 (expertise calibration).\",\n      \"suggested_fix\": \"Add a one-sentence definition: 'A group of 4 bits is called a nibble; one hex digit names one nibble.' Use the term consistently afterward.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"02_bitwise_operations_and_the_xor_involution — Worked Example, part 1\",\n      \"claim\": \"In `bytes(c ^ 0x58 for c in ct)`, looping over a `bytes` object hands you each byte as a plain number, so you can XOR it.\",\n      \"critique\": \"This is the first time the curriculum relies on Python's bytes-iteration semantics, and it is asserted rather than demonstrated. A novice with only shell fluency (the stated prerequisite) may not know that iterating `bytes` yields integers, not one-character strings. The same assumption recurs in the exit-check lambda. This is a P3 leap.\",\n      \"suggested_fix\": \"Add a short observed console block: `python3 -c \\\"print(list(b'p'))\\\"` → `[112]`, and state explicitly that iterating `bytes` yields ints in Python 3 (unlike Python 2).\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"technical_error\",\n      \"section\": \"03_fixedwidth_integers_and_littleendian_layout — Worked Example 1, hand trace\",\n      \"claim\": \"Line 3: The sum is `0x80000000`, which still fits in 32 bits, so **no bits were dropped**. The top bit became 1, and the signed rule gives ... The 'overflow' here is a sign flip of the reading, not lost bits.\",\n      \"critique\": \"Calling this 'overflow' is technically imprecise. In two's-complement arithmetic, `0x7FFFFFFF + 1 → 0x80000000` is signed overflow (the result is out of range for i32), even though no bits are lost. The FAA AD's 248-day limit is caused by a signed overflow that flips the sign, not by unsigned wraparound. The text conflates 'no bits dropped' with 'not overflow', which can mislead a novice into thinking overflow only means wraparound past 0xFFFFFFFF.\",\n      \"suggested_fix\": \"Clarify: 'This is signed overflow: the mathematical result 2^31 is out of range for i32, so the signed reading flips to negative. No bits are lost because the bit pattern 0x80000000 is still representable as u32. Unsigned wraparound to zero happens later, at 0xFFFFFFFF + 1.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"03_fixedwidth_integers_and_littleendian_layout — First-Principles Mechanism & Misconceptions\",\n      \"claim\": \"Endianness. Byte order is a convention fixed by the processor family. x86-64 and ARM in its usual Linux configuration are little-endian.\",\n      \"critique\": \"The unit states that endianness applies only to multi-byte values ('Byte order applies only to values made of several bytes. A single byte has none.') but does not address the common novice misconception that endianness applies to bit order within a byte, or that ASCII strings are automatically 'endian-swapped.' The contrasting-cases table's non-example touches this, but the misconception is not explicitly refuted as a named failed path.\",\n      \"suggested_fix\": \"Add a named misconception: 'Endianness reverses bits inside a byte.' Refute with: `0xEF` is always `11101111`; `xxd` never prints `F7`. Endianness only orders whole bytes.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"02_bitwise_operations_and_the_xor_involution — Boundary Conditions & Failure Modes\",\n      \"claim\": \"Key byte is `0x00` | Data already readable | XOR with zero flips nothing | Check for it, then move on\",\n      \"critique\": \"This row is correct but incomplete: it does not warn that a zero key byte in a repeating-key XOR means that position of the plaintext is left in the clear, which is a common trap when the key contains a null byte. The table treats it as a benign 'move on' case rather than a signal that the key may be wrong or that the ciphertext may be partially plaintext.\",\n      \"suggested_fix\": \"Expand the row: 'A zero key byte means that ciphertext byte equals the plaintext byte. If the surrounding bytes decode to garbage, a zero key byte is more likely a wrong key than a real zero.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"01_bytes_hex_and_ascii_by_hand — Environment\",\n      \"claim\": \"apt-get update && apt-get install -y vim-common python3   # xxd is expected in vim-common on bookworm [Unverified here]\",\n      \"critique\": \"On Debian 12 (bookworm), `xxd` is provided by the `xxd` package, not `vim-common`. The author flags this as unverified, but a novice following the command may find `xxd` missing. Unit 03 correctly installs `xxd` directly, creating an inconsistency.\",\n      \"suggested_fix\": \"Change the install command to `apt-get install -y xxd python3` and note that on some distributions `xxd` ships in `vim-common`.\"\n    }\n  ]\n}\n```"
+}

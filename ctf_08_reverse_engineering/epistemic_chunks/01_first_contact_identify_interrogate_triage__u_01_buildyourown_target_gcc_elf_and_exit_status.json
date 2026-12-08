@@ -1,0 +1,54 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 08 — Reverse Engineering — First Contact: Identify, Interrogate, Triage (part 1/4)",
+  "author_provider": "claude",
+  "critic_provider": "kimi",
+  "verdict": "warn",
+  "confidence_score": 0.88,
+  "summary": "The core C source, shell observations, pipeline behavior, and stdin examples are technically sound. The unit should not pass unchanged because the prescribed Debian environment does not guarantee `xxd`, dynamic linking is mischaracterized, and the reproducibility fallback does not pin every moving part.",
+  "findings": [
+    {
+      "severity": "high",
+      "category": "technical_error",
+      "claim": "`xxd flag.txt`.",
+      "critique": "The prescribed container installs only `gcc` and `libc6-dev`; `xxd` is a separate Debian package and is not guaranteed to exist in the `debian:12` image, so the final exercise may fail with `xxd: command not found`.",
+      "suggested_fix": "Install it explicitly (`apt-get install -y gcc libc6-dev xxd` and add `xxd` to the Dockerfile), or use the already available coreutils command `od -An -tx1 -v flag.txt` and adjust the expected output.",
+      "section": "Step 0: Environment / Exit Check"
+    },
+    {
+      "severity": "medium",
+      "category": "technical_error",
+      "claim": "The *linker* then stitches in the standard C library pieces your code calls (`puts`, `strcmp`, `fprintf`) and produces the ELF executable.",
+      "critique": "Under the default Debian gcc invocation, libc is dynamically linked: the linker resolves references and records a runtime dependency, but it does not normally copy the implementations of `puts`, `strcmp`, or `fprintf` into the executable. This oversimplification can become a reverse-engineering misconception when students later meet imports or PLT entries.",
+      "suggested_fix": "Reword to: the linker combines the object file with startup code, resolves libc references, and records libc as a runtime dependency (`ldd check` shows `libc.so.6`). Mention static linking separately if it is intended.",
+      "section": "Conceptual Why + Worked Example"
+    },
+    {
+      "severity": "medium",
+      "category": "boundary_gap",
+      "claim": "For stricter reproducibility, pin the digest shown by `docker images --digests`.",
+      "critique": "Displaying the digest does not itself pin anything while the Dockerfile still says `FROM debian:12`. Moreover, the digest alone does not pin the versions of `gcc`, `libc6-dev`, or their dependencies installed later by `apt-get`.",
+      "suggested_fix": "Show `FROM debian@sha256:<digest>` and pin exact package versions, such as `gcc=12.2.0-14+deb12u1` and the corresponding `libc6-dev` version, or use a Debian snapshot mirror.",
+      "section": "Step 0: Environment"
+    },
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "`strcmp(a, b)` returns `0` exactly when two NUL-terminated strings match.",
+      "critique": "The unit promises to explain jargon at first use, but `NUL-terminated` is not defined for the stated novice level.",
+      "suggested_fix": "Add: a C string ends with the byte value `0`, written `\\0` and called NUL; `strcmp` compares bytes until that terminator.",
+      "section": "Advance Organizer"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Exit status is 8 bits. Only values 0-255 survive (mod 256, as in your wraparound work), so `return 256;` reads back as `0`.",
+      "critique": "The statement covers voluntary exits but omits signal termination: a process killed by a signal has no ordinary exit code, and bash reports `128 + signal_number`, which can be mistaken for a returned status in the same 0-255 range.",
+      "suggested_fix": "Add a boundary note such as: a signal-killed process does not voluntarily return a status; bash encodes it as 128+n, distinct from the program itself returning 128+n.",
+      "section": "Boundary Conditions & Failure Modes"
+    }
+  ],
+  "checked_at": "2026-12-07T11:42:47.232237+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"warn\",\n  \"confidence_score\": 0.88,\n  \"summary\": \"The core C source, shell observations, pipeline behavior, and stdin examples are technically sound. The unit should not pass unchanged because the prescribed Debian environment does not guarantee `xxd`, dynamic linking is mischaracterized, and the reproducibility fallback does not pin every moving part.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"category\": \"technical_error\",\n      \"section\": \"Step 0: Environment / Exit Check\",\n      \"claim\": \"`xxd flag.txt`.\",\n      \"critique\": \"The prescribed container installs only `gcc` and `libc6-dev`; `xxd` is a separate Debian package and is not guaranteed to exist in the `debian:12` image, so the final exercise may fail with `xxd: command not found`.\",\n      \"suggested_fix\": \"Install it explicitly (`apt-get install -y gcc libc6-dev xxd` and add `xxd` to the Dockerfile), or use the already available coreutils command `od -An -tx1 -v flag.txt` and adjust the expected output.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"technical_error\",\n      \"section\": \"Conceptual Why + Worked Example\",\n      \"claim\": \"The *linker* then stitches in the standard C library pieces your code calls (`puts`, `strcmp`, `fprintf`) and produces the ELF executable.\",\n      \"critique\": \"Under the default Debian gcc invocation, libc is dynamically linked: the linker resolves references and records a runtime dependency, but it does not normally copy the implementations of `puts`, `strcmp`, or `fprintf` into the executable. This oversimplification can become a reverse-engineering misconception when students later meet imports or PLT entries.\",\n      \"suggested_fix\": \"Reword to: the linker combines the object file with startup code, resolves libc references, and records libc as a runtime dependency (`ldd check` shows `libc.so.6`). Mention static linking separately if it is intended.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Step 0: Environment\",\n      \"claim\": \"For stricter reproducibility, pin the digest shown by `docker images --digests`.\",\n      \"critique\": \"Displaying the digest does not itself pin anything while the Dockerfile still says `FROM debian:12`. Moreover, the digest alone does not pin the versions of `gcc`, `libc6-dev`, or their dependencies installed later by `apt-get`.\",\n      \"suggested_fix\": \"Show `FROM debian@sha256:<digest>` and pin exact package versions, such as `gcc=12.2.0-14+deb12u1` and the corresponding `libc6-dev` version, or use a Debian snapshot mirror.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Advance Organizer\",\n      \"claim\": \"`strcmp(a, b)` returns `0` exactly when two NUL-terminated strings match.\",\n      \"critique\": \"The unit promises to explain jargon at first use, but `NUL-terminated` is not defined for the stated novice level.\",\n      \"suggested_fix\": \"Add: a C string ends with the byte value `0`, written `\\\\0` and called NUL; `strcmp` compares bytes until that terminator.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Boundary Conditions & Failure Modes\",\n      \"claim\": \"Exit status is 8 bits. Only values 0-255 survive (mod 256, as in your wraparound work), so `return 256;` reads back as `0`.\",\n      \"critique\": \"The statement covers voluntary exits but omits signal termination: a process killed by a signal has no ordinary exit code, and bash reports `128 + signal_number`, which can be mistaken for a returned status in the same 0-255 range.\",\n      \"suggested_fix\": \"Add a boundary note such as: a signal-killed process does not voluntarily return a status; bash encodes it as 128+n, distinct from the program itself returning 128+n.\"\n    }\n  ]\n}\n```"
+}

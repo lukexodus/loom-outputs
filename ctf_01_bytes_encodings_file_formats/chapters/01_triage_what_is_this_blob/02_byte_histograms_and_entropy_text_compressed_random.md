@@ -170,7 +170,7 @@ Entropy = 5.006107 bits per byte.
 
 ```bash
 # Base image observed: Ubuntu 24.04.5. gzip 1.12, python3 3.12.3
-$ gzip -t ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz; echo ''exit=$?"
+$ gzip -t ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz; echo "exit=$?"
 exit=0
 $ gzip -l ctf-archives/ctfs/Aero/2022/pwn/kernel-gym-public/initramfs.cpio.gz
          compressed        uncompressed  ratio uncompressed_name
@@ -200,7 +200,7 @@ $ xxd -l 8 auth.raw
 00000000: 8d56 6d4f eb36 14fe                      .VmO.6..
 $ file -b auth.raw
 data
-$ gzip -dc < auth.raw > /dev/null; echo ''exit=$?"
+$ gzip -dc < auth.raw > /dev/null; echo "exit=$?"
 gzip: stdin: not in gzip format
 exit=1
 $ python3 -c "import zlib; print(zlib.decompress(open('auth.raw','rb').read(), -15)[:19])"

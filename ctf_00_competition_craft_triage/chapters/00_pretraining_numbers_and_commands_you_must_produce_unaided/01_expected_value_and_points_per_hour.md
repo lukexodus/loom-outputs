@@ -94,7 +94,7 @@ The **p** and **minutes** values below are a hypothetical novice team's guesses,
 
 **Step 5: Ceiling shortcut.** Before any arithmetic, ask what the card pays per hour if p were 1. That is points ÷ hours. For C, 300 ÷ 4 = 75/h, which is already below A's 90/h, so no value of p rescues C. This check only works one way. A high ceiling proves nothing, but a low ceiling kills a card quickly.
 
-**Step 6: Opportunity cost.** An hour on C forgoes A's 90/h, a loss of 82.5. A takes only 20 minutes, though, so once A is done, the best alternative is B at 22.5/h and C's hour costs 15. Re-rank after every card.
+**Step 6: Opportunity cost.** An hour on C forgoes A's 90/h, a net loss of 82.5/h. A takes only 20 minutes, though, so once A is done, the best alternative is B at 22.5/h and C's hour costs a net 15/h (B's 22.5/h minus C's 7.5/h). Re-rank after every card.
 
 **Step 7: Write the decision.**
 

@@ -96,35 +96,35 @@ out = bytearray(); offs = {}
 def obj(n, body):
     offs[n] = len(out); out.extend(f"{n} 0 obj\n".encode() + body + b"\nendobj\n")
 def stream(d, raw):
-    return b"\<\< " + d + b" /Length " + str(len(raw)).encode() + b" \>\>\nstream\n" + raw + b"\nendstream"
+    return b"<< " + d + b" /Length " + str(len(raw)).encode() + b" >>\nstream\n" + raw + b"\nendstream"
 out.extend(b"%PDF-1.4\n")
-obj(1, b"\<\< /Type /Catalog /Pages 2 0 R \>\>")
-obj(2, b"\<\< /Type /Pages /Kids [3 0 R] /Count 1 \>\>")
-obj(3, b"\<\< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R \>\> >> >>")
+obj(1, b"<< /Type /Catalog /Pages 2 0 R >>")
+obj(2, b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
+obj(3, b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>")
 c1 = b"BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET\nBT /F1 12 Tf 72 650 Td (DRAFT - admin pw: flag{rev1_deleted_text}) Tj ET"
 obj(4, stream(b"", c1))
-obj(5, b"\<\< /Type /Font /Subtype /Type1 /BaseFont /Helvetica \>\>")
+obj(5, b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
 xref1 = len(out)
 rows = [b"0000000000 65535 f \n"] + [f"{offs[i]:010d} 00000 n \n".encode() for i in range(1, 6)]
 out.extend(b"xref\n0 6\n" + b"".join(rows))
-out.extend(b"trailer\n\<\< /Size 6 /Root 1 0 R \>\>\nstartxref\n" + str(xref1).encode() + b"\n%%EOF\n")
+out.extend(b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + str(xref1).encode() + b"\n%%EOF\n")
 # ---- Revision 2: incremental update ----
 o2 = {}
 def obj2(n, body):
     o2[n] = len(out); out.extend(f"{n} 0 obj\n".encode() + body + b"\nendobj\n")
-obj2(1, b"\<\< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] \>\> >> >>")
+obj2(1, b"<< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] >> >> >>")
 c2 = (b"0 g BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET\n"
       b"1 g BT /F1 12 Tf 72 650 Td (flag{white_on_white_text}) Tj ET")
 obj2(4, stream(b"", c2))
-obj2(6, b"\<\< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R \>\> >>")
+obj2(6, b"<< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R >> >>")
 emb = zlib.compress(b"attachment says: flag{embedded_stream}\n")
 obj2(7, stream(b"/Type /EmbeddedFile /Filter /FlateDecode", emb))
-obj2(8, b"\<\< /S /JavaScript /JS (app.alert\\(\"static inspection only\"\\);) \>\>")
+obj2(8, b"<< /S /JavaScript /JS (app.alert\\(\"static inspection only\"\\);) >>")
 xref2 = len(out)
 out.extend(b"xref\n1 1\n" + f"{o2[1]:010d} 00000 n \n".encode()
            + b"4 1\n" + f"{o2[4]:010d} 00000 n \n".encode()
            + b"6 3\n" + b"".join(f"{o2[i]:010d} 00000 n \n".encode() for i in (6, 7, 8)))
-out.extend(b"trailer\n\<\< /Size 9 /Root 1 0 R /Prev " + str(xref1).encode() + b" \>\>\nstartxref\n" + str(xref2).encode() + b"\n%%EOF\n")
+out.extend(b"trailer\n<< /Size 9 /Root 1 0 R /Prev " + str(xref1).encode() + b" >>\nstartxref\n" + str(xref2).encode() + b"\n%%EOF\n")
 open("practice.pdf", "wb").write(out)
 ```
 
@@ -199,7 +199,7 @@ Three things stand out: an embedded file (object 7), JavaScript (object 8), and 
 
 ```bash
 $ for end in $(grep -a -b -o '%%EOF' practice.pdf | cut -d: -f1); do
-    n=$((end+6)); head -c $n practice.pdf > rev_$n.pdf; echo ''rev_$n.pdf bytes=$n"; done
+    n=$((end+6)); head -c $n practice.pdf > rev_$n.pdf; echo "rev_$n.pdf bytes=$n"; done
 rev_686.pdf bytes=686
 rev_1483.pdf bytes=1483
 $ qpdf --check rev_686.pdf     # verdict line shown; qpdf prints a few more lines
@@ -221,33 +221,33 @@ $ pdftotext -layout rev_1483.pdf -
 Public notice: office closed Friday.
 
 flag{white_on_white_text}
-$ cmp -n 686 rev_686.pdf practice.pdf; echo ''cmp exit=$?"
+$ cmp -n 686 rev_686.pdf practice.pdf; echo "cmp exit=$?"
 cmp exit=0
 $ tail -c +687 practice.pdf | grep -a -v -P '^\x78'   # drops the compressed stream line; trimmed below
 1 0 obj
-\<\< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] \>\> >> >>
+<< /Type /Catalog /Pages 2 0 R /OpenAction 8 0 R /Names << /EmbeddedFiles << /Names [(note.txt) 6 0 R] >> >> >>
 endobj
 4 0 obj
-\<\<  /Length 132 \>\>
+<<  /Length 132 >>
 stream
 0 g BT /F1 18 Tf 72 700 Td (Public notice: office closed Friday.) Tj ET
 1 g BT /F1 12 Tf 72 650 Td (flag{white_on_white_text}) Tj ET
 endstream
 endobj
 6 0 obj
-\<\< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R \>\> >>
+<< /Type /Filespec /F (note.txt) /UF (note.txt) /EF << /F 7 0 R >> >>
 endobj
 7 0 obj
-\<\< /Type /EmbeddedFile /Filter /FlateDecode /Length 47 \>\>
+<< /Type /EmbeddedFile /Filter /FlateDecode /Length 47 >>
 stream
 endstream
 endobj
 8 0 obj
-\<\< /S /JavaScript /JS (app.alert\("static inspection only"\);) \>\>
+<< /S /JavaScript /JS (app.alert\("static inspection only"\);) >>
 endobj
 [xref subsections omitted]
 trailer
-\<\< /Size 9 /Root 1 0 R /Prev 503 \>\>
+<< /Size 9 /Root 1 0 R /Prev 503 >>
 startxref
 1301
 %%EOF
@@ -310,10 +310,10 @@ obj 8 0
  Type: 
  Referencing: 
 
-  \<\<
+  <<
     /S /JavaScript
     /JS '(app.alert\\("static inspection only"\\);)'
-  \>\>
+  >>
 $ python3 pdf-parser.py -o 7 -f -d /tmp/emb.bin practice.pdf >/dev/null; sha256sum /tmp/emb.bin
 a91aec560d4c53e0304d9fbcadf15ed079bae39c0ff06d6cb264b403d8e2ad9c  /tmp/emb.bin
 ```

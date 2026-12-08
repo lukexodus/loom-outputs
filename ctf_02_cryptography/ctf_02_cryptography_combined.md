@@ -1017,7 +1017,7 @@ print("mod256    :", [hex((ord(c) + 13) % 256) for c in "cvpbPGS"])
 mod256    : ['0x70', '0x83', '0x7d', '0x6f', '0x5d', '0x54', '0x60']
 ```
 
-Only the first and fourth bytes (0x70 `p` and 0x6f `o`) match the expected letters. The second is 0x83, which is not a printable character. The wrap must match the size of the thing being wrapped. Letters wrap at 26, bytes at 256.
+Only the first, fourth, and sixth bytes (0x70 `p`, 0x6f `o`, and 0x54 `T`) match the expected letters. The second is 0x83, which is not a printable character. The wrap must match the size of the thing being wrapped. Letters wrap at 26, bytes at 256.
 
 ### Exit Check (Production & Transfer)
 
@@ -2771,7 +2771,426 @@ The converse still works: a length that is not divisible (34, or the 21-byte cas
 
 ## Reading Challenge Source as an Attacker
 
-> [Content pending]
+## Reading Challenge Source as an Attacker
+
+### Advance Organizer
+
+**Goal.** Given the source file of a crypto challenge, produce a one-page **ledger** in about 15 minutes. The ledger sorts every value in the script into four kinds and ends with one sentence describing what you can do to the script. You do this before you try to attack anything.
+
+**Two refreshers.**
+
+- From *Encoding, Encryption, Hash, Signature* (ch01.it01): encoding is undone without a key, encryption only with the key, and a hash is a one-way fingerprint.
+- From *Driving an Oracle* (ch00.it08): an oracle is a function you call by sending input and reading the reply, and you keep count of your queries.
+
+**Three terms, each shown on real code before it is defined in the abstract.**
+
+| Term | Plain meaning |
+| --- | --- |
+| **Secret value** | Something the program knows that never appears in any output, shipped file, or constant in the source you hold. |
+| **Attacker-controlled input** | Anything *you* choose: typed at a prompt, sent over a socket, passed in a file you upload. |
+| **Observable leak** | Anything printed or shipped that was computed from a secret. Its length and its accept/reject message count too. |
+
+Everything the attacker can read, such as constants in the file, printed lines, and shipped output files, is a **public value**.
+
+**When this applies.** The challenge ships a generator or server script. If you only have a ciphertext, a capture file, or an image, there is no source to read, so use the artifact triage from earlier units.
+
+**Timebox for a novice.** 2 minutes for the grep pass, 8 minutes for the ledger, 5 minutes for one experiment. Stop and re-triage if the clock hits 15 minutes with no row in either the *attacker-controlled* or the *leak* column. A script with neither is not an attack surface. Go back to the challenge text and the shipped files. Also stop if you have spent more than 5 minutes on a helper function that never touches a ledger value. Skip it.
+
+---
+
+> [!question] Entry Prediction  
+> The artifact is `echo.py` from BCACTF 2024 "Talk to Echo" (retired; details in the next section). Its banner says it uses Diffie–Hellman key exchange. A banner is just the author's claim. Ignore it.
+>
+> The relevant lines are shown with the helper arithmetic left out:
+>
+> 
+>
+```python
+priv = randint(1, n - 1)                                   # line 37
+...
+    x = int(input("x: "))                                  # line 64
+    y = int(input("y: "))                                  # line 65
+    ...
+    print(enc(b"Hey there! Thanks for talking to me :)", K))  # line 69
+```
+>
+> `K` is computed from `priv` and your point `(x, y)` by a helper called `mul`. A *point* here is just a pair of whole numbers.
+>
+> Predict three things.
+>
+> 1. If you send the *same* point twice in one run, will the two replies be equal?
+> 2. If you start the script fresh three times and send the same point each time, will the three replies be equal?
+> 3. A teammate says "the bug must be inside the AES call, let's stare at it." Which lines would you look at first instead?
+
+> [!check]- Answer & Why
+>
+> 1. **Equal.** `priv` is drawn once, at line 37, when the script starts. Inside the loop, `K` and the key are pure functions of `priv` and your input.
+> 2. **Different.** Each fresh start draws a new `priv`, so the same input produces a different reply.
+> 3. Look at the places a value *enters* the encryption: where randomness is drawn (lines 37 and 42), where your input enters (64–65), and what gets printed (58, 62, 69). The library call only transforms what it is handed.
+>
+> The evidence from my own runs is in the next section.
+
+---
+
+### Conceptual Why + Worked Example
+
+**Why a ledger works.** Every attack on a script has the same shape:
+
+1. You choose an input.
+2. The script mixes it with something hidden.
+3. You see a result.
+
+If any of the three is absent, there is nothing to work with in the source. A library call such as `AES.new(...)` or `SHA256.new()` is a fixed transformation. It cannot decide where its key came from, who chose its input, or what gets printed afterwards. Those decisions live in the surrounding code, so that is where you read.
+
+```mermaid
+flowchart LR
+  subgraph HID["Hidden: secret, or derived from a secret"]
+    priv["priv = randint(1, n-1) (line 37)"]
+    K["K = mul(priv, rA)"]
+    k["k = first 16 bytes of SHA256 of K's x-coordinate"]
+  end
+  subgraph ATT["Attacker-controlled"]
+    rA["rA = (x, y) typed at lines 64-65"]
+  end
+  subgraph PUB["Public: printed or constant"]
+    pub["pub: printed every round (line 62)"]
+    leak["reply (line 69): AES of a known message under k"]
+  end
+  priv --> pub
+  priv --> K
+  rA --> K
+  K --> k
+  k --> leak
+```
+
+#### Step 0: Provenance and environment
+
+- **Artifact:** BCACTF 2024 "Talk to Echo", `ctfs/BCACTF/2024/crypto/Talk_to_Echo/echo.py`. The competition is over and the file is in the public archive `sajjadium/ctf-archives`. I read it at commit `5bc289a4` (2026-11-29).
+- **Missing file:** `flag.txt` is not in the archive. The runs below use a local placeholder, `PLACEHOLDER-not-the-real-flag`. It is not a flag, and it only makes the script runnable.
+- **Observed on:** an Ubuntu 24.04.5 LTS container with Python 3.12.3 and pycryptodome 4.7.0, installed with pip. Your pinned Debian lab image is the intended target. The commands use only Python and pycryptodome, so I expect the same behavior there, but record your own versions.
+- **Python version:** line 58 reuses double quotes inside an f-string, which needs Python 3.12 or newer. On an older Python the file will not even start. That is a language-version problem, not a crypto observation.
+- **Cost:** everything is free software. No hardware or licensed tools are needed.
+
+```bash
+# Observed in: Ubuntu 24.04.5 container, git sparse checkout of the two CTF folders I used
+git clone --depth 1 --filter=blob:none --sparse https://github.com/sajjadium/ctf-archives.git
+cd ctf-archives && git sparse-checkout set ctfs/BCACTF ctfs/AmateursCTF
+# narrowing to one folder is the same command with a deeper path
+```
+
+#### Step 1: grep pass before reading any logic
+
+**Trigger:** the file is 73 lines, and about 40 of them are helper arithmetic (`add`, `mul`). **Rejected:** reading top to bottom, which spends your timebox on code that never decides what is secret.
+
+**Do instead:** list the lines where values are *born* (randomness, files), *enter* (input) and *leave* (print), plus the library calls.
+
+```bash
+# Observed in: Ubuntu 24.04.5, GNU grep, Python 3.12.3 present
+grep -nE "randint|urandom|input\(|print\(|open\(|SHA256|AES\.new" echo.py
+```
+
+```text
+1:from random import randint
+3:from Crypto.Hash import SHA256
+37:priv = randint(1, n - 1)
+42:        r = randint(1, n - 1)
+48:    h = SHA256.new()
+51:    cipher = AES.new(k, AES.MODE_ECB)
+56:print("Hi! I'm Echo!")
+57:print("Just a second, I just received a message... give me a bit as I read it...")
+58:print(f"*mumbles* {enc(open("flag.txt", "rb").read())} *mumbles* ah interesting")
+60:    print("Talk to me! Let's use Diffie-Hellman Key Exchange to stay secure.")
+61:    print("Here is my public key:")
+62:    print(pub)
+63:    print("Please send me a point.")
+64:    x = int(input("x: "))
+65:    y = int(input("y: "))
+69:    print(enc(b"Hey there! Thanks for talking to me :)", K))
+70:    h = input("Want to speak again? (y/n)")
+```
+
+Reading the output:
+
+- **Randomness.** There are two sources, `priv` (line 37) and `r` (line 42). Both come from Python's `random` module, which its own documentation says is not for security use. I log that and do not chase it, because nothing here shows it is exploitable.
+- **Input.** Lines 64–65 take your point. Line 70 only controls whether the loop repeats.
+- **Query budget.** The loop is `while True`, so the source shows no cap on queries. A server could still enforce one from outside, and the source cannot tell us.
+- **Library calls.** Lines 48 and 51 sit in the middle of the script. They are fed variables built elsewhere, which is why the flaw cannot be *in* them.
+
+#### Step 2: the ledger
+
+| Value | Born | Class | Why |
+| --- | --- | --- | --- |
+| flag contents | `open("flag.txt")`, line 58 | **secret** | Never printed in the clear. Only its encryption is. |
+| `a, b, n, G`, the message string | constants in the source | **public** | You hold the file. |
+| `priv` | line 37 | **secret** | Only `pub` is printed. |
+| `pub` | line 38, derived from `priv` | **public** | Printed every round (line 62). |
+| `r` | line 42 | **secret** | Used only for the flag's encryption, then dropped. |
+| `K`, key `k` | derived | **hidden** | Computed from a secret and never printed. |
+| `rA = (x, y)` | typed, lines 64–65 | **attacker-controlled** | You choose both numbers. |
+| flag's encryption, printed once at line 58 | derived from `r` and `pub` | **leak #1** | Printed. |
+| reply to each point | line 69 | **leak #2** | Encryption of a *known* message under a key that depends on `priv` and *your* input. |
+| ciphertext lengths | outputs | **leak (length)** | Public by being visible. Padding rules arrive in a later chapter. |
+
+**Attack-surface sentence:** "I choose a point. The server mixes it with the hidden number `priv`, hashes the result into a 16-byte key, encrypts a message I already know, and shows me the ciphertext, as often as I like." Treating the reply as an oracle (ch00.it08), the source gives no query budget.
+
+#### Step 3: test the ledger with one experiment
+
+The ledger makes a checkable claim. If I send the public point `G`, then `K = priv·G = pub`, and `pub` is printed. So I should be able to rebuild the key from *public values only* and decrypt the reply.
+
+> [!question] Prediction before running  
+> `check_ledger.py` starts the script, sends `G`, takes the printed `pub`, derives `k` the way line 50 does, and decrypts the reply. What do you expect it to print if the ledger is right? What if it is wrong?
+
+> [!check]- Answer & Why  
+> If the ledger is right, it prints the known message from line 69, because a correct ledger lets public values rebuild the key. If it prints garbage or raises an error, the ledger is wrong somewhere. You would re-read how `K` or `k` is derived before going further.
+>
+> Observed output:
+>
+> 
+>
+```text
+b'Hey there! Thanks for talking to me :)'
+```
+
+```python
+# check_ledger.py -- Observed in: Ubuntu 24.04.5, Python 3.12.3, pycryptodome 4.7.0
+import ast, re, subprocess
+from Crypto.Hash import SHA256
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+G = (0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296,
+     0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5)
+feed = f"{G[0]}\n{G[1]}\nn\n"
+out = subprocess.run(["python3", "echo.py"], input=feed, capture_output=True, text=True).stdout
+pub = ast.literal_eval(re.search(r"public key:\n(\(.*\))", out).group(1))
+reply = ast.literal_eval(re.search(r"x: y: (b['\"].*)", out).group(1))
+k = SHA256.new(str(pub[0]).encode()).digest()[:16]      # key rebuilt from PUBLIC values only
+print(unpad(AES.new(k, AES.MODE_ECB).decrypt(reply), 16))
+```
+
+The Entry Prediction runs, observed with the same setup:
+
+```bash
+GX=48439561293906451759052585252797914202762949526041747995844080717082404635286
+GY=36134250956749795798585127919587881956611106672985015071877198253568414405109
+printf "$GX\n$GY\ny\n$GX\n$GY\nn\n" | python3 echo.py   # same point twice, one run
+```
+
+- Both replies in that run were byte-for-byte identical, which matches prediction 1.
+- Three separate starts gave `pub` x-coordinates beginning `789721694227`, `517020826991` and `827915142012`, and three different reply prefixes. That matches prediction 2.
+
+#### Step 4: kill the wrong hypothesis
+
+**Wrong hypothesis H0:** "The weakness is inside the AES or SHA-256 call."
+
+**Evidence against it, in order of cost:**
+
+1. Both library calls match published test vectors. This takes seconds.
+
+   
+
+   ```bash
+   # Observed in: Ubuntu 24.04.5, Python 3.12.3, pycryptodome 4.7.0 (hashlib is in the standard library)
+   python3 -c "import hashlib; print(hashlib.sha256(b'abc').hexdigest())"
+   # ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+   python3 -c "from Crypto.Cipher import AES; print(AES.new(bytes(range(16)), AES.MODE_ECB).encrypt(bytes.fromhex('00112233445566778899aabbccddeeff')).hex())"
+   # 69c4e0d86a7b0430d8cdb78070b4c55a
+   ```
+
+   The first is the standard SHA-256 test input `abc`. The second is the AES-128 example from FIPS-197, which I recalled and then confirmed by running it.
+2. Step 3 rebuilt the server's key using only library calls and public values. The library did exactly what it documents.
+3. Your input reaches the library only after passing through the helper arithmetic, and the only guard is `assert rA != (0, 0)`. Nothing in the source checks the point in any other way.
+
+**Conclusion.** The weakness is more likely in what feeds the library than in the library. This is not a proof about all libraries. It is enough to stop looking there for the first 15 minutes. **[Inference]** The unchecked point is where the flaw lives. Later chapters teach how to confirm that, and this unit does not solve the challenge.
+
+---
+
+### Faded Example
+
+**Artifact:** BCACTF 2023 "Many Time Pad", `ctfs/BCACTF/2023/crypto/Many_Time_Pad/` in the same archive. It is retired and ships the script plus both output files.
+
+```python
+from Crypto.Util.number import *
+secret_key = open("secret_key.txt", "rb").read()
+
+def enc(bstr):
+    return long_to_bytes(bytes_to_long(bstr) ^ bytes_to_long(secret_key))
+
+# gotta encode my grocery list
+groceries = b"I need to buy 15 eggs, 1.7 kiloliters of milk, 11000 candles, 12 cans of asbestos-free cereal, and 0.7 watermelons."
+out = open("grocery-list.out", "wb")
+out.write(enc(groceries))
+out.close()
+
+# gotta encode my flag
+out = open("many-time-pad.out", "wb")
+out.write(enc(open("flag.txt", "rb").read()))
+out.close()
+```
+
+**Observed facts**, from Python 3.12.3 and `wc -c` in the same container:
+
+- `len(groceries)` is 115 bytes.
+- `grocery-list.out` and `many-time-pad.out` are each 148 bytes.
+
+**Done for you.**
+
+- *Where the key originates:* `secret_key.txt` is read from a file, once, on line 2. The script contains no generator at all, so the origin question becomes "where is it *used*?" It is used twice, in two `enc` calls.
+- *Secret:* `secret_key` and the contents of `flag.txt`.
+
+> [!question] Your turn  
+> (a) Classify `groceries` and the two `.out` files.  
+> (b) Is there any attacker-controlled input?  
+> (c) Write the attack-surface sentence.  
+> (d) The plaintext is 115 bytes, but the output is 148. XOR of two integers is as long as the longer one (when its top byte is nonzero). What does 148 tell you about `secret_key`, and what does the flag output's 148 tell you about the flag?
+
+> [!check]- Answer & Why  
+> (a) `groceries` is **public**, since it is a constant in the source. Both `.out` files are **leaks**, shipped to you.
+>
+> (b) **None.** There is no `input()` and no socket. Your only action is reading two files, and that is a valid result. It means the leak column does all the work.
+>
+> (c) "The same hidden value was combined with two different messages, one of which I know, and both results are handed to me."
+>
+> (d) The output equals the key's length only if the key is the longer operand. So `secret_key` is exactly 148 bytes, because a 115-byte plaintext cannot make a 148-byte result from a shorter key. The flag output is also 148 bytes, so the flag is at most 148 bytes. Also, the top 148 − 115 = 33 bytes of the plaintext integer are zero, and XOR with zero changes nothing. So the first 33 bytes of `grocery-list.out` are literally the first 33 bytes of the secret key.
+>
+> The lesson is that lengths count as outputs.
+
+---
+
+### Boundary Conditions & Failure Modes
+
+| Situation | What goes wrong | Do instead |
+| --- | --- | --- |
+| Archive is missing secret files (`flag.txt`, `secret_key.txt`) | Local runs use a stand-in, so the outputs differ from the real ciphertext | Use placeholders only to test your ledger. Real data is in the shipped output files. |
+| You mark a constant in the source as secret | You waste time "recovering" something you already hold | Public means visible to you, not unimportant. |
+| You skip lengths and accept/reject messages | Leaks hiding in outputs go unrecorded | Add a row for each distinct reply, error, and size. |
+| You read every helper function | The timebox is gone before the ledger exists | A helper matters only when it consumes a ledger value. Skip it until then. |
+| Retired challenge, remote server offline | Nothing to query live | Run the local copy and say so. Rate limits and timeouts that live outside the source stay marked *unknown*. |
+| You stare at `random` | You chase a weakness nothing demonstrates | Log it and move on unless a ledger row ties it to a leak. |
+| The script has no input and no leak | No oracle exists in the source | Stop and re-triage: read the challenge text and shipped files. |
+
+---
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Problem A (unassisted, timebox 10 minutes)  
+> **Artifact:** AmateursCTF 2024 "decryption-as-a-service" (retired, same archive). Its README says "Hi, please do not decrypt the flag. Or anything else, for that matter..."
+>
+> 
+>
+```python
+#!/usr/local/bin/python3
+
+from Crypto.Util.number import *
+from math import isqrt
+
+flag = bytes_to_long(open('flag.txt', 'rb').read())
+p, q = getPrime(1024), getPrime(1024)
+N = p * q
+e = getPrime(64)
+d = pow(e, -1, N - p - q + 1)
+
+encrypted_flag = pow(flag, e, N)
+print(f"{encrypted_flag = }")
+
+try:
+    for i in range(10):
+        c = int(input("message? "))
+        if isqrt(N) < c < N:
+            if c == encrypted_flag or c == (N - encrypted_flag):
+                print("sorry, that looks like the flag")
+                continue
+            print(hex(pow(c, d, N))[2:])
+        else:
+            print("please pick a number which I can (easily) check does not look like the flag.")
+except:
+    exit()
+print("ok bye")
+```
+>
+> Build the ledger: secret, public, attacker-controlled, and every observable leak. Include the query budget, and the state of `N` and `e`. Write the attack-surface sentence. Then state which line a teammate would wrongly blame ("the flaw is in `pow`"), and what kills that idea.
+
+> [!check]- Answer & Why
+>
+> - **Secret:** `flag`, `p`, `q`, `d`, and also `N` and `e`. Only `encrypted_flag` is printed, so unlike Echo you are not handed the public numbers.
+> - **Public:** `encrypted_flag` (printed once), the source, and the rule that you get 10 queries (the `for` loop is the budget).
+> - **Attacker-controlled:** the integer `c`, subject to the guard `isqrt(N) < c < N`, and the refusal when `c` equals `encrypted_flag` or `N − encrypted_flag`.
+> - **Leaks:** the hex of `pow(c, d, N)` for an accepted `c`, **and** which of the three messages you get. Accepted-versus-rejected tells you whether `c` falls between `isqrt(N)` and `N`, which is a yes/no fact about a hidden number. A malformed input hits the bare `except` and ends the session.
+> - **Origin of randomness:** `getPrime` with default arguments. I did not check its default source here, so look it up in the pycryptodome docs **[Unverified]**.
+>
+> **Attack-surface sentence:** "I choose up to 10 numbers. The server raises each to a hidden power modulo a hidden number and shows me the result, refusing a few specific inputs."
+>
+> **Wrong hypothesis:** `pow` is the flaw. `pow(c, d, N)` is plain modular exponentiation, and the interesting design is the *guard* around which `c` you may send. The ledger shows the attacker-controlled column is filtered, which is where to look.
+
+> [!question] Problem B (transfer)  
+> **Artifact:** AmateursCTF 2023 "OwO time pad" (retired). The script and its output `out.txt` are shipped:
+>
+> 
+>
+```python
+import os
+import random
+from Crypto.Util.strxor import strxor
+from math import gcd
+
+with open('secret.txt', 'rb') as f:
+    plaintext = f.read()
+    keylength = len(plaintext)
+    while gcd(keylength, len(plaintext)) > 1:
+        keylength = random.randint(10, 100)
+    key = os.urandom(keylength)
+    key = key * len(plaintext)
+    plaintext = plaintext * keylength
+    ciphertext = strxor(plaintext, key)
+    with open('out.txt', 'w') as g:
+        g.write(ciphertext.hex())
+```
+>
+> 1. Build the ledger. Note that two different randomness sources appear.
+> 2. `out.txt` is **1,228,608** hex characters (`wc -c`). Write $L$ for the plaintext length in bytes and $k$ for `keylength`. Using only the script and that file size, what do you learn about $L$ and $k$?
+
+> [!check]- Answer & Why
+>
+> 1. **Secret:** `secret.txt` contents, `keylength`, and the key bytes. **Public:** the source and `out.txt`. **Attacker-controlled:** none. **Leak:** the ciphertext and its length. The two sources are `random.randint` for `keylength` and `os.urandom` for the key bytes, so tag them separately.
+> 2. After the loop, `plaintext` becomes `plaintext * keylength`, which has $L \cdot k$ bytes. The key becomes `key * len(plaintext)`, also $k \cdot L$ bytes, and the XOR needs the two lengths equal. So the ciphertext has $L \cdot k$ bytes. The hex string is twice that, so $1{,}228{,}608 / 2 = 614{,}304 = L \cdot k$.
+>
+>    The loop exits only when $\gcd(k, L) = 1$ and $10 \le k \le 100$. A brute-force search over $k$ from 10 to 100 for divisors of 614,304 with $\gcd(k, L) = 1$ gave two candidates:
+>
+>    
+>
+   ```text
+   # Observed in: Ubuntu 24.04.5, Python 3.12.3
+   [(32, 19197), (79, 7776)]      # (k, L) pairs
+   ```
+>
+>    A "secret" parameter has been narrowed to two options by the file size alone. **Timebox:** 10 minutes.
+
+---
+
+### Retention Anchors
+
+**Decision triggers**
+
+- Source in hand: run the grep pass first, for randomness, file reads, input, print, and library calls. Then fill the ledger.
+- Sentence template: "I choose ___; the server mixes it with hidden ___; I see ___." If you cannot fill all three blanks, re-triage.
+- Library call under suspicion: run a published test vector, then move your attention to its arguments.
+
+**Invariants**
+
+- Public and hidden are decided by visibility, not importance.
+- A value derived from a secret stays hidden unless something prints it.
+- Lengths and reply messages are outputs and get ledger rows.
+- A ledger with an empty attacker-controlled or leak column may mean no live oracle. A pure file artifact can still leak through its own contents and size.
+
+**Error traps**
+
+- Believing a banner ("uses Diffie–Hellman") instead of reading the code.
+- Treating a placeholder-driven local run as the real data.
+- Spending the timebox on helper arithmetic.
+- Chasing `random` without evidence.
+- Debugging the library before checking what feeds it.
+
+*Next:* ch01.it04 turns this ledger into a triage card.
 
 ## The Triage Card: Primitive, Misuse, Kill Test, Timebox
 
@@ -3109,6 +3528,148 @@ base64: SSdtIGtpbGxpbmcgeW91ciBicmFpbiBsaWtlIGEgcG9pc29ub3VzIG11c2hyb29t
 - A non-match on the flag-format check is not an error signal. It may be an intermediate result, or the archive may have no format.
 - Statistics from short ciphertexts are noisy. 34 bytes gave a strong signal and 74 bytes gave a weaker one, so quote the chance bound and not just "looks skewed".
 - All timeboxes here are [Inference] starting values, to be replaced by your own logged averages.
+
+## Chapter 1 Synthesis: Triage: From Artifact to Hypothesis
+
+This sheet mixes the four units so you practise choosing the move, not just recalling the unit. Try each problem before you open its answer. All timeboxes are [Inference] starting values, to be replaced by your own logged averages.
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+  A["Raw artifact"] --> B["Decode to bytes first"]
+  B --> C{"Readable after decoding?"}
+  C -->|"yes, no key used"| D["Encoding: public recipe, no secret"]
+  D -->|"inner layer, repeat"| B
+  C -->|"no"| E["Classify by what reverses or verifies it"]
+  C -->|"3 layers, nothing readable"| R
+  E --> F["Encryption: key needed to read"]
+  E --> G["Hash: fixed size, nothing to reverse"]
+  E --> H["Tag or signature: key needed to produce"]
+  B --> M["Measure bytes: length, repeats, profile"]
+  M --> I["Supports / rules out / undecided row for each"]
+  S["Read source: grep pass, then ledger"] --> L["Public, hidden, attacker-controlled, leaked"]
+  F --> T["Triage card"]
+  G --> T
+  H --> T
+  I --> T
+  L --> T
+  T --> P["Hypothesis = primitive + misuse class"]
+  P --> K["Kill test: outcome differs by hypothesis"]
+  K -->|"confirmed"| X["Work the misuse"]
+  K -->|"contradicted or timebox expired"| R["Rewrite the card, do not debug code first"]
+  R --> T
+  G -.->|"trying to reverse a fixed-size value"| R
+```
+
+How to read the map:
+
+- **Decode before you measure.** Every path starts with bytes, and an encoding layer sends you back to the top.
+- **Two evidence streams feed one card.** Measurements (what the ciphertext looks like) and the ledger (what the code lets you touch) merge on the triage card. Neither stream alone gives you a hypothesis.
+- **Stop conditions are edges, not failures.** Three empty decode layers, an expired timebox, a contradicted test, or an attempt to reverse a fixed-size value all lead to rewriting the card.
+
+### Side-by-Side Discrimination Table
+
+| Confusable pair | Use A when… | Use B when… | Failure mode if you mix them up |
+| --- | --- | --- | --- |
+| **Encoding** vs **Encryption** | A public recipe (alphabet, base) turns it readable with no key | Readable data needs a key you do not have | Calling base64 "encrypted" because it looks like gibberish, then hunting for a key that does not exist |
+| **Hash** vs **Tag/Signature** | Fixed-size value you can recompute from candidate input and compare | Only a key holder can produce a valid value | Trying to forge a "tag" that is really an unkeyed hash, or trying to reverse a digest |
+| **Hash** vs **Encryption** | Output is fixed-size and nothing is recoverable (information discarded) | Output grows with input and the key reverses it | Spending the timebox trying to "decrypt" a digest |
+| **Necessary** vs **Sufficient** (length) | Length divisible by the block size means raw block output is *possible* | A repeated aligned chunk is real evidence (chance $2^{-128}$) | Reading "32 bytes" as "AES" because the number is round |
+| **Zero repeats** vs **Repeats** | Zero repeats in a short sample: undecided | Repeats at an aligned boundary: strong support | Saying "no repeats, so not ECB" |
+| **Observed profile** vs **Expected profile** | Compare counts to $\binom{n}{2}/256$ for your $n$ | Raw "looks skewed" impression | Calling noise skew in short samples, or missing skew caused by repeated chunks |
+| **Hex characters** vs **Bytes** | Measure bytes after decoding | Hex text is only the transport | Doubling every length and shifting every block boundary |
+| **Public** vs **Hidden** (ledger) | Visible to the attacker, whether or not it matters | Not visible unless something prints it | Treating a derived-from-secret value as public, or a banner as evidence |
+| **Primitive** vs **Misuse class** | Names the building block (XOR, AES) | Names how this challenge breaks it | Writing "AES" on the card and calling it a hypothesis |
+| **Kill the guess** vs **Kill the hypothesis** | One-guess test eliminates that guess only | Systematic check eliminates every variant in a small space | Declaring "not single-byte XOR" after trying one key |
+
+### Interleaved Practice Set
+
+> [!question] **Problem 1: The round number**  
+> A challenge gives you this artifact: a 64-character hex string with no other files. A teammate says, "64 characters, divisible by 16, so it's AES block output." Fill in the three measurement rows (supports / rules out / undecided) and say what goes on your triage card. Include what *else* a 32-byte value could be.
+
+> [!check]- Answer & Why  
+> **Decode first.** 64 hex characters are 32 **bytes**. Measuring hex characters instead of bytes is the first error trap.
+>
+| Measurement | Verdict | Why |
+| --- | --- | --- |
+| Length (32 bytes) | Undecided | Divisible by 16 is necessary for raw block output, not sufficient. A fixed-size digest of 32 bytes fits just as well. |
+| Repeated aligned chunks | Undecided | Only two 16-byte blocks, so one comparison. Zero repeats says nothing in a short sample. |
+| Byte profile | Undecided | The random expectation is $\binom{32}{2}/256 = 496/256 \approx 1.9$ equal pairs. With that few bytes, nothing stands out. |
+>
+> All three rows are undecided, so the card gets two labelled hypotheses, (AES, raw blocks) and (hash, digest), and no conclusion. Go get evidence the measurements cannot give: read the source (it4 → ledger) or look for a candidate input you can re-hash. A round number is not a primitive.
+
+> [!question] **Problem 2: Do the arithmetic before the script**  
+> You have a 40-byte ciphertext and no repeated aligned chunks. `pairs.py` reports **3** equal-byte pairs. A teammate says, "Three pairs is skewed, so this isn't random. Write ECB on the card." Do the check in the order the procedure requires, and decide what the card says.
+
+> [!check]- Answer & Why  
+> Compute the expectation **before** reading the script's output: $\binom{40}{2}/256 = 780/256 \approx 3.05$. Three observed pairs is almost exactly what random bytes give, so the profile is **not skewed relative to its expectation**. (Quoting the chance bound, not just "looks skewed", is what makes this checkable.)
+>
+> The repeated-chunk check came back empty, but that is not evidence against ECB in a sample this short. The honest card says the measurements are **undecided** and nothing here supports an (AES, ECB) hypothesis. Next move: read the source for evidence statistics cannot supply. Writing "ECB" would be filling the card from a hunch.
+
+> [!question] **Problem 3: The banner and the code**  
+> A challenge banner says "secure channel using Diffie–Hellman." The source has these relevant lines: a `key = open('key.bin','rb').read()`, a fixed message string, a loop XORing the message against `itertools.cycle(key)`, and `print(out.hex())`. There is no `input()` anywhere. Fill the sentence template and the ledger rows, then write the triage card's H1, H2, kill test, and stop condition.
+
+> [!check]- Answer & Why  
+> **Ignore the banner and read the code.** Banners are not evidence.
+>
+> **Ledger:** public = the printed hex ciphertext (and its length); hidden = `key.bin`; attacker-controlled = nothing; leaks = the ciphertext and its size. An empty attacker-controlled column suggests **no live oracle**. This is a pure file artifact, so what leaks is its own contents and size.
+>
+> **Template:** "I choose *nothing*; the server mixes the fixed message with hidden *key.bin*; I see *the ciphertext hex*." The blank for "I choose" stays empty, which is fine here because it tells you this is a file puzzle, not an oracle.
+>
+> **Card:**
+>
+> - **H1:** (XOR, single-byte key reused across the message).
+> - **H2:** (XOR, short repeating multi-byte key).
+> - **Kill test:** try all 256 single-byte keys and look for readable text. This is a systematic check of a small space, so it kills H1 completely, not just one guess. If nothing is readable, H1 is dead and H2 is live.
+> - **Stop condition:** timebox 10 minutes. If the test contradicts H1, rewrite the card before touching any code. A non-match on the flag-format check is not an error signal, since it may be an intermediate result.
+
+> [!question] **Problem 4: The thing you can't reverse**  
+> An artifact has a readable message and, beside it, a 32-byte value the challenge calls "the tag." You have spent 12 minutes writing a script to "decrypt" the 32-byte value. Where did the process go wrong, and what is the correct classification test?
+
+> [!check]- Answer & Why  
+> **What went wrong:** you tried to reverse a fixed-size value, which is a listed stop trigger. A fixed-size output means information was discarded, so there is nothing to invert. Also, 12 minutes is past the 10-minute timebox. You should have stopped, re-triaged, and rewritten the card.
+>
+> **Correct test:** classify by what is needed to *verify or produce* it, not by how it looks. Re-hash the message with a candidate hash and compare.
+>
+> - **Match:** it is an unkeyed hash. Anyone can recompute it after changing the message, so it gives no authenticity.
+> - **No match:** this kills only that guess (for example one hash function, one input form). It does not prove a key is involved. A keyed tag is a live hypothesis, and then "key required to produce → forgery blocked" is the edge to remember.
+>
+> Either way the value stays labelled *hypothesis* until the test confirms it.
+
+### Novel Transfer Challenge
+
+> [!question] **The "signed" cookie**  
+> A web challenge sets this cookie and says "the cookie is signed, so you can't make yourself an admin":
+>
+> `dXNlcj1ndWVzdCZyb2xlPXVzZXI=.<64 hex characters>`
+>
+> You also have the server's Python source. Without writing any exploit, produce a triage card plan: (1) what you do with each half of the cookie and what each half is, (2) H1 and H2 as (primitive, misuse class) pairs, (3) a kill test whose outcome differs between them, (4) what you grep for in the source and what the ledger rows would be, and (5) your stop conditions.
+
+> [!check]- Answer & Why  
+> **1. Each half.**
+>
+> - **Left of the dot:** decode it first because it is cheap. It is base64, so a public recipe turns it into the readable text `user=guest&role=user` with no key. That makes it an **encoding**, not encryption. It looked like gibberish, but gibberish is not evidence of encryption. The value you want to edit, `role`, is fully public and editable.
+> - **Right of the dot:** 64 hex characters are 32 bytes, a fixed size. Fixed-size output means information was discarded, so do not try to reverse it. Classify it by what is needed to *produce* it.
+>
+> **2. Hypotheses.**
+>
+> - **H1:** (hash, unkeyed digest of the payload). Anyone can recompute it after editing the payload, so "signed" is only a label.
+> - **H2:** (authenticity tag, keyed). Only the key holder can produce a valid value, so editing the payload breaks it unless you have the key.
+>
+> **3. Kill test.** Re-hash the decoded payload and compare with the 32 bytes. Try the two cheap input variants, the decoded text and the base64 text as sent. A match confirms H1. No match kills only those guesses, not every unkeyed variant, so H1 is not airtight dead. It only moves H2 up.
+>
+> **4. Source grep and ledger.** Grep for randomness, secret or key file reads, `input`/cookie parsing, print/response messages, and library calls (hash or MAC functions). If a library call is under suspicion, run a published test vector first, then check its arguments.
+>
+| Item | Column |
+| --- | --- |
+| Cookie (payload and value) | Public, attacker-controlled |
+| Any secret or key the code uses | Hidden (visibility decides, not importance) |
+| Accept/reject message, response size | Leaks (outputs get rows too) |
+>
+> Template: "I choose *the cookie*; the server mixes it with hidden *key (if any)*; I see *accepted or rejected*." If you cannot fill all three blanks, re-triage. Ignore any banner claim and trust the code.
+>
+> **5. Stop conditions.** Timebox 10 minutes. Stop and rewrite the card if the test is contradicted, if you find yourself trying to reverse the 32-byte value, or if three decode layers give nothing readable. Debug the library only after checking what feeds it. A contradicted test sends you to the card, not to the code.
 
 
 # XOR With Short or Predictable Keys
@@ -5122,7 +5683,352 @@ WRONG (decrypt-direction): b'BN\x80\xcfx\x9fon\x00y]+\xfe=lY\xba\x88\xbdci\x0e\x
 
 ## Fixed Nonce: Statistical Column Attack
 
-> [Content pending]
+## Fixed Nonce: Statistical Column Attack
+
+### Advance Organizer
+
+**Goal.** You are given many ciphertexts and nothing else. You decide whether they were all encrypted with the same keystream, then recover every plaintext byte without ever learning the AES key.
+
+**Prerequisites, one line each.**
+
+- *ch03.it01, Building CTR From One Block Call:* CTR encrypts a block made of a nonce and a counter with AES, and the output is the keystream you XOR onto the message.
+- *ch02.it04, Assembling the Full Break:* a repeating-key XOR break is a pipeline of key-size candidates, column splitting, per-column scoring, and key repair, with a check after each stage.
+
+**Three new ideas this unit adds.**
+
+1. **Keystream reuse across messages.** Two messages encrypted with the same key and same nonce are XORed with the same keystream bytes.
+2. **Cross-message columns.** Column $j$ is byte $j$ of every message. All bytes in one column were XORed with one keystream byte, so each column is a single-byte-XOR puzzle.
+3. **Common-length truncation.** You cut every message to the length of the shortest one, so that every row has every column.
+
+**When this procedure applies.** Use it when the artifacts show many independent short messages, a CTR-style stream mode, and a nonce that is the same in every message. The detection step is below.
+
+**Timebox for a novice.** Allow 60 to 90 minutes for the first run. The attack script itself ran in about 0.1 s here, so nearly all of that time goes to reading artifacts and debugging your scorer.
+
+**Artifact used.** Cryptopals Set 3, Challenge 20, "Break fixed-nonce CTR statistically". It is a retired, publicly archived exercise. The data file is `https://cryptopals.com/static/challenge-data/20.txt`: 60 base64 lines, `sha256 = bcc59f61191b04ef…` (first 16 hex digits).
+
+> [!note] What is real and what is generated  
+> The challenge file contains *plaintexts*. The challenge tells you to encrypt them yourself under a fixed nonce. I did that with a random AES key, which is the lab setup. So the plaintext is the archived data, and the ciphertexts and every number below come from my run. They will not match yours byte for byte, because your key differs. The *pattern* (which column fails, how many tail bytes fail) is determined by the plaintexts and will match closely.
+
+**Lab environment (all command output in this unit).** Ubuntu 24.04.5 LTS container, which is the Debian family, so apt names and behaviour are the same as on Debian 12 or Kali. Python 3.12.3 with the `cryptography` package, version 50.0.2. The `cryptography` package is used *only* in the victim script and the grader. The attack script imports nothing. Free equivalent if you lack the package: `openssl enc -aes-128-ecb -nopad -K <hex>` produces the same 16-byte blocks.
+
+---
+
+### Entry Prediction
+
+You hold 60 ciphertexts of different lengths, 53 to 118 bytes. Each one was made by a correct, textbook AES-CTR implementation with a random 128-bit key.
+
+> [!question] Entry Prediction  
+> Your teammate says: "AES-128 is unbroken, so without the key we get nothing. The attack has to be brute-forcing the key." Before reading further, answer in one or two sentences:
+>
+> 1. Is the teammate's hypothesis right?
+> 2. What would you try first with the 60 ciphertexts in hand?
+>
+> Then predict: if you glue all 60 ciphertexts end to end and run your repeating-key XOR solver from ch02 with key size 53, will you get readable text? Roughly what fraction of the output bytes will be printable?
+>
+> > [!check]- Answer & Why
+> >
+> > 1. **The teammate's hypothesis is wrong, and this is the misconception the unit kills.** AES is never attacked. In CTR mode the key is used only to make keystream, and the keystream is XORed onto the message. If two messages get the *same* keystream bytes, the key no longer matters for those bytes. You attack the XOR structure around AES, not AES itself.
+> > 2. Try the cheapest falsifying test: take byte 0 of every ciphertext and check whether *one* single-byte key turns all 60 bytes into English-looking characters. If keystream is reused, one key byte will do it. If not, it will not.
+> >
+> > **The gluing prediction:** untruncated, it fails. The messages have different lengths, so message 2 does not start at a multiple of 53 in the glued stream. The columns misalign, and each "column" mixes bytes from different positions with different keystream bytes. In my run the naive glue with key size 53 gave **46.5 % printable bytes out of 5090**. Random bytes are about 37 % printable, so that is barely better than noise. Truncation first is not optional.
+
+---
+
+### Conceptual Why + Worked Example
+
+#### Why the attack works
+
+Write $K_j$ for keystream byte $j$, $P_{i,j}$ for plaintext byte $j$ of message $i$, and $C_{i,j}$ for the matching ciphertext byte. CTR computes
+
+$$
+C_{i,j} = P_{i,j} \oplus K_j
+$$
+
+Look at what is missing from $K_j$: there is **no $i$**. The keystream is built from `AES(key, nonce || counter)`. The counter restarts at 0 for each message, and the nonce is the same, so message 7 gets exactly the same $K_0, K_1, K_2, \dots$ as message 40. Because XOR is self-inverse (ch02), you can solve for any operand:
+
+$$
+P_{i,j} = C_{i,j} \oplus K_j
+$$
+
+So column $j$ of the ciphertext table is the column of plaintext bytes $\oplus$ **one** unknown byte $K_j$. That is exactly the single-byte XOR problem you already solve with a 256-key search and a score.
+
+(svg_diagram) Layout of the attack: rows are messages, columns are byte positions.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t1 d1">  
+<title id="t1">(svg_diagram) Ciphertext table: rows are messages, shaded block is the common-length region, one column is highlighted</title>  
+<desc id="d1">Five horizontal bars of different lengths stand for ciphertexts. A vertical dashed line marks the shortest length L. Left of it every row is present, so a column has all rows. Right of it the rows thin out.</desc>  
+\<style\>  
+text{font-family:monospace;font-size:12px;fill:#222}  
+.row{fill:`#dbe8f7`;stroke:`#4a78b0`}  
+.tail{fill:`#f3e3c7`;stroke:`#b0813f`}  
+.col{fill:`#ffd9d9`;stroke:`#c0392b`}  
+\</style\>  
+<text x="10" y="18">message 0 (86 B)</text><text x="10" y="58">message 1 (91 B)</text>  
+<text x="10" y="98">message 2 (97 B)</text><text x="10" y="138">...</text>  
+<text x="10" y="178">message 59 (53 B = L)</text>  
+<rect class="row" x="150" y="6" width="212" height="20" /><rect class="tail" x="362" y="6" width="120" height="20" />  
+<rect class="row" x="150" y="46" width="212" height="20" /><rect class="tail" x="362" y="46" width="140" height="20" />  
+<rect class="row" x="150" y="86" width="212" height="20" /><rect class="tail" x="362" y="86" width="164" height="20" />  
+<rect class="row" x="150" y="166" width="212" height="20" />  
+<rect class="col" x="230" y="0" width="8" height="196" />  
+<line x1="362" y1="0" x2="362" y2="200" stroke="#222" stroke-dasharray="5,4" />  
+<text x="150" y="222">columns 0 .. L-1: every message has them (the usable table)</text>  
+<text x="372" y="222">tail: fewer rows per column</text>  
+<text x="228" y="246" style="fill:`#c0392b`">red column j = one keystream byte K_j, 60 ciphertext bytes</text>  
+<text x="150" y="272">truncate each row at the dashed line, then solve each red column on its own</text>  
+</svg>
+
+#### Detection: what artifact tells you this applies
+
+Do this *before* writing any attack code. Use the secret and public value inventory from CTF01-era triage.
+
+| Value | Secret or public | What to look for in the artifacts |
+| --- | --- | --- |
+| AES key | secret | One key for all messages. You never need it. |
+| Nonce | public, supplied by the sender | A literal constant in the source (`nonce = 0`), or a field in the packets that is identical in every message. |
+| Counter | public, derived | Restarts at 0 for each message. |
+| Messages | attacker-visible | Many independent ciphertexts, not one long stream. |
+
+**Triggering artifact.** The challenge statement says "fixed nonce". In a real file you would see `nonce=0` or an identical nonce field in every record.
+
+**Alternatives rejected, and why.**
+
+- *Repeating-key XOR.* Ruled out because there is no repeating key. The "period" would be the keystream length, so the key-size search from ch02 is not needed.
+- *Single ECB-style block lookup.* Ruled out because the stream mode produces no block-wise structure to exploit at this stage.
+- *Brute-forcing the AES key.* The search space is $2^{128}$, which is about $3.4\times10^{38}$ trials. It cannot finish, and it is unnecessary.
+
+**Cheapest falsifying test (about 5 minutes).** Score the 256 candidate bytes against column 0 and column 5 only. In my run, column 5 gave a top score of **508** (key byte `0x12`) against a runner-up of **243** (`0x13`). One key byte is clearly the winner. If the nonces differed, the scores for a column would be flat and no key would stand out. Flat scores mean *stop*, because the premise is false.
+
+#### Worked example, from primitives
+
+**Step 1. Victim side (stand-in for the challenge author).** This script generates the ciphertexts. The attacker never reads `key.hex`.
+
+```python
+# victim.py   Ubuntu 24.04 / Debian family, python3 3.12.3, cryptography 50.0.2
+import base64, os, struct
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+key = os.urandom(16)
+open("key.hex", "w").write(key.hex())          # grader-only file
+
+def aes_block(key, block16):
+    e = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    return e.update(block16) + e.finalize()
+
+def ctr_keystream(key, nonce, n):
+    out = b""; ctr = 0
+    while len(out) < n:
+        out += aes_block(key, struct.pack("<QQ", nonce, ctr))  # nonce, counter: 8 B each, little-endian
+        ctr += 1
+    return out[:n]
+
+def ctr_encrypt(key, nonce, pt):
+    ks = ctr_keystream(key, nonce, len(pt))
+    return bytes(a ^ b for a, b in zip(pt, ks))
+
+pts = [base64.b64decode(l) for l in open("20.txt").read().split()]
+with open("ciphertexts.hex", "w") as f:
+    for p in pts:
+        f.write(ctr_encrypt(key, 0, p).hex() + "\n")   # nonce 0 for every message
+```
+
+Observed: no output; `ciphertexts.hex` has 60 lines.
+
+**Step 2. Attacker side.** *Every line has a stated reason.*
+
+```python
+# attack.py   python3 3.12.3, standard library only. No AES, no key.
+cts = [bytes.fromhex(l) for l in open("ciphertexts.hex").read().split()]
+L = min(len(c) for c in cts)        # WHY: common-length truncation; every row must have every column
+print("messages:", len(cts), " common length L:", L)
+
+FREQ = {}                           # WHY: scoring function; space and common letters are likeliest
+for ch, w in zip(" etaoinshrdlu", [20,12,9,8,8,7,7,6,6,6,4,4,3]):
+    FREQ[ord(ch)] = w
+
+def score(bs):
+    s = 0
+    for b in bs:
+        if b in FREQ: s += FREQ[b]
+        elif 65 <= b <= 90 and (b + 32) in FREQ: s += FREQ[b + 32] // 2  # capitals count half
+        elif b in b".,'-!?/;:\"": s += 1
+        elif b < 32 or b > 126: s -= 25      # unprintable is nearly impossible in this text
+    return s
+
+keystream = bytearray()
+margins = []
+for col in range(L):
+    column = bytes(c[col] for c in cts)      # WHY: byte `col` of every message shares one key byte
+    ranked = sorted(((score(bytes(x ^ k for x in column)), k) for k in range(256)), reverse=True)
+    keystream.append(ranked[0][1])           # WHY: best-scoring key byte is our estimate of K_col
+    margins.append(ranked[0][0] - ranked[1][0])
+print("keystream[0:16]:", keystream[:16].hex())
+print("smallest score margins (column, margin):", sorted(enumerate(margins), key=lambda t: t[1])[:5])
+
+open("recovered_ks.hex", "w").write(keystream.hex())
+pts = [bytes(a ^ b for a, b in zip(c[:L], keystream)) for c in cts]
+printable = sum(all(32 <= b < 127 for b in p) for p in pts)
+print("rows fully printable after decrypt:", printable, "of", len(pts))
+```
+
+**Observed output (my run):**
+
+```
+messages: 60  common length L: 53
+keystream[0:16]: c8b48c7ddf125c7256cac155bfb25b3e
+smallest score margins (column, margin): [(0, 44), (20, 148), (13, 168), (1, 170), (21, 174)]
+rows fully printable after decrypt: 58 of 60
+```
+
+**Step 3. Read the intermediate checks before celebrating.** This is the pipeline-with-checks habit from ch02.
+
+- 58 of 60 rows are fully printable, so the premise holds.
+- Column 0 has a margin of **44**. The next-smallest margin is 148. Column 0 is the odd one out, so inspect it.
+
+**Step 4. The failed path, and what kills it.** The hypothesis "the top-scoring key byte is always right" is wrong for column 0. In my run, the top-3 for column 0 under the English scorer were `(235, 0xc8)`, `(191, 0xcf)`, `(186, 0x9c)`. Fully 58 of the 60 first characters are capital letters (the other two are apostrophes), and my scorer is built for lowercase text, so it rewards the wrong byte. The evidence is two rows (indices 52 and 55) that decrypted to a NUL byte at position 0. A NUL cannot start a text line.
+
+**Step 5. Repair with a crib-style score (ch02, partial-key repair).** Lines mostly start with a capital letter, so score column 0 by how many outputs land in `A`–`Z`:
+
+```
+column 0, top 3 by capital-letter count: [(58, 0xef), (55, 0xec), (54, 0xee)]
+rows fully printable after repair: 60 of 60
+```
+
+**Step 6. Grader check (only the grader holds the key).** The grader rebuilds the true keystream and compares:
+
+```
+wrong key-stream bytes: 1 of 53 at columns [0]       # before repair
+  col 0 got 0xc8 true 0xef xor 0x27
+first-block keystream equals AES(key, nonce0||ctr0): True   # after repair, first 16 bytes
+```
+
+**Why this kills the misconception.** The recovered bytes equal `AES(key, nonce‖counter)` for the first block, and the attack script has no import and no key. AES was never touched.
+
+```mermaid
+flowchart LR
+  A["ciphertexts.hex<br/>60 lines"] --> B["detect: nonce constant?<br/>cheapest test: col 0 and 5"]
+  B -->|"one key byte stands out"| C["truncate to L = min length"]
+  B -->|"flat scores"| X["STOP: re-triage"]
+  C --> D["split into L columns"]
+  D --> E["256-key search per column<br/>score each candidate"]
+  E --> F{"check margins and<br/>printable rows"}
+  F -->|"small margin column"| G["repair with crib score"]
+  F -->|"all clear"| H["XOR keystream onto every row"]
+  G --> H
+```
+
+---
+
+### Faded Example
+
+Now you drive. The setup is the same file, but a smaller question.
+
+You have the recovered keystream bytes `K_0 … K_52`. A new ciphertext arrives, **message 61**, 40 bytes long, encrypted under the same key and nonce. It is not in the original 60.
+
+> [!question] Faded Example  
+> Fill in the blanks.
+>
+> 1. Message 61 is 40 bytes. Which keystream bytes did it use? `K_0` through `K__`.
+> 2. Write the one-line recovery rule for plaintext byte $j$: $P_{61,j} = $ `____`.
+> 3. Suppose message 61 were 70 bytes long instead. Which bytes of it can you decrypt with your current keystream, and which can you *not* yet?
+> 4. You now have a plaintext for message 61 and its ciphertext. State, in one sentence, what that pair would let you do even if you had thrown the other 60 messages away.
+>
+> > [!check]- Answer & Why
+> >
+> > 1. `K_0` through `K_39`. The counter restarts at 0 for every message, so message 61 starts at keystream byte 0 like the others.
+> > 2. $P_{61,j} = C_{61,j} \oplus K_j$. XOR is self-inverse, so the same operation that encrypted decrypts.
+> > 3. You can decrypt bytes 0 to 52, because you recovered $K_0\dots K_{52}$. You cannot yet decrypt bytes 53 to 69 from this keystream alone. You must either recover those keystream bytes from the tail columns of other messages, or from message 61 plus a guessed plaintext, because the tail columns are thinner (see Boundary Conditions).
+> > 4. It gives you $K_j = P_{61,j} \oplus C_{61,j}$ for those 40 positions directly. A known plaintext and its ciphertext leak the keystream bytes, with no scoring needed. This links to ch02's crib-based key recovery.
+
+---
+
+### Boundary Conditions & Failure Modes
+
+**1. The tail is thinner than the head.** Truncation to $L=53$ throws away data. The columns beyond 53 still have ciphertexts, but fewer of them. I ran the attack on every column up to the longest message (118 bytes) and compared against the true keystream:
+
+| Column | Messages reaching it | Result |
+| --- | --- | --- |
+| 53 | 59 | correct |
+| 70 | 51 | correct |
+| 80 | 40 | correct |
+| 90 | 23 | correct |
+| 100 | 5 | first errors at column 101 |
+| 117 | 1 | wrong |
+
+Observed: **13 wrong bytes out of 118** overall (1 in the head, 12 in the tail beyond column 100). The reason is the sample size, not the method. With a column of 1 or 2 bytes, many different keys give plausible-looking text, so the score cannot separate them. This is the Chance coincidence rate from CTF01: the fewer bytes you score, the more often a wrong key looks fine.
+
+**2. The first column is special.** Anything that biases the *first* character, such as capitals, apostrophes, or a fixed header, can fool a lowercase scorer. Here it cost one keystream byte.
+
+**3. Not enough messages.** The method needs many rows per column. [Inference] Below roughly 15 to 20 messages the scores get flat and mistakes multiply; I did not measure that threshold in this lab, so treat it as a rule of thumb, not a fact.
+
+**4. Messages that are not natural-language text.** If the plaintext is binary, JSON with random IDs, or compressed, the English scorer stops separating keys. You need a different scorer (for example, the allowed character set of the protocol) or a crib.
+
+**5. Different nonces.** If each message has its own nonce, columns no longer share a keystream byte, and column scores come out flat. That is your signal to stop.
+
+> [!warning] Stop and re-triage if…
+>
+> - after 20 minutes, the top margin in **most** columns is small, or the best key byte changes when you drop a few rows (the shared-keystream premise is likely false);
+> - fewer than about 20 messages are available;
+> - the printable-row count after decrypt is below about half;
+> - you have spent 90 minutes and still have not run the cheapest falsifying test on one or two columns.
+
+---
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Exit Check, part A (unassisted)  
+> You are given `ciphertexts.hex`: 40 hex lines, shortest line 30 bytes, longest 95 bytes, no key, no source code, only a note that says "all messages encrypted by the same service with AES-128-CTR, nonce 0".
+>
+> Write, in order, the steps you would take, with one *check* after each step, to recover every plaintext byte you reasonably can. Include: what $L$ is, how many columns you solve, what you do about column 0, and what you do about bytes 30 to 94.
+>
+> > [!check]- Answer & Why
+> >
+> > 1. **Detect.** The note gives a constant nonce. Run the cheapest falsifying test on one or two columns: score 256 keys against column 0 and column 5 and check for a clear winner.
+> > 2. **Truncate.** $L = 30$, the shortest message. Check: every row has at least 30 bytes.
+> > 3. **Columns.** Build 30 columns of 40 bytes each, so 30 single-byte problems.
+> > 4. **Solve.** 256-key search per column. Check: print margins, printable-row count, and the smallest-margin columns.
+> > 5. **Column 0.** Do not trust it. Re-score with a capital-letter score if the lines look like sentences, or use a crib (a known first token) if the protocol has a fixed header.
+> > 6. **Decrypt rows** up to byte 29. Check that all rows are printable.
+> > 7. **Tail, bytes 30 to 94.** Solve each column using only the messages that reach it. Expect fewer rows to give weaker evidence; verify each tail column against decrypted plaintext in context (do the words make sense?). Treat columns with 1 or 2 contributing rows as unreliable, and plan to use cribs or word context.
+> >
+> > *Why:* the plan applies exactly the three ideas of the unit (keystream reuse, columns, truncation), and it keeps the intermediate checks that caught the column-0 error in the worked example.
+
+> [!question] Exit Check, part B (transfer)  
+> A different service encrypts each message with AES-CTR as follows: nonce = a random 8-byte value, sent in clear in the first 8 bytes of every message; the counter starts at 0. A colleague says: "Same attack, just drop the first 8 bytes." You see 60 messages from the service, all with different nonces, except that you notice 12 of them begin with the **same** 8 nonce bytes.
+>
+> Does the attack apply to all 60, to none, or to some? What would you do, and what is the new risk?
+>
+> > [!check]- Answer & Why  
+> > **It applies to some.** Keystream depends on (key, nonce, counter). Messages with different nonces use different keystreams, so their columns do not share a key byte, and mixing them in one column gives flat scores. The **12 messages with the same nonce** share a keystream, so group them and run the same column attack on just those 12.  
+> > **New risk:** a group of 12 is a small sample. Expect weaker columns, a higher chance of coincidental high scores, and more reliance on cribs. Also, 12 equal nonces out of 60 is itself a finding: a sender that repeats a random 8-byte nonce this often has a broken or low-entropy nonce generator. (A random 64-bit nonce should almost never collide at this volume.) That observation is the detection artifact here.  
+> > **Rejected alternative:** "drop the first 8 bytes and attack all 60" fails, because it ignores which messages actually share a keystream.
+
+---
+
+### Retention Anchors
+
+**Decision triggers**
+
+- Many independent messages **and** a CTR-style stream mode **and** a nonce that is the same each time → try the column attack.
+- Scores in column 0 and column 5 give one clear winner → keystream reuse is confirmed; proceed.
+- Scores flat → stop and re-triage. Do not keep scoring.
+
+**Invariants**
+
+- $C_{i,j} = P_{i,j} \oplus K_j$: the keystream byte depends on the column $j$ only, not the message $i$.
+- A column is one single-byte-XOR problem; the key size equals the common length $L$ and is **chosen**, not searched for.
+- You recover keystream bytes, never the AES key. The recovered bytes equal `AES(key, nonce‖counter)`.
+
+**Common error traps**
+
+| Trap | Evidence | Fix |
+| --- | --- | --- |
+| Gluing ciphertexts without truncating | 46.5 % printable in my run, near noise | Truncate to $L$ first |
+| Trusting the top score in column 0 | margin 44, NUL bytes in two rows | Re-score with a capital-letter or crib score |
+| Trusting tail columns with 1 or 2 rows | 12 wrong bytes in columns 101 to 117 | Cross-check by reading the plaintext in context |
+| "AES is strong, so we are safe" | keystream recovered with no key | The weakness is nonce reuse, not the cipher |
+
+**Next unit (ch03.it03).** Crib dragging in stream modes: when the tail columns are too thin for statistics, known text takes over.
 
 ## Crib Dragging
 
@@ -5980,6 +6886,94 @@ Timebox: **60 minutes total**, of which the triage above should cost under 10. I
 - **Timebox:** 60 minutes; structure test inside the first 10; flat result stops this path immediately.
 
 Next: ch04.it01 moves to AES-ECB, where the leak is no longer in length or a reused keystream but in determinism itself — the same 16-byte block of plaintext always producing the same 16-byte block of ciphertext.
+
+## Chapter 3 Synthesis: Stream Modes: Keystream Reuse and Malleability
+
+This chapter has one root idea. CTR turns a block cipher into a keystream generator, and the ciphertext is plaintext XOR keystream. Everything that follows comes from how that keystream is produced and reused. If the same (key, nonce, counter) is used twice, the keystream is the same, so any two ciphertexts share the same XOR mask. That gives you the column attack and crib dragging. If you can feed chosen plaintext through the same mask, or you know the format well enough to compute a delta, you get bit flips. Neither path needs the AES key.
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    A["Block cipher: keyed forward call<br/>(it01)"] --> B["Counter block = nonce 8B + counter 8B<br/>(it01)"]
+    B --> C["Keystream K = AES(counter 0,1,2,...) joined, cut to length<br/>(it01)"]
+    C --> D["C = P XOR K<br/>length-preserving, no padding<br/>(it01, it05)"]
+    D --> E{"Nonce reused across messages?"}
+    E -- "Yes: same K_j in column j" --> F["Static-nonce tells:<br/>shared prefix, low pairwise-XOR high-bit rate<br/>(it05)"]
+    E -- "No reuse, but oracle or known format" --> G["Malleability:<br/>C XOR P is constant per position<br/>(it04)"]
+    F --> H{"Many messages, no oracle"}
+    H --> I["Column attack:<br/>one single-byte-XOR problem per column<br/>(it02)"]
+    I --> J["Thin tail columns: statistics fail<br/>(it02)"]
+    J --> K["Crib dragging:<br/>guess G, K = C_i XOR G, check OTHER messages<br/>(it03)"]
+    G --> L["Chosen-difference edit:<br/>C' = C XOR (P_old XOR P_new)<br/>or re-encryption oracle<br/>(it04)"]
+    I --> M["Recovered: keystream bytes<br/>NOT the AES key"]
+    K --> M
+    L --> N["Forged ciphertext decrypts to chosen bytes<br/>CTR gives no authentication"]
+    D --> O["Flat XOR structure"]
+    O --> P["Re-triage: not this path<br/>(it05)"]
+```
+
+### Side-by-Side Discrimination Table
+
+|  | **Column attack** (it02) | **Crib dragging** (it03) | **Chosen-difference edit / re-encryption oracle** (it04) |
+| --- | --- | --- | --- |
+| **Use when** | Many independent ciphertexts, CTR-style mode, same nonce each time | Column attack left a thin or doubtful tail, no way to get more ciphertexts, readable left context | One message plus an oracle that re-encrypts your input at a known offset, or a known fixed format with a one-shot encrypt oracle |
+| **What you need** | Many messages, truncated to a common length $L$ | Known or guessed text $G$ and at least a few other messages covering that column | Same key and nonce, known offset, same-length stand-in |
+| **What you recover or produce** | Keystream bytes per column | A keystream byte $K[c] = C_i[c] \oplus G$ | A forged ciphertext that decrypts to attacker-chosen bytes |
+| **Evidence of success** | One clear winner in the column scores, such as columns 0 and 5 | Other messages complete real words in context | Decryption shows exactly the chosen bytes |
+| **Typical failure** | Gluing without truncating (near-noise printable rate), trusting a top score with NUL bytes, trusting columns with 1 or 2 rows | Counting the host message as evidence, counting a message that shares the true byte, trusting a printable filter on lowercase-heavy text | Length mismatch between what you send and what you want decrypted |
+| **Stop signal** | Flat scores: stop and re-triage | Cells checked is 0 (unconfirmed) or below 3 (weak) | Not applicable, but nothing authenticates, so a failure here is a length or offset error |
+
+The two ways to reuse the same algebra are the reuse family (column attack and crib dragging, many messages, no oracle) and the forgery family (chosen-difference edit, one message, an oracle). Routing between them is the detection signature: many messages with no oracle means reuse, one message with an oracle means forgery, flat XOR structure means neither.
+
+### Interleaved Practice Set
+
+> [!question] **Problem 1: Reading the capture**  
+> You capture 40 ciphertexts from one service. Their lengths are 31, 44, 17, and 90 bytes, none a multiple of 16. The first 6 bytes of every ciphertext are identical. A teammate says "non-block-aligned lengths prove it isn't AES, and the shared prefix is a coincidence." Give a one-sentence rebuttal to each claim, then say which attack family you start with and what you do first.
+
+> [!check]- Answer & Why  
+> **Length claim:** wrong. Non-aligned length only rules out padded block modes. AES-CTR output is the same length as its input, so 31 bytes of ciphertext is perfectly consistent with AES.  
+> **Prefix claim:** six identical bytes across 40 samples is far beyond chance coincidence. The likeliest cause is that the same keystream prefix was applied to a plaintext that also starts the same way, which points to a static nonce.  
+> **Route:** many messages and no oracle means the reuse family. First, **truncate all ciphertexts to a common length $L$** (do not glue them as they are), then score each column.  
+> **Why:** this combines the length-preserving tell, the static-nonce tell, and the routing rule from the detection signature, plus the truncation trap from the column attack.
+
+> [!question] **Problem 2: Which byte is wrong?**  
+> After a column attack on 12 messages you can read most of the plaintexts. In column 7, every row decrypts to garbage characters. In column 30, only the row that has the fewest letters is odd, and only one row reaches column 30 at all. What do you suspect in each case, and what should you do next?
+
+> [!check]- Answer & Why  
+> **Column 7:** garbled in every row points to a **wrong key byte**, not wrong plaintexts. Re-score the column with another score such as a capital-letter or crib score, or use a known crib to verify.  
+> **Column 30:** a column with only one row is a single-byte-XOR problem with one sample, so there is no statistical evidence. Do not trust it. Read the surrounding plaintext in context, and if the text there is predictable, use crib dragging with a guess for that cell.  
+> **Why:** a shared keystream byte affects every row that reaches the column. Errors seen in all rows therefore implicate $K_j$, while an error that can only be seen in one row is just a thin column. This links the invariant $C_{i,j} = P_{i,j} \oplus K_j$ to the tail-column trap and the crib-dragging rule.
+
+> [!question] **Problem 3: Checking a crib guess**  
+> You guess that byte 12 of message 3 is the letter `e`, giving a key byte $K[12]$. Message 3 now reads perfectly. Messages 1, 5, and 8 reach column 12; message 5 has the same true plaintext byte as message 3 there. After applying your key byte, messages 1 and 8 read as plausible mid-word characters, and message 5 reads as `e`. How many cells count as evidence, and is the guess confirmed?
+
+> [!check]- Answer & Why  
+> **Count:** 2 cells (messages 1 and 8). Message 3 is the host and always reads well. Message 5 mirrors the guess because it shares the true byte, so it can only agree with you.  
+> **Verdict:** below 3 cells, so **weak**, not confirmed. Also, "plausible mid-word characters" is not enough: accept only when other messages **complete real words** in context. Do not splice the byte into the key yet.  
+> **Why:** if the guess $G$ is wrong, every other message is off by $E = P_i[c] \oplus G$, so the other messages are the only way to falsify it. Counting the host or a mirroring message inflates the evidence.
+
+> [!question] **Problem 4: Forging without the key**  
+> A server encrypts the 16-byte string `role=guest;uid=07` with AES-CTR and gives you the ciphertext. It has no edit function, but you know the format exactly. You want it to decrypt to `role=admin;uid=07`. Can you do it? If not, say what you would change; if so, give the operation.
+
+> [!check]- Answer & Why  
+> **Not as written:** the target string is 17 bytes and the original is 16, so the lengths do not match. The keystream byte for position 16 is not part of what you have, and you cannot extend the ciphertext correctly. Length mismatch is the most common reason a correct-looking attack silently fails.  
+> **Fix:** choose a same-length stand-in, for example `role=admin;uid=7` or change a different same-length field. With 16 bytes you want `P_new`, compute $\Delta = P_{old} \oplus P_{new}$ and set $C' = C \oplus \Delta$ at the changed positions only.  
+> **Why:** $C \oplus P$ is constant per position for the same key, nonce, and counter block, so XORing the delta into the ciphertext changes the plaintext by the same delta. Nothing authenticates the ciphertext, so the server will decrypt your forgery without complaint.
+
+### Novel Transfer Challenge
+
+> [!question] **A telemetry firmware update**  
+> A device sends sensor reports to a base station. Each report is a fixed 24-byte record, sent as AES-CTR ciphertext with no MAC. A firmware bug resets the nonce to the same value after every reboot, and the device reboots often, so you have collected 200 records from different boots. The records share a rigid layout, for example `T=` followed by digits, then `;ID=` followed by a code, then `;S=` and a status word. You also notice that the base station will accept any record that decrypts to a valid layout and will act on a status word of `OK` versus `FAULT`.
+>
+> (a) Which routing branch from the detection signature applies, and what is your first test? (b) Which columns will be easy and which will be hard? (c) Suppose you recover the keystream for the full 24 bytes. What can you now do that you could not do with the ciphertexts alone, and what can you still not do? (d) Name one reason a printable-character filter could mislead you here.
+
+> [!check]- Answer & Why  
+> **(a) Routing:** 200 messages with no oracle means the **reuse family**. First test: check the static-nonce tell, meaning shared prefix or the high-bit-set rate of pairwise XORs, inside the first 10 minutes. The record length is 24 bytes, so $L = 24$ is **chosen** from the common length and there is nothing to search for. If the XOR structure is flat, stop and re-triage.  
+> **(b) Easy and hard columns:** every column has up to 200 rows, so there is plenty of statistical evidence, and the thin-tail problem does not apply. The hard columns are the ones whose plaintext is least varied or least readable: fixed literal bytes such as `T=`, `;ID=`, and `;S=` give a single constant plaintext byte for the whole column, so the column has nothing to score against, and a crib is the right tool there. Digit-only columns have a narrow alphabet that can make several candidate key bytes look similar, so re-score with a digit-aware score rather than trusting the top one.  
+> **(c) What you gain and lack:** with the 24-byte keystream you can decrypt **every** record from any boot, and you can **forge** a record yourself: pick any 24-byte plaintext, XOR it with the recovered keystream, and send that. The same-nonce reset means the keystream is the same for every record, so your forgery will decrypt correctly, for example a `FAULT` where the real status was `OK`. What you still do **not** have is the AES key. You hold `AES(key, nonce‖counter)` for the counters this nonce covers, so you cannot produce keystream for another nonce or longer than 24 bytes. Both capabilities need no further oracle, because nothing authenticates the record.  
+> **(d) Filter pitfall:** digits, uppercase letters, and punctuation dominate this layout, and a printable filter treats many wrong candidates as acceptable. This is the same lowercase-and-structure weakness seen in crib dragging, in reverse: a filter that is too lenient accepts wrong bytes. Cross-check by reading the whole record in context, and confirm with at least three independent cells for any crib-based fix.  
+> **Why this synthesis works:** the nonce reset gives you the reuse mechanism from the column attack (it02), the fixed layout supplies cribs (it03), the lack of a MAC gives you the forgery from the chosen-difference edit (it04), and the length-preserving, static-nonce tells (it05) justify the whole approach. The root cause throughout is that the keystream depends on the position and not on the message, so reusing it hands the attacker the XOR mask.
 
 
 # AES-ECB: Determinism as a Leak
@@ -8263,7 +9257,7 @@ The field case for this unit is real and retired: **CVE-2014-3566**, the 2014 "P
 
 ### First-Principles Mechanism & Misconceptions
 
-**The causal chain.** POODLE's attacker doesn't guess the padding-length byte randomly in open air — that's one input into a **previous-block chaining** edit (established, `ch05.it04`/`ch05.it05`): the attacker engineers the HTTP request length (junk query-string bytes) so a target secret byte lands as the *last byte of some block*, then replays an **earlier** ciphertext block into the position where the server expects a full block of padding. Decrypting that spliced block, under CBC's **pre-XOR intermediate state**, yields *the secret byte XORed with known material*. If that result happens to equal `0x0F` (15 — "this whole block is padding"), SSLv3 accepts it and the connection survives; any other value and the record is rejected outright. The oracle exists precisely because a correct padding for SSLv3 only requires that one last byte to read 16 (one full block), while the other 15 bytes are never specified or checked. [arxiv](https://arxiv.org/pdf/1707.03473)
+**The causal chain.** POODLE's attacker doesn't guess the padding-length byte randomly in open air — that's one input into a **previous-block chaining** edit (established, `ch05.it04`/`ch05.it05`): the attacker engineers the HTTP request length (junk query-string bytes) so a target secret byte lands as the *last byte of some block*, then replays an **earlier** ciphertext block into the position where the server expects a full block of padding. Decrypting that spliced block, under CBC's **pre-XOR intermediate state**, yields *the secret byte XORed with known material*. If that result happens to equal `0x0F` (15 — "this whole block is padding"), SSLv3 accepts it and the connection survives; any other value and the record is rejected outright. The oracle exists precisely because a correct full-block padding for SSLv3 only requires that one last byte to read 15 (`0x0F`, meaning 15 padding bytes plus the length byte itself = one 16-byte block), while the other 15 bytes are never specified or checked. [arxiv](https://arxiv.org/pdf/1707.03473)
 
 I ran this locally rather than against a network target — the real published PoC does the same, since the reference implementation demonstrates the attack by encrypting a secret with AES-CBC and recovering it byte-by-byte purely from the oracle's response, with no live server involved. Same mechanism, zero legal/ethical surface area, fully runnable. [github](https://github.com/mpgn/poodle-PoC/blob/master/poodle-poc.py)
 
@@ -8371,6 +9365,151 @@ flowchart TD
 - **Decision procedure, kept lean:** oracle present? → check how many bytes it examines → no oracle but writable? → malleability → nothing moves at all? → out of scope.
 
 Next: `ch06.it01` leaves CBC behind entirely for predictable-randomness attacks.
+
+## Chapter 5 Synthesis: AES-CBC: Chaining, Forgery and the Padding Oracle
+
+This chapter is built on one equation, $P_i = D_k(C_i) \oplus C_{i-1}$. Every attack in it comes from asking which operand of that XOR you control and what the system tells you about the result.
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    A["CBC decryption<br/>P_i = D_k(C_i) XOR C_(i-1)<br/>(CBC by Hand)"]
+    B["Chaining on previous ciphertext<br/>repeated plaintext blocks no longer<br/>give repeated ciphertext blocks"]
+    C["Each block reads exactly two<br/>ciphertext blocks, so a one-bit change<br/>hits exactly two plaintext blocks"]
+    D["Attacker controls the XOR operand C_(i-1)<br/>but not D_k(C_i)"]
+    E["FORGERY: CBC Bit Flipping<br/>C_prev' = C_prev XOR (P_known XOR P_desired)<br/>previous block is destroyed"]
+    F["Oracle leaks one bit per query<br/>(padding valid / invalid)"]
+    G["Single byte recovery<br/>a valid response pins D_k(C_2)[i]"]
+    H["RECOVERY: Full Padding Oracle<br/>re-target the solved suffix,<br/>then work backward byte by byte"]
+    I["Intermediate state D_k(C_i) known<br/>true plaintext = state XOR real C_(i-1)<br/>(same state also enables forgery)"]
+    J["IV = KEY misuse<br/>replay a block across a sacrificial block;<br/>XOR the two leaked plaintexts to get the key"]
+    K["Detection Signature<br/>oracle present? bytes checked?<br/>writable? or out of scope"]
+    L["No MAC: confidentiality<br/>does not imply integrity"]
+
+    A --> B
+    A --> C
+    A --> D
+    C --> D
+    D --> E
+    D --> F
+    F --> G
+    G --> H
+    H --> I
+    I -.-> E
+    A --> J
+    J -->|"needs a decrypted-bytes leak,<br/>not just accept/reject"| K
+    L --> E
+    L --> F
+    L --> J
+    E --> K
+    H --> K
+```
+
+Read the map from the top. Chaining (B) and the two-block dependency (C) give you the single point of leverage (D). What you do with that lever depends on what the system gives back:
+
+| What you have | What you can do |
+| --- | --- |
+| Nothing but write access | Forge (E) |
+| A boolean oracle | Recover (G, H) |
+| A leak of decrypted bytes plus a bad IV | Extract the key (J) |
+
+The missing MAC (L) is the root cause under all three.
+
+### Side-by-Side Discrimination Table
+
+| Dimension | Bit Flipping (forgery) | Single-byte oracle | Full padding oracle | IV = KEY extraction |
+| --- | --- | --- | --- | --- |
+| **Goal** | Choose what a block decrypts to | Recover one plaintext byte | Recover the whole plaintext | Recover the key |
+| **Category** | Forgery (you pick the output) | Recovery (unknown secret) | Recovery, with forgery as a by-product | Key recovery |
+| **What you need** | Known plaintext at the target and write access to the ciphertext | A padding-validity oracle and a block you can forge | The same oracle, plus many queries | A leak of decrypted bytes on crafted ciphertext, and one observed block |
+| **Feedback signal** | None (you check the result yourself) | Boolean valid/invalid | Boolean valid/invalid | Plaintext bytes (accept/reject is not enough) |
+| **What you edit** | The block immediately before the target | A forged preceding block, one byte | A disposable crafted block, re-targeted each step | A replayed ciphertext block at two positions |
+| **Cost** | One edit | At most 256 queries per byte, plus a disambiguation query if there are 2+ hits | Roughly 256 queries per byte, per block | One oracle query |
+| **Side effect** | The previous block becomes garbage | None | None | None |
+| **Typical failure mode** | Editing the target's own block (avalanche); losing needed content in the sacrificed block | Trusting one of several hits without disambiguating | Skipping re-targeting, so every guess looks "valid" | Using an oracle that only returns a flat accept/reject bit |
+| **Detection signature** | CBC, attacker-positioned input, no MAC | Distinguishable error or timing from a PKCS#7 check | Same | `IV = KEY`, or an IV that is attacker-chosen or derivable |
+
+**Quick discriminators:**
+
+- **Forgery vs recovery:** do you want to decide an output (forge) or learn an unknown (recover)?
+- **Which block you edit:** forgery edits the block before the target, and the oracle attack edits a disposable crafted block. Neither ever edits the target's own block.
+- **Accept/reject vs plaintext leak:** a flat bit is enough for the padding oracle but not for the IV = KEY attack.
+- **ECB vs CBC:** a repeated-block count of 0 rejects ECB only if the plaintext itself repeats.
+
+### Interleaved Practice Set
+
+> [!question] Problem 1: Which attack fits?  
+> A service hands out an encrypted session token (AES-CBC, no MAC). The cookie decodes to `role=guest;uid=0042` split across blocks. You can set the cookie, and the server decrypts it and silently returns "ok" or "bad session" with nothing else distinguishable. You want to become `role=admin`. Which technique do you use, which block do you edit, and what happens to the rest of the token?
+>
+> > [!check]- Answer & Why  
+> > Use **bit flipping (forgery)**. You know the plaintext at the target position and want a chosen output, so compute $\Delta = P^{known} \oplus P^{desired}$ and apply $C_{prev}' = C_{prev} \oplus \Delta$ to the block **immediately before** the block holding `guest`. Editing the target's own block would trigger avalanche, because it passes through $D_k$, and would destroy the bytes instead of steering them.
+> >
+> > The sacrificial block becomes garbage plaintext. If it held content the server still needs (a parsed field, say), the forgery breaks that too. A good attack positions the `role=` field so that the sacrificed block is harmless or absent.
+> >
+> > A padding oracle isn't the right tool here. You aren't recovering an unknown secret, and "ok/bad session" is a validity signal about the whole token, not per-block padding.
+
+> [!question] Problem 2: Why does everything look valid?  
+> You are running a padding-oracle attack on the last byte of block 2. After solving byte 16, you move to byte 15 and brute-force all 256 guesses. **Every** guess returns "valid". You've been using the crafted block exactly as you left it after byte 16. What went wrong, and what do you do before byte 15's search?
+>
+> > [!check]- Answer & Why  
+> > You forgot **re-targeting**. For byte 15 the target pad value is `0x02 0x02`. The already-solved byte 16 in your crafted block was set for pad value `0x01`. Re-target every solved suffix byte to the new pad value first, using the known intermediate state: $C'_{16} = X_{16} \oplus \texttt{0x02}$. Until you do, byte 16 of the forged plaintext is not `0x02`, so the padding is invalid regardless of byte 15, or valid for a reason unrelated to your guess.
+> >
+> > "Everything valid" and "nothing valid" are both zero-information results. This is the stop condition in the trigger table: don't keep guessing, fix the suffix or check the block wiring.
+> >
+> > The false-positive check (testing a neighbor byte once) is only for pad value 1. At higher pad values the suffix constraint already rules out the accidental `0x02 0x02` style hit.
+
+> [!question] Problem 3: Final byte arithmetic  
+> You've recovered the intermediate state $X_2[i] = \texttt{0x7E}$ for position $i$ of block 2 using a disposable crafted block. The real preceding ciphertext block $C_1$ has $C_1[i] = \texttt{0x3B}$, and your crafted block had $\texttt{0x55}$ at that position. What is the true plaintext byte $P_2[i]$, and why is the other value wrong?
+>
+> > [!check]- Answer & Why  
+> > $P_2[i] = X_2[i] \oplus C_1[i] = \texttt{0x7E} \oplus \texttt{0x3B} = \texttt{0x45}$ (ASCII `E`).
+> >
+> > Using the crafted byte gives $\texttt{0x7E} \oplus \texttt{0x55} = \texttt{0x2B}$, which is not the real plaintext at all. The crafted block is a disposable probe that you chose, and it was never part of the real message. The intermediate state $X = D_k(C_2)[i]$ belongs to the real $C_2$ and is independent of what you XOR it with. Only XORing with the genuine $C_1$ (or the IV, for block 1) gives the true plaintext.
+> >
+> > This is also the "zero key knowledge" point: nothing here required $k$.
+
+> [!question] Problem 4: Spot the false confidence  
+> Two team members each make a claim. (a) "We tested decrypt-then-encrypt on our CBC code: output equals input, so our implementation is correct." (b) "Our CBC test shows 0 repeated ciphertext blocks, so the mode is definitely not ECB." Evaluate each. Then say which detection-signature question from the decision procedure applies if the service also returns different errors for bad padding and bad format.
+>
+> > [!check]- Answer & Why  
+> > **(a)** A self round trip proves **consistency, not correctness**. A wrong-but-symmetric implementation also round-trips. Cross-check against an independent known answer (a test vector or another library).
+> >
+> > **(b)** Zero repeated blocks rejects ECB **only when the plaintext actually repeats**. With all-distinct plaintext blocks, ECB also yields count 0. The test is informative only on input that contains repeated blocks (where ECB gives count ≥ 1 and CBC gives 0).
+> >
+> > **Signature question:** "Oracle present?" comes first. Two distinguishable errors are an oracle, since *any* distinguishable response counts, including timing. Then ask how many bytes the check examines. A check that looks at fewer bytes has fewer ways to false-positive, which lowers the oracle's hit rate rather than raising it. The service is a padding-oracle candidate, and not merely a forgery candidate, because the error channel leaks per-block validity.
+
+### Novel Transfer Challenge
+
+> [!question] The Firmware Update Channel  
+> A device receives encrypted configuration updates over a local network. The scheme: AES-CBC, **no MAC**, and the device uses **its secret key as the IV** (`IV = KEY`) to save on provisioning. When decryption produces invalid UTF-8 text, the device replies with an error message that **echoes the decrypted bytes** to help field technicians debug. You can capture one legitimate update $C_1 \| C_2 \| C_3$ and send arbitrary ciphertexts to the device.
+>
+> 1. Which flaw in this design makes the strongest attack possible, and which unit's rule does it break?
+> 2. Describe a concrete attack that recovers the key using only ciphertexts you craft and the device's error replies. How many queries does it need?
+> 3. Once you hold the key, the designers say "at least integrity is still intact, since only the device can decrypt." Refute this and say what you can now do that you couldn't before.
+> 4. A colleague proposes "fix": switch to a **random but public** IV sent with each message, keep everything else. Does this stop (a) the key extraction, (b) bit flipping, and (c) a padding oracle if the error messages remain? Explain briefly.
+>
+> > [!check]- Answer & Why  
+> > **1. The flaw.** `IV = KEY`. This breaks the IV rule from *IV Misuse*: an IV must never be derivable from the key (or attacker-chosen), whether or not it's public. It is made fatal by the second flaw, the error reply that **leaks decrypted bytes**, which gives you a plaintext oracle and not just a boolean.
+> >
+> > **2. The attack.** Send the crafted ciphertext $C_1 \| 0 \| C_1$ (the sacrificial middle block of zeros). Decryption gives:
+> >
+> > - $P_1' = D_k(C_1) \oplus \text{IV} = D_k(C_1) \oplus K$
+> > - $P_3' = D_k(C_1) \oplus 0 = D_k(C_1)$
+> >
+> > The error reply echoes the decrypted bytes, so you read $P_1'$ and $P_3'$. Then $P_1' \oplus P_3' = K$, because the shared $D_k(C_1)$ cancels under XOR. This takes **one query**, since the relation is algebraic and not statistical. It requires a decrypted-bytes leak, so a flat accept/reject bit would not be enough (that's the contrast with the padding-oracle units).
+> >
+> > **3. The refutation.** Confidentiality was never integrity, and this scheme has no MAC. Even before the key leaked, **bit flipping** let you forge chosen plaintext into any block by editing the preceding ciphertext block (at the cost of one sacrificed block). With the key in hand you can encrypt arbitrary updates from scratch, so the device accepts *any* configuration you write, not just edits of captured ones. Likewise, "only the device can decrypt" is no longer true, since anyone with the key can decrypt every past and future update too.
+> >
+> > **4. Evaluating the colleague's fix.**
+> >
+> > - **(a) Key extraction: stopped** in this form. The `IV = KEY` cancellation relied on the IV being the key. A random IV is independent of the key, so block 1 no longer exposes it. (The device must still never echo decrypted bytes, since that leak remains dangerous in other ways.)
+> > - **(b) Bit flipping: not stopped.** The invariant $P_i = D_K(C_i) \oplus C_{i-1}$ is unchanged, and a public IV is just $C_0$, which you can also edit to forge block 1. There's still no MAC.
+> > - **(c) Padding oracle: not stopped.** The oracle needs only distinguishable responses from a PKCS#7 check on attacker-supplied ciphertext, and a random public IV changes none of that. Full plaintext recovery remains possible.
+> >
+> > The real fix is authenticated encryption (a MAC over IV and ciphertext, or AES-GCM), checked **before** any decryption or padding check, plus uniform error responses.
+> >
+> > **Synthesis:** one root cause (unauthenticated CBC with a controllable XOR operand) produces three different attacks (forgery, recovery, key extraction), selected by what the system leaks back to you.
 
 
 # Predictable Randomness
@@ -8685,9 +9824,9 @@ So the state starts `[5489, 1301868182, 2938499221, 2950281878, ...]`.
 | --- | --- | --- |
 | start |  | 2601187879 |
 | 1 | `y ^= y >> 11` | 2602146680 |
-| 2 | `y ^= (y \<\< 7) & 0x9D2C5680` | 387288952 |
+| 2 | `y ^= (y << 7) & 0x9D2C5680` | 387288952 |
 | 3 | `y ^= (y << 15) & 0xEFC60000` | 3499200376 |
-| 4 | `y ^= y \>\> 18` | **3499211612** |
+| 4 | `y ^= y >> 18` | **3499211612** |
 
 The final value `3499211612` is the first output for seed 5489.
 
@@ -8724,9 +9863,9 @@ class MT19937:
         y = self.mt[self.index]
         self.index += 1
         y ^= y >> 11
-        y ^= (y \<\< 7) & 0x9D2C5680
+        y ^= (y << 7) & 0x9D2C5680
         y ^= (y << 15) & 0xEFC60000
-        y ^= y \>\> 18
+        y ^= y >> 18
         return y & MASK32
 
 if __name__ == "__main__":
@@ -8883,11 +10022,546 @@ Fill in the blanks:
 
 ## Untempering and Cloning
 
-> [Content pending]
+## Untempering and Cloning
+
+### Advance Organizer
+
+**Goal.** Given 624 consecutive raw 32-bit outputs of an MT19937 generator, rebuild its internal state and predict every later output. You do this by undoing the four tempering steps one at a time, with no seed search.
+
+**Prerequisites.**
+
+- *Refresher (ch06.it02):* you wrote MT19937 as 624 stored 32-bit words. A twist step rebuilds all 624 words, and each output is one stored word passed through four tempering steps (shift-and-XOR with masks).
+- *Spiral link (ch00.it05):* `y = x ^ k` is an equation you can solve for `x`. Here `k` depends on `x`, so you solve it a few bits at a time.
+
+**This procedure applies when all three are true.**
+
+1. The target prints or leaks full 32-bit integers from a Mersenne Twister. For example, the source uses MT19937, or Python's `random.getrandbits(32)`.
+2. You can collect at least 624 consecutive outputs.
+3. The integers are not truncated or reduced, for example by `% 100` or `>> 24`.
+
+**Real artifact.** Cryptopals Set 3, Challenge 23, "Clone an MT19937 RNG from its output". It is publicly archived and has no fixed flag or data file. It asks you to build the victim and the attacker yourself, so the lab below plays both sides. The victim is seeded with 5489, and its first three outputs `3499211612, 581869302, 3890346734` are the standard published reference vector for the algorithm. You will see them reproduced.
+
+**Environment (applies to every command block).**
+
+- Base image: your pinned Debian lab image.
+- Package: `python3`, standard library only, no `pip`.
+- Observed outputs below were captured on Ubuntu 24.04.5 with Python 3.12.3. I did not run them on Debian. The code is pure integer arithmetic, so the output should be identical. If yours differs, stop and diff before continuing.
+
+**Timebox for a novice: 60–90 minutes.** About 20 minutes for the 8-bit toy by hand, 30 for the code, 20 for the clone.
+
+> [!question] Entry Prediction  
+> Tempering ends with `y ^= y >> 18`. A friend says: "Mixing bits like that is one-way, like a hash, so seeing outputs can't reveal the stored word." You have 100,000 random 32-bit values. You try the obvious inverse of `y ^= y >> 11`, which is applying `y ^= y >> 11` again. About how many of the 100,000 does it restore correctly?
+>
+> > [!check]- Answer & Why  
+> > Almost none. Applying it once restores only about 100 of the 100,000. The observed result is 99,898 failures. Applying `y ^= y >> 11` twice does not cancel, because the value being shifted changed after the first application. The step is not self-inverse. It is still reversible, and the lab shows the working inverse below. The "one-way like a hash" claim is the hypothesis this unit kills.
+
+### Conceptual Why + Worked Example
+
+**Why it works.** Each tempering step has the form $y = x \oplus (\text{shifted } x)$. A right shift by $s$ drags the top $s$ bits down and leaves the top $s$ bits of $y$ untouched. So the top $s$ bits of $x$ are already known. Those known bits tell you what was XORed into the *next* $s$ bits, so you can undo them. Repeat until all 32 bits are recovered. Each step is a one-to-one function, so no information is lost. A hash is different because it discards information. XOR is self-inverse, so solving for any operand works once you know the other operand.
+
+**Concrete (8 bits, shift 3).** Take `x = 10110100`. Then `x >> 3 = 00010110`, so `y = x ^ (x >> 3) = 10100010`. The relation per bit is $y_i = x_i \oplus x_{i+3}$, so $x_i = y_i \oplus x_{i+3}$.
+
+| Round | Bits of $x$ recovered | Calculation | Result |
+| --- | --- | --- | --- |
+| A | $x_7x_6x_5$ | $x_{i+3}$ does not exist, so $x_i = y_i$ | `101` |
+| B | $x_4x_3x_2$ | `000` ⊕ (`101` from round A) | `101` |
+| C | $x_1x_0$ | `10` ⊕ ($x_4x_3$ = `10`) | `00` |
+
+Joined, this gives `10110100`, which matches `x`. Each round fixes $s$ more bits, so you need $\lceil 8/3 \rceil = 3$ rounds.
+
+```bash
+# Base image: pinned Debian lab; package: python3 (stdlib). Observed on Ubuntu 24.04.5 / Python 3.12.3
+cat > toy.py <<'EOF'
+x = 0b10110100
+y = x ^ (x >> 3)
+print("toy y =", format(y, '08b'))
+r = y
+for p in range(1, 4):
+    r = y ^ (r >> 3)          # each pass trusts the bits fixed by the last one
+    print("pass", p, format(r, '08b'), "== x" if r == x else "")
+EOF
+python3 toy.py
+# Observed:
+# toy y = 10100010
+# pass 1 10110110
+# pass 2 10110100 == x
+# pass 3 10110100 == x
+```
+
+Pass 1 gets the top 6 bits right (`101101`). Pass 2 gets all 8.
+
+#### Representational view: the four steps and their inverses
+
+```mermaid
+flowchart LR
+  W["stored word x"] --> T1["y ^= y >> 11"]
+  T1 --> T2["y ^= (y << 7) & 0x9D2C5680"]
+  T2 --> T3["y ^= (y << 15) & 0xEFC60000"]
+  T3 --> T4["y ^= y >> 18"]
+  T4 --> O["observed output"]
+  O -. "undo first" .-> U4["undo >> 18"]
+  U4 -.-> U3["undo << 15"]
+  U3 -.-> U2["undo << 7"]
+  U2 -.-> U1["undo >> 11"]
+  U1 -.-> W
+```
+
+Solid arrows are what the generator does. Dotted arrows are what you do, in reverse order. Undoing in the wrong order fails, because each step's inverse assumes the bits it sees came out of exactly that step.
+
+### Abstract form and the 32-bit worked example
+
+The general inverse has two cases. For a right shift by $s$:
+
+$$
+x \leftarrow y \oplus (x \gg s), \quad \text{repeated } \lceil 32/s \rceil \text{ times, starting from } x = y.
+$$
+
+For a left shift by $s$ with mask $m$, the low $s$ bits are already correct and the fix spreads *upward*:
+
+$$
+x \leftarrow y \oplus \big((x \ll s) \,\&\, m\big) \,\&\, \texttt{0xFFFFFFFF}.
+$$
+
+Where a mask bit is 0, nothing was XORed in, so those bits of $y$ and $x$ already agree. The `& 0xFFFFFFFF` is the 32-bit masking you already use, and it discards bits shifted past bit 31.
+
+Pass counts are $\lceil 32/11 \rceil = 3$, $\lceil 32/7 \rceil = 5$, $\lceil 32/15 \rceil = 3$ and $\lceil 32/18 \rceil = 2$. The last is a harmless extra pass, because 18 is more than half of 32.
+
+```bash
+# Base image: pinned Debian lab; package: python3 (stdlib). Observed on Ubuntu 24.04.5 / Python 3.12.3
+cat > mt_clone.py <<'EOF'
+N, M = 624, 397
+MASK32 = 0xFFFFFFFF
+
+def temper(y):
+    y ^= y >> 11
+    y ^= (y << 7) & 0x9D2C5680
+    y ^= (y << 15) & 0xEFC60000
+    y ^= y >> 18
+    return y & MASK32
+
+def undo_right(y, s):
+    x = y
+    for _ in range(-(-32 // s)):          # ceil(32 / s) passes
+        x = y ^ (x >> s)
+    return x & MASK32
+
+def undo_left(y, s, mask):
+    x = y
+    for _ in range(-(-32 // s)):
+        x = y ^ ((x << s) & mask)
+    return x & MASK32
+
+def untemper(y):                          # reverse order of temper()
+    y = undo_right(y, 18)
+    y = undo_left(y, 15, 0xEFC60000)
+    y = undo_left(y, 7, 0x9D2C5680)
+    y = undo_right(y, 11)
+    return y
+
+class MT:                                 # your ch06.it02 generator, condensed
+    def __init__(self, seed=None, state=None):
+        if state is not None:             # clone path: adopt a recovered state
+            self.mt, self.i = list(state), N
+            return
+        self.mt = [seed & MASK32]
+        for k in range(1, N):
+            self.mt.append((1812433253 * (self.mt[-1] ^ (self.mt[-1] >> 30)) + k) & MASK32)
+        self.i = N
+    def twist(self):
+        for k in range(N):
+            y = (self.mt[k] & 0x80000000) | (self.mt[(k + 1) % N] & 0x7FFFFFFF)
+            self.mt[k] = self.mt[(k + M) % N] ^ (y >> 1) ^ (0x9908B0DF if y & 1 else 0)
+        self.i = 0
+    def next32(self):
+        if self.i >= N:
+            self.twist()
+        y = temper(self.mt[self.i]); self.i += 1
+        return y
+EOF
+python3 - <<'EOF'
+from mt_clone import *
+g = MT(5489); print([g.next32() for _ in range(3)])
+y = 0x12345678
+a = y ^ (y >> 11);                     print("after >>11 :", hex(a))
+b = a ^ ((a << 7) & 0x9D2C5680) & MASK32;   print("after <<7  :", hex(b))
+c = b ^ ((b << 15) & 0xEFC60000) & MASK32;  print("after <<15 :", hex(c))
+d = c ^ (c >> 18);                     print("after >>18 :", hex(d))
+print("undo >>18  :", hex(undo_right(d, 18)))
+print("undo <<15  :", hex(undo_left(undo_right(d, 18), 15, 0xEFC60000)))
+EOF
+# Observed:
+# [3499211612, 581869302, 3890346734]        <- matches the published reference vector
+# after >>11 : 0x123610f2
+# after <<7  : 0xb3e40f2
+# after <<15 : 0x2b7e40f2
+# after >>18 : 0x2b7e4a2d
+# undo >>18  : 0x2b7e40f2    (== value after <<15)
+# undo <<15  : 0xb3e40f2     (== value after <<7)
+```
+
+The stage values after each undo equal the stage values after each temper step, in reverse. Compare them to confirm the inverse is exact.
+
+### Cloning: from outputs to state
+
+**Why 624 outputs are enough.** Each output is $\text{temper}(w)$ for one stored word $w$. Untempering gives $w$ back. Collect 624 consecutive untempered words and you hold the full state. Set the position counter to 624, so the next call twists, and your copy produces the same stream as the victim.
+
+```bash
+# Base image: pinned Debian lab; package: python3 (stdlib). Observed on Ubuntu 24.04.5 / Python 3.12.3
+cat > clone.py <<'EOF'
+from mt_clone import MT, untemper
+
+victim = MT(5489)                                # lab stand-in for the challenge's generator
+seen = [victim.next32() for _ in range(624)]     # the only thing the attacker gets to see
+
+clone = MT(state=[untemper(o) for o in seen])    # rebuild the 624-word state, index = 624
+pred = [clone.next32() for _ in range(5)]
+real = [victim.next32() for _ in range(5)]
+print("predicted:", pred)
+print("real     :", real)
+print("match    :", pred == real)
+EOF
+python3 clone.py
+# Observed:
+# predicted: [4178893912, 610818241, 2787397224, 2762441380, 3437393657]
+# real     : [4178893912, 610818241, 2787397224, 2762441380, 3437393657]
+# match    : True
+```
+
+**Decision log.** The cheapest falsifying test is the first predicted output. If it matches, the state is right. If it fails, the untemper step is wrong.
+
+| Alternative | Why rejected here |
+| --- | --- |
+| Seed search (it02 bounded seed window) | Needs a bounded seed window. You have no such bound, and cloning needs no seed. |
+| Treating tempering as a hash and giving up | Killed by the round-trip test below. |
+| Statistical guessing of the next output | Cannot be exact. The clone is exact. |
+
+### Faded Example
+
+Undo the third tempering step on the 32-bit value `0x0b3e40f2`. The forward step was `y ^= (y << 7) & 0x9D2C5680`. Fill in the blanks.
+
+```python
+def undo_left(y, s, mask):
+    x = y
+    for _ in range(____):            # (1) how many passes for s = 7?
+        x = y ^ (____ & mask)        # (2) what gets masked?
+    return x & 0xFFFFFFFF
+```
+
+> [!question]  
+> Fill in blanks (1) and (2). Then say which 7 bits of the answer are correct after pass 1, and which after pass 2.
+>
+> > [!check]- Answer & Why  
+> > (1) `-(-32 // 7)`, which is $\lceil 32/7 \rceil = 5$. Each pass fixes 7 more bits, and 5 passes cover 35 ≥ 32 bits.  
+> > (2) `(x << 7)`. The mask applies to the *shifted current guess*, as in the generic left-shift formula above.
+> >
+> > Pass 1 fixes bits 0–6, the low 7. Pass 2 fixes bits 7–13, and so on upward. A left shift pushes information up, so the known bits grow from the bottom. For `0x0b3e40f2` the result is `0x123610f2`, the value after `>> 11`, as in the observed stage table.
+
+### Boundary Conditions & Failure Modes
+
+**Wrong hypothesis and the evidence that kills it.** *Hypothesis:* tempering is one-way like a hash, so state cannot be recovered. *Evidence:* the round-trip test below shows 0 failures in 100,000 random values. A function that loses information cannot be undone exactly even once.
+
+```bash
+# Base image: pinned Debian lab; package: python3 (stdlib). Observed on Ubuntu 24.04.5 / Python 3.12.3
+cat > fail.py <<'EOF'
+import random
+from mt_clone import temper, untemper
+
+random.seed(1)                                   # arbitrary 32-bit test inputs, not MT19937 state
+vals = [random.getrandbits(32) for _ in range(100000)]
+
+def naive_untemper_step(t):                      # the tempting one-line inverse of  y ^= y >> 11
+    return t ^ (t >> 11)
+
+bad = sum(1 for v in vals if naive_untemper_step(v ^ (v >> 11)) != v)
+print("naive one-pass failures:", bad, "of", len(vals))
+print("full round-trip failures:", sum(1 for v in vals if untemper(temper(v)) != v), "of", len(vals))
+EOF
+python3 fail.py
+# Observed:
+# naive one-pass failures: 99898 of 100000
+# full round-trip failures: 0 of 100000
+```
+
+The naive failure count is exactly why the pass loop exists. One pass fixes only the top 11 bits.
+
+**When the procedure breaks.**
+
+| Situation | Why it breaks | What to do |
+| --- | --- | --- |
+| Output is truncated or reduced, such as `>> 24` or `% 100` | Untempering needs all 32 bits. Lost bits cannot be recovered. | Not solvable by this procedure alone. Re-triage. |
+| Python `random.random()` instead of `getrandbits(32)` | It combines two 32-bit outputs into one 53-bit float, discarding bits. You do not see full outputs. | Look for an integer-returning interface. |
+| Fewer than 624 consecutive outputs | The remaining words are unknown. | Re-triage to the it02 seed-window search. |
+| Gaps in the sample, such as every other output | The words must be consecutive. | Re-collect or re-triage. |
+| Wrong undo order | Each inverse assumes its own step produced the bits. | Reverse the order exactly. |
+
+**Stop and re-triage if:**
+
+- the round-trip test fails on any random value after 25 minutes of debugging. Go back to the 8-bit toy.
+- the clone's first predicted output mismatches and 15 minutes of checking the undo order, the pass counts and the mask constants does not fix it.
+- you cannot obtain at least 624 consecutive full 32-bit outputs.
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question]  
+> **Unassisted problem.** An 8-bit tempering step is `y = x ^ ((x << 2) & 0b10110110)`, truncated to 8 bits. You observe `y = 0b11001010`. Recover `x` and verify it.
+>
+> > [!check]- Answer & Why  
+> > Use the left-shift inverse with $s = 2$, starting from $x = y$, for $\lceil 8/2 \rceil = 4$ passes. Observed passes: `11101010`, then `01101010`, then `01101010`, then `01101010`.
+> >
+> > Answer: `x = 01101010`.
+> >
+> > Verify by running the forward step: `x << 2` truncated to 8 bits is `10101000`. ANDed with `10110110` that is `10100000`. XORing with `01101010` gives `11001010`, which equals `y`.
+> >
+> > The value stabilises early because the mask has zero bits. It would be wrong to stop after one pass in general, because the number of passes needed depends on how far the bit-by-bit dependency reaches.
+
+> [!question]  
+> **Transfer.** You connect to a generator that has already produced an unknown number of outputs, and you start recording partway through its 624-output cycle, so your 624 values do not line up with a twist boundary. Can you still clone it? What would stop you?
+>
+> > [!check]- Answer & Why  
+> > Yes. In the lab I discarded 100 outputs, recorded the next 624, and the clone matched the next three outputs (`mid-block match: True`). The generator's recurrence runs along the continuous stream of words, so any 624 consecutive words determine all later words. Block alignment does not matter.
+> >
+> > What would stop you: truncated outputs (such as only the top bits), missing outputs inside your window, or fewer than 624 values. Each means you do not hold 624 consecutive full 32-bit words. The first of those is the `random.random()` case in the table above.
+
+### Retention Anchors
+
+**Decision triggers.**
+
+- Raw 32-bit integers from a Mersenne Twister and at least 624 consecutive → untemper and clone.
+- Truncated, reduced or float outputs → this does not apply. Re-triage.
+- Fewer than 624 outputs → fall back to the bounded seed window from it02.
+
+**Invariants.**
+
+- Undo in reverse order: `>>18`, then `<<15`, then `<<7`, then `>>11`.
+- Passes per step are $\lceil 32/s \rceil$. A right-shift fix spreads downward and a left-shift fix spreads upward.
+- The first predicted output is the cheapest test. A match proves the state is right.
+
+**Error traps.**
+
+- Applying the forward step twice as an inverse. It fails on 99.9% of inputs.
+- Forgetting `& 0xFFFFFFFF` after a left shift.
+- Setting the clone's position to 0 instead of 624, which skips the twist and predicts the wrong stream.
+
+**Spiral.** The "one-way" intuition fails here for the same reason it fails for XOR in ch00.it05: with enough known context, every operand can be solved for.
+
+**Next:** ch06.it04 uses a weak generator as a stream cipher.
 
 ## A Weak Generator as a Stream Cipher
 
-> [Content pending]
+## A Weak Generator as a Stream Cipher
+
+### Advance Organizer
+
+**Goal.** Given a cipher you have never seen, decide from the artifacts alone that it is a *stream cipher built on a generator*, then recover the plaintext. You do this by turning the problem into a search over a small number of seeds.
+
+**Plain-language terms used below**
+
+- **Generator** (PRNG): a function that turns a small secret number, the **seed**, into a long, repeatable sequence of numbers.
+- **Keystream**: the byte sequence XORed with the plaintext, here taken from the generator.
+- **Known plaintext**: bytes you are sure appear in the message.
+
+**Prerequisites (one line each)**
+
+- *ch06.it02:* you wrote MT19937, a generator whose 32-bit outputs come from 624 internal words.
+- *ch03.it01:* CTR mode turns one block-cipher call into a keystream, and the ciphertext is plaintext XOR keystream.
+- *ch02.it05:* if you know the plaintext, XORing it against the ciphertext exposes the keystream.
+
+**Applies when:** the ciphertext is exactly as long as the plaintext, the generator is named or visible, the seed range is small, and you hold some known plaintext.
+
+**Timebox for a novice:** 30–45 minutes, assuming your MT19937 already passes its assertion. The search itself ran in 15.4 s here.
+
+**Stop and re-triage if:** after 2 minutes of runtime the search has no survivors, or the seed is larger than 32 bits. See Boundary Conditions.
+
+**Artifact.** Cryptopals Set 3, Challenge 24 (cryptopals.com/sets/3/challenges/24). It ships no fixed ciphertext, so the instance below follows its specification and is pinned in `oracle.py`.
+
+> [!question] Entry Prediction  
+> A designer says: "I invented my own stream cipher. The key is a 16-bit seed fed to a Mersenne Twister, and each message byte is XORed with the low byte of one generator output." You hold one ciphertext and know its last 14 bytes are `A`. (1) How many candidate keys must you try? (2) Roughly how many wrong seeds will match the *first* known byte by pure chance?
+
+> [!check]- Answer & Why  
+> (1) $2^{16} = 65{,}536$ seeds. The "custom" wrapper changes nothing about the key space, which is the seed. (2) About $65{,}536 / 256 = 256$. A wrong seed produces a random byte, which equals the target byte with probability $1/256$. In the real run 250 seeds passed this first test, close to the prediction. Matching one byte is therefore not proof. You need several bytes.
+
+### Conceptual Why + Worked Example
+
+**Why the attack works.** The cipher is $c_i = p_i \oplus k_i$, with $k_i$ the low byte of the $i$-th generator output. XOR undoes itself, so for known plaintext $k_i = c_i \oplus p_i$. For every candidate seed, you generate its keystream and compare it with the keystream you extracted. Only the true seed reproduces all of it. A 14-byte match has a chance coincidence rate of $2^{-112}$ per wrong seed.
+
+This has the same shape as CTR. In CTR the keystream is $E_k(\text{nonce}\Vert i)$ and the unknown is a 128-bit key. Here the keystream is $G(\text{seed})_i$ and the unknown is a 16-bit seed.
+
+**Step 0: environment.** I ran everything below on **Ubuntu 24.04.5 LTS** with **Python 3.12.3**, standard library only. That is Debian-derived but is *not* the pinned Debian lab image. The code uses no third-party packages, so I expect the same behaviour on Debian or Kali. [Inference] Re-run it on your pinned image and record `cat /etc/os-release; python3 --version`.
+
+**Step 1: MT19937 from primitives (`mt.py`).**
+
+```python
+N, M = 624, 397
+def mt_seed(seed):
+    mt = [seed & 0xFFFFFFFF]
+    for i in range(1, N):
+        prev = mt[-1]
+        mt.append((1812433253 * (prev ^ (prev >> 30)) + i) & 0xFFFFFFFF)
+    return mt
+def mt_twist(mt):
+    for i in range(N):
+        y = (mt[i] & 0x80000000) | (mt[(i + 1) % N] & 0x7FFFFFFF)
+        mt[i] = mt[(i + M) % N] ^ (y >> 1) ^ (0x9908B0DF if y & 1 else 0)
+def mt_temper(y):
+    y ^= y >> 11
+    y ^= (y << 7) & 0x9D2C5680
+    y ^= (y << 15) & 0xEFC60000
+    y ^= y >> 18
+    return y & 0xFFFFFFFF
+def mt_stream(seed):
+    mt = mt_seed(seed)
+    while True:
+        mt_twist(mt)
+        for w in mt:
+            yield mt_temper(w)
+def mt_cipher(seed, data):          # low byte of each output = keystream byte
+    return bytes(b ^ (w & 0xFF) for b, w in zip(data, mt_stream(seed)))
+```
+
+**Check before trusting it.** The C++ standard fixes the 10,000th output of a default-seeded `mt19937` (seed 5489).
+
+```python
+outs = list(islice(mt_stream(5489), 10000))
+assert outs[0] == 3499211612 and outs[9999] == 4123659995
+```
+
+Observed output: `3499211612 4123659995`, then `ok` after the encrypt-twice-equals-plaintext assertion.
+
+**Step 2: the artifact.** `oracle.py` pins seed 27182 and a 7-byte prefix, so the attacker sees only this:
+
+`21 b7f9b883bb101f1a1092bce371fcf5d9d6cac5e4c3`
+
+The ciphertext is 21 bytes long. The known `A`s are the *tail*, so their offset is $21-14=7$, and we do not need the prefix length separately.
+
+### Worked Example, Continued: Decision, Failed Path, Search
+
+**Step 3: decision table.** Recognise the artifact first, then pick the attack.
+
+| Artifact observed | Inference | Alternative rejected, and why |
+| --- | --- | --- |
+| Ciphertext length = plaintext length (21 bytes) | Stream-like, no padding | Block-cipher modes ECB/CBC: those round to 16-byte multiples |
+| Spec names MT19937 and a 16-bit seed | Key space $2^{16}$ | CTR with a block cipher: key space $2^{128}$, no search possible |
+| One ciphertext only | No second message | Keystream reuse across messages: needs two ciphertexts |
+| 14 known bytes, not 624 outputs | Too little output | State reconstruction (ch06.it03): needs 624 consecutive outputs |
+
+**Step 4: the failed path.** *Hypothesis H0: "short repeating-key XOR."* Test it against the keystream the known tail exposes (`wrong.py`).
+
+```
+tail      1a1092bce371fcf5d9d6cac5e4c3
+keystream 5b51d3fda230bdb498978b84a582
+distinct keystream bytes: 14 of 14
+period 1 -> False   ... period 7 -> False
+```
+
+Fourteen distinct bytes, and no period from 1 to 7 fits. H0 is dead, and the cheap test cost one loop. The deeper belief to discard is "custom construction means no known attack applies." A custom generator is still a keystream source, so the keystream is the unknown. Equivalently, the 16-bit seed is the key.
+
+**Step 5: seed search with an intermediate check (`attack.py`).**
+
+```python
+off = len(ct) - len(KNOWN)
+ks  = bytes(c ^ p for c, p in zip(ct[off:], KNOWN))
+def leading_matches(seed):
+    low = [w & 0xFF for w in islice(mt_stream(seed), off + len(KNOWN))]
+    n = 0
+    while n < len(ks) and low[off:][n] == ks[n]: n += 1
+    return n
+# loop seed in range(65536); tally leading_matches into a histogram
+```
+
+Observed:
+
+```
+seconds: 15.4
+[(0, 65286), (1, 249), (14, 1)]
+winners: [27182]
+b'\x9f\x03\xc4Z\xe1w\x0bAAAAAAAAAAAAAA'
+```
+
+Exactly one seed matches all 14 bytes. About 250 pass the first byte, as predicted. The per-seed cost was $15.4\,\text{s}/65{,}536 \approx 0.235$ ms. Decrypting with the same function exposes the 7-byte prefix and the 14 `A`s.
+
+```mermaid
+flowchart LR
+  CT["ciphertext tail"] --> X["XOR with known A bytes"]
+  X --> KS["extracted keystream bytes"]
+  S["candidate seed 0..65535"] --> G["MT19937 outputs, low byte"]
+  G --> CMP{"bytes match?"}
+  KS --> CMP
+  CMP -->|"no: ~99.6% die at byte 1"| S
+  CMP -->|"all 14 match"| WIN["seed found, decrypt whole ciphertext"]
+```
+
+### Faded Example
+
+Same cipher, a new instance (generated by me from the same `mt_cipher`, seed hidden). The known `A`s are again the tail. Fill the four blanks and find the seed.
+
+`25 b6f02a6113356401f20b59f4ff2d7cebabef523b1b99067a3c`
+
+```python
+ct    = bytes.fromhex("b6f02a6113356401f20b59f4ff2d7cebabef523b1b99067a3c")
+KNOWN = b"A" * 14
+off   = len(ct) - ____              # (a)
+ks    = bytes(c ^ p for c, p in zip(ct[____:], KNOWN))   # (b)
+for seed in range(____):            # (c)
+    low = bytes(w & 0xFF for w in islice(mt_stream(seed), ____))[off:]   # (d)
+    if low == ks: print(seed)
+```
+
+> [!question] Fill (a)–(d), then predict the number of seeds that pass byte 1 and the prefix length.
+
+> [!check]- Answer & Why  
+> (a) `len(KNOWN)` = 14. (b) `off` = 11. (c) 65536. (d) `off + len(KNOWN)` = 25, because you must generate outputs up to the last known byte. The extracted keystream is `b5be6c3daaeaae137a5ad8473b7d`. The search returns seed **51203**, and decrypting gives the 11-byte prefix `3ac1087d2e95f46b01d8c7` followed by the `A`s. I confirmed this with an equivalent run of the same search. Expect about 256 seeds to pass byte 1 and one to survive all 14. The prefix length is simply `off`.
+
+### Boundary Conditions & Failure Modes
+
+**Failure: zero survivors at byte 1.** Expected is about 256, so zero means the pipeline disagrees with the oracle. Check, in order:
+
+1. The extraction rule, for example low byte versus all four bytes of each output.
+2. The offset, for example a wrong tail position.
+3. Whether the seed range really is 16 bits.
+
+**Failure: seed is 32 bits.** Using my measured rate, $2^{32} \times 0.235\text{ ms} \approx 1.0\times10^{6}$ s, about 11.7 days in pure Python on one core. Re-triage: a C implementation is much faster [Inference], and more output may open the state-reconstruction route from ch06.it03.
+
+**Failure: known text is in the middle and its offset is unknown.** Wrap the search in a loop over possible offsets. The work multiplies by the number of offsets, and the false-positive rate rises accordingly.
+
+| Known bytes matched | Expected false seeds out of 65,536 |
+| --- | --- |
+| 1 | $65{,}536/2^{8} = 256$ |
+| 2 | $65{,}536/2^{16} = 1$ |
+| 4 | $65{,}536/2^{32} \approx 0.000015$ |
+
+With fewer than about 4 known bytes, verify any survivor by decrypting the whole message and checking that it looks like text.
+
+**Time limit.** If you are past 45 minutes, stop. Run `check_mt.py` first, since a wrong generator makes every other step fail silently.
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] **Part A (unassisted).** Ciphertext, 19 bytes: `12e06e5eb4a4b14a03a30c2197a98b92f448bf`. The cipher is the one above, with a 16-bit seed and a known tail of 14 `A`s. Recover the seed and the unknown prefix.
+>
+> **Part B (transfer).** A password-reset token is `f"{w0:08x}{w1:08x}"`, where `w0` and `w1` are the first two tempered outputs of MT19937 seeded with a Unix timestamp. The token is `50959ef5849cbd9b`. You know it was issued between 1700000000 and 1700003599. Find the seed. There is no ciphertext and no XOR here, so say why the same attack applies.
+
+> [!check]- Answer & Why  
+> **A.** Offset $19-14=5$. The extracted keystream is `e5f00b42e24d60d6e8cad3b509fe`. The seed is **4093**, and the prefix is `d1e07b92c6`. I confirmed it with the same search.
+>
+> **B.** The seed is **1700003217**. The search over 3,600 seeds took 0.77 s on my machine. The token is exactly the keystream, because it is the generator output with nothing XORed on. That is the same as XORing against all-zero known plaintext. The chance of a wrong seed matching 64 bits is about $3600/2^{64}$, which is negligible.
+
+### Retention Anchors
+
+**Decision triggers**
+
+- Ciphertext length equals plaintext length, a named generator is visible, and the seed range is small: build the seed search.
+- Known plaintext available: XOR it away to get keystream bytes.
+
+**Invariants**
+
+- The key of a generator-based stream cipher is the seed. Count the seed space.
+- Survivor counts after 1 and 2 bytes act as a built-in correctness check: about 256, then about 1.
+
+**Common error traps**
+
+- Matching one byte and stopping.
+- Extracting keystream bytes differently from the oracle.
+- Using the wrong offset when the known text sits at the tail.
+- Trusting an MT19937 that has no assertion against the 5489 / 10,000th-output values.
 
 ## Weak Randomness Detection Signature
 
@@ -9094,6 +10768,77 @@ flowchart TD
 - **Refuted misconception:** "a long key is a strong key." Killed by 32,768 distinct keys from a 256-bit generator.
 - **Timebox (novice):** 60 minutes total, about 10 reading the source and grepping, 20 sizing the seed window, 20 enumerating and matching, 10 slack.
 - **Stop and re-triage if:** the generator is the operating system's secure source (`os.urandom`, `/dev/urandom`, `getrandom`, `secrets`), the seed window is beyond what your machine can enumerate inside the timebox, or 60 minutes have passed.
+
+## Chapter 6 Synthesis: Predictable Randomness
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    SIG["Weak Randomness Signature<br/>deterministic: seed in, bytes out<br/>strength = min(key bits, seed bits)"]
+
+    SIG --> TELL1["Tell #1: narrow/clock seed"]
+    SIG --> TELL2["Tell #2: recognizable non-crypto generator<br/>(constants 624, 397, 0x9908b0df...)"]
+
+    TELL1 --> IT01["it01 Brute Forcing a Time Seed<br/>bound window = max-min+1<br/>output match test"]
+    TELL2 --> IT02["it02 Writing MT19937<br/>seed -> state[624] -> twist -> temper"]
+
+    IT02 --> IT03["it03 Untempering and Cloning<br/>needs >=624 RAW outputs<br/>invert temper, rebuild state, re-twist"]
+    IT03 -->|"state fully recovered"| PREDICT["Predict all future outputs"]
+    IT01 -->|"seed recovered"| PREDICT
+
+    PREDICT --> IT04["it04 Weak Generator as Stream Cipher<br/>keystream = generator bytes<br/>XOR with known plaintext to confirm"]
+
+    IT01 -. "fewer than 624 outputs,<br/>or outputs truncated/reduced" .-> REFALL["Re-triage:<br/>fall back to it01 seed search"]
+    IT03 -. "triggers fallback" .-> REFALL
+
+    SIG --> CVE["Field case: CVE-2008-0166<br/>seed reduced to PID, 15 bits"]
+    CVE -.->|"illustrates"| IT01
+
+    IT04 --> STOP["Stop/re-triage condition:<br/>generator is os.urandom/getrandom/secrets<br/>-> not this chapter"]
+```
+
+---
+
+### Side-by-Side Discrimination Table
+
+| Confusable pair | Use A when... | Use B when... | Failure mode if swapped |
+| --- | --- | --- | --- |
+| **A: Seed brute force (it01)** vs **B: Untempering/cloning (it03)** | Seed space is small/bounded (clock seed, PID, etc.) regardless of how many outputs you have — even one. | You have ≥624 **consecutive raw 32-bit** outputs; seed space is irrelevant because you skip the seed entirely. | Trying to untemper when you only have a handful of outputs wastes the whole timebox; trying to brute-force a seed when the seed space is `2^32` (unbounded) burns ~8 hours for nothing — that's exactly the re-triage signal. |
+| **A: Twist (it02)** vs **B: Temper (it02)** | Updating the internal **state array** (all 624 words) — happens once per 624 outputs, uses feedback/recurrence with `0x9908b0df`. | Transforming one **state word into an output** — happens every call, uses shift/mask/XOR with `0x9d2c5680`/`0xefc60000`. | Confusing which step to invert in it03: cloning requires untempering (undo B) per output, then re-running the twist (A) forward from index 624 — not the reverse. |
+| **A: Temper (forward, it02)** vs **B: Untemper (inverse, it03)** | Generating output from known state. | Recovering state from known output. | Applying the forward tempering transform twice and calling it "inversion" — it is not self-inverse; it succeeds on ~0.1% of inputs by chance, which looks like progress but isn't. |
+| **A: Output match test (it01)** vs **B: Known-plaintext XOR (it04)** | You know the *generator call* the victim used (e.g., `rand() % 100`) and can reproduce it per candidate seed. | You know some *plaintext bytes* and the ciphertext is generator-XOR-plaintext; you recover keystream directly without re-deriving the call. | Using A's reproduction method when the oracle's actual byte-extraction order/offset differs from your guess (it04's "wrong offset at the tail" trap) — silent wrong answer, not a crash. |
+| **A: Seed space (it01/it04)** vs **B: Full state space (it03)** | The attack surface is "how many seeds could there be" — always ≤ `2^32`, often far smaller (hours, PIDs). | The attack surface is "how many raw outputs do I need to pin down all 624 words" — a data-sufficiency question, not a search-space question. | Treating 624 outputs as something you still need to "search" — it03 isn't brute force at all, it's direct algebraic recovery; conflating the two makes you think it's exponentially harder than it is. |
+
+---
+
+### Interleaved Practice Set
+
+> [!question] **Q1.** A login-attempt token generator calls `srand(time(NULL))` once at process start, then issues `rand() % 1000` per request. You captured one token 45 seconds after the server's process-start log line, with a further wait of up to 90 seconds of your own latency to account for. How many candidate seeds do you test, and what's the rough false-match risk per hit?  
+> [!check]- Answer & Why  
+> Window = `max_wait - min_wait + 1`. Here the delay between process start and your observed token ranges roughly 45–135 seconds (45 s elapsed before your request, plus up to 90 s of latency stacking on top), so candidates ≈ `135 - 45 + 1 = 91`. For each candidate seed, reproduce `srand(seed); rand() % 1000` and compare to the captured token (output match test, it01). False-match risk per hit ≈ `candidates / output_range = 91/1000 ≈ 9%` — too high to trust a single hit; you need a second captured token (ideally from a different request) to confirm the same seed reproduces both, per it01's "don't trust a single hit when the range is small" trap. This is pure it01 — no MT19937 constants are visible, so it02/it03 don't apply here at all.
+
+> [!question] **Q2.** You dump 700 consecutive raw 32-bit integers from a service and recognize the constants `397` and `0x9908b0df` in its open-source code. What's your attack, and why would brute-forcing the seed be the wrong move even if the seed were only, say, 24 bits?  
+> [!check]- Answer & Why  
+> This is MT19937 (it02's signature constants), and you have well over 624 **consecutive raw** outputs, so it03 applies directly: untemper each of the first 624 outputs (invert `>>18`, `<<15`, `<<7`, `<<11` in reverse order), load the recovered words into state, set index to 624, run the twist once, and you can now predict output #701 onward exactly — this is a direct reconstruction, not a search. Brute-forcing a 24-bit seed (~16.7M candidates) would still work in principle, but it's strictly worse: it needs you to also know *how* the generator was seeded (which seeding function, any masking), it costs far more compute than untempering (which is one pass per output, not per candidate), and it gives you nothing extra — state recovery via it03 is the information-maximal move whenever ≥624 raw outputs are available, regardless of seed space size.
+
+> [!question] **Q3.** A file is encrypted by XOR-ing it with bytes from `random.Random(seed).getrandbits(8)` repeatedly, where `seed` is a 16-bit integer (0–65535). You know the file starts with a 20-byte known header. Walk the attack and state your stopping/confidence checkpoints.  
+> [!check]- Answer & Why  
+> This is it04: the generator's effective key is the seed, so key space = 2^16 = 65,536, small enough to enumerate in the novice timebox. XOR the ciphertext's first 20 bytes with the known header to recover 20 keystream bytes (it04's "known plaintext available → XOR it away" trigger) — this also sidesteps any ambiguity about the generator's *call pattern*, since you're matching raw keystream bytes rather than guessing the oracle's extraction method. Then enumerate all 65,536 seeds, regenerate keystream from each, and match: per it04's built-in correctness check, roughly 256 seeds will survive matching just the first byte, and only ~1 should survive all 20 bytes — if more than one seed survives at 20 bytes, that's a flag to pull in more known plaintext rather than trusting it (echoes it01's "don't trust a single hit" caution, generalized to it04).
+
+> [!question] **Q4.** You've captured only 50 raw 32-bit outputs from a generator you've confirmed is MT19937 via its constants, and you don't know anything about how or when it was seeded. What do you do, and what does this tell you about the relationship between it02/it03 and it01?  
+> [!check]- Answer & Why  
+> 50 < 624, so untempering/cloning (it03) is explicitly out of reach — its own decision trigger requires "at least 624 consecutive" raw outputs. Per it03's stated fallback, re-triage to the bounded seed-window search of it01: but that search is only viable if you can *also* establish a bounded seed space (a clock, a PID, a small counter) — if the seed source is truly unconstrained (full 2^32), the signature's own stop condition fires ("seed window beyond what your machine can enumerate") and the honest answer is that this isn't solvable within the timebox with the data you have. This illustrates that it02/it03 (algorithm-structure attacks) and it01 (seed-search attacks) are not substitutes for each other — they trade off on *how much data you have* versus *how much you know about the seed*, and a shortfall in one only sometimes gets rescued by the other.
+
+---
+
+### Novel Transfer Challenge
+
+> [!question] A ticket-queue website issues a 10-character alphanumeric "queue token" per visitor session. Looking at the page source and a status endpoint, you determine: the server seeds Python's `random` module once, at process boot, with `int(time.time())`; the boot-time status endpoint says the process has been "up for approximately 2 hours" (rounded, so the true boot time could be anywhere in a ~2-hour window); each token is produced by `base36(random.getrandbits(32))[:10]` — i.e., the raw 32-bit output is base36-encoded and then **truncated** to 10 characters. You've captured 5 tokens from 5 different visitor sessions. Do you reach for untempering, seed brute-forcing, both, or neither — and how do you size whatever search you run within a 60-minute timebox?  
+> [!check]- Answer & Why  
+> **Untempering is ruled out first, cleanly:** it03's own invariant is that it requires raw, untruncated 32-bit outputs, and here each output is base36-encoded *and* truncated to 10 characters before you see it — that's exactly the "truncated, reduced ... outputs → re-triage" trigger from it03. No amount of cleverness recovers full state from a lossy, non-linear encoding of under 624 samples; this is a hard stop on that path, not a "try harder" situation.
+>
+> **The seed, however, is bounded**, which is it01's trigger: `int(time.time())` is a clock seed, and "approximately 2 hours, rounded" bounds the window to roughly 7,200 seconds (plausibly a bit more to cover rounding slop — say 7,200–9,000 candidates to be safe, following it01's invariant of putting slack at the *low* end of elapsed time rather than the high end). That's small enough to brute-force well within the signature's novice timebox: for each candidate boot-time seed, seed a Python `random.Random`, regenerate the *same* sequence of `getrandbits(32)` → base36 → truncate-to-10 operations used by the server, and check it against your 5 captured tokens using the **output match test** (it01) — matching the exact same encoding pipeline the oracle used, not just the raw integer, per it04's "extracting keystream/output differently from the oracle" trap generalized to output formatting. Five independent token matches against one candidate seed drives the false-match risk from it01's formula down to essentially zero, satisfying the "don't trust a single hit" guardrail. If the candidate search *had* turned out to require enumerating a true 32-bit space (e.g., if the status endpoint gave no usable bound), the correct move would be to stop and re-triage per the chapter signature's explicit timebox rule — but here the bounded window is exactly what makes it01 viable where it03 is not.
 
 
 # Hashes and MACs: Extension and Leakage
@@ -9450,7 +11195,7 @@ M  = 0xFFFFFFFF                      # 32-bit mask: same job as MT19937's maskin
 IV = (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)  # RFC default
 
 def rotl(x, n):                      # rotate, NOT shift: bits wrapping off the top re-enter the bottom
-    return ((x \<\< n) | (x \>\> (32 - n))) & M
+    return ((x << n) | (x >> (32 - n))) & M
 
 def schedule(block):
     w = list(struct.unpack(">16I", block))      # big-endian words (CTF01 struct/endianness)
@@ -9599,7 +11344,163 @@ A one-bit constant error is indistinguishable from changing the input. Do not lo
 
 ## Length Extension With Known Secret Length
 
-> [Content pending]
+## Length Extension With Known Secret Length
+
+### Advance Organizer
+
+**Goal:** You are handed a MAC construction of the form `tag = H(secret || message)`, where `H` is a Merkle–Damgård hash (SHA‑1 here), the attacker knows `message`, `tag`, and the **exact byte length** of `secret` (not the bytes themselves). Forge a valid `tag'` for `message || glue || extension` — an attacker-chosen suffix — without ever learning `secret`.
+
+**Direct prerequisite (refresher):** ch07.it02 built the SHA‑1 compression loop — a function `sha1_compress(block, h0..h4) -> h0..h4` that takes a 64‑byte block plus five 32‑bit state words and returns updated state words; `sha1()` itself is just that loop called once per block, seeded with the fixed IV `(0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)`. We reuse that function unchanged.
+
+**Detection artifact — when this applies:** you have a *secret-prefix MAC* (established, ch07.it01/ch07.it02 spiral) where the published tag is the **raw final chaining state** of a Merkle–Damgård hash, nothing more — no truncation, no second hash wrapping it, no per-message salt mixed in after the fact. If the tag is exactly `H(secret||message)` and nothing else touches it, the misuse class is length extension. Confirm with the **length and common-divisor test** (established): tag length matches the hash's native output size (20 bytes/40 hex for SHA‑1), and the server's documented construction is literally prefix concatenation.
+
+**Alternatives rejected:** (1) brute-force the secret and hash from scratch — rejected, infeasible for any real secret length/entropy; (2) try to invert the hash to recover intermediate state — rejected, that's not needed, the *tag itself already is* the state; (3) treat this as a confidentiality break and try to read `secret` — rejected, this attack only forges *authenticity*, it never recovers secret bytes.
+
+**Timebox:** 25–35 minutes for a novice to implement, including the self-test against `hashlib`. **Stop and re-triage if** past ~45 minutes you're still getting a tag mismatch — re-verify your `sha1_compress` against ch07.it02's test vectors *first* before touching any new code here; a silent compression-loop bug will masquerade as a length-extension bug.
+
+---
+
+> [!question] Entry Prediction  
+> Suppose you take the known `message`, glue on your `extension` bytes, and just compute `SHA1(message || extension)` locally — forgetting about the secret and padding entirely — then send `message || extension` with that as the tag. Will the server accept it? Why or why not?
+
+> [!check]- Answer & Why  
+> It fails. The server computes `SHA1(secret || message || extension)`, which starts from the real IV and folds in `secret` as the very first bytes. Your local computation `SHA1(message || extension)` started from the IV too, but *never saw `secret` at all* — it's a completely different byte stream from a completely different starting point. The two hashes have no reason to agree, and they won't. **This kills the hypothesis "appending data requires knowing the secret only in the sense of typing it in somewhere"** — appending data *that the server will hash correctly* requires either the secret, or a way to reproduce the server's internal state without it. That's exactly what's next.
+
+---
+
+### Conceptual Why + Worked Example
+
+**Why it works.** A Merkle–Damgård hash processes fixed-size blocks through a compression function `(state, block) -> state'`, seeded with a fixed public IV, and the final digest *is* the last state — for SHA‑1, the digest's 20 bytes are literally `h0‖h1‖h2‖h3‖h4` with no final transform. The compression function has no memory of *how* it arrived at a given state — it cannot tell the difference between "this state came from genuinely processing `secret||message`" and "this state was just loaded in from a published digest." That blindness is the entire vulnerability.
+
+This gives us three new pieces, which we budget carefully (only these three are new in this unit):
+
+| New term | Meaning |
+| --- | --- |
+| **Digest-to-state reload** | Splitting a published digest back into its five 32-bit words and feeding them into `sha1_compress` as the *starting* state, instead of the fixed IV. |
+| **Glue padding** | The exact SHA‑1 padding (`0x80`, zero bytes, 8-byte bit-length) that the server's hash call would have inserted right after `secret||message` — the attacker must reconstruct these bytes byte-for-byte *without* knowing `secret`, which is possible because padding depends only on **total length**, a public, knowable quantity once the secret's length is known. |
+| **Adjusted total length** | When computing the *second* padding (the one that finalizes the forged tag, after the extension), the bit-length field must reflect `secret_len + len(message) + len(glue) + len(extension)` — the *whole* byte stream the server will eventually hash — not just the extension's own length. |
+
+**Worked example — Cryptopals Set 4, Challenge 29** (retired, publicly archived: "Break a SHA-1 keyed MAC using length extension"). Toy secret `key = b"YELLOW SUBMARINE"` (16 bytes — length *known* to the attacker in this unit; *guessing* an unknown length is ch07.it04's problem, out of scope here). Known message is the challenge's own cookie string; goal extension is the challenge's own target, `;admin=true`.
+
+Lab image: Debian 12 (bookworm) slim · python3 3.11 · stdlib only (`hashlib` is used solely as an independent cross-check standing in for "the server," never inside the attack code itself).
+
+```python
+# New code for this unit — sha1_compress(chunk, h0..h4) and sha1_pad(n)
+# (padding-length formula) already exist from ch07.it01/ch07.it02.
+
+def state_from_digest(digest):
+    return struct.unpack('>5I', digest)          # digest-to-state reload
+
+def glue_padding(total_len_bytes):
+    return sha1_pad(total_len_bytes)              # same formula, reused
+
+def length_extend(original_digest, secret_len, known_message, extension):
+    forged_prefix_len = secret_len + len(known_message)
+    glue = glue_padding(forged_prefix_len)
+    h = state_from_digest(original_digest)        # reload, not the IV
+    new_total_len = forged_prefix_len + len(glue) + len(extension)  # adjusted total length
+    tail = extension + sha1_pad(new_total_len)
+    for i in range(0, len(tail), 64):
+        h = sha1_compress(tail[i:i+64], *h)
+    return glue + extension, struct.pack('>5I', *h)
+```
+
+Run against the real artifact:
+
+```
+key = b"YELLOW SUBMARINE"           len(key) = 16
+msg = b"comment1=cooking%20MCs;userdata=foo;comment2=%20like%20a%20pound%20of%20bacon"
+                                     len(msg) = 77
+extension = b";admin=true"
+
+server_mac (hex) = 08cb9f974e3141954f5b09a648fac55f20427d57
+glue+extension length = 46 bytes
+forged_mac (hex)      = a031e37757a34f714a82b2ee3dcf93ba1dfebea5
+
+server recheck: hashlib.sha1(key + forged_message).hexdigest()
+             = a031e37757a34f714a82b2ee3dcf93ba1dfebea5
+MATCH: True
+```
+
+**Inline rationale on the numbers:** `secret_len + len(msg) = 93`. Glue padding = `0x80` + 26 zero bytes + an 8-byte length field holding `93*8 = 744 = 0x02e8` — that length field encodes *only* the original 93 bytes, because that's the length the server's own padding step would have recorded at that point; the attacker never pads for the extension bytes themselves, the server's hash call does that automatically when it processes `secret||forged_message`.
+
+```mermaid
+flowchart TB
+  subgraph Attacker["Attacker (no secret)"]
+    A1["digest = SHA1(secret‖msg)
+(published tag)"] --> A2["reload state
+h0..h4 = split(digest)"]
+    A2 --> A3["glue = pad(secret_len+len(msg))"]
+    A3 --> A4["continue compress(extension + pad(adjusted_total_len))"]
+    A4 --> A5["forged_tag"]
+  end
+  subgraph Server["Server (has secret)"]
+    S1["receives msg‖glue‖extension + forged_tag"] --> S2["recompute SHA1(secret‖msg‖glue‖extension)"]
+    S2 --> S3["blocks: [secret‖msg] [glue] [extension‖pad]"]
+    S3 --> S4["same final state
+(because glue made step1 block-aligned)"]
+  end
+  A5 -. "must equal" .-> S4
+```
+
+The diagram's point: the attacker's compression chain and the server's compression chain process **the same sequence of 64-byte blocks** from the point the glue padding lands, just from two different starting places (reload vs. true IV) that happen to coincide — because that's what a digest *is*.
+
+---
+
+### Faded Example
+
+Same real challenge, same message and extension, but now `secret_len = 9` instead of 16. Fill in the blanks.
+
+```
+prefix_len = secret_len + len(msg) = 9 + 77 = ____(a)____
+pad_len formula: (56 - (prefix_len + 1) % 64) % 64 = ____(b)____
+glue length = 1 + pad_len + 8 = ____(c)____
+length field inside glue (hex) = struct.pack('>Q', prefix_len*8) = ____(d)____
+
+server_mac (given) = 97d686f97ccfca60754e75c7491700b9be33ce03
+forged_mac (your computed value)  = ____(e)____
+```
+
+> [!check]- Answer & Why  
+> (a) `86`. (b) `(m+1)=87, 87%64=23, 56-23=33` → pad_len `= 33`. (c) `1+33+8 = 42`. (d) `86*8 = 688 = 0x02b0`, packed big-endian 8 bytes `= 00000000000002b0`. (e) `d3e8ca223aaedee0b3d05eb3b505f52ac039c254` — confirmed against `hashlib.sha1(secret+forged_message)` with the real (attacker-unknown) secret bytes: **MATCH**.  
+> **Why:** every quantity here is a pure function of *lengths*, never of secret *content* — that's the whole trick. Get the arithmetic on `prefix_len` right and the rest follows mechanically.
+
+---
+
+### Boundary Conditions & Failure Modes
+
+- **Secret length must be exact, not approximate.** Off by even one byte and `glue_padding` is wrong, so the server's real block boundaries diverge from the attacker's assumed ones from that point on — every subsequent compressed word differs, and the forged tag fails outright (no partial credit). If the secret length is *unknown*, you must search over candidate lengths — that mechanism is intentionally **out of scope here** (ch07.it04, next unit).
+- **The attacker must know the full prior message exactly**, including any bytes the server quietly wraps around user input (fixed prefixes/suffixes it adds before hashing). Unknown wrapper bytes you can't account for break the length and content assumptions this attack depends on.
+- **Only works when the published tag is the bare chaining state** with nothing else done to it. If the construction nests or further transforms the hash output before exposing it as the tag, the reload step has nothing valid to reload — that family of fixes is a forward topic, not covered here.
+- **This forges authenticity only** — it never discloses a single byte of `secret`. Don't confuse "I can make the server accept more data" with "I broke confidentiality."
+- **Padding-boundary spill:** when `(secret_len + len(message)) % 64 == 56`, the glue padding balloons to consume a nearly-full extra 64-byte block (63 zero bytes) before the length field can land — the minimum content length that no longer fits padding in the *current* block. Miscounting around this boundary is the single most common off-by-one in this attack; verify against ch07.it01's padding formula before trusting any constant result.
+
+---
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Unassisted problem  
+> Same real message and extension as above. `secret_len = 20`. Compute `prefix_len`, glue length, and the forged tag. The real (attacker-unknown) secret bytes, for your own verification only, happen to make `server_mac = a8b606f8499a04b4595e8393fdabe7688b7f7b2e`.
+
+> [!check]- Answer & Why  
+> `prefix_len = 97` (`97 % 64 = 33`). `(m+1)=98, 98%64=34, pad_len=(56-34)%64=22`. Glue length `= 1+22+8 = 31`. Length field `= 97*8 = 776 = 0x0308`. Forged tag `= 52c0959148c7280692e6dd7cfd992010bd4e80d9`, verified by `hashlib.sha1(secret+forged_message)` against the real secret: **MATCH**.
+
+> [!question] Novel transfer case  
+> `secret_len = 43` this time — chosen so `prefix_len % 64 == 56` exactly, the padding-boundary edge noted above. Predict whether the glue padding will fit in the remainder of the current block or spill into a whole new one, then compute the glue length.
+
+> [!check]- Answer & Why  
+> `prefix_len = 120`, `120 % 64 = 56`. `(m+1)=121, 121%64=57, pad_len=(56-57)%64 = -1%64 = 63`. Glue length `= 1+63+8 = 72` — **it spills**: 56 real data bytes were already sitting in the second block, so `0x80` alone pushes past the 56-byte cutoff, forcing padding to fill out that block (8 more bytes) *and* consume an entire third block (64 bytes) just to carry the 8-byte length field. Forged tag `= ec9839183a27560bde456cb2d57b49cc40870059`, verified **MATCH** against the real secret. This is exactly the boundary condition flagged above, confirmed numerically rather than just asserted.
+
+---
+
+### Retention Anchors
+
+- **Decision trigger:** tag `== H(secret||message)` raw, with no further transform → length extension applies; reach for digest-to-state reload, not key recovery.
+- **Invariant:** a digest *is* a chaining state; the compression function cannot distinguish "genuinely derived" state from "reloaded" state — this is the entire exploit surface.
+- **Invariant:** every padding/length calculation here is a pure function of *public lengths* (secret length + message length), never of secret content.
+- **Common error trap:** using the *extension's own* length instead of the *adjusted total length* (secret+msg+glue+extension) in the final padding — produces a plausible-looking but wrong tag.
+- **Common error trap:** forgetting that the glue padding is part of the bytes you *send*, while the final padding computed during forging is internal-only and never transmitted.
+- **Re-triage anchor:** tag mismatch with correct-looking logic → suspect `sha1_compress` itself before suspecting the length-extension logic; re-run ch07.it02's test vectors first.
 
 ## Unknown Secret Length
 
@@ -10122,6 +12023,63 @@ for klen in range(256):           # 256-key exhaustive search over LENGTH, not v
 - Truncated-output hashes (SHA-512/256) and sponge-based hashes (SHA-3/Keccak) resist classic length extension through two *different* mechanisms than HMAC — state truncation and hidden capacity, respectively — but both satisfy the same underlying invariant: the full internal state is never exposed in the output.
 - Refuted misconception: "SHA-1/SHA-256 are inherently length-extension-vulnerable." Repaired: the algorithm family is not sufficient to classify the risk — the composition is.
 - Re-triage trigger for this unit: HMAC (or sponge/truncated) confirmed **and** constant-time comparator confirmed → both hash/MAC attack classes are dead for this artifact; stop within the 60-minute timebox and look elsewhere rather than escalating effort on a dead primitive-misuse match.
+
+## Chapter 7 Synthesis: Hashes and MACs: Extension and Leakage
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+flowchart TD
+    A["Message + MD padding rule<br/>80, zero run, 8-byte bit length"] --> B["64-byte blocks fed to compression function"]
+    K["Hand-written compression loop<br/>(ch07.it02)<br/>validated vs abc + test vectors"] --> B
+    B --> C["Chaining state = digest<br/>(5x 32-bit words, SHA-1)"]
+    C --> D["Secret-prefix MAC<br/>tag = SHA1(secret‖message)"]
+    D --> E{"Attacker knows len(secret) exactly?"}
+    E -->|"Yes"| F["Known-length extension (ch07.it03)<br/>reload digest AS the chaining state"]
+    E -->|"No"| G["Unknown-length extension (ch07.it04)<br/>guess loop vs oracle, per-guess glue padding"]
+    F --> H["Forged tag accepted by naive verifier"]
+    G --> H
+    H --> I["Detection signature (ch07.it06)<br/>tag = raw final state, no further transform"]
+    I --> J["HMAC / truncated-output / sponge<br/>breaks this signature → forgery path dead"]
+    L["Verifier's comparison step"] --> M["Early-exit byte-by-byte comparator"]
+    M --> N["Timing leak (ch07.it05)<br/>separate attack surface: the code, not the hash math"]
+    I -. "signature present AND comparator naive" .-> M
+    J -. "kills F/G/H, leaves M untouched" .-> M
+```
+
+The map has one through-line (padding → compression → digest → prefix MAC → extension → detection signature) and one branch that peels off at the verifier rather than the hash itself (comparison → timing leak). HMAC/truncation/sponge only cuts the through-line — it says nothing about how the tags get compared, which is exactly why a hardened construction can still leak via timing, and why the two attack classes get checked independently rather than one standing in for the other.
+
+### Side-by-Side Discrimination Table
+
+| Confusable Pair | Recognize By | Core Mechanism | Breaks Down / Fails When | Typical Confusion |
+| --- | --- | --- | --- | --- |
+| **Known-length extension** vs **Unknown-length extension** | You have (or lack) an exact `len(secret)` | Known: one forged tag computed directly from reloaded state. Unknown: same forgery wrapped in a guess loop against an oracle (ch00.it08) | Known-length code used with a *guessed* length still "looks plausible" but silently produces a wrong tag — there's no error, just rejection | Treating the guessing loop as a new primitive instead of "ch07.it03, called repeatedly" |
+| **Glue padding** vs **Forging-time final padding** | Whether the bytes are ever transmitted | Glue padding is *sent* to the verifier as part of the forged message. Final padding is computed internally to finish the hash and is *never* sent | Sending the internal final-padding bytes (or omitting the glue bytes) produces a tag that fails even though the math is otherwise correct | Conflating "padding I compute" with "padding I transmit" — they're both padding but serve opposite roles |
+| **Length-extension attack** vs **Timing-leak attack** | What's being exploited: hash construction vs verifier code | Length extension abuses the digest-as-resumable-state property of MD hashes. Timing leak abuses an early-exit `==` comparison, independent of which hash is used | A constant-time comparator kills timing but does nothing to a vulnerable construction; HMAC kills construction attacks but says nothing about how `==` is implemented | Assuming "we use HMAC" (or "the comparator is patched") closes *both* attack classes — each needs its own check |
+| **Secret-prefix MAC** vs **HMAC** | Whether the verifier recomputes an inner hash independently | Secret-prefix: `tag = H(secret‖msg)`, tag *is* the exposed state. HMAC: outer hash is computed over an *independently recomputed* inner hash, so a resumed outer chain never matches | A hand-rolled "HMAC-style" construction that skips the independent inner recompute reopens the attack even while being *called* HMAC | Trusting the name/label over the actual bytes flowing into the hash call (the Mac Hacking 150 trap) |
+| **PKCS#7 count byte** vs **SHA-1 bit-length field** | Which 8 (or fewer) trailing bytes you're staring at | PKCS#7: a count of *bytes added*, value 1–`blocksize`. SHA-1 length field: *message length in bits*, always exactly 8 bytes, big-endian | Re-using padding logic from ch04 unmodified: a PKCS#7-sized count substituted for an 8-byte bit-length field desyncs the whole forged block | Both "live at the end of a block" and are small integers — easy to swap mentally, impossible to swap in code without breaking the digest |
+
+### Interleaved Practice Set
+
+> [!question] A service computes `tag = SHA1(secret‖message)` where `secret` is exactly 64 bytes long (confirmed from a leaked config). You captured `message = "amount=100"` and its tag. You want to forge `message' = "amount=100" + "&admin=true"`. Walk through what changes about the glue-padding calculation *specifically because* `len(secret)` is a clean multiple of the block size, and what you'd check first if your forged tag doesn't verify.  
+> [!check]- Answer & Why  
+> Because `len(secret) = 64` is itself a full block, `len(secret) + len(message) = 64 + 10 = 74`, so the glue padding is computed against total length 74 exactly as in the general known-length case — there's no special-case shortcut, but it's worth explicitly noting you're in the "$L \bmod 64 = 0$ → whole padding-only block" boundary condition from padding/chaining, which some implementations mishandle by skipping or duplicating a block. If the forged tag doesn't verify: per the re-triage anchor from ch07.it03, suspect `sha1_compress` itself before the length-extension logic — re-run the abc/vector tests from ch07.it02 first, since a subtly wrong compression function produces a "plausible but wrong" digest with no error, and that failure mode is indistinguishable from a glue-padding bug without isolating the two.
+
+> [!question] You're running the unknown-secret-length guessing loop (ch07.it04) against a rate-limited oracle. For guesses near the true length, responses come back slightly slower than for guesses far from the true length — but only by a small, inconsistent margin. Is this a line-extension signal, a timing-leak signal, or noise, and how do you tell without burning your whole query budget?  
+> [!check]- Answer & Why  
+> This is describing two *independent* phenomena that are easy to conflate: the guessing loop itself only cares about the oracle's accept/reject verdict (correctness), not response time — length-extension forgery doesn't produce a timing signal by construction. A response-time correlation with "how close the guess is" is the signature of a *separate* vulnerability class — an early-exit comparator — per ch07.it05's decision trigger ("response time correlates with guess correctness-so-far"). Before building anything further, run the cheapest falsifying test: one near-miss guess and one far-miss guess, each timed with repeated samples and a median, not a single reading (common error trap #1). If the contrast holds up, you may have *two* usable oracles (verdict-based forgery and timing-based tag recovery) rather than one noisy signal — don't discard the timing data as noise without that two-probe test first.
+
+> [!question] An incident report says: "We mitigated the length-extension vulnerability by switching our MAC's hash output to SHA-3-256 (Keccak)." A pentester later still forges valid tags. List the two most likely root causes, tying each to a specific chapter invariant.  
+> [!check]- Answer & Why  
+> Two likely causes, both rooted in "a construction's name is not evidence" (ch07.it06): (1) The switch changed the *primitive* but not the *composition* — if the MAC is still computed as `tag = H(secret‖message)` with the new hash, the fact that SHA-3 resists length extension via hidden capacity is irrelevant if the surrounding code has a bug (e.g., it's actually still calling the old SHA-1 path, or truncating/handling the tag in a way that re-exposes full state — unlikely for a real sponge, but config/version drift is common). (2) More likely per the detection-signature anchors: the "mitigation" only touched the hash function and never checked whether the *tag comparison* is constant-time — a sponge construction being length-extension-immune says nothing about the verifier's `==` loop, so the pentester's forgery is actually a timing-leak-driven tag recovery (ch07.it05), misdiagnosed by the team as "the same length-extension bug" because both produce "attacker eventually gets a valid tag." The fix for (1) is composition audit; the fix for (2) is a constant-time comparison — conflating them means the real hole stays open.
+
+### Novel Transfer Challenge
+
+> [!question] A new CTF service, **VaultNote**, computes `tag = SHA256(message ‖ secret)[0:16]` (secret appended at the *end*, not the start, and only the first 16 bytes of the 32-byte digest are sent) and compares tags with a comparator that includes a small random delay injected on every byte check, "to prevent timing attacks." You're given the source for the comparator (confirmed early-exit on mismatch, plus the jitter) and one valid `(message, tag)` pair. Which of this chapter's attack classes — known-length extension, unknown-length extension, or timing leak — remain viable against VaultNote, and which are structurally dead on arrival? Justify each from the chapter's invariants, not just intuition.  
+> [!check]- Answer & Why  
+> **Both length-extension variants are dead, for two independent reasons layered on top of each other.** First, the detection signature requires the tag to be the hash's exposed state over `secret‖message` (or any ordering where the *attacker's* appended bytes come after a state they can reload) — here the secret is appended *last* (`message‖secret`), so the attacker's captured tag reflects a chaining state produced after absorbing the *secret's own bytes*, which the attacker never sees or controls. To extend the hash, the attacker would need to submit a new "message" argument equal to `message‖secret‖glue‖extra` — but they don't know `secret`'s content, so they cannot construct that input even though they know its length. Known-length and unknown-length extension both assume secret-*prefix* order; secret-*suffix* order breaks the premise for both, independent of which hash is used. Second, even if the ordering were prefix, truncating to 16 of 32 bytes means the attacker never receives the *full* internal chaining state needed to reload it — the same mechanism that makes SHA-512/256 resistant applies here by coincidence of truncation, stacking a second, independent kill on the same attack class.
+>
+> **The timing leak is still viable, with a caveat.** Early-exit comparison is still present in the code regardless of hash choice, ordering, or truncation — it's an orthogonal invariant from this chapter ("only the bytes up to the current guess position affect timing; this is structural, not heuristic"). The injected random jitter does not make the comparator constant-time; it only adds noise *on top of* the real signal. Per the timing-leak error traps, a single sample is already insufficient even without jitter — the fix (repeated measurement, median/robust statistic) directly absorbs additional jitter, just at the cost of more queries per byte-guess. So VaultNote's "mitigation" doesn't close the timing channel, it only raises the number of samples needed per position; the attacker should still run the two-probe falsifying test (near-miss vs. far-miss, repeated and medianed) before committing to the full byte-by-byte recovery, since jitter large enough could in principle swamp the signal within a practical query budget — that's an empirical question the falsifying test answers, not an assumption to make either way.
 
 
 # RSA Parameter Misuse
@@ -11042,7 +13000,179 @@ e = 65537
 
 ## Shared Primes Across Keys
 
-> [Content pending]
+## Shared Primes Across Keys
+
+*Chapter 8/10 — RSA Parameter Misuse · Unit 48/57 (ch08.it04)*
+
+### Advance Organizer
+
+**Goal:** given two or more RSA public keys captured from the same artifact bundle (a pcap, a cert dump, a set of challenge files, a device fleet), decide whether they fall into the *shared-prime* misuse class, and if so, recover the private key and plaintext using nothing but `gcd` and the key-reconstruction procedure you already built — no wrapper script, no factoring tool.
+
+**Prerequisites, one line each:**
+
+- ch08.it01 (gcd and Modular Inverse by Table) — you already hand-ran the Euclidean algorithm and extended Euclid to get a modular inverse on small numbers.
+- ch08.it02 (A Toy RSA Instance End to End) — you already took one `(p, q, e, c)` and produced `d`, then `m`, for a single key.
+- ch06.it05 (Weak Randomness Detection Signature) — you already learned to read a PRNG's output for the fingerprint of insufficient entropy.
+
+**When this applies:** the moment a challenge hands you *more than one* public RSA modulus — two keys in one challenge, a batch of device certificates, two ciphertexts under "different" keys from the same vendor. One modulus alone never triggers this unit; two or more is the trigger.
+
+### Detection Signature
+
+| Artifact you can see | Primitive | Misuse class |
+| --- | --- | --- |
+| ≥2 independently-labelled RSA public moduli $N_1, N_2, \dots$ in one bundle, same `e` or not | RSA (established) | Parameter reuse — a prime factor is shared across keys that were supposed to be generated independently |
+
+This is a *new* misuse class today. It sits next to, but is distinct from, the single-modulus "Factor lookup or factoring tool" move you already have: that one asks "has someone already factored this exact $N$?" This one asks "do these two $N$'s secretly agree on half their construction?"
+
+> [!question] Entry Prediction  
+> You are handed two certificates, $N_1$ (511 bits) and $N_2$ (512 bits), from what looks like two different embedded devices. Your first instinct is to throw `N1` at a factoring tool and start a 30-minute timebox. Predict: does the bit length of a single modulus tell you anything about whether *this specific pair* is breakable? What would you need to check *before* spending any factoring budget at all?
+>
+> > [!check]- Answer & Why  
+> > No — bit length alone tells you nothing about this pair. A 512-bit modulus is exactly as individually hard to factor whether or not it shares a prime with its neighbor. The bit length is a property of one key; shared-prime vulnerability is a property of a *pair*. The cheap, order-independent check that costs microseconds and requires zero assumptions is `gcd(N1, N2)`. This is the move you make *before* touching any single-key factoring tool, because it's strictly cheaper and it's the one thing a single modulus can never tell you about itself.
+> >
+> > **Misconception killed:** "two large moduli are safe because each one is individually hard to factor." Factoring difficulty is about one number's internal structure. Shared-prime vulnerability is about a *relationship between two numbers*, and that relationship is invisible to anything that looks at only one modulus at a time — including a factoring tool, a bit-length check, or a human staring at the hex.
+
+### Conceptual Why + Worked Example
+
+**Why the trick works.** If a key-generation process independently draws $N_1 = p \cdot q_1$ and $N_2 = p \cdot q_2$ — same $p$, different $q$'s — then $p$ is a common divisor of both. For randomly chosen large primes, the odds that $q_1$ and $q_2$ also happen to share any factor with the *other* modulus are astronomically small, so the Euclidean algorithm — the same one you hand-ran in ch08.it01 on four-digit numbers — returns exactly $p$ and nothing bigger. It doesn't care that the inputs are now 512-bit instead of 4-digit: Euclid's algorithm is $O(\log N)$ regardless of how many digits $N$ has.
+
+**Alternatives considered, and why they lose:**
+
+| Option | Cost | Why rejected here |
+| --- | --- | --- |
+| Factor $N_1$ alone (Pollard's rho / ECM) | Infeasible at this bit length within a CTF timebox | Treats the artifact as a single-key problem when the bundle handed you a second key for free |
+| Factor-database lookup (established technique) | Fast *if* it hits | Only helps if someone already factored this exact $N$ before; a freshly generated challenge modulus won't be in any database |
+| **`gcd(N1, N2)`** | Microseconds | Needs no luck, no assumptions about either modulus alone — just the second key you already have |
+
+**Transparency on the numbers below:** the artifact bundle in this worked example is a self-generated instructional instance — I built it by running real code, not by inventing numbers in prose. The historical justification for *why this misuse class matters in the wild* is the real, published academic study cited in the next section. These are two different things and I'm keeping them labeled as such.
+
+**Environment.** Pure Python 3 standard library, no third-party package — it will run identically on the course's pinned Debian lab image with any Python ≥3.8. I generated this specific transcript on Ubuntu 24.04.5 LTS, Python 3.12.3, so the exact bytes below are what that interpreter actually produced, not a guess.
+
+Step 1 — the attacker's view: two public moduli, one exponent, one ciphertext.
+
+```text
+N1 = 4271253803022814464791840297721214734712320438790254874346884497728236819959504756704122382808296844603645371713253865183439377546196734764789664029638721
+N2 = 7564787802521901619551624736463206506164628173386607307736593219825675018309717944807364676847936404481578141807355625205378776364262119945329877414853557
+e  = 65537
+c1 = 2934658151238632671654707116685875481299749613484211929851414985521275428561089365291735115193979905650586828128189109349268199029289443096851314361090068
+```
+
+Step 2 — run the detection step, not a factoring tool:
+
+```text
+>>> import math
+>>> math.gcd(N1, N2)
+66472481077408753938800667045499675798318772300877338484644638253263959012421
+```
+
+The result is neither `1` (no shared factor) nor equal to `N1`/`N2` (full duplicate key) — it's a genuine proper divisor. Call it $p$.
+
+Step 3 — reconstruct, using the procedure already established in ch08.it02: $q_1 = N_1 / p$, $\varphi(N_1) = (p-1)(q_1-1)$, $d = e^{-1} \bmod \varphi(N_1)$, $m = c_1^{\,d} \bmod N_1$.
+
+```text
+q1   = N1 // p
+phi1 = (p - 1) * (q1 - 1)
+d1   = modinv(e, phi1)          # extended Euclid, ch08.it01
+m    = pow(c1, d1, N1)
+m.to_bytes(len(b"net device boot key"), "big")
+→ b'net device boot key'
+```
+
+Nothing above used a fact about $N_2$'s owner, $N_1$'s "difficulty," or any tool more sophisticated than `gcd` and the extended Euclidean algorithm you already have.
+
+### Real-World Anchor — this is not a textbook toy problem
+
+The reason this unit exists in a CTF crypto chapter at all is that this exact mistake happened at internet scale. In 2012, Heninger, Durumeric, Wustrow, and Halderman published a paper that won the Best Paper award at the 21st USENIX Security Symposium, built around scanning the public TLS and SSH keys of the entire internet. [phys](https://phys.org/news/2012-08-minding-ps-qs.html)
+
+Their combined TLS, SSH, and EFF SSL Observatory dataset held 11,170,883 distinct RSA moduli. Checking every pair of those moduli individually — roughly $6\times10^{13}$ pairs at about 15 microseconds each — would have taken about 30 years. [Unverified by me beyond the sources below — figure as reported, not independently re-derived] Instead, they used a quasilinear product-tree/remainder-tree algorithm (due to D.J. Bernstein) that finished the entire all-pairs GCD computation in 5.5 hours on a single core, or 1.3 hours for about $5 parallelized across a 16-core EC2 instance. That's the "pairwise gcd sweep" concept you're learning today, scaled from "check 2 keys by hand" to "check 11 million keys for $5" — the mechanism is identical, only the implementation changes. [Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices +2](https://people.cs.georgetown.edu/~clay/classes/spring2013/papers/Mining_Your_Ps_and_Qs.pdf)
+
+What they found: RSA private keys for about 0.50% of the TLS hosts and 0.03% of the SSH hosts they scanned were exposed because the moduli shared a nontrivial common factor — Heninger herself described the TLS figure to the press in rounder terms, as "about 0.4 percent of all the public keys used for SSL Web site security". The root cause traced back to specific device manufacturers whose products generated predictable primes, including a case where private keys were recovered for 62,807 of 86,301 (73%) scanned hosts from one business-router product line. The shared root cause, confirmed across the literature, is the **new concept for today**: entropy failure in key generation — embedded devices drawing their first random bytes from `/dev/urandom` immediately at first boot, before the system has collected enough entropy, so two unrelated devices draw the same "random" prime. This is exactly the signature you already learned to look for in ch06.it05. [A Survey on Security Metrics +4](https://arxiv.org/pdf/1601.05792)
+
+This was not an isolated finding: Lenstra et al. independently discovered the same shared-factor problem in 2012, a 2013 follow-up by Bernstein et al. found shared-prime keys in Taiwan's national Citizen Digital Certificate database, and Valenta et al. later showed 512-bit RSA keys could be factored outright on EC2 for about $75. [arxiv](https://arxiv.org/pdf/1704.00792)
+
+### Faded Example
+
+You are given a second bundle. Fill in the missing steps.
+
+```text
+N1 = 4876546688712454318332951128729384430837155290698258405826978404807387266213209136303747786384326159239482930510316171035842870174852613810232712002490621
+N2 = 7879817126223971462748252353853702080713467196575971358797344022289000275265836748936648560471526368276673199601270018168839580277990590668441588560176251
+e  = 65537
+c1 = 786533174924338661686037580727719762266264095222317742894379243229142775785092533788877235290847571694058688734494059730236751033027991665677339571445066
+
+Step 1 (given): gcd(N1, N2) = 74248238611291214768463262583581251872492976443798046994703077167411704987053
+```
+
+Fill in: (a) is this gcd a valid nontrivial shared prime — what's the check? (b) $q_1$, (c) $\varphi(N_1)$, (d) $d_1$, (e) the recovered message.
+
+> [!check]- Answer & Why  
+> (a) Yes — $1 < g < \min(N_1,N_2)$, so it's neither "no common factor" nor "full key duplicate." Call it $p = 74248238611291214768463262583581251872492976443798046994703077167411704987053$.
+>
+> (b) $q_1 = N_1 / p = 65678954543857140562660082785548022599054933690458849542536581949218724506257$ — this division must come out exact (zero remainder); if it doesn't, you mis-copied a digit or `g` isn't actually a factor of `N1`.
+>
+> (c) $\varphi(N_1) = (p-1)(q_1-1) = 4876546688712454318332951128729384430837155290698258405826978404807387266213069209110592638028995035894113801235844623125708613278315374151116081572997312$
+>
+> (d) $d_1 = e^{-1} \bmod \varphi(N_1) = 2522318379754562712404449049569993643842682607444490340429420235380942270016793872933318114102062555910991800575135588060412752687921854112555242582990721$ — computed with the same extended-Euclid routine from ch08.it01, just with bigger numbers.
+>
+> (e) $m = c_1^{\,d_1} \bmod N_1 \rightarrow$ `b'ctf_recoverable'`. **Why this order of operations and not another:** you never needed $q_2$, $N_2$'s exponent, or anything about device 2 beyond the one gcd call — the second key's *only* job was to donate a common factor.
+
+### Boundary Conditions & Failure Modes
+
+| Condition | What it means | What to do |
+| --- | --- | --- |
+| $\gcd(N_1,N_2) = 1$ | No shared factor — the overwhelmingly common case for correctly generated keys | Re-triage: this bundle is not in the shared-prime misuse class. Check the primitive/misuse table for other candidates (timebox, don't linger) |
+| $\gcd(N_1,N_2) = N_1$ (or $N_2$) | The smaller modulus divides the larger — in practice this almost always means $N_1 = N_2$: a *fully* duplicated modulus, not a single shared prime | Different bug, same family: either key's known $d$ (if any) decrypts traffic under the other; you don't even need to factor |
+| You have $n > 2$ keys | A single gcd call only tells you about one pair | You must sweep **every** pair — $\binom{n}{2}$ of them. Stopping after the first non-matching pair is the single most common novice error in this unit |
+| $e$ differs between the two keys | Doesn't matter | $\gcd(N_1,N_2)$ depends only on the moduli, never on either key's exponent — don't let mismatched `e` talk you out of checking |
+| $n$ is in the hundreds or more | Pairwise sweep is $O(n^2)$ and stops being a 2-minute job | Beyond this chapter's scope — this is exactly where the industrial batch-GCD approach cited above takes over; for a CTF-sized bundle (single digits to low tens of keys) pairwise is still the right, cheap tool |
+
+**Stop-and-re-triage rule:** for a bundle of $\le 10$ keys, the full pairwise sweep should take well under 2 minutes of compute and under 10 minutes of analyst time including setup. If every pair returns `gcd == 1`, stop — don't keep re-running it hoping for a different answer. Re-triage against the other RSA misuse classes this course covers (established: "Re-triage trigger and timebox").
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Unassisted problem
+>
+> 
+>
+```text
+N_A = 9980136059892026621889912932098365334484996845584018855510328267350615428001321715112316661169665132937598964689541139330224534677740200028096402265597011
+N_B = 7051909027192065227757580282509908676073157998597914888080051297225148861306527882178655926574342633668759659966260320841495380683445519870855797013681593
+e   = 65537
+c_A = 7416558657786666595947666165464686885259695105154163250524381854249275518233237390401126618123993564923124228014291870668893033460785209639585233269764213
+```
+>
+> Recover the plaintext from `c_A`.
+>
+> > [!check]- Answer & Why  
+> > $\gcd(N_A, N_B) = 92861948735010287900904917958383291555865423681537938504795312684880482249593$, a valid nontrivial factor. Carrying it through the ch08.it02 procedure (derive $q_A$, $\varphi$, $d_A$) recovers `b'gcd_is_the_tell'`. The entire exercise is the same five lines as the worked example — the only thing that changes between problems in this unit is the numbers.
+
+> [!question] Novel transfer case  
+> You're handed **three** public moduli from a device fleet, plus one ciphertext under the third key:
+>
+> 
+>
+```text
+N1 = 7419049622580108877190493472659676538437877585856830933413347150182484377853543102852042272498448147371367997161985796669740403842140172005265504763707757
+N2 = 5971130639490193526183899908935115439302933927108012618787033474616465522802062636899386339745406869833571808932857142746782058660848987927352511525967867
+N3 = 6482112309557972211682927255969620132360480178950253168529740982411577676772842449736324558973560719971000909767785004634353608843271785261070043034005311
+e  = 65537
+c3 = 3726431200656857418127749962866188011780580175173725574606127090829232910506781727018638516088939367832725068434209789818230431191789434635682646262019312
+```
+>
+> You check $\gcd(N_1,N_2)$ first, since those are the two files listed together in the bundle, and get `1`. Do you conclude this fleet is clean? What's the full procedure?
+>
+> > [!check]- Answer & Why  
+> > No. One clean pair proves nothing about the other two pairs. The full "pairwise gcd sweep" (today's new concept, and the reason it's named *sweep* and not *check*) means all $\binom{3}{2}=3$ comparisons: $\gcd(N_1,N_2)=1$, $\gcd(N_2,N_3)=1$, and $\gcd(N_1,N_3) = 64319082908756222212423826219043134789139223446538173833988230690889275902301 \ne 1$. $N_1$ and $N_3$ share a prime — $N_2$ was a decoy that happened to sit between them in the file listing. Reconstructing from $N_3$'s factor and decrypting `c3` recovers `b'check_every_pair'`. **Transfer lesson:** the trigger artifact is "≥2 keys in the bundle," but the procedure is "check *every* pair," not "check the first pair and stop" — adjacency in a file listing carries zero cryptographic meaning.
+
+### Retention Anchors
+
+- **Decision trigger:** the moment a bundle contains two or more RSA public moduli — regardless of matching `e`, matching bit length, or apparent unrelatedness — run the pairwise gcd sweep *before* any single-key factoring attempt. It's strictly cheaper and answers a question factoring a single key can never answer.
+- **Invariant:** $\gcd(N_i, N_j)$ depends only on the two moduli, never on either exponent. A result of `1` means no shared factor; a result equal to the smaller modulus means full key duplication, a different bug in the same family.
+- **Spiral connection #1 (ch08.it01):** the Euclidean algorithm you hand-cranked on 4-digit numbers is the *exact same algorithm*, unmodified, that finds a shared prime in a 512-bit modulus in microseconds — this is the payoff of learning it as an operation first, a named theorem second.
+- **Spiral connection #2 (ch06.it05):** the root cause behind *why* two independently generated moduli would ever share a prime is the weak-randomness signature you already learned to recognize — predictable PRNG state at device first-boot. Shared-prime RSA keys are what that signature looks like once it reaches a cryptographic primitive.
+- **Common error trap:** checking only one pair when handed $n>2$ keys. The sweep is $\binom{n}{2}$ comparisons, not $n-1$.
+- **Common error trap:** forgetting the false-positive check — confirm $1 < g < \min(N_i,N_j)$ before declaring the misuse class confirmed, the same discipline you already use elsewhere in this course.
+- **Next unit (ch08.it05):** Small Exponent, No Wraparound in RSA Parameter Misuse — a different detection artifact (small `e`, a message short relative to the modulus) and a different recovery path. Don't reach for today's gcd sweep there; the trigger artifact is different and today's procedure won't fire on it.
 
 ## Small Exponent, No Wraparound
 
@@ -11054,7 +13184,7 @@ e = 65537
 
 **Why this is worth a dedicated procedure:** in `ch08.it02` you built a toy RSA instance end to end and watched $c \equiv m^e \pmod N$ compute an encryption by hand on small numbers. That refresher matters here because the entire attack in this unit is the observation that "mod $N$" sometimes does *nothing at all* — and you can tell in advance whether it did.
 
-**When this procedure applies:** a challenge hands you $N$, a small $e$ (3, sometimes 5 or 7), and $c$, with no mention of OAEP or PKCS#1 padding, and the plaintext is described or implied to be short (a flag string, a short message). That combination — small $e$, no stated padding, short plaintext — is the artifact that triggers this whole unit. It does **not** apply when the challenge gives you multiple ciphertexts under different moduli for the same message (that's a different misuse class, coming in `ch08.it06`) or when $e$ is large (65537) — large $e$ makes this entire line of attack irrelevant regardless of message length.
+**When this procedure applies:** a challenge hands you $N$, a small $e$ (3, sometimes 5 or 7), and $c$, with no mention of OAEP or PKCS#1 padding, and the plaintext is described or implied to be short (a flag string, a short message). That combination — small $e$, no stated padding, short plaintext — is the artifact that triggers this whole unit. It does **not** apply when the challenge gives you multiple ciphertexts under different moduli for the same message (that's a different misuse class, coming in `ch08.it06`) or when $e$ is large (65537) — for any non-trivial plaintext ($m \ge 2$), $m^{65537}$ far exceeds $N$ and wraps many times (only trivial $m \in \{0, 1\}$ avoid wraparound, making the attack irrelevant for realistic messages).
 
 **Prerequisite recall:** you already know how to halve a search space instead of scanning it (divide-and-conquer, established in CTF01). That exact idea — not a new one — is what lets us find an integer root without guessing digit by digit.
 
@@ -11280,7 +13410,187 @@ c: 27090317779687849838830437659856579912149233177087520335155550278480476098567
 
 ## Broadcast Attack With Three Moduli
 
-> [Content pending]
+## Broadcast Attack With Three Moduli
+
+### Advance Organizer
+
+You are at **Chapter 8 (RSA Parameter Misuse), Unit 50 of 57**. Two units back (**ch08.it05**) you learned that if the plaintext $m$ is small enough that $m^e < n$, then $c = m^e \bmod n$ never wraps around — the mod operation does nothing, and $c$ *is* $m^e$ as an ordinary integer. Further back (**ch08.it01**) you built modular inverses by hand with the Euclidean algorithm and back-substitution.
+
+This unit fuses those two facts into an attack that needs **no private key at all**. The problem it solves: a server (or three independent servers) encrypts the *same* short message $m$ with RSA exponent $e=3$ for three different recipients, using three different public moduli $n_1, n_2, n_3$. You only see the three ciphertexts and the three moduli. You never see $p$, $q$, or $d$. You recover $m$ anyway.
+
+This is Håstad's broadcast attack, and it is the exact subject of **Cryptopals Set 5, Challenge 40** ("Implement an E=3 RSA Broadcast attack"), a retired, publicly archived self-study challenge still hosted at cryptopals.com.
+
+**One-sentence refreshers:**
+
+- ch08.it05: with a small exponent and a small message, $m^e$ fits under $n$ with no wraparound, so the ciphertext is the exact integer power.
+- ch08.it01: a modular inverse $y$ of $a$ mod $n$ satisfies $a \cdot y \equiv 1 \pmod n$, and you find it by running the Euclidean algorithm forward and back-substituting.
+
+> [!question] Entry Prediction  
+> You intercept three ciphertexts, each RSA-encrypted with $e=3$ under a *different* modulus, and you're told they all encrypt the *same* plaintext $m$. You have no private key for any of the three. Before reading further: do you think it's possible to recover $m$ exactly, using only the three ciphertexts and the three public moduli? If yes, what single number would you need to compute that ties all three remainders together?
+>
+> > [!check]- Answer & Why  
+> > Yes — and the number you need is a value $M$ that simultaneously satisfies all three remainder conditions at once ($M \equiv c_1 \bmod n_1$, $M \equiv c_2 \bmod n_2$, $M \equiv c_3 \bmod n_3$). If the moduli share no common factors, exactly one such $M$ exists in the range $[0, n_1 n_2 n_3)$, and — because $m^3$ is smaller than that range — $M$ turns out to equal $m^3$ exactly, not just congruent to it. Cube-rooting $M$ as a plain integer then gives $m$. The rest of this unit builds that $M$ from scratch.
+
+---
+
+### Concrete-to-Abstract Model
+
+**Concrete — hand-sized numbers, no RSA yet.** Forget encryption for a moment. Suppose someone tells you three facts about a secret whole number $x$:
+
+| Fact | Meaning |
+| --- | --- |
+| $x \equiv 2 \pmod 3$ | $x$ leaves remainder 2 when divided by 3 |
+| $x \equiv 3 \pmod 5$ | $x$ leaves remainder 3 when divided by 5 |
+| $x \equiv 2 \pmod 7$ | $x$ leaves remainder 2 when divided by 7 |
+
+The moduli $3, 5, 7$ share no common factor with each other — this is the **pairwise coprime requirement**, and it's what makes a single consistent $x$ exist at all in the range $[0, 3 \cdot 5 \cdot 7)$. Build it by weighting each remainder:
+
+```
+python3 (Ubuntu 24.04 LTS, python3 3.12.3, sympy for mod_inverse)
+>>> from sympy import mod_inverse
+>>> N = 3*5*7
+>>> total  = 2 * (N//3) * mod_inverse(N//3, 3)
+>>> total += 3 * (N//5) * mod_inverse(N//5, 5)
+>>> total += 2 * (N//7) * mod_inverse(N//7, 7)
+>>> total % N
+23
+```
+
+Observed output: `x = 23`. Check it yourself: $23 = 7\cdot3+2$, $23=4\cdot5+3$, $23=3\cdot7+2$. All three constraints hold at once. This mechanical recipe — multiply each remainder by "everything except that modulus" and its inverse, sum, reduce mod the product — is the **Chinese Remainder Theorem (CRT) combination**. The three original facts together form a **simultaneous remainder system**: not one equation, but a set of them that pin down one unique answer.
+
+**Representational — the same recipe wired to the broadcast attack.**
+
+```mermaid
+flowchart TD
+    M["plaintext m (same message)"] -->|encrypt, e=3, n1| C1["c1 = m^3 mod n1"]
+    M -->|encrypt, e=3, n2| C2["c2 = m^3 mod n2"]
+    M -->|encrypt, e=3, n3| C3["c3 = m^3 mod n3"]
+    C1 --> CRT["CRT combination
+(pairwise-coprime n1,n2,n3)"]
+    C2 --> CRT
+    C3 --> CRT
+    CRT --> BIG["M, 0 <= M < n1*n2*n3"]
+    BIG -->|"m^3 < n1*n2*n3, so M = m^3 exactly"| ROOT["integer cube root of M"]
+    ROOT --> OUT["recovered m"]
+```
+
+**Abstract — the invariant.** A simultaneous remainder system over pairwise coprime moduli $n_1, \dots, n_k$ has **exactly one** solution $M$ in $[0, N)$ where $N = n_1 n_2 \cdots n_k$. That's CRT's uniqueness guarantee — it says nothing about what $M$ *means*. The broadcast attack's trick is bolting on a second fact from ch08.it05: if $m^3 < N$, then the unique $M$ that CRT hands you isn't just *congruent* to $m^3$ in each modulus — it *is* $m^3$, full stop, because there's no room for it to wrap. Both conditions — pairwise coprime moduli, and message power smaller than the product — must hold, or the invariant breaks.
+
+---
+
+### Worked → Faded Practice + Misconception Repair
+
+**Detection step first.** What tells you this attack — and not some other RSA misuse — applies? Three artifacts, together:
+
+1. The public exponent $e$ is small (here, $3$) — a secret and public value inventory check you already run on sight.
+2. You have **three or more** ciphertexts under **three or more distinct, pairwise coprime moduli**.
+3. You have reason to believe (from the challenge's own wording, a repeated API call, or a protocol that broadcasts one message to many recipients) that the **underlying plaintext is the same** across them.
+
+Primitive here is plain **textbook RSA encryption**; the **misuse class** is "same low-exponent message, no padding, broadcast to multiple public keys" — nothing about the private key is weak; the *protocol* is.
+
+**Worked example (verified, structurally identical to Cryptopals Challenge 40 — that challenge uses real 1024-bit moduli; these are shrunk to hand-checkable size):**
+
+```
+python3 (Ubuntu 24.04 LTS, python3 3.12.3, sympy)
+n1, n2, n3 = 143, 323, 667      # = 11*13, 17*19, 23*29 — pairwise coprime
+e = 3
+m = 42                          # m^3 = 74088 < n1*n2*n3 = 30808063 (individual c_i wrap mod n_i; only m^3 < N matters)
+c1, c2, c3 = pow(m,e,n1), pow(m,e,n2), pow(m,e,n3)
+# observed: c1=14, c2=121, c3=51
+```
+
+Step-by-step rationale:
+
+1. **Check the precondition.** `gcd(143,323)=1`, `gcd(143,667)=1`, `gcd(323,667)=1` — pairwise coprime confirmed, CRT applies.
+2. **Check wraparound-free.** $m^3 = 74088$. $N = 143 \cdot 323 \cdot 667 = 30{,}808{,}063$. $74088 < N$ — confirmed, so the CRT output will equal $m^3$ exactly, not merely be congruent to it.
+3. **Combine.** Run the same weighted-sum recipe as the tiny example, now with $(c_1,c_2,c_3)=(14,121,51)$ against $(n_1,n_2,n_3)$:
+
+```
+total = 0
+for ci, ni in zip([14,121,51],[143,323,667]):
+    Ni = 30808063 // ni
+    yi = mod_inverse(Ni, ni)
+    total += ci * Ni * yi
+M = total % 30808063
+# observed: M = 74088
+```
+
+4. **Cube-root as a plain integer** (binary search over integers, established in ch08.it05 — no modular step left, this is ordinary arithmetic):
+
+```
+lo, hi = 0, M
+while lo < hi:
+    mid = (lo+hi+1)//2
+    if mid**3 <= M: lo = mid
+    else: hi = mid-1
+# observed: lo = 42  -- matches m exactly
+```
+
+$m=42$ recovered with zero private-key material touched.
+
+**Faded step — you fill the gap:**
+
+> [!question] Faded Practice  
+> Using the same three moduli $(143, 323, 667)$ and $e=3$, suppose the intercepted ciphertexts are $c_1=27, c_2=8, c_3=64$. Before combining anything: what must you verify about $m$ before trusting that CRT's output $M$ equals $m^3$ exactly, and what's the one-line check?
+>
+> > [!check]- Answer & Why  
+> > You must verify $m^3 < n_1 n_2 n_3$ — concretely, that the recovered $M$, once cube-rooted, satisfies $(\text{cube root})^3 == M$ exactly (not just approximately). If it doesn't, either the pairwise-coprime precondition failed, or the "same message" assumption is false, and you re-triage rather than trust a garbage $m$. This is the **cheapest falsifying test** for the whole attack: one cubing-back comparison, no re-running CRT.
+
+**Misconception repair.** Hypothesis under test: *"any three ciphertexts encrypted with $e=3$ work, regardless of whether they carry the same message."* Kill it with real numbers — same moduli, but three **different** messages $m_1=42, m_2=50, m_3=37$:
+
+```
+c1,c2,c3 = pow(42,3,143), pow(50,3,323), pow(37,3,667)
+# observed: c1=14, c2=322, c3=628
+M = <same CRT combination> → observed: M = 4853720
+cube_root(M) = 169,  169**3 = 4826809  ≠  4853720   -- NOT a perfect cube
+```
+
+The cube-root check fails cleanly: $169^3 \ne M$. The combined $M$ isn't anyone's $m^3$ — it's just the unique CRT solution to three constraints that happen not to share an underlying message. **The attack needs identical plaintext across all three ciphertexts, not merely a shared exponent.** That's the artifact that kills the hypothesis: a non-perfect-cube result.
+
+**Stop and re-triage if:** the recovered value isn't a perfect cube, or two of your "distinct" moduli share a factor (gcd sweep — established — catches this in one line), or you only have two ciphertexts, not three (two remainder constraints alone don't pin $m^3$ under $N$). **Timebox:** verifying preconditions and running the combination by hand/script should take a novice under 10 minutes on toy-sized numbers; if you're still debugging past that, re-check your modulus ordering before suspecting the math.
+
+---
+
+### Exit Check (Production & Transfer)
+
+> [!question] Causal Explanation  
+> Explain, in your own words, *why* three ciphertexts under three pairwise-coprime moduli with $e=3$ are enough to break textbook RSA here — specifically, why does the CRT-combined value $M$ end up being $m^3$ as an exact integer, rather than just some number congruent to $m^3$ in each modulus?
+>
+> > [!check]- Answer & Why  
+> > CRT's uniqueness guarantee says there's exactly one $M$ in $[0, N)$ satisfying all three congruences, where $N = n_1 n_2 n_3$. Separately, $m^3$ itself satisfies all three congruences by construction (each $c_i$ *is* $m^3 \bmod n_i$), and if $m < $ every $n_i$, then $m^3 < N$ too. So $m^3$ is *a* number in $[0,N)$ satisfying all three congruences — and since there's only one such number, $M$ must equal $m^3$ on the nose, not merely share remainders with it. No modular reduction survives on $m^3$ itself because it never needed to wrap in the first place.
+
+> [!question] Novel Application  
+> You find four ciphertexts, each RSA-encrypted with $e=5$ under four different, pairwise-coprime 2048-bit moduli, and you're told they all carry the same short plaintext. Does the broadcast attack still apply, and if so, what single number in the setup changes from the $e=3$ / three-modulus case you just learned?
+>
+> > [!check]- Answer & Why  
+> > No, not reliably with only four moduli — CRT doesn't care what the exponent is, only that you have **at least as many pairwise-coprime moduli as the exponent value** (five for $e=5$, not three), so that $m^e < n_1 n_2 \cdots n_k$ holds. With only four moduli here, $m^5$ might exceed their product $N$, and the CRT output would no longer be guaranteed to equal $m^5$ exactly — collect a fifth modulus/ciphertext pair before trusting the fifth-root round-trip.
+
+---
+
+### Retention Anchors
+
+**Core primitives used (all previously established, nothing borrowed from forward units):**
+
+- Modular inverse via Euclidean algorithm + back-substitution (ch08.it01)
+- Message power smaller than modulus → no wraparound (ch08.it05)
+- Integer root by binary search, applied here as integer cube root
+- Pairwise gcd sweep as the precondition check
+
+**New this unit (3 of 4 budget used):**
+
+- **Simultaneous remainder system** — several congruences on one unknown, taken together.
+- **Chinese Remainder Theorem combination** — the weighted-sum recipe that produces the unique value satisfying all of them.
+- **Pairwise coprime requirement** — the condition on the moduli that makes that unique value exist.
+
+**Causal edge to hold onto:** same plaintext + small exponent + enough pairwise-coprime moduli ⟹ CRT output equals the plaintext's exact power, not just a congruence ⟹ integer root recovers the plaintext, no private key required.
+
+**Boundary conditions:**
+
+- Fewer moduli than the exponent requires → CRT output may not equal the true power; always confirm with the root-and-cube-back check.
+- Moduli not pairwise coprime → CRT's uniqueness breaks; run the gcd sweep first, every time.
+- Different underlying plaintexts per ciphertext → combination succeeds mechanically but produces a non-perfect-power number; that failure *is* the signal, not a bug to debug around.
+
+**Next up (ch08.it07):** recognizing the artifact signature that tells you *which* RSA-misuse attack — of several — a given $(n, e, \text{ciphertext count})$ combination points to, before you commit to implementing one.
 
 ## RSA Parameter Detection Signature
 
@@ -11396,12 +13706,260 @@ The last two rows are the point of this unit: recognizing when the audit genuine
 - **Refuted misconception:** factoring `n` is not required to break RSA; NahamCon's `e=3` cube-root recovery broke the ciphertext with `n` never factored.
 - **Near-miss pair to keep straight:** broadcast = same `e`, different `n`, same message. Common-modulus = same `n`, different `e`, same message. Confusing the two means applying CRT to the wrong axis.
 
+## Chapter 8 Synthesis: RSA Parameter Misuse
+
+### Cross-Unit Mental Model Map
+
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" height="20" viewbox="0 0 20 20" width="20"><path d="M15.6779 1.54347C16.4878 1.63939 17.1934 1.83691 17.8097 2.28468C18.1832 2.55605 18.512 2.88484 18.7833 3.25832C19.2473 3.89713 19.4425 4.63159 19.5343 5.47902C19.6243 6.30991 19.6232 7.35182 19.6232 8.64406V11.356C19.6232 12.6479 19.6243 13.6893 19.5343 14.52C19.4425 15.3677 19.2474 16.1028 18.7833 16.7417C18.512 17.1152 18.1832 17.444 17.8097 17.7153C17.1707 18.1796 16.4358 18.3755 15.588 18.4673C14.7571 18.5573 13.7152 18.5552 12.423 18.5552H7.5763C7.27438 18.5552 6.98614 18.5552 6.71106 18.5542L10.5812 11.2124L17.6398 14.9556C17.6825 14.7787 17.7186 14.5725 17.7452 14.3267C17.8223 13.6153 17.8234 12.6882 17.8234 11.356V8.64406C17.8234 7.31181 17.8223 6.38478 17.7452 5.67336C17.67 4.97876 17.5305 4.59695 17.3263 4.31593C17.166 4.09533 16.9717 3.90104 16.7511 3.74074C16.4702 3.53673 16.0888 3.39801 15.3947 3.32277C15.2018 3.30188 14.9931 3.28711 14.7648 3.2759L15.6779 1.54347ZM13.0177 1.44386L12.0685 3.24465H7.5763C6.24398 3.24465 5.31703 3.2457 4.60559 3.32277C3.91097 3.39803 3.52919 3.53656 3.24817 3.74074C3.02747 3.9011 2.83333 4.09523 2.67297 4.31593C2.46882 4.59695 2.33026 4.97876 2.25501 5.67336C2.17794 6.38478 2.17688 7.31178 2.17688 8.64406V11.647C2.2472 11.5791 2.33529 11.4992 2.47083 11.3775L2.96008 10.938C3.9972 10.0064 4.51573 9.54028 5.12708 9.34426C5.48622 9.22914 5.86404 9.18272 6.24036 9.20754C6.83273 9.24667 7.40373 9.52966 8.46008 10.0884L4.06751 18.4214C3.36338 18.3148 2.74138 18.1155 2.19055 17.7153C1.81703 17.444 1.4883 17.1152 1.21692 16.7417C0.752707 16.1027 0.556817 15.3678 0.464967 14.52C0.375004 13.6893 0.376099 12.6479 0.376099 11.356V8.64406C0.376099 7.35182 0.374951 6.30991 0.464967 5.47902C0.556824 4.63147 0.75282 3.89719 1.21692 3.25832C1.4883 2.88479 1.81703 2.55607 2.19055 2.28468C2.82944 1.82056 3.56369 1.62459 4.41126 1.53273C5.24215 1.44271 6.28403 1.44386 7.5763 1.44386H13.0177ZM14.3282 5.89211C15.4251 5.89211 16.3146 6.7816 16.3146 7.87844C16.3144 8.9751 15.425 9.86379 14.3282 9.86379C13.2317 9.86365 12.3431 8.97501 12.3429 7.87844C12.3429 6.78168 13.2315 5.89225 14.3282 5.89211Z" fill="currentColor" /></svg>
+
+**How to read the map.** Everything descends from the inverse/gcd primitive (it01) and the toy RSA cycle (it02). The chapter then splits into two recover-the-key paths (factor directly, or steal a factor via gcd) and two recover-the-message-without-the-key paths (small-e root, broadcast CRT). Every path funnels into the audit signature (it07), whose *order* is the whole point: cheap, modulus-size-independent checks first, factoring last.
+
+---
+
+### Side-by-Side Discrimination Table
+
+| Pair | A vs B — when to pick which | Failure mode if you pick wrong |
+| --- | --- | --- |
+| **Factorable modulus (it03) vs Shared primes (it04)** | One modulus only → factor it (check bitlen first). Two or more moduli in the bundle → gcd sweep *before* any factoring. | Factoring a bundle key wastes minutes when a pairwise gcd answers in microseconds; gcd sweep on a single modulus is meaningless. |
+| **Shared primes (it04) vs Common-modulus (it07 near-miss)** | Shared primes: *different* n, shared factor p. Common-modulus: *same* n, *different* e. | Applying a gcd sweep across a same-n/different-e pair returns n itself (full duplicate) or 1 — not the bug; you need the extended-euclid/common-modulus relation. |
+| **Small-e root (it05) vs Broadcast (it06)** | k=1 ciphertext → single integer e-th root. k≥e ciphertexts, same message, distinct pairwise-coprime moduli → CRT first, *then* root. | Rooting each of k ciphertexts individually fails (each has wrapped); running CRT on k<e moduli gives a non-perfect power → root check fails. |
+| **Integer root by binary search vs float root** | Always binary search on integers, verify `m**e == c`. Never floating point at any precision. | Float corruption yields trailing-byte garbage with no error signal; you debug precision instead of re-triaging to a different misuse class. |
+| **`e·d ≡ 1 mod φ` vs `mod n`** | The inverse is taken modulo φ=(p−1)(q−1). n is public and wrong for this. | d is wrong, decrypt gives garbage; `e*d % phi == 1` check catches it immediately. |
+| **Bit-length triage vs factoring** | 269–270 bits → lookup/tool feasible; 1024+ bits → stop, look elsewhere. | Burning an hour on a tool that cannot finish, or trusting a digit-mis-copied factor (always re-run `p*q==n`). |
+
+---
+
+### Interleaved Practice Set
+
+> [!question] Problem 1 — Bundle triage (it03 + it04 + it07)  
+> A CTF drops `values.txt` with three lines: `n1 = 0x…` (270 bits), `n2 = 0x…` (270 bits), `c = 0x…`, `e = 65537`. No primes given. You have 20 minutes. What is your *first* command, and why not run `factor n1` first?
+
+> [!check]- Answer & Why  
+> First command: compute `gcd(n1, n2)`. Rationale is the it07 audit order — gcd is a cheap, modulus-size-independent check that answers a question factoring a *single* key can never answer (it04's decision trigger: the moment a bundle has ≥2 moduli, sweep before factoring). Only if `gcd(n1,n2) == 1` do you fall through to the factor-DB / bit-length check on n1 (it03). With e=65537 the small-exponent path (it05/it06) is already ruled out — large e means no no-wrap root. Confirm the gcd result satisfies `1 < g < min(n1,n2)` before declaring shared-prime confirmed (it04's false-positive check).
+
+> [!question] Problem 2 — Two ciphertexts, one modulus (it02 + it07 near-miss)  
+> You receive `n` (1024 bits), `e1 = 3`, `e2 = 65537`, `c1`, `c2`, and a note "same flag, encrypted twice." Bit-length triage says 1024 is infeasible to factor, and there is only one modulus. Which attack class is this, and which cheap check do you run?
+
+> [!check]- Answer & Why  
+> This is the **common-modulus** signature: same n, different e, same message — the it07 near-miss twin of broadcast. Do *not* run a gcd sweep across moduli (there is only one modulus) and do *not* try CRT across moduli (wrong axis). Instead use the extended-euclid relation on the exponents: since gcd(e1,e2)=1, find a,b with `a·e1 + b·e2 = 1`, then `c1^a · c2^b mod n = m`. The cheap check that distinguishes this from broadcast is "how many distinct n's?" — one here, many there. The it01 inverse primitive underlies the exponent Bezout step.
+
+> [!question] Problem 3 — Broadcast with a twist (it05 + it06)  
+> Three ciphertexts of the same short message under e=3 with moduli N1, N2, N3. Your gcd sweep returns 1 for all pairs. You run CRT, get X, take the integer cube root, and `root**3 == X` **fails** — the root is not exact. What are the two most likely causes, and what do you check?
+
+> [!check]- Answer & Why  
+> (1) **k < e in effect** — one of the three moduli may be corrupt/mis-copied, effectively leaving fewer than 3 valid pairwise-coprime congruences, so CRT output is only a congruence class, not the true m³ (it06 boundary condition). Re-verify each N is prime-product-consistent and distinct. (2) **Different underlying plaintexts** — the three ciphertexts do not share the same m, so combination is mechanically valid but produces a non-perfect-power number (it06 boundary condition: "that failure *is* the signal"). The exact-root-verify step (it05's non-negotiable `m**e == c` discipline) is precisely what surfaces both failures — a float root would have silently returned garbage. Do not tune precision; re-triage.
+
+> [!question] Problem 4 — Small e, big modulus, but wrapped (it05 boundary + it02)  
+> e=3, N is 64 bits, flag integer m is 40 bits. You attempt the small-exponent no-wrap root and `root**3 == c` fails. Is the attack wrong, or is your premise wrong? What does the prediction heuristic say?
+
+> [!check]- Answer & Why  
+> The premise is wrong. The it05 prediction heuristic: `e × bitlen(m) = 3 × 40 = 120` vs `bitlen(N) = 64` — 120 is *comfortably over* 64, predicting **wraparound**. So `c = m³ mod N ≠ m³`, and no integer root can recover m; the exact-root verify correctly fails. This is not a bug to fix — it is out of the no-wrap procedure's scope, so re-triage (it05 error trap #2). With one modulus, e=3, and wraparound, none of the chapter's no-key paths apply; you'd need the factors (it03/it04) or escalate (it07).
+
+---
+
+### Novel Transfer Challenge
+
+> [!question] Transfer — The multi-signal bundle  
+> A challenge hands you five artifacts: `N1, N2, N3` (all 512 bits, all distinct), `c1, c2, c3` under **e=3**, plus a fourth `N4` (300 bits) with its own `c4` and `e=65537`. There is no stated relation between the four moduli. The flag is stated to be the *same message* in c1, c2, c3. Design your full attack plan in audit order, state which checks you run and what result would confirm each misuse class, and explain why you should *not* start by factoring N4. (No forward units — use only this chapter.)
+
+> [!check]- Answer & Why  
+> **Audit order (it07), cheapest first:**
+>
+> 1. **Pairwise gcd across all four moduli** — ⁶⁄₂ = 15 comparisons (it04: the sweep is C(n,2), not n−1; the common trap is checking only n−1 pairs). This runs in microseconds regardless of size and must come before factoring. If any `1 < gcd < min` → shared-prime confirmed (it04), recover p, φ, d, decrypt. If a gcd equals the smaller modulus → full key duplication (different bug, same family).
+> 2. **Assume gcds all = 1** (the likely setup). Now split by exponent, not by size:
+>
+>    - c1,c2,c3 have **e=3 and k=3** with stated same message and pairwise-coprime moduli (gcd=1 confirmed in step 1) → **broadcast attack** (it06): CRT combine → X, integer cube root, verify `root**3 == X`. This is the intended primary path.
+>    - c4 has **e=65537** — it05's decision trigger fires *against* the small-exponent path (large e), so the no-wrap root is out. N4 at 300 bits is factorable by lookup *in principle* (it03: sub-~270 is trivial, 300 is borderline — try gp/ecm with a timebox), but that is a **separate** challenge component, not part of recovering the shared flag.
+> 3. **Why not factor N4 first:** factoring is the only test whose cost scales with modulus size (it07 causal edge); it answers nothing about c1–c3, which are a same-message broadcast problem already solvable with no key at all. it07's refuted misconception applies directly — NahamCon's e=3 cube-root broke the ciphertext with n *never* factored. Leading with a 300-bit factor attempt burns the timebox on the wrong axis.  
+>    **Boundary/verification discipline:** confirm pairwise coprimality *before* trusting CRT (it06); always exact integer root + cube-back check (it05), never float; if the cube-back fails, suspect k<e or mismatched plaintexts (it06) rather than tuning precision. If N4's factor attempt is timeboxed out, escalate it rather than forcing a script (it07).
+
 
 # RSA Oracles, Signature Nonces and the Blind Drill
 
 ## Unpadded RSA Recovery Oracle
 
-> [Content pending]
+## Unpadded RSA Recovery Oracle
+
+### Advance Organizer
+
+**Where you are:** Chapter 9/10 — RSA Oracles, Signature Nonces and the Blind Drill — Unit 52/57 (`ch09.it01`). This is the first unit in the chapter: everything after it (parity oracles, signature-nonce recovery) assumes you can already blind and unblind an RSA value.
+
+**One-line refreshers on what you're standing on:**
+
+- `ch08.it02` (A Toy RSA Instance End to End): you already built a complete toy keypair ($p=61$, $q=53$, $n=3233$, $e=17$, $d=2753$) and ran encrypt/decrypt by hand.
+- `ch08.it01` (gcd and Modular Inverse by Table): you already computed modular inverses with the extended Euclidean algorithm, by table.
+- `ch00.it08` (Driving an Oracle): you already treated a black-box service as a function you query and read structure out of the answers.
+
+**Problem this unit solves:** a service will RSA-decrypt *anything you send it* and hand back the plaintext — except it refuses to decrypt a ciphertext it has already decrypted before, by checking the ciphertext's hash against a seen-list. You have one captured ciphertext for a message you want back. No padding scheme stands in your way — the plaintext is encrypted as a raw integer. How do you get the plaintext without ever resubmitting that exact ciphertext?
+
+> [!question] Entry Prediction  
+> RSA encryption is deterministic: $c \equiv m^e \pmod n$ for a fixed key. The oracle blocks you by comparing `hash(ciphertext)` against a seen-set — it never looks at the plaintext at all. Before reading on: can you construct a *second*, *different* ciphertext, submit it, and still turn the oracle's answer into the original $m$? What property of modular exponentiation would have to hold for that to work?
+>
+> > [!check]- Answer & Why  
+> > Yes — because RSA's encryption function is **multiplicative**: encrypting two numbers and multiplying the results mod $n$ gives the same thing as multiplying the numbers first and then encrypting. Formally, $m_1^e \cdot m_2^e \equiv (m_1 m_2)^e \pmod n$. So if $c = m^e \bmod n$ and you pick any $s$, then $c \cdot s^e \bmod n$ is the encryption of $m \cdot s \bmod n$ — a *different* ciphertext (different hash, so it passes the seen-check) that decrypts to something you can turn back into $m$ by removing the $s$ factor. The rest of this unit is just making that removal step precise.
+
+### Detection Step — the artifact that tells you this attack applies
+
+Before touching code, check the inventory (established: *Secret and public value inventory*, *Primitive versus misuse class*):
+
+| Artifact observed | What it tells you |
+| --- | --- |
+| Server returns raw plaintext bytes on decrypt, no padding structure visible (no leading `0x00 0x02` block, no ASN.1) | Textbook / unpadded RSA, not OAEP or PKCS#1 — the multiplicative structure survives all the way to the output |
+| Rejection is keyed on `hash(ciphertext)`, not on plaintext content | The filter is purely syntactic — it has no way to recognize a *mathematically related* ciphertext |
+| You already hold one valid ciphertext $c$ for the target message, and you know the public $(n, e)$ | You have everything the attack needs; no need to intercept more traffic |
+| Modulus is full-size (here, 512 bits) with nothing marking it weak | Factoring (`Modulus bit-length triage`, `Factor lookup or factoring tool`) is not the cheaper path — rule it out and move to the oracle-misuse angle |
+
+**Decision, not just the action:** the CBC playbook from `ch03.it04` (flip a byte, resubmit, read the damage) is tempting because it's the same *shape* — edit the ciphertext, resubmit, exploit the response. It is the wrong tool here: XOR-based bit-flipping relies on a keystream being applied byte-by-byte; RSA has no byte-wise structure, so flipping a bit of $c$ does not flip a predictable bit of $m$ — it produces an unrelated integer under modular exponentiation. The edit has to be **multiplicative**, in the group the ciphertext actually lives in.
+
+**Timebox:** recognizing the misuse class from the artifacts above — 3–5 minutes. Implementing and running the blinding attack once you have `modinv` on hand — 10–15 minutes. **Stop and re-triage if** you've tried two different random blinding factors $s$ and the unblinded result still isn't printable text: re-check (a) that $\gcd(s, n) = 1$, (b) that you raised $s$ to the *same* $e$ the victim's ciphertext used, and (c) that you multiplied by $c$ before sending, not after decrypting.
+
+### Concrete-to-Abstract Model
+
+**Grounded case**, reusing the toy keys from `ch08.it02` ($n=3233$, $e=17$, $d=2753$). Let $m = 72$ (the byte `'H'`), and pick a blinding factor $s=100$.
+
+```plaintext
+Predict-then-run — predict each line before you see the printed value.
+n, e, d = 3233, 17, 2753
+m, s = 72, 100
+c  = pow(m, e, n)        # encrypt the real message
+cs = pow(s, e, n)        # encrypt the blind, under the SAME key
+c_blinded = (c * cs) % n # multiply the two ciphertexts
+```
+
+Observed run (Python 3.13.18, stdlib only — no `pycryptodome` installed in this image, so every operation below is plain `pow()` and integer arithmetic):
+
+```
+c      = 3000
+cs     = 1773
+c*cs mod n = 715
+encrypt(m*s mod n) = 715        <- same value: the multiplicative property, confirmed
+```
+
+**Structural diagram** — the data flow from captured ciphertext to recovered plaintext:
+
+```mermaid
+flowchart LR
+    m["m (plaintext int)"] -->|"pow(_, e, n)"| c["c = E(m)"]
+    s["s (blind, gcd(s,n)=1)"] -->|"pow(_, e, n)"| cs["E(s)"]
+    c -->|"multiply mod n"| cprime["c' = c * E(s) mod n"]
+    cs -->|"multiply mod n"| cprime
+    cprime -->|"oracle: pow(_, d, n)"| pprime["p' = m*s mod n"]
+    pprime -->|"multiply by modinv(s,n)"| mrec["m recovered"]
+```
+
+**Invariant** (the thing that is true at every step and is *why* the attack works):
+
+$$
+E(m) \cdot E(s) \equiv E(m \cdot s) \pmod n \quad\Longrightarrow\quad D\big(E(m)\cdot E(s)\big) \equiv m \cdot s \pmod n
+$$
+
+Two new names worth pinning down, since the rest of the unit leans on them:
+
+- **Blinding the ciphertext** — multiplying $c$ by $E(s)$ for a random $s$, so the submitted value is cryptographically unrelated-looking (different hash) but mathematically tied to $c$ by a factor you chose and therefore know.
+- **Unblinding with an inverse** — once the oracle hands back $m \cdot s \bmod n$, you remove the known factor $s$ the only way multiplication mod $n$ allows: by multiplying by $s^{-1} \bmod n$ (`modinv`, from `ch08.it01`), never by `//`.
+
+> [!question] Entry Prediction (checkpoint)  
+> Given $p' = 734$ (the oracle's answer to the blinded query above) and $s = 100$, what wrong number does naive integer division $p' \mathbin{//} s$ produce, and why is it wrong even though it "looks like division"?
+>
+> > [!check]- Answer & Why  
+> > $734 \mathbin{//} 100 = 7$. It's wrong because $p' = m \cdot s \bmod n$ — the mod has already wrapped the product around the ring at least once, so $p'$ is *not* $m \cdot s$ as plain integers; it's a residue. Floor division undoes ordinary multiplication, not modular multiplication. The only operation that undoes "multiply by $s$ mod $n$" is "multiply by $s$'s modular inverse mod $n$": $734 \cdot \text{modinv}(100, 3233) \bmod 3233 = 734 \cdot 97 \bmod 3233 = 72 = m$. ✓.
+
+### Worked → Faded Practice + Misconception Repair
+
+**Worked example**, run against the actual retired challenge: [Cryptopals Set 6 / Challenge 41, "Implement unpadded message recovery oracle"](https://cryptopals.com/sets/6/challenges/41). Base image: Ubuntu 24.04.5 LTS, Python 3.13.18, standard library only (`secrets`, `hashlib`) — no third-party crypto package is installed, so `modinv` is hand-rolled extended Euclid, same algorithm as `ch08.it01`, just typed instead of tabulated.
+
+```python
+# Sample blob is the one printed on the challenge page itself:
+secret_msg = b"{\n  time: 1356304276,\n  social: '555-55-5555',\n}"
+
+srv = RSAServer(bits=512)          # e=3, 512-bit n, decrypts once per unique c
+c = srv.encrypt_for_test(secret_msg)
+srv.decrypt(c)                     # simulate: the server already answered this once
+```
+
+**Misconception repair — failed path first.** Hypothesis under test: *"refusing to re-decrypt a previously seen ciphertext protects the message."*
+
+```
+>>> srv.decrypt(c)                  # exact replay
+None                                 # hash matches -> refused, hypothesis looks OK so far...
+>>> srv.decrypt(c ^ 1)               # one bit flipped
+b'\xaa...\x7f...'                    # accepted (different hash) but it's garbage, not the secret
+```
+
+That alone doesn't kill the hypothesis — a random bit flip producing garbage is consistent with "the server is still protected." The kill comes from the *blinded* ciphertext, which is also hash-different, but is not garbage:
+
+```
+>>> s = <random, gcd(s, n) == 1>
+>>> c_blinded = (c * pow(s, 3, n)) % n     # e = 3
+>>> p_blinded = srv.decrypt(c_blinded)      # accepted: new hash
+>>> m = (int.from_bytes(p_blinded, "big") * modinv(s, n)) % n
+>>> i2b(m).decode()
+{
+  time: 1356304276,
+  social: '555-55-5555',
+}
+```
+
+**Hypothesis killed:** the hash-of-ciphertext check blocks the literal bytes you sent before, nothing more. It has no notion of "this is semantically the same secret under a different mask." Any ciphertext that is a *known* transform of $c$ — not just a damaging random edit — sails through and hands you back a transform of $m$ you can invert, because the transform (multiplication mod $n$) is exactly the operation RSA's own math is built from.
+
+> [!check]- Faded step — fill in the blank  
+> You're given: `n` (512-bit), `e = 3`, a fresh captured ciphertext `c2`, and the oracle object `srv`. Write the two missing lines.
+>
+> 
+>
+```python
+s = secrets.randbelow(n - 2) + 2
+assert egcd(s, n)[0] == 1
+c2_blinded = ____________________________        # line 1
+p2 = int.from_bytes(srv.decrypt(c2_blinded), "big")
+m2 = ____________________________                # line 2
+```
+>
+> > [!check]- Answer & Why
+> >
+> > 
+> >
+> > ```python
+> > c2_blinded = (c2 * pow(s, e, n)) % n
+> > m2 = (p2 * modinv(s, n)) % n
+> > ```
+> >
+> > Line 1 blinds by multiplying the *captured* ciphertext by $E(s)$ under the same public key — this is the only new ciphertext you ever construct. Line 2 is the inverse of multiplying by $s$: multiply by $s^{-1} \bmod n$, not divide, because every value here is a residue mod $n$, not a plain integer.
+
+### Exit Check (Production & Transfer)
+
+> [!question] Causal explanation  
+> In your own words: why does the oracle's hash-of-ciphertext check let the blinded query through, and why does that same check *not* let you simply resend the original ciphertext a second time?
+>
+> > [!check]- Answer & Why  
+> > The check computes `hash(ciphertext_bytes)` and compares against a seen-set — it is purely syntactic, over the bytes of what you submit, with zero awareness of the modular-arithmetic relationship between values. The original ciphertext $c$ produces a hash already in the set, so it's refused outright. The blinded ciphertext $c' = c \cdot s^e \bmod n$ is a *different* integer with a different byte representation and therefore a different, never-seen hash — so it's accepted, even though $c'$ is mathematically derived from $c$ in a way that lets you recover $m$ from the answer.
+
+> [!question] Novel application  
+> A different (also retired) service encrypts each request with the same unpadded RSA public key and refuses a request only if the submitted ciphertext integer is *numerically equal* to one already answered this hour (no hashing at all — direct integer comparison, same effect). You have a captured ciphertext $c$ for a value you want, and you can query twice before the hour rotates. Walk through what you'd submit on each query and what you'd compute at the end — and say whether using the *same* blinding factor $s$ on both queries would be a problem.
+>
+> > [!check]- Answer & Why  
+> > Direct integer comparison versus hash comparison makes no difference to the attack — the filter is still purely syntactic over the submitted ciphertext value, with no insight into its relationship to $c$. Query 1: pick $s_1$, submit $c \cdot s_1^e \bmod n$, get back $m \cdot s_1 \bmod n$, recover $m$ by multiplying by $\text{modinv}(s_1, n)$ — you never need a second query at all, since one blinded submission already recovers $m$ fully. If you *did* reuse $s_1$ for a second, unrelated ciphertext, that's fine too — $s$ only needs to be coprime to $n$; it carries no state tying it to a particular $c$, so reusing it introduces no problem and buys you nothing either. The two-query allowance in this scenario is a red herring: the attack is complete after one.
+
+### Retention Anchors
+
+**Core primitives**
+
+- Multiplicative property: $E(m) \cdot E(s) \equiv E(m \cdot s) \pmod n$ — the single fact the entire attack rests on.
+- Blinding: $c' = c \cdot s^e \bmod n$, for any $s$ with $\gcd(s, n) = 1$.
+- Unblinding: $m = p' \cdot s^{-1} \bmod n$, computed with the same extended-Euclid `modinv` from `ch08.it01` — never `//`.
+
+**Causal edges**
+
+- Hash-of-ciphertext (or plain integer-equality) replay filters block *syntactic* repetition only $\rightarrow$ they cannot block a *mathematically derived* resubmission, because they never evaluate the modular relationship.
+- Unpadded/textbook RSA preserves this multiplicative structure end-to-end $\rightarrow$ a padding scheme (OAEP, PKCS#1) that randomizes or structures the plaintext before encryption would break the clean $m \cdot s \bmod n$ readout (why is out of scope here — a later unit covers padding-aware oracles).
+
+**Boundary conditions**
+
+- Needs $\gcd(s, n) = 1$, or `modinv` doesn't exist — pick a fresh $s$ and retry if it fails (cheap, established as *Cheapest falsifying test*).
+- Needs the *same* public key $(n, e)$ the captured ciphertext was produced under — blinding with the wrong key's exponent produces an unrelated garbage decrypt, not a near-miss.
+- Does not need the modulus to be weak or factorable — this attack works against a fully strong RSA key; it's an oracle-misuse bug, not a key-generation bug.
+
+**Up next:** `ch09.it02` turns a *single leaked bit* per query into a plaintext recovery, by squeezing where the message could be, query by query.
 
 ## Parity Oracle by Interval Halving
 
@@ -11741,7 +14299,280 @@ The recovered $x$'s SHA-1 fingerprint matches the challenge's stated target (`09
 
 ## Repeated Nonce
 
-> [Content pending]
+## Repeated Nonce
+
+### Advance Organizer
+
+**Goal.** Given a pile of DSA signatures, find the two that were made with the same secret nonce. Recover that nonce, then recover the signer's private key, using only integer arithmetic.
+
+**Prerequisite refresher (ch09.it03).** A DSA signature is a pair $(r, s)$. The signer picks a fresh secret number $k$ (the *nonce*) for every signature and computes
+
+$$
+s \equiv k^{-1}\,(H + x\,r) \pmod q
+$$
+
+Here $H$ is the SHA-1 digest of the message read as a big integer, $x$ is the private key, and $q$ is a public prime. Last unit, you knew $k$ and rearranged this to get $x = (s\,k - H)\,r^{-1} \bmod q$.
+
+**Two new ideas this unit.**
+
+1. **Matching $r$ detection.** $r$ is computed from $k$ alone, so a repeated $k$ shows up as a repeated $r$ in public data.
+2. **Eliminating the unknown across two signatures.** Two equations share the unknowns $k$ and $x$. Subtracting them removes $x$, so $k$ can be solved first.
+
+**When it applies.** The artifact is a list of signatures under one public key, and some $r$ value appears twice. If no $r$ repeats, this procedure does not apply.
+
+**Timebox for a novice.** Allow 45 to 60 minutes. **Stop and re-triage if** you have grouped by $r$ and nothing repeats after 15 minutes, or if the repeated-$r$ pair gives a $k$ that fails the checks in Step 3. Re-check how you parsed the file before blaming the math.
+
+**Environment.**
+
+- The commands below ran on Ubuntu 24.04.5 LTS (a Debian-family image) with Python 3.12.3. The scripts use only the standard library (`hashlib`, `collections`), so no packages were installed.
+- `pow(a, -1, q)` (modular inverse) needs Python 3.8 or newer.
+- [Inference] It should run unchanged on Debian 12's `python3` (3.11), but I did not run it there.
+- No hardware or licensed tools are needed.
+
+**Real artifact.** The worked example uses Cryptopals Set 6, Challenge 44 (a retired public challenge). I did not invent any value. The domain parameters $p, q, g$ come from the Challenge 43 page. The public key $y$ and the target fingerprint come from the Challenge 44 material. The three signature records are copied from published copies of `44.txt`.
+
+---
+
+> [!question] Entry Prediction  
+> You hold two signatures, made under the same private key, over two **different** messages. A friend says: "Different messages means different hashes, so the signatures are unrelated. There's nothing to attack." What public value in the two signatures would prove your friend wrong, and what would you do with it?
+
+> [!check]- Answer & Why  
+> The value is $r$. It is computed as $r = (g^k \bmod p) \bmod q$, so it depends on $k$ and on nothing else. The message and the private key do not enter. If two signatures have the same $r$, they used the same $k$, however different the messages are.
+>
+> That is the wrong hypothesis for this unit: *"different messages give unrelated signatures even with one nonce."* The evidence that kills it is below, where two different messages yield **identical $r$** values (`...474875` in both). Once $k$ is shared, the two signature equations are linked, and the link is what you exploit.
+>
+> The step after spotting the match is to subtract the two equations so that $x$ cancels.
+
+---
+
+### Conceptual Why + Worked Example
+
+#### Why the steps work
+
+Start from the signing equation, with both sides multiplied by $k$:
+
+$$
+s\,k \equiv H + x\,r \pmod q
+$$
+
+This is a single equation with two unknowns, $k$ and $x$, so it is stuck on its own. Now suppose two signatures share $k$. Then they also share $r$, and you have two equations:
+
+$$
+s_1\,k \equiv H_1 + x\,r \qquad\qquad s_2\,k \equiv H_2 + x\,r \pmod q
+$$
+
+The term $x\,r$ is **identical** in both, because $x$ and $r$ are the same. Subtract the second from the first (additive inverse as undo, from earlier units):
+
+$$
+(s_1 - s_2)\,k \equiv H_1 - H_2 \pmod q
+$$
+
+The private key is gone, and only $k$ remains. Divide by $(s_1 - s_2)$, which means multiplying by its modular inverse:
+
+$$
+k \equiv (H_1 - H_2)\,(s_1 - s_2)^{-1} \pmod q
+$$
+
+The inverse exists because $q$ is prime and $s_1 \ne s_2 \pmod q$. With $k$ known, you are back in last unit's situation: $x \equiv (s_1\,k - H_1)\,r^{-1} \pmod q$.
+
+```mermaid
+flowchart TD
+  A["Signature list: (msg, s, r, m)"] --> B["Group records by r"]
+  B -->|"r appears once"| C["No attack from this record"]
+  B -->|"r appears twice, m differs"| D["Subtract equations: x cancels"]
+  D --> E["k = (m1 - m2) / (s1 - s2) mod q"]
+  E --> F["x = (s1*k - m1) / r mod q"]
+  F --> G["Check: g^k mod p mod q = r"]
+  F --> H["Check: g^x mod p = y"]
+  F --> I["Check: sha1(hex(x)) = published fingerprint"]
+```
+
+#### The decision, not just the action
+
+| Artifact you see | Conclusion | Alternative rejected | Why rejected |
+| --- | --- | --- | --- |
+| Two records share an identical $r$, with different $m$ | Same $k$ was used | "Coincidence" | $r$ is about 160 bits, so a chance match is about $2^{-160}$ per pair. That is not a coincidence. |
+| Two records share the same *message* but have different $r$ | Different $k$ values | "Repeated message means repeated nonce" | $r$ differs, so $k$ differs. The message text is not the test. |
+| Same $r$ **and** same $m$ | Nothing new to learn | Run the formula anyway | $m_1 - m_2 = 0$ and $s_1 - s_2 = 0$, so you would divide zero by zero. |
+
+#### Worked example: Cryptopals 44
+
+The script below does every step. I ran it and pasted the output unedited.
+
+```python
+# nonce_pair.py - DSA repeated-nonce recovery, stdlib only (Python >= 3.8)
+import hashlib
+from collections import defaultdict
+
+q = 0xf4f47f05794b256174bba6e9b396a7707e563c5b
+p = int("800000000000000089e1855218a0e7dac38136ffafa72eda7859f2171e25e65eac698c1702578b07dc2a1076da241c76c62d374d8389ea5aeffd3226a0530cc565f3bf6b50929139ebeac04f48c3c84afb796d61e5a4f9a8fda812ab59494232c7d2b4deb50aa18ee9e132bfa85ac4374d7f9091abc3d015efc871a584471bb1", 16)
+g = int("5958c9d3898b224b12672c0b98e06c60df923cb8bc999d119458fef538b8fa4046c8db53039db620c094c9fa077ef389b5322a559946a71903f990f1f7e0e025e2d7f7cf494aff1a0470f5b64c36b625a097f1651fe775323556fe00b3608c887892878480e99041be601a62166ca6894bdd41a7054ec89f756ba9fc95302291", 16)
+y = 0x2d026f4bf30195ede3a088da85e398ef869611d0f68f0713d51c9c1a3a26c95105d915e2d8cdf26d056b86b8a7b85519b1c23cc3ecdc6062650462e3063bd179c2a6581519f674a61f1d89a1fff27171ebc1b93d4dc57bceb7ae2430f98a6a4d83d8279ee65d71c1203d2c96d65ebbf7cce9d32971c3de5084cce04a2e147821
+
+# (msg, s, r, m) copied from cryptopals 44.txt (trailing space is part of msg)
+records = [
+  ("Listen for me, you better listen for me now. ",
+   1267396447369736888040262262183731677867615804316,
+   1105520928110492191417703162650245113664610474875,
+   0xa4db3de27e2db3e5ef085ced2bced91b82e0df19),
+  ("Listen for me, you better listen for me now. ",
+   29097472083055673620219739525237952924429516683,
+   51241962016175933742870323080382366896234169532,
+   0xa4db3de27e2db3e5ef085ced2bced91b82e0df19),
+  ("Pure black people mon is all I mon know. ",
+   1021643638653719618255840562522049391608552714967,
+   1105520928110492191417703162650245113664610474875,
+   0xd22804c4899b522b23eda34d2137cd8cc22b9ce8),
+]
+
+# Step 0: m must really be SHA-1(msg)
+for msg, s, r, m in records:
+    assert hashlib.sha1(msg.encode()).hexdigest() == format(m, "040x")
+
+# Step 1: group signatures by r
+by_r = defaultdict(list)
+for i, (msg, s, r, m) in enumerate(records):
+    by_r[r].append(i)
+for r, idxs in by_r.items():
+    print("r ends ...%s  appears in records %s" % (str(r)[-6:], idxs))
+
+# Step 2: for each r seen twice, eliminate k and then x
+for r, idxs in by_r.items():
+    if len(idxs) < 2:
+        continue
+    a, b = idxs[0], idxs[1]
+    _, s1, _, m1 = records[a]
+    _, s2, _, m2 = records[b]
+    k = (m1 - m2) * pow(s1 - s2, -1, q) % q      # pow(.., -1, q) = modular inverse
+    x = (s1 * k - m1) * pow(r, -1, q) % q
+    print("k =", k)
+    print("x =", format(x, "x"))
+    # Step 3: three independent checks
+    print("g^k mod p mod q == r :", pow(g, k, p) % q == r)
+    print("g^x mod p == y       :", pow(g, x, p) == y)
+    print("sha1(hex(x))         :", hashlib.sha1(format(x, "x").encode()).hexdigest())
+```
+
+**Observed output** (Ubuntu 24.04.5, Python 3.12.3, about 0.016 s real time):
+
+```plaintext
+r ends ...474875  appears in records [0, 2]
+r ends ...169532  appears in records [1]
+k = 108994997653034620063305500641348549625
+x = f1b733db159c66bce071d21e044a48b0e4c1665a
+g^k mod p mod q == r : True
+g^x mod p == y       : True
+sha1(hex(x))         : ca8f6f7c66fa362d40760d135b763eb8527d3d52
+```
+
+**Why each step is there.**
+
+- **Step 0** confirms the file's `m` really is SHA-1 of the message *including its trailing space*. A parsing slip here would silently corrupt $H$ and poison every later number.
+- **Step 1** is the detection. Records 0 and 2 share an $r$ but have different messages and different $m$. This is the artifact that proves the nonce was reused.
+- **The pair's subtraction** gives $k$, and then $x$ follows.
+- **Step 3** is the cheapest falsifying test. The first check shows the recovered $k$ really reproduces $r$. The second shows the recovered $x$ really matches the public key $y$. The third matches the fingerprint printed on the Cryptopals 44 page, `ca8f6f7c66fa362d40760d135b763eb8527d3d52`. All three pass, so the answer is confirmed, not just plausible.
+
+**The failed path, shown on real data.** Records 0 and 1 carry the *same message* and the *same $m$*, yet their $r$ values differ. Grouping by message would pair them. That would be wrong, because $m_1 - m_2 = 0$ and the formula has no usable pair. Pairing by $r$ picks records 0 and 2 instead, and those are the ones that work.
+
+---
+
+### Faded Example
+
+You already hold $k = 108994997653034620063305500641348549625$ and the verified key. Use the **third** record (the "Pure black people mon…" message) to recover $x$ a second time, without using the first record.
+
+**Given for record 2:** $s_2 = 1021643638653719618255840562522049391608552714967$, $r_2 = 1105520928110492191417703162650245113664610474875$, $m_2 = \texttt{0xd22804c4899b522b23eda34d2137cd8cc22b9ce8}$.
+
+1. Write the equation that gives $x$ from $s_2$, $k$, $m_2$, $r_2$. *(You fill this in.)*
+2. Say which operation inverts $r_2$ and why it exists. *(You fill this in.)*
+3. Predict whether the result will equal the key from the worked example, and state why.
+
+> [!question] Fill in the three steps, then open the key.
+
+> [!check]- Answer & Why
+>
+> 1. $x \equiv (s_2\,k - m_2)\,r_2^{-1} \pmod q$. This is the known-nonce formula from last unit, applied to a different signature.
+> 2. The modular inverse, `pow(r2, -1, q)`. It exists because $q$ is prime and $r_2$ is not a multiple of $q$.
+> 3. It should equal the first result, because both signatures were made with the same $k$ **and** the same $x$. I ran it:
+>
+> 
+>
+```plaintext
+f1b733db159c66bce071d21e044a48b0e4c1665a
+```
+>
+> That is the same key as before. This agreement is a second, independent confirmation that $k$ was correct.
+>
+> **Extension that corrects a tempting mistake.** I also pushed this $k$ through record 1 (same message as record 0, but $r$ ending `...169532`). The check $g^k \bmod p \bmod q = r$ returned **False**, and the "key" it produced was `af1fb976d257c71825c90dba0a4249b7418522e5`, which is wrong. So reusing a $k$ on a record whose $r$ differs does not work: that record used a different nonce.
+
+---
+
+### Boundary Conditions & Failure Modes
+
+| Situation | What breaks | What to do |
+| --- | --- | --- |
+| No $r$ appears twice | There is nothing to subtract | Stop. Re-triage as a different class of problem. |
+| Same $r$, same $m$ (an exact duplicate record) | $0/0$ in the formula | Skip this pair and look for another $r$ group. |
+| Hash read wrongly (for example, trailing space dropped) | $H$ is wrong, so $k$ and $x$ are garbage | Run Step 0 first. It asserts `sha1(msg) == m`. |
+| $H$ larger than $q$ | Rare mismatch if you forget to reduce | Do all arithmetic mod $q$. Python's `%` handles negatives correctly. |
+| Three or more records share one $r$ | Any pair works | Use two, then confirm with the third as an extra check. |
+
+**Timebox reminder.** If the recovered $x$ fails the $g^x \bmod p = y$ check, stop and re-check parsing and which records you paired. Do not keep tweaking the formula.
+
+---
+
+### Exit Check (Unassisted Problem & Transfer)
+
+> [!question] Unassisted problem  
+> You receive a file of DSA signatures `(msg, s, r, m)` under one public key. Describe, in order, the exact steps you take to either recover the private key or conclude this attack does not apply. Name the one check that proves your recovered $x$ is correct without needing the answer key.
+
+> [!check]- Answer & Why
+>
+> 1. Verify that each `m` equals SHA-1 of the message as stored, including whitespace.
+> 2. Group records by $r$. If no $r$ repeats, stop and re-triage.
+> 3. For a repeated $r$ with different $m$, compute $k \equiv (m_1 - m_2)(s_1 - s_2)^{-1} \bmod q$.
+> 4. Compute $x \equiv (s_1 k - m_1)\,r^{-1} \bmod q$.
+> 5. Check $g^x \bmod p = y$. This needs only public values, so it works without any answer key.
+>
+> Step 5 is decisive because the public key is the one fact you can always test against.
+
+> [!question] Transfer: the Sony PS3  
+> Sony's signing used ECDSA, the elliptic-curve version of DSA. The signing equation has the same shape: $s \equiv k^{-1}(H + x\,r) \pmod n$. The public sources I found report that Sony used the same $k$ for every signature. What do you expect to see in the signatures, and does the same algebra apply?
+
+> [!check]- Answer & Why  
+> You would see the **same $r$ in every signature**. In ECDSA, $r$ is derived from $k$ alone (it comes from the curve point $kG$), so a fixed $k$ means a fixed $r$, exactly as in DSA. The algebra carries over unchanged: subtract two equations, solve for $k$, then for $x$, with arithmetic mod the curve's group order $n$ instead of $q$.
+>
+> **What sources support.**
+>
+> - fail0verflow presented this at the 27th Chaos Communication Congress in late December 2010 ("Console Hacking 2010: PS3 Epic Fail"). The archived slides are the primary source.
+> - Reporting from the time, and Wikipedia's ECDSA article, describe the cause as Sony using a static $k$ instead of a random one per signature.
+> - The Cryptopals 44 page itself says this attack, in an elliptic-curve group, broke the PS3.
+>
+> **What I cannot verify.** [Unverified] I did not run the elliptic-curve arithmetic here or check the PS3 numbers. The mapping above rests on the shared algebra and on those sources, not on a computation I performed.
+
+---
+
+### Retention Anchors
+
+**Decision triggers**
+
+- A pile of signatures under one key: **group by $r$ first**.
+- A repeated $r$ across different messages means a repeated nonce, and this attack applies.
+- A repeated *message* with different $r$ is **not** a trigger.
+
+**Invariants**
+
+- $r$ depends on $k$ alone, so same $k$ gives same $r$.
+- Subtracting the two equations removes $x$, because $x\,r$ appears identically in both.
+- Always confirm with $g^x \bmod p = y$ before you trust the key.
+
+**Common error traps**
+
+- Dropping the trailing space in the message, which corrupts $H$.
+- Pairing records by message text instead of by $r$.
+- Forgetting that all arithmetic is mod $q$, especially when $s_1 - s_2$ is negative.
+- Applying the formula to an exact duplicate (zero over zero).
+
+**Spiral links.** This is the DSA counterpart of the fixed-nonce statistical column attack from ch03.it02: both exploit one secret value being reused across messages. Here the reuse reveals a private key through two equations, with no statistics needed. It also builds directly on ch09.it03: once $k$ is known, last unit's formula finishes the job.
 
 ## Oracle and Nonce Detection Signature
 
@@ -12146,4 +14977,68 @@ Include every dead end, even ones that took a minute. The log is the output of t
 - Set 5, Challenge 40: e=3 broadcast.
 - Set 6, Challenges 41 and 46: RSA oracles.
 - Set 6, Challenges 43 and 44: DSA nonce.
+
+## Chapter 9 Synthesis: RSA Oracles, Signature Nonces and the Blind Drill
+
+### Cross-Unit Mental Model Map
+
+```mermaid
+graph TD
+    A["RSA multiplicative property<br/>E(m)·E(s) ≡ E(m·s) mod n"] --> B["it01: Decryption oracle returns<br/>full plaintext for any ciphertext<br/>→ blind, decrypt, unblind"]
+    A --> C["it02: Oracle leaks only ONE bit<br/>(parity) per query<br/>→ same lever, aimed at halving"]
+    C --> D["Interval width = n / 2^rounds<br/>done after bit_length(n) rounds"]
+    B --> E["it05a: Decryption-side leak tell —<br/>any boundary behavior fn(plaintext)<br/>is attackable the same way"]
+    D --> E
+
+    F["DSA signing equation<br/>s = k⁻¹(H + x·r) mod q"] --> G["it03: k known/guessable for<br/>ONE signature → solve x directly"]
+    F --> H["it04: SAME k reused across TWO<br/>signatures → same r → subtract<br/>equations, eliminate x"]
+    G -.->|"formula reused to<br/>back-substitute"| H
+    G --> I["it05b: Signature collision tell —<br/>scan dump, group by r"]
+    H --> I
+
+    E --> J["it06: Blind Drill —<br/>triage card: primitive, misuse class,<br/>cheapest falsifying test, timebox"]
+    I --> J
+
+    K["ch08 padding-validity oracle<br/>(different family, out of scope here)"]:::other -.->|"NOT this chapter's mechanism"| E
+    classDef other stroke-dasharray: 5 5
+```
+
+### Side-by-Side Discrimination Table
+
+| Confusable pair | Signal that tells them apart | What you actually solve for | Failure mode if confused | Shared root mechanism |
+| --- | --- | --- | --- | --- |
+| **it01** Unpadded RSA recovery oracle **vs.** **it02** Parity oracle halving | it01: oracle hands back the **full plaintext** for an arbitrary ciphertext. it02: oracle hands back **one bit** (parity/accept-reject) per query. | it01: $m = p' \cdot s^{-1} \bmod n$ in a single blind/decrypt/unblind round. it02: narrow $[0,n)$ to the true $m$ over exactly `n.bit_length()` rounds, each round doubling the ciphertext and halving the interval. | Treating a 1-bit leak as if one query suffices (it01 logic applied to it02 data) — you'll get a plausible-looking but wrong plaintext after round 1. Conversely, over-querying a full-decrypt oracle as if it only gives a bit wastes the budget. | Both ride the identical relation $E(m)\cdot E(s)\equiv E(m\cdot s)\pmod n$ — it02 is it01's lever aimed at a narrower channel. |
+| **it03** DSA known nonce **vs.** **it04** DSA repeated nonce | it03: $k$ is known/guessable for **one** signature (side channel, weak RNG range). it04: $k$ is **unknown** for both, but you can prove reuse because **two signatures share the same $r$**. | it03: $x = (sk - H)\cdot r^{-1} \bmod q$ directly. it04: subtract the two $s$-equations to isolate $k$ first, then feed that $k$ into it03's own formula. | Trying it04's subtraction when $r_1 \ne r_2$ (different $k$s — nothing cancels). Trying it03's formula when you don't actually know $k$ and only *suspect* reuse — you need the match first. | Both exploit $k$ as the hidden one-time pad binding $x$ into $s$; it04 is it03's two-equation generalization. |
+| **it05a** Decryption-side leak tell **vs.** **it05b** Signature collision/weak-nonce tell | it05a: artifact is a **ciphertext + oracle endpoint**; behavior is a function of decrypted plaintext (parity, timing, accept/reject). it05b: artifact is a **batch of signatures**; the tell is a **repeated $r$** found by scanning, not told to you. | it05a → route into it01/it02 depending on bit-vs-full leak. it05b → route into it04 (or it03 if $k$ is independently known). | Mistaking a ch08 **padding-validity** bit (valid/invalid structure) for a decryption-side plaintext-functional bit — different primitive family, not this chapter's attack. Mistaking a **repeated message** (different $r$) for a repeated **nonce** (same $r$) — group by $r$, never by message text. | Both are detection signatures layered on top of it01–it04's mechanics — same family, different artifact shape. |
+| it04 **repeated-$r$ pair** that is actually an **exact duplicate** | $s_1 - s_2 = 0$ and $H_1 = H_2$ — the "collision" is just the same signature twice, not two distinct equations. | Nothing — zero over zero, undefined. | Forcing the elimination formula anyway and getting a division-by-zero or garbage $x$ that fails the $g^x \bmod p = y$ check. | Reminds you the invariant ("$r$ depends on $k$ alone") only yields *new information* when the two equations are genuinely distinct. |
+
+### Interleaved Practice Set
+
+> [!question] A diagnostic RSA endpoint decrypts any ciphertext you submit but only ever answers with `EVEN` or `ODD`. You have one target ciphertext $c$ encrypted under the same public key $(n,e)$. Which it0x attack applies, and why doesn't the it01 blind/unblind shortcut finish it in one query?  
+> [!check]- Answer & Why  
+> This is **it02** (parity oracle, interval halving), not it01. The oracle leaks exactly one bit per query (parity of the plaintext), not the plaintext itself — so a single blind-and-unblind round (it01's move) has nothing to unblind *from*; you'd only recover one bit of $m$, not $m$. You still use the *same* multiplicative lever ($c \cdot 2^e \bmod n$ each round shifts the unknown plaintext by a known factor of 2, and the returned parity bit tells you which half of the current interval $m$ fell into), but you need `n.bit_length()` queries, halving the interval each time, with exact rational/integer bounds throughout — float bounds is the catastrophic error trap called out for this unit, since precision loss compounds every remaining round.
+
+> [!question] You've recovered $k$ for one DSA signature via a side-channel leak (it03's precondition). Separately, in the same signature dump, you notice two *other* signatures share an $r$ value, but their messages are byte-for-byte identical. Should you chase the shared-$r$ pair, the known-$k$ signature, or both?  
+> [!check]- Answer & Why  
+> Chase only the **known-$k$ signature** (it03): $x = (sk - H)\cdot r^{-1} \bmod q$ gives you the private key directly once you verify $g^x \bmod p = y$. The shared-$r$ pair is a **dead end** — it04's elimination needs $s_1 - s_2 \ne 0$ with $H_1 \ne H_2$; identical messages under the same $r$ mean identical $s$ values too, so you'd be dividing $0$ by $0$. This is exactly the "exact duplicate" boundary condition from it04's error traps: a repeated $r$ is only exploitable when it comes from two *distinct* messages, not two copies of the same one.
+
+> [!question] An RSA diagnostic endpoint returns full decrypted plaintext for any syntactically well-formed ciphertext, but returns a generic `Invalid padding` error for malformed ones. You want to decrypt a captured well-formed ciphertext $c$. Which chapter-9 attack do you reach for, and what do you deliberately ignore?  
+> [!check]- Answer & Why  
+> Reach for **it01** (unpadded RSA recovery oracle via blinding/unblinding): since the endpoint hands back the **full plaintext** for any valid ciphertext, you compute $c' = c \cdot s^e \bmod n$ for a fresh $s$ with $\gcd(s,n)=1$, submit $c'$, get $p' = m\cdot s \bmod n$ back, and unblind with $m = p'\cdot s^{-1} \bmod n$ using the extended-Euclid `modinv`. You deliberately **ignore** the `Invalid padding` branch — that's a validity-bit oracle belonging to a different primitive family (ch08's padding-oracle class), and chasing it here would be solving the wrong problem: you already have a cleaner, full-plaintext leak path that needs it, so the malformed-ciphertext behavior is irrelevant noise for this attack.
+
+> [!question] You scan 50 DSA signatures from one key (it06-style triage) and find exactly one pair sharing $r$, with two genuinely different messages. Before trusting any recovered key, what two independent checks does the chapter insist you run, and at what stage does each belong?  
+> [!check]- Answer & Why  
+> First, **before** doing any arithmetic: the public-value audit from it03 — confirm $q \mid p-1$ and $g^q \equiv 1 \pmod p$. If this fails, you're not even looking at standards-conforming DSA, and the whole attack family is mis-triaged (it05's stop-and-re-triage condition). Second, **after** recovering a candidate $x$ via it04's subtraction-then-back-substitution: confirm $g^x \bmod p = y$. This is the cheap falsifying test that catches arithmetic slips (sign errors from working mod $q$ when $s_1 - s_2$ goes negative, or a mis-paired record) before you commit to a wrong key. The first check validates the *artifact*; the second validates your *derivation* — skipping either is exactly how a near-miss gets treated as a win.
+
+### Novel Transfer Challenge
+
+> [!question] A legacy token service does two unrelated things with one key material set: (1) it signs session assertions with DSA, and (2) it exposes a "diagnostics" endpoint that decrypts any RSA ciphertext and returns the raw bytes verbatim — no padding, no structure check. During an audit you collect 40 signed assertions and one encrypted refresh-token blob you'd like to read. Among the 40 assertions, all $r$ values are distinct **except** two, belonging to the messages `session:alice:1700000000` and `session:alice:1700000000:renew`. Lay out your attack plan, in order, with the cheapest falsifying test for each step before you invest further effort.  
+> [!check]- Answer & Why  
+> Two **independent** attacks apply here, because two different artifact families are present — this is the kind of unlabeled, dual-surface scenario it06's triage card is built for:
+>
+> **Track 1 — DSA (it04, repeated nonce):** The two messages are genuinely different, so this is *not* the exact-duplicate dead end from the practice set above — it's a real reusable $k$. Cheapest falsifying test first: run the public-value audit ($q\mid p-1$, $g^q\equiv 1$) to confirm standards-conforming DSA. Then subtract the two signature equations to solve for $k$, feed $k$ into it03's single-equation formula to get $x$, and falsify/confirm with $g^x \bmod p = y$ before trusting the recovered key.
+>
+> **Track 2 — RSA (it01, unpadded recovery oracle):** The diagnostics endpoint returns full plaintext for arbitrary ciphertexts with no padding check — textbook RSA, oracle-misuse bug, not a weak-key bug. Cheapest falsifying test: pick a random $s$, confirm $\gcd(s,n)=1$ (retry on failure — cheap), compute $c' = c\cdot s^e \bmod n$, submit it, and unblind $m = p'\cdot s^{-1}\bmod n$ with `modinv`.
+>
+> **Why both, and why independently:** breaking the DSA signing key does not help decrypt the RSA blob, and vice versa — they are separate secrets ($x$ for signing, the RSA private exponent for decryption) exploited through separate oracles. What unifies them, and is the actual "transfer" insight, is that both stem from the same root cause this chapter has been building toward: textbook/unpadded primitives exposed through *any* oracle-shaped endpoint are attackable regardless of key strength, whether the leaking artifact is a ciphertext-decryption channel or a signature's nonce. The two tracks should be run in parallel, each timeboxed and re-triaged independently if its own falsifying test fails — a stall on one track is not evidence against the other.
 

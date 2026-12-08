@@ -1,5 +1,3 @@
-Choosing where to add a prediction prompt
-
 ## Base32 and Fingerprinting Across Bases
 
 Checked the RFC 4648 vectors and the classifier script in a sandbox; writing the unit now.

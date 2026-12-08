@@ -30,7 +30,7 @@
 
 ```bash
 date --version | head -1
-hours() { s=$(date -u -d ''$1" +%s); e=$(date -u -d ''$2" +%s); echo "$3: $(( (e - s) / 3600 )) h"; }
+hours() { s=$(date -u -d "$1" +%s); e=$(date -u -d "$2" +%s); echo "$3: $(( (e - s) / 3600 )) h"; }
 hours "2025-09-12 16:00" "2025-09-14 16:00" "CSAW Quals 2025"
 hours "2025-11-06 17:00" "2025-11-08 05:00" "CSAW Finals 2025"
 hours "2023-11-17 18:00" "2023-11-18 18:00" "Square CTF 2023"

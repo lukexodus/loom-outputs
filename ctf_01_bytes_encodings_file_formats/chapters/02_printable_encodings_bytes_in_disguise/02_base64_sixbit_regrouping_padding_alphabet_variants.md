@@ -85,7 +85,7 @@ The number of `=` is $(3 - n \bmod 3) \bmod 3$. So `=` records $n \bmod 3$.
 
 ```bash
 # env: Ubuntu 24.04.5 | coreutils 9.4-3ubuntu6.3 (base64)
-for s in f fo foo foob fooba foobar; do printf '%-7s -> ' "$s''; printf '\%s' ''$s" | base64; done
+for s in f fo foo foob fooba foobar; do printf '%-7s -> ' "$s"; printf '%s' "$s" | base64; done
 ```
 
 ```text
@@ -101,14 +101,14 @@ These match the RFC 4648 §10 test vectors (Block 1). [ietf](https://www.ietf.or
 
 **Alphabet variants.** The URL-and-filename-safe alphabet is identical except for the last two symbols: index 62 is `-` instead of `+`, and index 63 is `_` instead of `/`. The RFC names it base64url and says it should not be called plain "base64". The reason connects to ch02.it01: `+` (0x2B), `/` (0x2F) and `=` (0x3D) are awkward inside URLs and file names. The RFC notes that `=` is usually percent-encoded in a URI, or skipped when the data length is known. [www.ietf.org +2](https://www.ietf.org/rfc/rfc4648.txt)
 
-**Spiral link: bytes in Python (ch00.it03).** Read and audit this excerpt. Indexing `bytes` gives ints, `\<\<` places each byte, and `& 63` is a mask keeping 6 bits.
+**Spiral link: bytes in Python (ch00.it03).** Read and audit this excerpt. Indexing `bytes` gives ints, `<<` places each byte, and `& 63` is a mask keeping 6 bits.
 
 ```python
 # env: Ubuntu 24.04.5 | Python 3.12.3 (excerpt of the script I ran)
 T = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 b = b"foo"
 n = (b[0] << 16) | (b[1] << 8) | b[2]
-idx = [(n \>\> 18) & 63, (n >> 12) & 63, (n >> 6) & 63, n & 63]
+idx = [(n >> 18) & 63, (n >> 12) & 63, (n >> 6) & 63, n & 63]
 print(hex(n), idx, "".join(T[i] for i in idx))
 ```
 
@@ -277,7 +277,7 @@ The JWS example in RFC 7515 gives a signature value of `dBjftJeZ4CVP-mB92K27uhbU
 SIG='dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'
 printf '%s' "$SIG" | wc -c
 printf '%s' "$SIG" | base64 -d | xxd
-S2=$(printf '\%s' ''$SIG" | tr '_-' '/+')=
+S2=$(printf '%s' "$SIG" | tr '_-' '/+')=
 printf '%s' "$S2" | base64 -d | xxd
 printf '%s' "$S2" | base64 -d | wc -c
 ```

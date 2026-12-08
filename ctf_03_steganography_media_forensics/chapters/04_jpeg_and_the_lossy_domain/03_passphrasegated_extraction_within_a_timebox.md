@@ -110,7 +110,3 @@ Retired challenge: TryHackMe "Lucky Panther." You're handed `luckypanther.jpg`. 
 - **Error trap:** reading a steghide decode failure ("corrupted," "can not uncompress") as proof of no payload. It is proof of a wrong passphrase only — the Brooklyn Nine Nine case is the stored counterexample.
 - **Timebox:** 15 minutes of wordlist wall-clock time per file. Expiry or exhaustion is the re-triage trigger, not a reason to keep extending the same list.
 - **Next unit (ch04.it04):** Error Level Analysis — a JPEG recompression-artifact detector for *edits*, explicitly not a payload detector, so it will not substitute for anything in this unit's sweep.
-
-
-
-Create a doc

@@ -94,7 +94,7 @@ Each line is `byte-offset:text`. The two `xref` lines are two indexes, and the s
 dd if=annotation-line-without-appearance.pdf bs=1 skip=12325 count=140 2>/dev/null | tr -d '\r'
 # observed (first line):
 # 1 0 obj
-# \<\</Type/Page/Parent 4 0 R/Resources 11 0 R/MediaBox[0 0 612 792]/Group<</S/Transparency/CS/DeviceRGB/I true\>\>/Contents 2 0 R>>
+# <</Type/Page/Parent 4 0 R/Resources 11 0 R/MediaBox[0 0 612 792]/Group<</S/Transparency/CS/DeviceRGB/I true>>/Contents 2 0 R>>
 ```
 
 The offset landed exactly on `1 0 obj`, so the entry is trustworthy.
@@ -211,7 +211,7 @@ Object 1 resolves to 13323 (the new copy), not 12325 (the old one). That is "new
 
 ```bash
 # env: sandbox · Python 3.13.18 (zlib 1.3)
-python3 -I - annotation-line-without-appearance.pdf \<\<'EOF'
+python3 -I - annotation-line-without-appearance.pdf <<'EOF'
 import sys, zlib
 d = open(sys.argv[1], 'rb').read()
 print(repr(d[19:19+45]))                                   # obj 2 sits at byte 19 (from the xref)
@@ -225,7 +225,7 @@ print("decompressed length:", len(out))
 print(out.decode('latin-1'))
 EOF
 # observed:
-# b'2 0 obj\n<</Length 3 0 R/Filter/FlateDecode\>\>\n'
+# b'2 0 obj\n<</Length 3 0 R/Filter/FlateDecode>>\n'
 # stream starts at 71 endstream at 241 raw bytes between: 170
 # raw[:2] = 789c (78 9c = zlib header)
 # decompressed length: 251

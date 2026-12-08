@@ -284,7 +284,7 @@ Rule 1 is a substring test, so the stop-line payload may still be wrapped. Recor
 gzip -n -c flag.txt > core.gz
 T="tar --format=ustar --mtime=2000-01-01T00:00Z --owner=0 --group=0"
 $T -cf n0.tar core.gz
-for i in $(seq 1 15); do cp n$((i-1)).tar next.tar; echo "filter $i'' > filter.txt; $T -cf n$i.tar next.tar filter.txt; done
+for i in $(seq 1 15); do cp n$((i-1)).tar next.tar; echo "filter $i" > filter.txt; $T -cf n$i.tar next.tar filter.txt; done
 python3 peel.py n15.tar   # n15.tar: 163,840 bytes, sha256 prefix 691c06438677c3a4
 ```
 

@@ -104,7 +104,7 @@ cp "picoCTF2019_writeup/Forensics/Glory of the Garden/garden.jpg" evidence/garde
 cd evidence
 
 # timing helper: runs a command, prints its wall-clock seconds, shows the first lines of output
-t() { local s=$(date +\%s.\%N); ''$@" > /tmp/out.txt 2>&1; local e=$(date +\%s.\%N); printf '\%-28s \%.3f s\n' ''$*" "$(echo ''$e - $s" | bc)"; head -c 300 /tmp/out.txt | head -4; }
+t() { local s=$(date +%s.%N); "$@" > /tmp/out.txt 2>&1; local e=$(date +%s.%N); printf '%-28s %.3f s\n' "$*" "$(echo "$e - $s" | bc)"; head -c 300 /tmp/out.txt | head -4; }
 
 t sha256sum garden_a.jpg
 t file garden_a.jpg
@@ -213,7 +213,7 @@ What matters is that the first two cases differ in the *data* (different hashes,
 > [!question] Discrimination  
 > Three lines appear in a teammate's transcript (commands only, no outputs):  
 > (a) `sha256sum sample.bin # pin the copy before anything else`  
-> (b) `for w in $(cat words.txt); do steghide extract -sf sample.bin -p ''$w"; done`  
+> (b) `for w in $(cat words.txt); do steghide extract -sf sample.bin -p "$w"; done`  
 > (c) `file sample.bin # gates every format-specific tool`  
 > Which line carries the roulette signature, and what do you do?
 >

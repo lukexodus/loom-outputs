@@ -1,7 +1,3 @@
-Tool runs are mostly done; one last check on `ar`, then I'm writing the unit.
-
-Ran 2 commands
-
 ## Archives vs Compressors: tar, ar and Outermost-First Peeling
 
 ### Advance Organizer

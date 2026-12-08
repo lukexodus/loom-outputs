@@ -65,7 +65,7 @@ $ head -c 16 sample.gz | xxd
 00000000: 1f8b 0800 0000 0000 0203 ed59 db72 dbc8  ...........Y.r..
 $ tail -c 8 sample.gz | xxd
 00000000: 5a18 a6ca 721d 0000                      Z...r...
-$ gzip -t sample.gz; echo ''rc=$?"
+$ gzip -t sample.gz; echo "rc=$?"
 rc=0
 ```
 
@@ -213,7 +213,7 @@ CRC match: True | ISIZE match: True
 ```bash
 # image: Ubuntu 24.04.5 | gzip 1.12-1ubuntu3.2 | outputs observed
 $ cp sample.gz blob
-$ gunzip blob; echo ''rc=$?"
+$ gunzip blob; echo "rc=$?"
 gzip: blob: unknown suffix -- ignored
 rc=2
 $ gzip -dc blob | wc -c
@@ -267,7 +267,7 @@ You are handed `trunc8.gz`: `sample.gz` with its last 8 bytes cut off. The data 
 ```bash
 # image: Ubuntu 24.04.5 | gzip 1.12-1ubuntu3.2 | observed
 $ head -c -8 sample.gz > trunc8.gz
-$ gzip -t trunc8.gz; echo ''rc=$?"
+$ gzip -t trunc8.gz; echo "rc=$?"
 gzip: trunc8.gz: unexpected end of file
 rc=1
 $ head -c 10 trunc8.gz | xxd
@@ -330,7 +330,7 @@ $ printf 'first\n' | gzip -n > m1.gz; printf 'second\n' | gzip -n > m2.gz
 $ cat m1.gz m2.gz > multi.gz
 $ file multi.gz
 multi.gz: gzip compressed data, from Unix, original size modulo 2^32 7
-$ gzip -t multi.gz; echo ''rc=$?"
+$ gzip -t multi.gz; echo "rc=$?"
 rc=0
 $ gzip -dc multi.gz
 first
@@ -343,7 +343,7 @@ CRC match: False | ISIZE match: False
 $ cp sample.gz junk.gz; printf 'JUNK' >> junk.gz
 $ tail -c 8 junk.gz | xxd
 00000000: 721d 0000 4a55 4e4b                      r...JUNK
-$ gzip -t junk.gz; echo ''rc=$?"
+$ gzip -t junk.gz; echo "rc=$?"
 gzip: junk.gz: decompression OK, trailing garbage ignored
 rc=2
 $ gzip -dc junk.gz | wc -c

@@ -79,7 +79,7 @@ $ curl -sS -o dice_main.md https://raw.githubusercontent.com/dicegang/dicectf-20
 $ curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/misc/survey/challenge.yaml | grep -E '^(value|tiebreakEligible)'
 value: 1
 tiebreakEligible: false
-$ for c in recursive-csp unfinished; do printf ''\%s: '' $c; curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/web/$c/challenge.yml | grep -c -E '^value'; done
+$ for c in recursive-csp unfinished; do printf "%s: " $c; curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/web/$c/challenge.yml | grep -c -E '^value'; done
 recursive-csp: 0
 unfinished: 0
 ```

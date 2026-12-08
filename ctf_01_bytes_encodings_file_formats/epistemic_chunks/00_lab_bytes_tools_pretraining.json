@@ -1,0 +1,62 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 01 — Bytes, Encodings & File Formats — Lab, Bytes & Tools (Pretraining)",
+  "author_provider": "claude",
+  "critic_provider": "deepseek",
+  "verdict": "warn",
+  "confidence_score": 0.86,
+  "summary": "The curriculum is technically strong overall: Base64, nibble/hex, bytes vs str indexing, struct endianness and the shell toolkit material are largely correct, with unusually good misconception repair and boundary-condition coverage. The main issues are a few unverifiable/version-specific assertions, an important unterminated-flow-invariant gap in Unit 1 (the loop can drop out of the 'no' branch without reaching a regex verdict), and some jargon/spec-fact leaps in the PNG/ELF sections that are stated rather than derived for novices.",
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "boundary_gap",
+      "claim": "Invariant: the only exit that means \"solved\" is the regex match. The other exits mean \"stopped\". \"Looks readable\" is not an exit at all.",
+      "critique": "The invariant is sound, but the flowchart has two paths that terminate without ever evaluating the regex: the 'Timebox exceeded?' yes branch and the 'Output still looks like an encoding?' no branch. A novice can read these as 'done/stopped' and never run the flag regex, undermining the stated stop condition.",
+      "suggested_fix": "Add a terminal node on both 'no' branches: 'Run flag regex on final output; if match submit, else log no-match and stop.' Make explicit that stopping still requires a regex verdict.",
+      "section": "01_lab_and_ctf_mechanics_pinned_container_flag_oracle_timebox"
+    },
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "The PNG specification says the first chunk begins at offset 8 with a 4-byte length, then a 4-byte type name. ... Hypothesis A (big-endian, matches the PNG spec's \"network byte order\").",
+      "critique": "This asks novices to accept offset 8, 4-byte widths, and 'network byte order' as spec facts without showing how they are read from the specification table. It sits close to a prerequisite leap (spec-reading skill) disguised as a given. The unit later says 'offset, width and order were all supplied by the spec,' but never models extracting them from the spec.",
+      "suggested_fix": "Add a short 'reading the spec table' box showing the IHDR row (offset 8, length 4, type 4, width 4, height 4, bit depth 1, ...) and the line 'PNG uses network byte order = big-endian', so the three facts are visibly sourced rather than asserted.",
+      "section": "04_multibyte_integers_endianness_and_struct"
+    },
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "Byte 5 of an ELF file says which byte order the file uses: 01 means little-endian, 02 means big-endian.",
+      "critique": "ELF byte 5 semantics and field widths (16-19 as two 2-byte fields) are introduced only in the Transfer question, with no prior explanation of ELF header layout. A novice is expected to trust both the field meaning and its offset, which is exactly the kind of unexplained jargon/spec leap the audit targets [P3/P6].",
+      "suggested_fix": "Either move the ELF byte-5 fact and header layout into a short pre-trained box before the Transfer question, or reframe the question as 'given this spec snippet' with the snippet printed.",
+      "section": "04_multibyte_integers_endianness_and_struct"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Debian's trixie man pages report coreutils 9.7, but I could not confirm the current `-N` revision `[Unverified]`.",
+      "critique": "The pinned-container procedure records `dpkg -s coreutils` version, but the unit does not state how to handle the case where the recorded version later drifts (e.g., an image tag points to a newer Debian point release). Pinning is presented as one-shot rather than as a digest-plus-version contract that must be re-checked.",
+      "suggested_fix": "Add a boundary condition: 'If `docker image inspect` digest differs from your logged pin, the container is no longer the pinned lab; either re-pin and re-record versions or treat all prior outputs as stale.'",
+      "section": "01_lab_and_ctf_mechanics_pinned_container_flag_oracle_timebox"
+    },
+    {
+      "severity": "low",
+      "category": "technical_error",
+      "claim": "`open(\"/bin/ls\").read()` ... UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd8 in position 96",
+      "critique": "The byte value and position are explicitly noted as build-specific, which is good, but the unit presents the exception as deterministic across the pinned image while the sandbox was Ubuntu. A novice in Debian stable/Kali may see a different offset and misread this as a mismatch, triggering the 'stop and find the difference' rule spuriously.",
+      "suggested_fix": "State the invariant explicitly: 'You will get a UnicodeDecodeError; the byte and position will differ. The class of exception, not the number, is the reproducible fact.'",
+      "section": "03_bytes_in_python_bytes_vs_str_indexing_shift_and_mask"
+    },
+    {
+      "severity": "low",
+      "category": "misconception",
+      "claim": "`strings` does not need a \"text file\". It only looks for stretches of consecutive printable bytes",
+      "critique": "The unit explains ASCII-range limitation but not the equally important `strings` default: it treats only a limited set of bytes as printable and may stop/merge runs differently by locale or `-e` encoding flags. A novice may believe all 'printable' Unicode text is found.",
+      "suggested_fix": "Add one sentence: '`strings` default is ASCII-only; multi-byte UTF-8 text such as `通用` appears as dots and is invisible to it unless you use `-e`/other encodings, which is why Unit 5's offset 53-76 bytes were missed.'",
+      "section": "05_shell_inspection_toolkit_file_xxd_strings_headtail_dd"
+    }
+  ],
+  "checked_at": "2026-12-07T09:37:00.555242+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"warn\",\n  \"confidence_score\": 0.86,\n  \"summary\": \"The curriculum is technically strong overall: Base64, nibble/hex, bytes vs str indexing, struct endianness and the shell toolkit material are largely correct, with unusually good misconception repair and boundary-condition coverage. The main issues are a few unverifiable/version-specific assertions, an important unterminated-flow-invariant gap in Unit 1 (the loop can drop out of the 'no' branch without reaching a regex verdict), and some jargon/spec-fact leaps in the PNG/ELF sections that are stated rather than derived for novices.\",\n  \"findings\": [\n    {\n      \"severity\": \"medium\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"01_lab_and_ctf_mechanics_pinned_container_flag_oracle_timebox\",\n      \"claim\": \"Invariant: the only exit that means \\\"solved\\\" is the regex match. The other exits mean \\\"stopped\\\". \\\"Looks readable\\\" is not an exit at all.\",\n      \"critique\": \"The invariant is sound, but the flowchart has two paths that terminate without ever evaluating the regex: the 'Timebox exceeded?' yes branch and the 'Output still looks like an encoding?' no branch. A novice can read these as 'done/stopped' and never run the flag regex, undermining the stated stop condition.\",\n      \"suggested_fix\": \"Add a terminal node on both 'no' branches: 'Run flag regex on final output; if match submit, else log no-match and stop.' Make explicit that stopping still requires a regex verdict.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"04_multibyte_integers_endianness_and_struct\",\n      \"claim\": \"The PNG specification says the first chunk begins at offset 8 with a 4-byte length, then a 4-byte type name. ... Hypothesis A (big-endian, matches the PNG spec's \\\"network byte order\\\").\",\n      \"critique\": \"This asks novices to accept offset 8, 4-byte widths, and 'network byte order' as spec facts without showing how they are read from the specification table. It sits close to a prerequisite leap (spec-reading skill) disguised as a given. The unit later says 'offset, width and order were all supplied by the spec,' but never models extracting them from the spec.\",\n      \"suggested_fix\": \"Add a short 'reading the spec table' box showing the IHDR row (offset 8, length 4, type 4, width 4, height 4, bit depth 1, ...) and the line 'PNG uses network byte order = big-endian', so the three facts are visibly sourced rather than asserted.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"04_multibyte_integers_endianness_and_struct\",\n      \"claim\": \"Byte 5 of an ELF file says which byte order the file uses: 01 means little-endian, 02 means big-endian.\",\n      \"critique\": \"ELF byte 5 semantics and field widths (16-19 as two 2-byte fields) are introduced only in the Transfer question, with no prior explanation of ELF header layout. A novice is expected to trust both the field meaning and its offset, which is exactly the kind of unexplained jargon/spec leap the audit targets [P3/P6].\",\n      \"suggested_fix\": \"Either move the ELF byte-5 fact and header layout into a short pre-trained box before the Transfer question, or reframe the question as 'given this spec snippet' with the snippet printed.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"01_lab_and_ctf_mechanics_pinned_container_flag_oracle_timebox\",\n      \"claim\": \"Debian's trixie man pages report coreutils 9.7, but I could not confirm the current `-N` revision `[Unverified]`.\",\n      \"critique\": \"The pinned-container procedure records `dpkg -s coreutils` version, but the unit does not state how to handle the case where the recorded version later drifts (e.g., an image tag points to a newer Debian point release). Pinning is presented as one-shot rather than as a digest-plus-version contract that must be re-checked.\",\n      \"suggested_fix\": \"Add a boundary condition: 'If `docker image inspect` digest differs from your logged pin, the container is no longer the pinned lab; either re-pin and re-record versions or treat all prior outputs as stale.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"technical_error\",\n      \"section\": \"03_bytes_in_python_bytes_vs_str_indexing_shift_and_mask\",\n      \"claim\": \"`open(\\\"/bin/ls\\\").read()` ... UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd8 in position 96\",\n      \"critique\": \"The byte value and position are explicitly noted as build-specific, which is good, but the unit presents the exception as deterministic across the pinned image while the sandbox was Ubuntu. A novice in Debian stable/Kali may see a different offset and misread this as a mismatch, triggering the 'stop and find the difference' rule spuriously.\",\n      \"suggested_fix\": \"State the invariant explicitly: 'You will get a UnicodeDecodeError; the byte and position will differ. The class of exception, not the number, is the reproducible fact.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"misconception\",\n      \"section\": \"05_shell_inspection_toolkit_file_xxd_strings_headtail_dd\",\n      \"claim\": \"`strings` does not need a \\\"text file\\\". It only looks for stretches of consecutive printable bytes\",\n      \"critique\": \"The unit explains ASCII-range limitation but not the equally important `strings` default: it treats only a limited set of bytes as printable and may stop/merge runs differently by locale or `-e` encoding flags. A novice may believe all 'printable' Unicode text is found.\",\n      \"suggested_fix\": \"Add one sentence: '`strings` default is ASCII-only; multi-byte UTF-8 text such as `通用` appears as dots and is invisible to it unless you use `-e`/other encodings, which is why Unit 5's offset 53-76 bytes were missed.'\"\n    }\n  ]\n}\n```"
+}

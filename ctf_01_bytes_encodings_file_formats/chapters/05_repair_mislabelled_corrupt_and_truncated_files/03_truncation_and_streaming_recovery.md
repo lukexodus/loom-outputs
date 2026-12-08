@@ -203,7 +203,7 @@ Read it as a decision table:
 ```bash
 printf 'y\n' | zip -FF cut.zip --out fixed.zip     # zip 3.0-13ubuntu0.2
 unzip -t fixed.zip
-for f in Apache-2.0 MPL-2.0 GPL-2; do printf "$f: ''; unzip -p fixed.zip $f | wc -c; done
+for f in Apache-2.0 MPL-2.0 GPL-2; do printf "$f: "; unzip -p fixed.zip $f | wc -c; done
 ```
 
 ```

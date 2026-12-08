@@ -183,17 +183,17 @@ The script is for *reading*, as you can follow the logic without writing it. It 
 CAP=6
 : > ledger.txt
 cur=$1
-for depth in $(seq 0 ''$CAP"); do
-  h=$(sha256sum ''$cur" | cut -d' ' -f1)
+for depth in $(seq 0 "$CAP"); do
+  h=$(sha256sum "$cur" | cut -d' ' -f1)
   if grep -q "^$h" ledger.txt; then
     echo "depth=$depth REPEAT ${h:0:12}  -> STOP, re-triage"; exit 3
   fi
   echo "$h  $cur" >> ledger.txt
-  echo "depth=$depth ${h:0:12} $(file -b ''$cur" | cut -c1-30)"
-  case "$(file -b --mime-type ''$cur")" in
-    application/zip)  rm -rf "L$depth''; mkdir ''L$depth"; unzip -q -o "$cur'' -d ''L$depth"
-                      cur=$(find ''L$depth" -type f | head -1) ;;
-    application/gzip) gunzip < "$cur'' > ''L$depth.out"; cur="L$depth.out" ;;
+  echo "depth=$depth ${h:0:12} $(file -b "$cur" | cut -c1-30)"
+  case "$(file -b --mime-type "$cur")" in
+    application/zip)  rm -rf "L$depth"; mkdir "L$depth"; unzip -q -o "$cur" -d "L$depth"
+                      cur=$(find "L$depth" -type f | head -1) ;;
+    application/gzip) gunzip < "$cur" > "L$depth.out"; cur="L$depth.out" ;;
     *) echo "depth=$depth not a peelable container -> branch table"; exit 0 ;;
   esac
 done

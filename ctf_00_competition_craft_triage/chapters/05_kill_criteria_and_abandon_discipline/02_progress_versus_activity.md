@@ -165,7 +165,7 @@ Observed output: `skipping: secret.gz unable to get password`. The archive is en
 # base64 (GNU coreutils) 9.4 · gzip 1.12
 PW=$(strings -n 6 chall.png | sed -n 2p | tr -d ' ')
 echo -n "$PW" | base64 -d
-unzip -o -P "$(echo -n ''$PW" | base64 -d)" chall.png
+unzip -o -P "$(echo -n "$PW" | base64 -d)" chall.png
 zcat secret.gz
 ```
 

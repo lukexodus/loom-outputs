@@ -1,0 +1,62 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 08 — Reverse Engineering — First Contact: Identify, Interrogate, Triage (part 4/4)",
+  "author_provider": "claude",
+  "critic_provider": "kimi",
+  "verdict": "warn",
+  "confidence_score": 0.82,
+  "summary": "The curriculum is technically accurate: all ELF structure claims, the little-endian byte traces, the offset formula, the strip/entry-point/call-target reasoning, and the XOR worked example (0x19^0x5a=0x43 etc., decoding to CTF{xor}) check out, and the output listings are internally consistent (e.g., puts@plt+0xf9 = 0x1149 = 'check'). The main calibration flaw is that XOR arithmetic is required unassisted in Case B and Exit Check 3 but never taught, a genuine novice-level prerequisite leap; remaining issues are minor evidentiary/boundary gaps.",
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "prerequisite_leap",
+      "claim": "test the known `CTF{` prefix (XOR is its own inverse) ... $0x19 \\oplus 0x43 = 0x5a$",
+      "critique": "The unit assumes the learner can compute bitwise XOR by hand and knows that a single-byte XOR key can be recovered via known-plaintext, but XOR is never defined, demonstrated, or even named as a prerequisite. For a novice at part 4/4 this is the one operation the exit check demands unassisted; the parenthetical '(XOR is its own inverse)' states a property, not the mechanics.",
+      "suggested_fix": "Add a 5-line pre-trained box before Case B: define XOR as bitwise difference, show one worked column (0x19 ^ 0x43 = 0x5a), state that x^x=0 makes XOR self-inverting, and note that equal ciphertext-length key reuse is what makes the known-prefix test valid.",
+      "section": "Contrasting Cases / Exit Check 3"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "file offset of an address = Off + (address - Addr), with Off and Addr taken from the section that contains the address",
+      "critique": "The formula is only valid for sections that occupy file bytes (PROGBITS). Applied to a NOBITS section like .bss it yields a meaningless offset, and the unit never states this restriction explicitly; a novice could mechanically apply the formula to an address in .bss.",
+      "suggested_fix": "Append one sentence: 'This formula applies only to sections with stored bytes (type PROGBITS); for NOBITS sections like .bss there is nothing to compute — the section owns zero file bytes.'",
+      "section": "Step 3. Abstract: the rule"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Off 003014, the same Off as the next section .comment",
+      "critique": "The .comment section is never shown in any command output (the grep only lists Nr, .text, .rodata, .data, .bss, .symtab), so the learner cannot verify this claim from the artifact; it is asserted rather than demonstrated.",
+      "suggested_fix": "Either add `readelf -SW chk | grep .comment` output showing Off 0x3014, or soften to 'the Off field of a NOBITS section is where its bytes would sit — it equals the end of .data in the file (0x3000 + 0x14 = 0x3014), which is also .comment's Off'.",
+      "section": "Step 2. Representational: the real plan"
+    },
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "The symbol table says it sits at address 0x4010 in .data (`readelf -sW chk`, `attempts` is OBJECT, size 4, section index 25)",
+      "critique": "The actual `readelf -sW chk | grep attempts` output is never shown, and mapping 'section index 25' back to row [25] .data in the earlier section table is an unexplained cross-referencing step for a novice.",
+      "suggested_fix": "Show the grep output line for `attempts` and add one bridging sentence: 'The number 25 in the Ndx column matches row [25] of the readelf -SW table, which is .data.'",
+      "section": "Faded Example"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "If one key had not fit all four, the next step would be a brute force over the 256 possible keys",
+      "critique": "This silently assumes a single-byte repeating key; if the key were multi-byte (e.g., 4-byte repeating), 256 single-byte trials would fail and the learner is given no signal for that boundary.",
+      "suggested_fix": "Add: 'This brute force assumes the key is one byte long; if no single-byte key produces printable text, suspect a repeating multi-byte key and extend the search (out of scope here, flagged for ch08).'",
+      "section": "Exit Check 3 / Contrasting Cases Case B"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "main at 0x11c8 is handed to __libc_start_main from the entry code through an indirect call, so it never shows as a bare number [Inference]",
+      "critique": "The address 0x11c8 for main appears only inside the caveat and is supported by no shown command output (the grep'd symbol table displays only 0x1090 and 0x1149), leaving the learner unable to verify the claim even though it carries an [Inference] tag.",
+      "suggested_fix": "Show `readelf -sW chk | grep ' main$'` output (or `nm chk | grep main`) confirming 0x11c8, or drop the specific address and keep the mechanism-level claim only.",
+      "section": "Misconception 2 (the failed path)"
+    }
+  ],
+  "checked_at": "2026-12-07T11:46:32.307935+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"warn\",\n  \"confidence_score\": 0.82,\n  \"summary\": \"The curriculum is technically accurate: all ELF structure claims, the little-endian byte traces, the offset formula, the strip/entry-point/call-target reasoning, and the XOR worked example (0x19^0x5a=0x43 etc., decoding to CTF{xor}) check out, and the output listings are internally consistent (e.g., puts@plt+0xf9 = 0x1149 = 'check'). The main calibration flaw is that XOR arithmetic is required unassisted in Case B and Exit Check 3 but never taught, a genuine novice-level prerequisite leap; remaining issues are minor evidentiary/boundary gaps.\",\n  \"findings\": [\n    {\n      \"severity\": \"medium\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Contrasting Cases / Exit Check 3\",\n      \"claim\": \"test the known `CTF{` prefix (XOR is its own inverse) ... $0x19 \\\\oplus 0x43 = 0x5a$\",\n      \"critique\": \"The unit assumes the learner can compute bitwise XOR by hand and knows that a single-byte XOR key can be recovered via known-plaintext, but XOR is never defined, demonstrated, or even named as a prerequisite. For a novice at part 4/4 this is the one operation the exit check demands unassisted; the parenthetical '(XOR is its own inverse)' states a property, not the mechanics.\",\n      \"suggested_fix\": \"Add a 5-line pre-trained box before Case B: define XOR as bitwise difference, show one worked column (0x19 ^ 0x43 = 0x5a), state that x^x=0 makes XOR self-inverting, and note that equal ciphertext-length key reuse is what makes the known-prefix test valid.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Step 3. Abstract: the rule\",\n      \"claim\": \"file offset of an address = Off + (address - Addr), with Off and Addr taken from the section that contains the address\",\n      \"critique\": \"The formula is only valid for sections that occupy file bytes (PROGBITS). Applied to a NOBITS section like .bss it yields a meaningless offset, and the unit never states this restriction explicitly; a novice could mechanically apply the formula to an address in .bss.\",\n      \"suggested_fix\": \"Append one sentence: 'This formula applies only to sections with stored bytes (type PROGBITS); for NOBITS sections like .bss there is nothing to compute — the section owns zero file bytes.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Step 2. Representational: the real plan\",\n      \"claim\": \"Off 003014, the same Off as the next section .comment\",\n      \"critique\": \"The .comment section is never shown in any command output (the grep only lists Nr, .text, .rodata, .data, .bss, .symtab), so the learner cannot verify this claim from the artifact; it is asserted rather than demonstrated.\",\n      \"suggested_fix\": \"Either add `readelf -SW chk | grep .comment` output showing Off 0x3014, or soften to 'the Off field of a NOBITS section is where its bytes would sit — it equals the end of .data in the file (0x3000 + 0x14 = 0x3014), which is also .comment's Off'.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Faded Example\",\n      \"claim\": \"The symbol table says it sits at address 0x4010 in .data (`readelf -sW chk`, `attempts` is OBJECT, size 4, section index 25)\",\n      \"critique\": \"The actual `readelf -sW chk | grep attempts` output is never shown, and mapping 'section index 25' back to row [25] .data in the earlier section table is an unexplained cross-referencing step for a novice.\",\n      \"suggested_fix\": \"Show the grep output line for `attempts` and add one bridging sentence: 'The number 25 in the Ndx column matches row [25] of the readelf -SW table, which is .data.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Exit Check 3 / Contrasting Cases Case B\",\n      \"claim\": \"If one key had not fit all four, the next step would be a brute force over the 256 possible keys\",\n      \"critique\": \"This silently assumes a single-byte repeating key; if the key were multi-byte (e.g., 4-byte repeating), 256 single-byte trials would fail and the learner is given no signal for that boundary.\",\n      \"suggested_fix\": \"Add: 'This brute force assumes the key is one byte long; if no single-byte key produces printable text, suspect a repeating multi-byte key and extend the search (out of scope here, flagged for ch08).' \"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Misconception 2 (the failed path)\",\n      \"claim\": \"main at 0x11c8 is handed to __libc_start_main from the entry code through an indirect call, so it never shows as a bare number [Inference]\",\n      \"critique\": \"The address 0x11c8 for main appears only inside the caveat and is supported by no shown command output (the grep'd symbol table displays only 0x1090 and 0x1149), leaving the learner unable to verify the claim even though it carries an [Inference] tag.\",\n      \"suggested_fix\": \"Show `readelf -sW chk | grep ' main$'` output (or `nm chk | grep main`) confirming 0x11c8, or drop the specific address and keep the mechanism-level claim only.\"\n    }\n  ]\n}\n```"
+}

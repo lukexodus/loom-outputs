@@ -1,0 +1,78 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 04 — Digital Forensics — Memory Forensics I: Operated Memory Model and Process Lists (part 2/2)",
+  "author_provider": "claude",
+  "critic_provider": "deepseek",
+  "verdict": "pass",
+  "confidence_score": 0.92,
+  "summary": "The curriculum is technically sound and unusually rigorous about epistemic status, provenance, and scoped absence—well suited to a novice while explicitly flagging secondhand/unverified outputs. Minor issues include one dangling forward reference, a subtle wording risk around 'kernel-record listing', and a few under-explained tool/field details that could trip a true novice.",
+  "findings": [
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "You confirmed it with MountedDevices earlier in this course.",
+      "critique": "This unit is unit 29 of 38; MountedDevices was presumably covered in an earlier chapter, but the claim gives no chapter/unit anchor and assumes the novice remembers both the registry key and its purpose. It is a forward-and-backward reference with no pointer.",
+      "suggested_fix": "Replace with a concrete anchor: 'You mapped \\Device\\HarddiskVolume1 to a drive letter in chXX.itYY via the MountedDevices registry key; re-check that mapping here rather than assuming volume1 = C:.'",
+      "section": "Handles and file objects (≈ 15 min)"
+    },
+    {
+      "severity": "low",
+      "category": "technical_error",
+      "claim": "A kernel-record listing proves that a record with those field values existed in RAM.",
+      "critique": "Slightly overbroad: a scanner (e.g., connscan/filescan) can produce false positives by interpreting arbitrary memory as a plausible record. The invariant is true for live-list walks and for validated scans, but the text elsewhere (failed-path, filescan) correctly treats scans as interpretive. The wording invites a novice to treat every scan hit as ground truth.",
+      "suggested_fix": "Qualify: 'A validated record—from a list walk, or a scan hit whose fields are internally consistent and cross-checked—proves a record with those values existed in RAM. An unvalidated scan hit proves only that the scanner interpreted memory that way.'",
+      "section": "Abstract invariant"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "0x82240d08     1484   1038      6 TCP             0.0.0.0",
+      "critique": "The socket row shows local address 0.0.0.0 but the column headers are not given, and a novice may not know that 0.0.0.0 means 'bound to all interfaces / not yet connected.' The text later asserts this interpretation ('the socket as first bound') but labels it [Inference] without explaining what 0.0.0.0 signifies, so the inference rests on unstated jargon.",
+      "suggested_fix": "Add one sentence defining 0.0.0.0 as the wildcard bind address meaning 'all local interfaces / no specific peer yet,' and state that a connected socket would show the bound local IP (172.16.112.128).",
+      "section": "Concrete-to-Abstract Model / sockets listing"
+    },
+    {
+      "severity": "low",
+      "category": "misconception",
+      "claim": "A connection record can describe a connection that was set up and never carried a payload. Existence of the record is all it shows.",
+      "critique": "Correct but incomplete for a novice: the text never explicitly says a TCP connection record also does not prove that the remote peer responded (SYN sent vs. handshake completed vs. data). A novice may infer 'connection exists' implies 'two-way session occurred.' The boundary is left implicit.",
+      "suggested_fix": "Add: 'Nor does the record prove the remote host replied—a SYN with no response can leave a record. Direction, completion, and payload each need separate evidence (e.g., packet capture, server log).'",
+      "section": "Failed path / Misconception repair"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Neither time carries a timezone label. ... (3) No. The output has no timezone label, so any conversion is a guess.",
+      "critique": "Good epistemic caution, but the answer stops short of the practical boundary: many Volatility 2 outputs are in local system time, which can be inferred from the image's timezone setting (e.g., via registry), not merely 'guessed.' The curriculum could note that a timezone *can* be established from another artifact rather than declaring conversion impossible.",
+      "suggested_fix": "Add: 'Conversion is not a guess if you first recover the image's timezone from a labelled artifact (e.g., the SYSTEM\\...\\TimeZoneInformation registry key); absent that, treat the printed clock as unlabelled and do not convert.'",
+      "section": "Exit Check 2 (Bob.vmem)"
+    },
+    {
+      "severity": "low",
+      "category": "technical_error",
+      "claim": "Its reported kernel base is 0x804d7000 with Is64Bit False and IsPAE True.",
+      "critique": "This is quoted as observed Volatility 3 windows.info output, but it is not cross-checked against the Volatility 2 KDBG 0x80545ae0 given immediately before. A novice may not realize KDBG and kernel base are related-but-distinct addresses and may think the two tools disagree. No reconciliation note is given.",
+      "suggested_fix": "Add a one-line reconciliation: 'KDBG (0x80545ae0) is the debug block pointer; the kernel base (0x804d7000) is the image load address—different structures, both consistent with XP x86 non-PAE image; IsPAE True reflects the guest config, not a contradiction.'",
+      "section": "Step 1 / provenance"
+    },
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "Use `-t File` for files: [blogspot] ... Observed output: [Unverified]",
+      "critique": "The unit introduces the handles plugin syntax and the -t type filter, but never explains what a 'Mutant' is (named as the analyst's filter) nor how to discover valid type names. A novice cannot generalize the filter concept without knowing that types come from object manager type strings.",
+      "suggested_fix": "Add: 'Type filters take object-manager type names (File, Mutant, Key, etc.); Mutant is the kernel's name for a mutex. Run without -t to see all types a process holds.'",
+      "section": "Handles and file objects"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Entry 1037 → 125.19.103.198:8080 is not a live connection. | inferred | ... | a `connections` row for 1037",
+      "critique": "The falsifier is correct, but the row does not flag that `connections` output was itself 'reported' (not verbatim-seen by the author). The ledger's status column says 'inferred' but the supporting artifact is secondhand, which the provenance note admits. The ledger should carry the evidence-quality of the supporting artifact, not just the claim's status.",
+      "suggested_fix": "Add a ledger column or footnote: 'Supporting artifact quality: verbatim (re-run) / quoted (public write-up) / reported (author did not see output).' Mark row 3's artifact as 'reported.'",
+      "section": "Ledger table row 3"
+    }
+  ],
+  "checked_at": "2026-12-07T11:06:39.230297+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"pass\",\n  \"confidence_score\": 0.92,\n  \"summary\": \"The curriculum is technically sound and unusually rigorous about epistemic status, provenance, and scoped absence—well suited to a novice while explicitly flagging secondhand/unverified outputs. Minor issues include one dangling forward reference, a subtle wording risk around 'kernel-record listing', and a few under-explained tool/field details that could trip a true novice.\",\n  \"findings\": [\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Handles and file objects (≈ 15 min)\",\n      \"claim\": \"You confirmed it with MountedDevices earlier in this course.\",\n      \"critique\": \"This unit is unit 29 of 38; MountedDevices was presumably covered in an earlier chapter, but the claim gives no chapter/unit anchor and assumes the novice remembers both the registry key and its purpose. It is a forward-and-backward reference with no pointer.\",\n      \"suggested_fix\": \"Replace with a concrete anchor: 'You mapped \\\\Device\\\\HarddiskVolume1 to a drive letter in chXX.itYY via the MountedDevices registry key; re-check that mapping here rather than assuming volume1 = C:.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"technical_error\",\n      \"section\": \"Abstract invariant\",\n      \"claim\": \"A kernel-record listing proves that a record with those field values existed in RAM.\",\n      \"critique\": \"Slightly overbroad: a scanner (e.g., connscan/filescan) can produce false positives by interpreting arbitrary memory as a plausible record. The invariant is true for live-list walks and for validated scans, but the text elsewhere (failed-path, filescan) correctly treats scans as interpretive. The wording invites a novice to treat every scan hit as ground truth.\",\n      \"suggested_fix\": \"Qualify: 'A validated record—from a list walk, or a scan hit whose fields are internally consistent and cross-checked—proves a record with those values existed in RAM. An unvalidated scan hit proves only that the scanner interpreted memory that way.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Concrete-to-Abstract Model / sockets listing\",\n      \"claim\": \"0x82240d08     1484   1038      6 TCP             0.0.0.0\",\n      \"critique\": \"The socket row shows local address 0.0.0.0 but the column headers are not given, and a novice may not know that 0.0.0.0 means 'bound to all interfaces / not yet connected.' The text later asserts this interpretation ('the socket as first bound') but labels it [Inference] without explaining what 0.0.0.0 signifies, so the inference rests on unstated jargon.\",\n      \"suggested_fix\": \"Add one sentence defining 0.0.0.0 as the wildcard bind address meaning 'all local interfaces / no specific peer yet,' and state that a connected socket would show the bound local IP (172.16.112.128).\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"misconception\",\n      \"section\": \"Failed path / Misconception repair\",\n      \"claim\": \"A connection record can describe a connection that was set up and never carried a payload. Existence of the record is all it shows.\",\n      \"critique\": \"Correct but incomplete for a novice: the text never explicitly says a TCP connection record also does not prove that the remote peer responded (SYN sent vs. handshake completed vs. data). A novice may infer 'connection exists' implies 'two-way session occurred.' The boundary is left implicit.\",\n      \"suggested_fix\": \"Add: 'Nor does the record prove the remote host replied—a SYN with no response can leave a record. Direction, completion, and payload each need separate evidence (e.g., packet capture, server log).'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Exit Check 2 (Bob.vmem)\",\n      \"claim\": \"Neither time carries a timezone label. ... (3) No. The output has no timezone label, so any conversion is a guess.\",\n      \"critique\": \"Good epistemic caution, but the answer stops short of the practical boundary: many Volatility 2 outputs are in local system time, which can be inferred from the image's timezone setting (e.g., via registry), not merely 'guessed.' The curriculum could note that a timezone *can* be established from another artifact rather than declaring conversion impossible.\",\n      \"suggested_fix\": \"Add: 'Conversion is not a guess if you first recover the image's timezone from a labelled artifact (e.g., the SYSTEM\\\\...\\\\TimeZoneInformation registry key); absent that, treat the printed clock as unlabelled and do not convert.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"technical_error\",\n      \"section\": \"Step 1 / provenance\",\n      \"claim\": \"Its reported kernel base is 0x804d7000 with Is64Bit False and IsPAE True.\",\n      \"critique\": \"This is quoted as observed Volatility 3 windows.info output, but it is not cross-checked against the Volatility 2 KDBG 0x80545ae0 given immediately before. A novice may not realize KDBG and kernel base are related-but-distinct addresses and may think the two tools disagree. No reconciliation note is given.\",\n      \"suggested_fix\": \"Add a one-line reconciliation: 'KDBG (0x80545ae0) is the debug block pointer; the kernel base (0x804d7000) is the image load address—different structures, both consistent with XP x86 non-PAE image; IsPAE True reflects the guest config, not a contradiction.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"Handles and file objects\",\n      \"claim\": \"Use `-t File` for files: [blogspot] ... Observed output: [Unverified]\",\n      \"critique\": \"The unit introduces the handles plugin syntax and the -t type filter, but never explains what a 'Mutant' is (named as the analyst's filter) nor how to discover valid type names. A novice cannot generalize the filter concept without knowing that types come from object manager type strings.\",\n      \"suggested_fix\": \"Add: 'Type filters take object-manager type names (File, Mutant, Key, etc.); Mutant is the kernel's name for a mutex. Run without -t to see all types a process holds.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"Ledger table row 3\",\n      \"claim\": \"Entry 1037 → 125.19.103.198:8080 is not a live connection. | inferred | ... | a `connections` row for 1037\",\n      \"critique\": \"The falsifier is correct, but the row does not flag that `connections` output was itself 'reported' (not verbatim-seen by the author). The ledger's status column says 'inferred' but the supporting artifact is secondhand, which the provenance note admits. The ledger should carry the evidence-quality of the supporting artifact, not just the claim's status.\",\n      \"suggested_fix\": \"Add a ledger column or footnote: 'Supporting artifact quality: verbatim (re-run) / quoted (public write-up) / reported (author did not see output).' Mark row 3's artifact as 'reported.'\"\n    }\n  ]\n}\n```"
+}

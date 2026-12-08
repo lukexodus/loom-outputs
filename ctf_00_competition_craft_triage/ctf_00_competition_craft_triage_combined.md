@@ -148,7 +148,7 @@ The **p** and **minutes** values below are a hypothetical novice team's guesses,
 
 **Step 5: Ceiling shortcut.** Before any arithmetic, ask what the card pays per hour if p were 1. That is points ÷ hours. For C, 300 ÷ 4 = 75/h, which is already below A's 90/h, so no value of p rescues C. This check only works one way. A high ceiling proves nothing, but a low ceiling kills a card quickly.
 
-**Step 6: Opportunity cost.** An hour on C forgoes A's 90/h, a loss of 82.5. A takes only 20 minutes, though, so once A is done, the best alternative is B at 22.5/h and C's hour costs 15. Re-rank after every card.
+**Step 6: Opportunity cost.** An hour on C forgoes A's 90/h, a net loss of 82.5/h. A takes only 20 minutes, though, so once A is done, the best alternative is B at 22.5/h and C's hour costs a net 15/h (B's 22.5/h minus C's 7.5/h). Re-rank after every card.
 
 **Step 7: Write the decision.**
 
@@ -1803,7 +1803,7 @@ Z 1180 30
 
 ```bash
 date --version | head -1
-hours() { s=$(date -u -d ''$1" +%s); e=$(date -u -d ''$2" +%s); echo "$3: $(( (e - s) / 3600 )) h"; }
+hours() { s=$(date -u -d "$1" +%s); e=$(date -u -d "$2" +%s); echo "$3: $(( (e - s) / 3600 )) h"; }
 hours "2025-09-12 16:00" "2025-09-14 16:00" "CSAW Quals 2025"
 hours "2025-11-06 17:00" "2025-11-08 05:00" "CSAW Finals 2025"
 hours "2023-11-17 18:00" "2023-11-18 18:00" "Square CTF 2023"
@@ -3518,7 +3518,7 @@ $ curl -sS -o dice_main.md https://raw.githubusercontent.com/dicegang/dicectf-20
 $ curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/misc/survey/challenge.yaml | grep -E '^(value|tiebreakEligible)'
 value: 1
 tiebreakEligible: false
-$ for c in recursive-csp unfinished; do printf ''\%s: '' $c; curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/web/$c/challenge.yml | grep -c -E '^value'; done
+$ for c in recursive-csp unfinished; do printf "%s: " $c; curl -sS https://raw.githubusercontent.com/dicegang/dicectf-2023-challenges/main/web/$c/challenge.yml | grep -c -E '^value'; done
 recursive-csp: 0
 unfinished: 0
 ```
@@ -6014,7 +6014,7 @@ Observed output: `skipping: secret.gz unable to get password`. The archive is en
 # base64 (GNU coreutils) 9.4 · gzip 1.12
 PW=$(strings -n 6 chall.png | sed -n 2p | tr -d ' ')
 echo -n "$PW" | base64 -d
-unzip -o -P "$(echo -n ''$PW" | base64 -d)" chall.png
+unzip -o -P "$(echo -n "$PW" | base64 -d)" chall.png
 zcat secret.gz
 ```
 

@@ -1,0 +1,54 @@
+{
+  "mode": "weave_audit",
+  "target_title": "CTF 08 — Reverse Engineering — Pretraining: Bytes, Bits, Integers and a Solver You Can Write (part 2/2)",
+  "author_provider": "claude",
+  "critic_provider": "kimi",
+  "verdict": "pass",
+  "confidence_score": 0.9,
+  "summary": "Every independently checkable claim reproduces exactly: the XOR+add forward/inverse pair recovers flag{xor_add_ok} and flag{faded_step}, the wrong-order signature matches the stated \\xca\\xc8\\xe1 prefix, the 'printable only' predicate yields exactly 52 hits, the 2-byte keyspace search yields exactly the four stated (K,C) pairs all decoding identically, and Unit 04's byte layouts, LE pointer byte order, 0x33/0x32 mismatch, and tail_demo output are all correct. No technical errors were found; remaining issues are minor calibration/boundary polish for a novice audience.",
+  "findings": [
+    {
+      "severity": "low",
+      "category": "prerequisite_leap",
+      "claim": "`int main(int argc, char **argv)` with reading key entry only `const char *x` — `x` holds an *address* of a char",
+      "critique": "The double-pointer type `char **` (pointer to pointer) is never explicitly unpacked, violating [P3]/[P6] calibration. The argv diagram conveys the idea implicitly, but a novice hitting the syntax `char **argv` has no rule for reading it; the one-line pattern given only covers a single `*`.",
+      "suggested_fix": "Add one row to the Reading key: `char **argv` = 'a pointer to pointers — argv[i] is the address of the i-th word; two stars means follow two addresses'. One sentence suffices.",
+      "section": "04_reading_a_small_c_program_strings_pointers_argv — Entry Prediction"
+    },
+    {
+      "severity": "low",
+      "category": "misconception",
+      "claim": "Diagram labels the terminator byte `NUL` while `argv.c` prints `argv[argc] is NULL`; Faded 1 says 'Reading a missing argument would be reading the `NULL` slot.'",
+      "critique": "NUL (the 0x00 byte value) and NULL (the null pointer) are both used without disambiguation — a classic novice confusion [P20] that this unit is otherwise well-positioned to preempt, since it dwells precisely on byte 0x00 and on the NULL sentinel.",
+      "suggested_fix": "Add one sentence: 'NUL is the name of the byte 0x00; NULL is a pointer whose value is the address 0. They are spelled alike because both mean zero, but one is a byte and the other is an address.'",
+      "section": "04_reading_a_small_c_program_strings_pointers_argv — Intuition B (argc and argv)"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Faded 1 covers `./check` (no argument); no case covers `./check \"\"` (empty argument).",
+      "critique": "[P9] The empty-string boundary is untested: argc=2 passes the `argc < 2` check, strlen(guess)=0, same=0, loop never runs, prints REJECT. Novices commonly conflate 'no argument' with 'empty argument'; the curriculum's own logic distinguishes them but never says so.",
+      "suggested_fix": "Add a one-line faded question: './check \"\" — which check fires, the argc check or the length test, and why?'",
+      "section": "04_reading_a_small_c_program_strings_pointers_argv — Faded practice"
+    },
+    {
+      "severity": "low",
+      "category": "boundary_gap",
+      "claim": "Boundary table lists ValueError, garbage output, too many / zero brute-force hits, model-oracle mismatch.",
+      "critique": "[P9] One realistic failure mode for a novice is omitted: malformed target hex (odd length or non-hex characters) making `bytes.fromhex` raise before any transform logic runs. Since the target string is typed/copied by hand, this is a likely first failure.",
+      "suggested_fix": "Add a table row: 'ValueError: non-hexadecimal number found / odd-length string — cause: typo or truncation when copying the target; fix: re-copy the hex string from the program output and compare lengths.'",
+      "section": "05_writing_a_bytelevel_solver_in_python_unaided — Boundary Conditions & Failure Modes"
+    },
+    {
+      "severity": "low",
+      "category": "technical_error",
+      "claim": "Reading a missing argument would be reading the `NULL` slot.",
+      "critique": "Slightly imprecise phrasing: if the argc guard were removed, `argv[1]` would be the NULL pointer and dereferencing it (guess[i], strlen(guess)) would crash (SIGSEGV), not merely 'read' a slot. Not wrong as a warning, but a novice may picture reading address 0 as returning data.",
+      "suggested_fix": "Amend to: 'Reading a missing argument would dereference the NULL pointer — the program would crash rather than print an error.'",
+      "section": "04_reading_a_small_c_program_strings_pointers_argv — Worked Example (Faded 1 answer)"
+    }
+  ],
+  "checked_at": "2026-12-07T11:28:08.691444+00:00",
+  "report_path": null,
+  "raw_critique": "```json\n{\n  \"verdict\": \"pass\",\n  \"confidence_score\": 0.9,\n  \"summary\": \"Every independently checkable claim reproduces exactly: the XOR+add forward/inverse pair recovers flag{xor_add_ok} and flag{faded_step}, the wrong-order signature matches the stated \\\\xca\\\\xc8\\\\xe1 prefix, the 'printable only' predicate yields exactly 52 hits, the 2-byte keyspace search yields exactly the four stated (K,C) pairs all decoding identically, and Unit 04's byte layouts, LE pointer byte order, 0x33/0x32 mismatch, and tail_demo output are all correct. No technical errors were found; remaining issues are minor calibration/boundary polish for a novice audience.\",\n  \"findings\": [\n    {\n      \"severity\": \"low\",\n      \"category\": \"prerequisite_leap\",\n      \"section\": \"04_reading_a_small_c_program_strings_pointers_argv — Entry Prediction\",\n      \"claim\": \"`int main(int argc, char **argv)` with reading key entry only `const char *x` — `x` holds an *address* of a char\",\n      \"critique\": \"The double-pointer type `char **` (pointer to pointer) is never explicitly unpacked, violating [P3]/[P6] calibration. The argv diagram conveys the idea implicitly, but a novice hitting the syntax `char **argv` has no rule for reading it; the one-line pattern given only covers a single `*`.\",\n      \"suggested_fix\": \"Add one row to the Reading key: `char **argv` = 'a pointer to pointers — argv[i] is the address of the i-th word; two stars means follow two addresses'. One sentence suffices.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"misconception\",\n      \"section\": \"04_reading_a_small_c_program_strings_pointers_argv — Intuition B (argc and argv)\",\n      \"claim\": \"Diagram labels the terminator byte `NUL` while `argv.c` prints `argv[argc] is NULL`; Faded 1 says 'Reading a missing argument would be reading the `NULL` slot.'\",\n      \"critique\": \"NUL (the 0x00 byte value) and NULL (the null pointer) are both used without disambiguation — a classic novice confusion [P20] that this unit is otherwise well-positioned to preempt, since it dwells precisely on byte 0x00 and on the NULL sentinel.\",\n      \"suggested_fix\": \"Add one sentence: 'NUL is the name of the byte 0x00; NULL is a pointer whose value is the address 0. They are spelled alike because both mean zero, but one is a byte and the other is an address.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"04_reading_a_small_c_program_strings_pointers_argv — Faded practice\",\n      \"claim\": \"Faded 1 covers `./check` (no argument); no case covers `./check \\\"\\\"` (empty argument).\",\n      \"critique\": \"[P9] The empty-string boundary is untested: argc=2 passes the `argc < 2` check, strlen(guess)=0, same=0, loop never runs, prints REJECT. Novices commonly conflate 'no argument' with 'empty argument'; the curriculum's own logic distinguishes them but never says so.\",\n      \"suggested_fix\": \"Add a one-line faded question: './check \\\"\\\" — which check fires, the argc check or the length test, and why?'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"boundary_gap\",\n      \"section\": \"05_writing_a_bytelevel_solver_in_python_unaided — Boundary Conditions & Failure Modes\",\n      \"claim\": \"Boundary table lists ValueError, garbage output, too many / zero brute-force hits, model-oracle mismatch.\",\n      \"critique\": \"[P9] One realistic failure mode for a novice is omitted: malformed target hex (odd length or non-hex characters) making `bytes.fromhex` raise before any transform logic runs. Since the target string is typed/copied by hand, this is a likely first failure.\",\n      \"suggested_fix\": \"Add a table row: 'ValueError: non-hexadecimal number found / odd-length string — cause: typo or truncation when copying the target; fix: re-copy the hex string from the program output and compare lengths.'\"\n    },\n    {\n      \"severity\": \"low\",\n      \"category\": \"technical_error\",\n      \"section\": \"04_reading_a_small_c_program_strings_pointers_argv — Worked Example (Faded 1 answer)\",\n      \"claim\": \"Reading a missing argument would be reading the `NULL` slot.\",\n      \"critique\": \"Slightly imprecise phrasing: if the argc guard were removed, `argv[1]` would be the NULL pointer and dereferencing it (guess[i], strlen(guess)) would crash (SIGSEGV), not merely 'read' a slot. Not wrong as a warning, but a novice may picture reading address 0 as returning data.\",\n      \"suggested_fix\": \"Amend to: 'Reading a missing argument would dereference the NULL pointer — the program would crash rather than print an error.'\"\n    }\n  ]\n}\n```"
+}
