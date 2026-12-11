@@ -1,0 +1,288 @@
+{
+  "topic": "x86_assembly_01_architecture_instructions_authoring",
+  "label": "x86 Assembly 01 — Architecture, Instructions & Authoring",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Bits, Hex, Two's Complement & Byte Order",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Binary and Hexadecimal Notation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Fixed-Width Unsigned Integers and Wraparound"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Two's Complement and Signed Interpretation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Carry versus Overflow, Derived by Hand"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Bitwise Operators, Masks, and Shifts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Byte-Addressed Memory and Little-Endian Layout"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Machine Model, System Calls & the Build-Debug Loop",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Stored-Program Machine: Registers, Memory, and Fetch-Execute"
+        },
+        {
+          "item_index": 2,
+          "item_title": "General-Purpose Registers in 32-bit and 64-bit Modes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "MOV, Operand Order, and the AT&T Lens"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Asking the Kernel: Linux System Calls via int 0x80 and syscall"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Assemble, Link, Run: NASM Source Anatomy and the Build Loop"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Printing with write: Data Directives and Address Constants"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Debug Loop: GDB and objdump as Ground Truth"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Lab: Unassisted Syscall Programs on Both Architectures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Data, Memory Operands & Addressing Modes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Defining Data: Directives, .bss, and Memory Images"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Memory Operands: Brackets, Sizes, and Load/Store Discipline"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Effective Addresses: base + index*scale + disp, and RIP-Relative Forms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "LEA versus MOV: Addresses Without Memory Access"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Widening Moves: MOVZX, MOVSX, and MOVSXD"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Partial-Register Writes and 32-to-64-bit Zero-Extension"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Arithmetic, Flags & Bitwise Instructions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "ADD and SUB: Results and the Four Core Flags"
+        },
+        {
+          "item_index": 2,
+          "item_title": "INC, DEC, NEG, CMP, and TEST: Flag Exceptions and Flag-Only Forms"
+        },
+        {
+          "item_index": 3,
+          "item_title": "ADC and SBB: Carry as an Input to Multi-Word Arithmetic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "MUL and IMUL: Widening and Truncating Products"
+        },
+        {
+          "item_index": 5,
+          "item_title": "DIV and IDIV: Dividend Setup, CDQ/CQO, and Divide Errors"
+        },
+        {
+          "item_index": 6,
+          "item_title": "AND, OR, XOR, NOT: Instruction Forms, Flags, and 64-bit Immediates"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Shifts and Rotates: SHL, SHR, SAR, ROL, ROR"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Control Flow: Flags to Decisions, Loops & String Operations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "JMP and the Instruction Pointer"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Conditional Jumps: Reading Flags After CMP and TEST"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Signed versus Unsigned Conditions: JL/JG versus JB/JA"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Structured Code to Jumps: if/else, while, for, do-while"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Flags to Values: SETcc and CMOVcc"
+        },
+        {
+          "item_index": 6,
+          "item_title": "String Instructions and REP: MOVS, STOS, SCAS, and the Direction Flag"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Lab: Unassisted Loops, Arithmetic Routines, and read/write Filters"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The Stack & Procedure Mechanics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "PUSH and POP: A Memory Trace Before Any Theory"
+        },
+        {
+          "item_index": 2,
+          "item_title": "CALL and RET: Return Addresses in Memory"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Frames: Prologue, Epilogue, and Local Variables"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Initial Process Stack: argc, argv, and envp at _start"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Clobbered Registers and Preservation Contracts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Lab: Unassisted Nested and Recursive Routines with Frame Diagrams"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Calling Conventions & ABI-Conformant Functions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Function Contracts: Reading C Prototypes and Type Sizes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "x86-32 cdecl: Stack Arguments and Caller Cleanup"
+        },
+        {
+          "item_index": 3,
+          "item_title": "x86-32 stdcall and fastcall: Callee Cleanup and Register Arguments"
+        },
+        {
+          "item_index": 4,
+          "item_title": "x86-64 System V AMD64: Register Arguments and Preserved Sets"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stack Alignment and the Red Zone"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Windows x64 Contrast: Shadow Space and a Different Preserved Set"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Calling libc from NASM: gcc Linking, PLT Stubs, and Variadic Calls"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Lab: Unassisted ABI-Conformant Routines with a C Harness"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "SSE2/XMM Basics: Lanes, Moves & the Floating-Point ABI",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The XMM Register File, Lane Views, and Float Bit Patterns"
+        },
+        {
+          "item_index": 2,
+          "item_title": "SSE2 Data Movement: MOVD/MOVQ, MOVSS/MOVSD, and Aligned versus Unaligned Moves"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Scalar Floating-Point Arithmetic, Conversion, and Comparison"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Floating-Point in the ABIs: XMM Arguments, Returns, and Variadic Calls"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Integration: Unseen Code, the AT&T Lens & Unaided Authoring",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading Compiler Output: Idioms in gcc -S and objdump"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The AT&T/GAS Translation Lens"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hand-Tracing Unseen Routines: A Four-Column Method"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capstone A: Spec-to-Routine Authoring Across ABIs"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone B: Systems-Spec Programs with Syscalls, argv, and Exit Codes"
+        }
+      ]
+    }
+  ]
+}

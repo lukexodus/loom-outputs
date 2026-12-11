@@ -1,0 +1,1541 @@
+{
+  "schema_version": 2,
+  "topic": "x86 Assembly 01 — Architecture, Instructions & Authoring",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen x86-32 or x86-64 routine or a small systems specification, trace register, flag, and stack state by hand, and write, assemble, link, and debug clean standalone NASM routines obeying the target ABI and syscall interface — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Prior assembly reading, writing, or register/flag fluency, Syntax-level code recall (C, Python, or assembly), OS process/memory internals, paging, stack frames, calling conventions, or syscalls without explicit derivation, Binary/hex/two's-complement arithmetic or bitwise fluency without explicit pre-training, Compiler internals, ELF/PE structure, or dynamic linking (PLT/GOT) without concrete traces, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Decimal place-value arithmetic",
+    "Basic Linux terminal use in a provided local VM",
+    "Everyday logic vocabulary (and, or, not, if-then)"
+  ],
+  "pretraining_gaps": [
+    "Binary and hexadecimal positional notation and conversion",
+    "Fixed-width unsigned integers and modular wraparound",
+    "Two's-complement signed representation and sign/zero extension",
+    "Unsigned carry versus signed overflow, derived by hand",
+    "Bitwise operators, masks, and shifts",
+    "Byte-addressed memory, little-endian layout, and ASCII/hex-dump reading"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Bits, Hex, Two's Complement & Byte Order",
+      "summary": "Build the number-representation, bitwise, and byte-order fluency that every later register, flag, and memory trace silently depends on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Binary and Hexadecimal Notation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Decimal place-value arithmetic"
+          ],
+          "concepts_introduced": [
+            "Binary place value: bit, nibble, byte",
+            "Hexadecimal as shorthand for 4-bit groups",
+            "Literal spellings in tools: 0x1F, 1Fh, 0b1011"
+          ],
+          "target_mental_model": "Convert any value up to 64 bits among binary, hex, and decimal by hand, and read NASM, objdump, and GDB literals without ambiguity.",
+          "likely_misconceptions": [
+            "0x10 is ten, because the digits look decimal",
+            "One hex digit equals one byte (it equals one 4-bit nibble)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Fixed-Width Unsigned Integers and Wraparound",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Widths byte/word/dword/qword (8/16/32/64 bits) and their unsigned ranges",
+            "Modular wraparound: results kept mod 2^n, carry-out bit discarded"
+          ],
+          "target_mental_model": "Predict the stored result of any unsigned add, subtract, or multiply at 8, 16, 32, or 64 bits, including the wrapped value and the discarded carry-out.",
+          "likely_misconceptions": [
+            "An 8-bit 0xFF plus 1 becomes 0x100 (values grow past their width)",
+            "Wraparound raises an error or exception automatically"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Two's Complement and Signed Interpretation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Two's-complement encoding: MSB weight -2^(n-1); negate = invert bits, add 1",
+            "One bit pattern, two readings: signed versus unsigned ranges",
+            "Sign extension versus zero extension when widening"
+          ],
+          "target_mental_model": "State both the signed and unsigned value of any hex pattern at a given width, negate it, and widen it correctly by sign or zero extension.",
+          "likely_misconceptions": [
+            "Negatives are a sign bit plus a magnitude, so -1 would be 0x81 in 8 bits",
+            "Widening 0xFF (-1) to 16 bits gives 0x00FF with the same signed value"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Carry versus Overflow, Derived by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Unsigned carry/borrow: true result falls outside the unsigned range",
+            "Signed overflow: true result falls outside the signed range",
+            "Hand tests: carry-out of the MSB; same-sign operands giving an opposite-sign result"
+          ],
+          "target_mental_model": "For any n-bit add or subtract, decide independently whether unsigned carry/borrow and signed overflow occurred, before any flag register has been introduced.",
+          "likely_misconceptions": [
+            "Carry and overflow are two names for the same event",
+            "If signed overflow happened, unsigned carry must have happened too (and vice versa)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Bitwise Operators, Masks, and Shifts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "Everyday logic vocabulary (and, or, not, if-then)"
+          ],
+          "concepts_introduced": [
+            "Per-bit AND/OR/XOR/NOT truth tables",
+            "Mask idioms: isolate, set, clear, and toggle bit fields",
+            "Logical versus arithmetic right shift; left shift as multiply by 2^k"
+          ],
+          "target_mental_model": "Compute any bitwise or shift result on a hex value by hand, and pick the mask or shift that extracts, sets, clears, or toggles a named bit field.",
+          "likely_misconceptions": [
+            "Bitwise & and | treat each whole number as one true/false value instead of working bit by bit",
+            "Right shift always inserts zeros, even for negative signed values"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Byte-Addressed Memory and Little-Endian Layout",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Memory as a numbered array of bytes (each address names one byte)",
+            "Little-endian versus big-endian multi-byte layout",
+            "Reading hex dumps: ASCII bytes and NUL-terminated strings"
+          ],
+          "target_mental_model": "Lay out any 16-, 32-, or 64-bit value byte by byte at ascending addresses, and decode a short hex dump back into integers and ASCII text.",
+          "likely_misconceptions": [
+            "The lowest-address byte of a stored integer is its most significant byte",
+            "Little-endian reverses the bits inside each byte instead of reordering whole bytes"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Machine Model, System Calls & the Build-Debug Loop",
+      "summary": "Replace magic with a concrete machine: registers, memory, and the kernel boundary traced by hand, then assembled, linked, run, and debugged on both x86-32 and x86-64.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Stored-Program Machine: Registers, Memory, and Fetch-Execute",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Registers (few, fast, named) versus memory (large, addressed)",
+            "Fetch-decode-execute cycle advancing EIP/RIP",
+            "Machine-code bytes versus mnemonics: the assembler as translator"
+          ],
+          "target_mental_model": "Step a three-instruction toy program through a state table, predicting every register value and the instruction pointer after each fetch-execute step.",
+          "likely_misconceptions": [
+            "The CPU executes the assembly text; the assembler merely checks it",
+            "EIP/RIP points at the instruction that just finished (it addresses the next one to fetch)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "General-Purpose Registers in 32-bit and 64-bit Modes",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "x86-32 GPRs (EAX, EBX, ECX, EDX, ESI, EDI, EBP, ESP) with 16- and 8-bit aliases (AX, AL, AH)",
+            "x86-64 extension: RAX..RSP, R8-R15, d/w/b names (R8D, R8W, R8B), new byte aliases SIL, DIL, BPL, SPL",
+            "Aliasing: AL, AX, EAX, and RAX are overlapping windows onto one storage location"
+          ],
+          "target_mental_model": "Given a register's full contents, state the value visible through every alias (RAX, EAX, AX, AH, AL, R8D, R8W, R8B) and which bits each name covers.",
+          "likely_misconceptions": [
+            "AL, AX, EAX, and RAX are four separate registers",
+            "AH is the upper half of EAX (it is bits 15:8, the high byte of AX)"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "MOV, Operand Order, and the AT&T Lens",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "MOV copies source to destination (Intel order: destination first; source unchanged)",
+            "Operand-size agreement between register and immediate operands",
+            "AT&T (GAS) lens: source first, %reg, $imm, and b/w/l/q size suffixes"
+          ],
+          "target_mental_model": "Trace sequences of MOV instructions on a register-state table in both Intel and AT&T spellings, and reject size-mismatched forms before assembling.",
+          "likely_misconceptions": [
+            "MOV moves the value, leaving the source empty or zero",
+            "Operand order is the same in Intel and AT&T syntax"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Asking the Kernel: Linux System Calls via int 0x80 and syscall",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "User mode versus kernel mode: programs request services instead of touching hardware (Windows contrast: no stable public syscall numbers; programs call DLL APIs)",
+            "x86-32 int 0x80: EAX = number; EBX, ECX, EDX, ESI, EDI, EBP = arguments",
+            "x86-64 syscall: RAX = number; RDI, RSI, RDX, R10, R8, R9 = arguments; RCX and R11 clobbered"
+          ],
+          "target_mental_model": "Given a syscall spec such as exit with a status, fill in the exact register assignments and trap instruction for x86-32 and x86-64, and predict the process's exit status.",
+          "likely_misconceptions": [
+            "Syscall numbers and argument registers are identical on x86-32 and x86-64",
+            "int 0x80 is just a slower synonym for syscall, usable unchanged in a 64-bit program"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Assemble, Link, Run: NASM Source Anatomy and the Build Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "Basic Linux terminal use in a provided local VM"
+          ],
+          "concepts_introduced": [
+            "Line anatomy (label, mnemonic, operands, comment) and sections .text/.data/.bss",
+            "Pipeline: nasm -f elf32 + ld -m elf_i386, or nasm -f elf64 + ld; exit status via echo $?",
+            "Loader view: ELF entry point and section layout (objdump -f/-h) mapped into pages with read/write/execute permissions"
+          ],
+          "target_mental_model": "Turn a short routine into a running executable for either architecture, predict its exit status, and explain what each artifact (.asm, .o, ELF executable) contains.",
+          "likely_misconceptions": [
+            "The object file nasm produces is directly runnable (linking is optional)",
+            "Section names are reader labels only; they do not decide where bytes land or whether they are writable or executable"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Printing with write: Data Directives and Address Constants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "write(fd, buf, len): syscall 4 on x86-32, syscall 1 on x86-64, descriptor in EBX/RDI",
+            "db strings and length via equ $ - label",
+            "A bare label is an address constant: mov ecx, msg loads the address, not the text"
+          ],
+          "target_mental_model": "Write and trace a program that prints a fixed string on x86-32 and x86-64, filling the descriptor, address, and length registers correctly.",
+          "likely_misconceptions": [
+            "mov ecx, msg copies the string's characters into the register",
+            "The kernel finds the end of the text itself (write needs an explicit length)"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "The Debug Loop: GDB and objdump as Ground Truth",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "GDB run control: starti, break *addr, stepi, nexti, continue, set disassembly-flavor intel",
+            "State inspection: info registers, p $eflags, x/<n><fmt> on memory, x/i $pc",
+            "objdump -d -M intel and objdump -s to cross-check encoded bytes, addresses, and section contents"
+          ],
+          "target_mental_model": "After hand-tracing a routine, replay it in GDB one instruction at a time and locate the first instruction where predicted and actual register, flag, or memory state diverge.",
+          "likely_misconceptions": [
+            "GDB's step and next walk assembly instructions (they walk source lines; stepi and nexti walk instructions)",
+            "objdump prints Intel syntax by default"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Lab: Unassisted Syscall Programs on Both Architectures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Spec-to-register planning table: syscall number, arguments, clobbers",
+            "Predict-run-compare loop between the hand trace and GDB state"
+          ],
+          "target_mental_model": "From a one-paragraph spec (print two strings, then exit with a computed status), write, assemble, run, and verify an x86-32 and an x86-64 program with no reference material.",
+          "likely_misconceptions": [
+            "If the output looks right, my mental register trace must have been right",
+            "Porting x86-32 to x86-64 only means renaming e-registers to r-registers"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Data, Memory Operands & Addressing Modes",
+      "summary": "Make memory access concrete: sized operands, effective-address arithmetic, and the register-width rules that decide exactly what every load, store, and write leaves behind.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Defining Data: Directives, .bss, and Memory Images",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "dw/dd/dq directives and their little-endian image in memory",
+            "Uninitialized storage: .bss with resb/resw/resd/resq versus initialized .data",
+            "Repetition and strings: times, quoted db text, explicit NUL terminators"
+          ],
+          "target_mental_model": "From a data-section listing, draw the exact byte-by-byte memory image with addresses, and predict what GDB's x/<n>xb will display for it.",
+          "likely_misconceptions": [
+            "A dword defined as 0x12345678 appears in memory as 12 34 56 78",
+            ".bss variables carry initial values from the source and take space in the file"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Memory Operands: Brackets, Sizes, and Load/Store Discipline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Brackets dereference: [label] or [reg] accesses memory, with at most one memory operand per instruction",
+            "Operand size from a register or an explicit byte/word/dword/qword specifier",
+            "AT&T lens: (%reg) and label forms with movb/movw/movl/movq suffixes"
+          ],
+          "target_mental_model": "Trace loads and stores on paired register and memory tables, choosing operand size explicitly and predicting exactly which bytes of memory change.",
+          "likely_misconceptions": [
+            "mov eax, msg and mov eax, [msg] both load the variable's value",
+            "The assembler can infer a store's width from the immediate, so mov [x], 5 is unambiguous"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Effective Addresses: base + index*scale + disp, and RIP-Relative Forms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "General form [base + index*scale + disp] with scale 1/2/4/8 (AT&T: disp(base,index,scale))",
+            "Choosing scale and displacement for array elements and struct fields",
+            "x86-64 RIP-relative [rel sym] versus x86-32 absolute [sym]"
+          ],
+          "target_mental_model": "Compute the exact byte address an operand names from register values, and write the operand that reaches element i of a byte, word, dword, or qword array or a struct field.",
+          "likely_misconceptions": [
+            "The scale can be any integer, so [esi*3] is a legal operand",
+            "Evaluating an effective address modifies the base and index registers"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "LEA versus MOV: Addresses Without Memory Access",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "LEA computes the effective address and performs no memory access",
+            "LEA as address-formula arithmetic: lea eax, [ebx+ebx*4] multiplies by 5 with no multiply instruction",
+            "Choosing MOV r,[mem] (load the value) versus LEA r,[mem] (load the address)"
+          ],
+          "target_mental_model": "For any bracketed operand, predict whether MOV loads the value or LEA yields the address, and trace both on register and memory tables.",
+          "likely_misconceptions": [
+            "LEA reads the memory at its bracketed operand just as MOV does",
+            "LEA only computes addresses of variables and is never used for ordinary arithmetic"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Widening Moves: MOVZX, MOVSX, and MOVSXD",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "MOVZX versus MOVSX, chosen by whether the narrow source is unsigned or signed (AT&T: movzbl, movsbl, movslq)",
+            "MOVSXD (x86-64) for sign-extending a dword to a qword",
+            "Loading narrow array elements into wide registers without stale upper bits"
+          ],
+          "target_mental_model": "Given a narrow memory element and its intended meaning (unsigned or signed), choose the widening instruction and predict the full-width register value.",
+          "likely_misconceptions": [
+            "MOV can mix operand sizes and widen automatically, so mov eax, bl is valid",
+            "Sign extension and zero extension give the same register value for any byte"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Partial-Register Writes and 32-to-64-bit Zero-Extension",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "8- and 16-bit writes (AL, AH, AX) merge into the old register value in both modes",
+            "x86-64: every 32-bit register write zeroes bits 63:32; x86-32 has no upper half to clear",
+            "Zeroing idioms: xor r32,r32 and mov r32,imm32 (shorter encodings than the 64-bit forms)"
+          ],
+          "target_mental_model": "Predict the full 32- or 64-bit register after any sequence of 8-, 16-, 32-, and 64-bit writes in either mode, including the zero-extension side effect.",
+          "likely_misconceptions": [
+            "Writing EAX in 64-bit mode leaves the upper half of RAX unchanged",
+            "Writing AL clears the rest of EAX"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Arithmetic, Flags & Bitwise Instructions",
+      "summary": "Make every ALU instruction's result and flag side-effects predictable by hand, with flag traces coming before any conditional logic is built on them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "ADD and SUB: Results and the Four Core Flags",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "ADD/SUB write a result and set CF, ZF, SF, OF from it",
+            "EFLAGS/RFLAGS bit positions and reading them in GDB (p $eflags)",
+            "Deriving each flag by hand with the carry-out and same-sign tests"
+          ],
+          "target_mental_model": "For any ADD or SUB at 8 to 64 bits, predict the result and the exact CF, ZF, SF, and OF values by hand, then confirm them against GDB's flag display.",
+          "likely_misconceptions": [
+            "MOV and LEA update flags like ADD does, so mov eax,0 sets ZF",
+            "SF=1 means the result is negative even when the program treats the data as unsigned"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "INC, DEC, NEG, CMP, and TEST: Flag Exceptions and Flag-Only Forms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "INC/DEC update ZF, SF, OF (and PF/AF) but leave CF unchanged",
+            "NEG computes 0 - x: CF is 1 unless x was 0, and it is not bitwise inversion",
+            "CMP (a subtraction) and TEST (an AND) set flags and discard the result"
+          ],
+          "target_mental_model": "Predict the result and every flag for INC, DEC, NEG, CMP, and TEST, including which instructions preserve CF and which store nothing.",
+          "likely_misconceptions": [
+            "CMP leaves the difference in its first operand",
+            "INC and DEC change CF exactly as ADD or SUB of 1 would"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "ADC and SBB: Carry as an Input to Multi-Word Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "ADC/SBB add or subtract the incoming CF along with the operands",
+            "Carry chains ADD->ADC and SUB->SBB across 32-bit words (x86-32 64-bit math) versus one 64-bit ADD on x86-64",
+            "CLC/STC/CMC and which instructions preserve or clobber CF in a chain"
+          ],
+          "target_mental_model": "Trace a 64-bit or 128-bit addition or subtraction as a carry chain across register pairs on x86-32 and x86-64, predicting the carry passed between words.",
+          "likely_misconceptions": [
+            "Flags persist unchanged across unrelated instructions until something reads them",
+            "A carry chain can begin with ADC without first establishing CF"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "MUL and IMUL: Widening and Truncating Products",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "One-operand MUL/IMUL: AL/AX/EAX/RAX times the operand gives AX, DX:AX, EDX:EAX, or RDX:RAX",
+            "Two- and three-operand IMUL keep only the low half; CF/OF report lost significant bits",
+            "Signed and unsigned products share the low half but differ in the high half"
+          ],
+          "target_mental_model": "Trace any multiply: name the implicit registers, compute the full double-width product, and decide whether the high half or the truncated low half is the answer.",
+          "likely_misconceptions": [
+            "MUL takes a destination operand like ADD and fills only that register",
+            "MUL and IMUL give identical results for the same bit patterns"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "DIV and IDIV: Dividend Setup, CDQ/CQO, and Divide Errors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "DIV/IDIV divide EDX:EAX (RDX:RAX): quotient to EAX/RAX, remainder to EDX/RDX",
+            "Preparing the high half: xor edx,edx (unsigned) versus CDQ/CQO sign extension (AT&T: cltd, cqto)",
+            "Divide error (#DE, delivered as SIGFPE) on a zero divisor or an oversized quotient"
+          ],
+          "target_mental_model": "Set up and trace unsigned and signed divisions at 32 and 64 bits, predicting quotient, remainder, and exactly when the CPU faults.",
+          "likely_misconceptions": [
+            "DIV divides EAX alone, so EDX can hold anything",
+            "CDQ before DIV is equivalent to zeroing EDX"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "AND, OR, XOR, NOT: Instruction Forms, Flags, and 64-bit Immediates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "AND/OR/XOR clear CF and OF and set ZF/SF/PF from the result; NOT changes no flags",
+            "Mask idioms in code: test, clear, set, and toggle bits; xor r,r zeroing",
+            "x86-64 immediates: ALU instructions take an imm32 sign-extended to 64 bits; only mov r64, imm64 carries a full 64-bit constant"
+          ],
+          "target_mental_model": "Write and trace the exact instruction that isolates, sets, clears, or toggles a bit field at 8 to 64 bits, predicting the flags and any imm32 sign-extension surprise.",
+          "likely_misconceptions": [
+            "AND, OR, and XOR leave CF and OF unchanged",
+            "and rax, 0xFFFFFFFF clears the upper 32 bits (its imm32 is sign-extended to all ones)"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Shifts and Rotates: SHL, SHR, SAR, ROL, ROR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "SHL/SHR/SAR with an imm8 or CL count; CF holds the last bit shifted out",
+            "Count masking (mod 32, or mod 64 for 64-bit operands); OF defined only for 1-bit shifts",
+            "ROL/ROR rotate without losing bits; SAR versus IDIV rounding for negative values"
+          ],
+          "target_mental_model": "Trace shifts and rotates at 8 to 64 bits, predicting the result and CF, and state when SAR and signed division disagree.",
+          "likely_misconceptions": [
+            "SAR and SHR are interchangeable for negative values",
+            "SAR by k always equals IDIV by 2^k for negative dividends"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Control Flow: Flags to Decisions, Loops & String Operations",
+      "summary": "Turn flag state into branching: predict which edge a conditional jump takes, and translate between if/loop structures, labels, and jumps.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "JMP and the Instruction Pointer",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Unconditional JMP rewrites EIP/RIP; direct jumps encode a displacement from the next instruction",
+            "Indirect JMP through a register or memory operand (AT&T: jmp *%reg, jmp *mem)",
+            "Short (rel8) versus near (rel32) encodings read from objdump -d bytes"
+          ],
+          "target_mental_model": "Trace EIP/RIP across direct and indirect jumps, and compute a jump's target address from its encoded displacement.",
+          "likely_misconceptions": [
+            "Labels act as boundaries, so execution never runs from one label's code into the next",
+            "A direct jump encodes its target's absolute address"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Conditional Jumps: Reading Flags After CMP and TEST",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Jcc tests current flags and either jumps or falls through",
+            "Equality, zero, sign, and carry tests: JE/JZ, JNE/JNZ, JS/JNS, JC/JNC",
+            "Compare-then-branch idiom traced on flags, with flag-clobbering hazards"
+          ],
+          "target_mental_model": "Given a flag state or a CMP/TEST, predict which way a Jcc goes and trace both paths, spotting any instruction between compare and branch that clobbers flags.",
+          "likely_misconceptions": [
+            "Jcc re-compares the operands of the previous CMP (it reads only the current flags)",
+            "Any instruction can sit between CMP and Jcc without changing the decision"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Signed versus Unsigned Conditions: JL/JG versus JB/JA",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Unsigned conditions read CF and ZF (JB, JBE, JA, JAE)",
+            "Signed conditions read SF, OF, and ZF (JL means SF != OF; JLE, JG, JGE)",
+            "Choose the family from the data's type: identical CMP, different Jcc"
+          ],
+          "target_mental_model": "For one CMP, predict both a signed and an unsigned jump outcome from the flags, and pick the correct condition family for a stated data type.",
+          "likely_misconceptions": [
+            "JL and JB are synonyms for 'less than'",
+            "JL depends only on the sign flag"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "From Structured Code to Jumps: if/else, while, for, do-while",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "if/else lowering: branch over the body on the inverted condition",
+            "Pre-test versus post-test loop shapes, counters, bounds, and off-by-one edges",
+            "Loop-inversion and dec/jnz counted-loop idioms seen in objdump (LOOP is rarely emitted)"
+          ],
+          "target_mental_model": "Translate pseudocode if and loop structures into labeled assembly and back, tracing counters and flags through every iteration including the exit edge.",
+          "likely_misconceptions": [
+            "A compiled if branches on its 'then' condition (it usually jumps over the body on the inverted condition)",
+            "The LOOP instruction is what compilers normally emit for counted loops"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Flags to Values: SETcc and CMOVcc",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "SETcc writes 0 or 1 into an 8-bit register or memory byte only",
+            "CMOVcc: conditional register move (no 8-bit form; a memory source is always read)",
+            "Branchless min, max, abs, and clamp patterns, with MOVZX to widen a SETcc byte"
+          ],
+          "target_mental_model": "Trace SETcc/CMOVcc sequences that compute a boolean, min, max, or absolute value, predicting the upper bits SETcc leaves untouched.",
+          "likely_misconceptions": [
+            "CMOVcc with a memory source skips the memory read when the condition is false",
+            "A false CMOVcc leaves its destination fully unchanged (in 64-bit mode a 32-bit CMOVcc still zeroes bits 63:32)"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "String Instructions and REP: MOVS, STOS, SCAS, and the Direction Flag",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Implicit operands: ESI/RSI source, EDI/RDI destination, AL/EAX/RAX value, ECX/RCX count",
+            "REP/REPE/REPNE prefixes as hardware loops (count-terminated and flag-terminated)",
+            "Direction flag DF: CLD/STD set pointer direction; ABIs require DF clear at calls"
+          ],
+          "target_mental_model": "Trace a REP MOVS/STOS/SCAS sequence on register and memory tables, predicting pointer, count, flag, and memory changes in either direction.",
+          "likely_misconceptions": [
+            "REP MOVSB leaves ESI, EDI, and ECX unchanged",
+            "String instructions always advance their pointers upward"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Lab: Unassisted Loops, Arithmetic Routines, and read/write Filters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch03.it05",
+            "ch03.it07",
+            "ch04.it04",
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Raw syscall results: byte count, 0 for EOF, or -errno (values -4095..-1)",
+            "Read-until-EOF loop skeleton with a .bss buffer and bounded counts",
+            "Loop-invariant tables for auditing off-by-one and flag-clobber bugs"
+          ],
+          "target_mental_model": "From a spec (strlen, array sum, itoa, or a stdin-to-stdout byte filter), write the routine unaided in both modes and prove it with hand traces plus GDB checks of edge cases.",
+          "likely_misconceptions": [
+            "A failed raw syscall returns -1 and sets errno, as in C (it returns -errno in EAX/RAX)",
+            "read always returns the full requested count"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it05",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Stack & Procedure Mechanics",
+      "summary": "Treat the stack as ordinary memory plus one pointer, tracing push/pop, call/ret, frames, and register preservation until a stack diagram can be drawn for any routine at any instruction.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "PUSH and POP: A Memory Trace Before Any Theory",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "PUSH decrements ESP/RSP then stores; POP loads then increments (the stack grows toward lower addresses)",
+            "Slot width: 4 bytes on x86-32 versus 8 bytes on x86-64, with no 32-bit push/pop in 64-bit mode (AT&T: pushl, pushq)",
+            "The stack is ordinary memory: [esp+k]/[rsp+k] accesses, with old values lingering below the pointer"
+          ],
+          "target_mental_model": "Trace a push/pop sequence on a table of addresses, memory contents, and ESP/RSP, drawing the stack with low addresses at the bottom and predicting every value.",
+          "likely_misconceptions": [
+            "The stack grows toward higher addresses",
+            "POP erases the slot it read"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "CALL and RET: Return Addresses in Memory",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "CALL pushes the address of the next instruction and jumps; RET pops it into EIP/RIP",
+            "An unbalanced stack makes RET land at the wrong address (trace of a push with no matching pop)",
+            "Inspecting the return-address slot in GDB (x/wx $esp, x/gx $rsp)"
+          ],
+          "target_mental_model": "Trace nested CALL/RET sequences showing stack contents and EIP/RIP at each step, and predict where a RET lands when the stack is unbalanced.",
+          "likely_misconceptions": [
+            "A separate hidden call stack tracks returns, apart from data memory",
+            "RET always returns to the caller regardless of what ESP/RSP points at"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Frames: Prologue, Epilogue, and Local Variables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Prologue/epilogue pattern: push ebp; mov ebp, esp; sub esp, N ... leave; ret",
+            "Locals at negative offsets from EBP/RBP; saved frame pointer at [ebp], return address at [ebp+4] (x86-64: [rbp+8])",
+            "Frame diagrams drawn from live GDB dumps: which slot belongs to whom"
+          ],
+          "target_mental_model": "Draw the complete frame (return address, saved frame pointer, locals) at any instruction of a small routine, write the [ebp-k]/[rbp-k] operands for each local, and predict what a corrupted return-address slot does at RET in a synthetic lab binary.",
+          "likely_misconceptions": [
+            "Every function must set up EBP/RBP as a frame pointer",
+            "Local variables sit at positive offsets from the frame pointer"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Initial Process Stack: argc, argv, and envp at _start",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "At _start, [esp]/[rsp] holds argc, followed by the argv pointers, a NULL, then the envp pointers",
+            "Pointer-sized slots leading to NUL-terminated strings (4-byte pointers on x86-32, 8-byte on x86-64)",
+            "_start is not a function: no return address, and main-style arguments are set up later by libc startup code"
+          ],
+          "target_mental_model": "Given a command line, draw the exact stack the kernel hands to _start in each mode, and write a loop that walks argv and prints each argument.",
+          "likely_misconceptions": [
+            "argc and argv arrive in registers at _start (they arrive on the stack)",
+            "_start is called like a function and can simply RET"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Clobbered Registers and Preservation Contracts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "A trace showing a callee overwriting a caller's live register",
+            "Caller-saved versus callee-saved registers as a negotiated contract",
+            "Save/restore with push/pop in LIFO order or frame slots"
+          ],
+          "target_mental_model": "Find the register-clobber bug in a two-routine trace, then repair it by choosing who saves what and drawing the resulting stack.",
+          "likely_misconceptions": [
+            "A routine's registers are private, so a CALL cannot disturb the caller's values",
+            "Saved registers can be restored in any order"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Lab: Unassisted Nested and Recursive Routines with Frame Diagrams",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it05",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Homemade calling convention written as a register/stack map before coding",
+            "Recursion trace: one frame per activation, return-address chain, stack-depth accounting",
+            "Stack-balance audit: ESP/RSP just before RET equals its value at routine entry"
+          ],
+          "target_mental_model": "From a spec such as factorial or Fibonacci, write a recursive routine unaided in both modes, draw the frame stack for a small input, and verify each frame in GDB.",
+          "likely_misconceptions": [
+            "Recursion needs a special instruction (it is just a CALL to the routine's own label with a fresh frame)",
+            "If the result is correct, the stack must be balanced"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Calling Conventions & ABI-Conformant Functions",
+      "summary": "Turn stack and register mechanics into binding contracts: derive and apply the x86-32 and x86-64 calling conventions, then author functions that interoperate with C.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Function Contracts: Reading C Prototypes and Type Sizes",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Reading a one-line C prototype: return type, name, ordered parameter types",
+            "C type sizes in ILP32 (x86-32), LP64 (Linux x86-64), LLP64 (Windows x64): int 4, long 4/8/4, pointer 4/8/8",
+            "Caller/callee roles: who stages arguments, who produces the return value, who restores state"
+          ],
+          "target_mental_model": "Translate any prototype of integer and pointer parameters into an ordered list of sized values the caller must supply and the size of the value the callee must return.",
+          "likely_misconceptions": [
+            "long is 8 bytes on every 64-bit operating system",
+            "At the assembly level a parameter's C type is irrelevant; only the argument count matters"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "x86-32 cdecl: Stack Arguments and Caller Cleanup",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Arguments pushed right-to-left; caller removes them (add esp, N) after the CALL",
+            "Return in EAX (EDX:EAX for 64-bit values); EBX, ESI, EDI, EBP preserved; EAX, ECX, EDX scratch",
+            "Callee reads arguments at [ebp+8], [ebp+12], ... (or [esp+4+...] without a frame pointer)"
+          ],
+          "target_mental_model": "Trace a cdecl call and return on a stack diagram listing every slot, the callee's argument offsets, and the caller's cleanup, then author a two-to-four-argument cdecl routine.",
+          "likely_misconceptions": [
+            "Arguments are pushed in source order, first argument first",
+            "The callee removes its own arguments in cdecl"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "x86-32 stdcall and fastcall: Callee Cleanup and Register Arguments",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "stdcall: callee cleans with ret N; decorated names such as _f@8 (Win32 API style)",
+            "fastcall: first two integer arguments in ECX and EDX, the rest on the stack",
+            "Telling conventions apart in objdump -d: ret N, ECX/EDX read before written, add esp after a call"
+          ],
+          "target_mental_model": "Identify cdecl, stdcall, or fastcall from a call site and epilogue, and write the matching prologue, epilogue, and stack cleanup for each.",
+          "likely_misconceptions": [
+            "ret 8 pops eight stack slots rather than eight bytes",
+            "fastcall passes all arguments in registers"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "x86-64 System V AMD64: Register Arguments and Preserved Sets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Integer/pointer arguments in RDI, RSI, RDX, RCX, R8, R9, then the stack in 8-byte slots",
+            "Return in RAX (RDX:RAX for pairs); callee-saved RBX, RBP, R12-R15; caller-saved RAX, RCX, RDX, RSI, RDI, R8-R11",
+            "Narrow arguments: upper bits of a 32-bit int argument are unspecified, so extend explicitly (movsxd, mov edi,edi)"
+          ],
+          "target_mental_model": "Trace a System V call and return on a register/stack table, preserving the right registers and handling narrow arguments correctly, then author a routine taking up to six integer arguments.",
+          "likely_misconceptions": [
+            "Function arguments use the same registers as syscall arguments (the fourth differs: RCX for functions, R10 for syscalls)",
+            "The upper 32 bits of RDI are zero whenever the argument is a 32-bit int"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Stack Alignment and the Red Zone",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "16-byte alignment at the CALL boundary: RSP is 0 mod 16 just before CALL on x86-64 (modern 32-bit Linux GCC code assumes the same)",
+            "Red zone: 128 bytes below RSP usable by leaf functions in System V x86-64 only",
+            "Diagnosing alignment faults in GDB: the faulting aligned vector instruction plus RSP mod 16"
+          ],
+          "target_mental_model": "Compute RSP/ESP modulo 16 at any point in a routine, insert the exact padding that aligns every CALL site, and state when the red zone may and may not be used.",
+          "likely_misconceptions": [
+            "RSP is 16-byte aligned at the first instruction of a function (the pushed return address makes it 8 mod 16)",
+            "Any function, including one that makes calls, may keep data in the red zone"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Windows x64 Contrast: Shadow Space and a Different Preserved Set",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Integer arguments in RCX, RDX, R8, R9 with 32 bytes of caller-allocated shadow space",
+            "Callee-saved set adds RDI, RSI, and XMM6-XMM15; no red zone; 16-byte alignment still required",
+            "One x64 convention (no cdecl/stdcall split) with LLP64 type sizes"
+          ],
+          "target_mental_model": "Translate a System V routine into Windows x64 form (checking syntax with nasm -f win64, object only, never run in the Linux VM) and state which register or slot carries each argument on each OS.",
+          "likely_misconceptions": [
+            "Windows x64 passes the first argument in RDI as Linux does",
+            "RDI and RSI are scratch registers on Windows exactly as on Linux"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Calling libc from NASM: gcc Linking, PLT Stubs, and Variadic Calls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it04",
+            "ch06.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Linking with gcc (-m32, -no-pie) so crt startup code, main, and libc symbols exist",
+            "call printf reaches libc through a PLT stub and a GOT slot, traced in GDB (wrt ..plt under PIE)",
+            "Variadic calls: AL = vector-register count on x86-64 System V; caller cleans pushed arguments on x86-32"
+          ],
+          "target_mental_model": "Write, link, and trace a NASM program whose main calls printf or puts correctly in both modes, naming every hop from the call site into libc's code.",
+          "likely_misconceptions": [
+            "call printf jumps directly into libc's code",
+            "Execution begins at main (crt's _start runs first and calls main)"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Lab: Unassisted ABI-Conformant Routines with a C Harness",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it04",
+            "ch06.it05",
+            "ch06.it07",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Workflow: spec to prototype to argument/return map to body",
+            "ABI conformance checklist: preserved registers, DF clear, stack balance, alignment, return register",
+            "Harness-driven testing: provided C driver built with gcc, plus GDB breakpoints at entry and ret"
+          ],
+          "target_mental_model": "From a prototype and behavior spec, write a clean standalone routine unaided for cdecl and System V, link it with the provided harness, and audit it against the checklist with traces.",
+          "likely_misconceptions": [
+            "A routine that passes tests is ABI-correct (violations often surface only in a different caller)",
+            "Saving callee-saved registers is optional when the caller seems not to use them"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "SSE2/XMM Basics: Lanes, Moves & the Floating-Point ABI",
+      "summary": "Extend the register/memory model to 128-bit XMM registers: lane views, aligned versus unaligned moves, and how floating-point values travel through each ABI.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The XMM Register File, Lane Views, and Float Bit Patterns",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "XMM0-XMM7 (x86-32) and XMM0-XMM15 (x86-64) as 128-bit registers",
+            "Lane views of one register: 16 bytes, 8 words, 4 dwords/floats, 2 qwords/doubles (lane 0 is lowest)",
+            "IEEE-754 binary32/binary64 fields (sign, exponent, fraction) for 1.0, 0.5, -2.0, and 0"
+          ],
+          "target_mental_model": "Draw any XMM register in each lane view, and map simple floats and doubles to hex bit patterns and back.",
+          "likely_misconceptions": [
+            "A float's bits are its integer value written in binary",
+            "Lane 0 is the most significant part of the register"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "SSE2 Data Movement: MOVD/MOVQ, MOVSS/MOVSD, and Aligned versus Unaligned Moves",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch02.it02",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "GPR/XMM transfers (MOVD/MOVQ) and scalar moves (MOVSS/MOVSD): memory loads zero the upper lanes, register-to-register moves merge",
+            "Packed moves: MOVAPS/MOVDQA fault unless 16-byte aligned; MOVUPS/MOVDQU do not",
+            "Zeroing idioms pxor/xorps xmm,xmm and aligning data with align 16"
+          ],
+          "target_mental_model": "Trace XMM moves lane by lane, predicting which lanes are zeroed or preserved, and predict an alignment fault from an operand address and instruction.",
+          "likely_misconceptions": [
+            "MOVSD between two XMM registers copies all 128 bits",
+            "MOVAPS and MOVUPS differ only in speed, never in faulting"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Scalar Floating-Point Arithmetic, Conversion, and Comparison",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "ADDSD/SUBSD/MULSD/DIVSD (and SS forms) change only the low lane",
+            "CVTSI2SD and CVTTSD2SI convert between integers and doubles (the latter truncates)",
+            "UCOMISD sets ZF/PF/CF (PF flags NaN), read with JA/JB/JE/JP"
+          ],
+          "target_mental_model": "Trace a short double-precision computation lane by lane, including conversions and a compare-and-branch on UCOMISD flags.",
+          "likely_misconceptions": [
+            "Scalar arithmetic clears the register's upper lane",
+            "UCOMISD sets SF and OF, so signed jumps such as JL apply"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Floating-Point in the ABIs: XMM Arguments, Returns, and Variadic Calls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it02",
+            "ch06.it04",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "System V: XMM0-XMM7 arguments, XMM0 return, all XMM registers caller-saved",
+            "Windows x64: XMM0-XMM3 positional with integer slots, XMM6-XMM15 callee-saved; x86-32 cdecl returns floats in ST0 (x87, recognition only)",
+            "Variadic float calls: System V needs AL = XMM count; Windows x64 mirrors each XMM argument in its integer register"
+          ],
+          "target_mental_model": "For any prototype mixing integer and floating arguments, assign every argument and the return value to registers or stack slots on each ABI, then author a double-returning routine.",
+          "likely_misconceptions": [
+            "Floating arguments consume integer argument registers on System V",
+            "Every ABI returns doubles in XMM0"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Integration: Unseen Code, the AT&T Lens & Unaided Authoring",
+      "summary": "Consolidate every earlier layer by reading compiler output and AT&T listings, hand-tracing unseen routines, and authoring spec-driven NASM programs for both ABIs and the syscall interface.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Reading Compiler Output: Idioms in gcc -S and objdump",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it08",
+            "ch04.it05",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "-O0 versus -O1/-O2 shape: stack spills, frame pointer, register allocation",
+            "Idioms: lea arithmetic, xor zeroing, test/jcc, cmov/setcc, shift or imul for multiply, jump tables for dense switches",
+            "Inferring prototype, preserved registers, and return value from an unseen body"
+          ],
+          "target_mental_model": "Annotate an unseen compiler-generated routine from a local lab binary with its probable prototype, data types, and control-flow structure, naming the idiom behind each odd-looking instruction.",
+          "likely_misconceptions": [
+            "Optimized code keeps one instruction per source operation, in source order",
+            "xor eax,eax and lea-as-arithmetic are mistakes rather than deliberate idioms"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The AT&T/GAS Translation Lens",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it05",
+            "ch03.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Mechanical rules: operand order, %reg and $imm sigils, b/w/l/q suffixes, disp(base,index,scale), *indirect targets",
+            "Mnemonic respellings: movzbl/movsbl/movslq, cltd/cltq/cqto, movabs",
+            "Disassembler defaults: objdump and GDB print AT&T unless told otherwise; GAS .intel_syntax noprefix"
+          ],
+          "target_mental_model": "Translate any instruction between Intel and AT&T in both directions, including sized and extending forms, and read a default objdump listing without switching syntax.",
+          "likely_misconceptions": [
+            "AT&T and Intel differ only in operand order",
+            "AT&T size suffixes are optional decoration even when no register fixes the operand size"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Hand-Tracing Unseen Routines: A Four-Column Method",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Four-column trace discipline: registers, flags, memory, stack, one row per instruction",
+            "Hypothesis then verify: infer inputs, outputs, side effects, and loop invariants, then confirm with GDB/objdump on local lab binaries only",
+            "Differential tracing of x86-32 and x86-64 variants of one routine to isolate divergences"
+          ],
+          "target_mental_model": "Given an unseen routine in either mode, produce a complete hand trace for a chosen input, state its specification, and predict the first divergence a wrong assumption would cause.",
+          "likely_misconceptions": [
+            "Reading the instructions once, top to bottom, reveals what a routine does without tracing state",
+            "A trace on one input proves the routine correct for all inputs"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch03.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Capstone A: Spec-to-Routine Authoring Across ABIs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it04",
+            "ch06.it08",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Divergence checklist: registers, syscall mechanism, stack slots, alignment, preserved set, return location",
+            "Edge-case test design: 0, 1, -1, INT_MIN/INT_MAX, empty strings, unaligned pointers",
+            "Debug triage by symptom (wrong value, crash, hang, silent corruption) to the first GDB view to use"
+          ],
+          "target_mental_model": "From a prototype-level spec (memcmp-like, checksum, bounded string copy, or a doubles sum), author a standalone routine unaided for cdecl and System V, add a paper Win64 translation, and defend it with edge-case traces.",
+          "likely_misconceptions": [
+            "If it works on the happy-path input, the routine is finished",
+            "A fix that makes the 32-bit version work will make the 64-bit version work"
+          ],
+          "spiral_links": [
+            "ch06.it08",
+            "ch07.it03",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone B: Systems-Spec Programs with Syscalls, argv, and Exit Codes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch05.it04",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Process-level spec decomposition: input source, transformation, output sink, exit-code policy",
+            "Syscall-only skeleton for both ABIs: _start, argv walk, .bss buffer, read/write loop, error exit",
+            "Fault attribution from GDB state: SIGSEGV, SIGFPE, and SIGILL causes"
+          ],
+          "target_mental_model": "From a small systems spec (a byte-translating filter or an argument-echo tool with a defined exit status), write a syscall-only program unaided for x86-32 and x86-64 and verify it with traces and GDB.",
+          "likely_misconceptions": [
+            "Success on one input proves the I/O loop right (short reads, EOF, and errors still need traces)",
+            "Ignoring syscall return values is harmless because the kernel reports failures by signal"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch05.it04",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}
