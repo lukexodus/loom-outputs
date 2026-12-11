@@ -1,0 +1,2360 @@
+{
+  "schema_version": 2,
+  "topic": "Foundations of Mathematics",
+  "expertise_level": "novice",
+  "learning_goal": "Build unaided algebra-to-calculus readiness: rearrange, solve, and justify every step without references, then use it as the base for calculus and probability.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Foundations of Mathematics | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "whole-number arithmetic",
+    "place value of whole numbers"
+  ],
+  "pretraining_gaps": [
+    "Signed-number order, arithmetic, and absolute value",
+    "Factors, primes, GCF, and LCM",
+    "Meaning and arithmetic of fractions",
+    "Decimals, percents, ratios, and proportion",
+    "Powers, grouping, and order of operations"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pretraining: Numbers and Notation",
+      "summary": "Every later algebra move is an arithmetic move on a number not yet known, so arithmetic must be explainable, not just remembered.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Signed Numbers on the Number Line",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "whole-number arithmetic",
+            "place value of whole numbers"
+          ],
+          "concepts_introduced": [
+            "Order as position on the number line",
+            "Opposite of a number",
+            "Absolute value as distance from zero"
+          ],
+          "target_mental_model": "Places any signed number, orders a mixed list, and predicts −(−7) and |−7| from direction and distance.",
+          "likely_misconceptions": [
+            "−x always names a negative number",
+            "−8 is greater than −3 because 8 is greater than 3"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Adding and Subtracting Signed Numbers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Addition as signed movement",
+            "Subtraction as adding the opposite"
+          ],
+          "target_mental_model": "Predicts the sign of a result before computing it and rewrites any subtraction as an addition, saying why.",
+          "likely_misconceptions": [
+            "'Two negatives make a positive' applies to sums, so −3 + (−4) = 7",
+            "a − b and b − a are interchangeable"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Multiplying and Dividing Signed Numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Sign rules from consistent patterns",
+            "Division as the inverse of multiplication",
+            "Why division by zero is undefined"
+          ],
+          "target_mental_model": "Explains why (−3)(−4) = 12 and why 5 ÷ 0 has no value instead of reciting a rule.",
+          "likely_misconceptions": [
+            "Sign rules are arbitrary conventions",
+            "5 ÷ 0 equals 0"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Factors, Primes, GCF, and LCM",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "whole-number arithmetic"
+          ],
+          "concepts_introduced": [
+            "Factor and multiple",
+            "Prime factorization",
+            "Greatest common factor",
+            "Least common multiple"
+          ],
+          "target_mental_model": "Breaks a number into primes and builds the GCF and LCM from those primes unaided.",
+          "likely_misconceptions": [
+            "1 is a prime number",
+            "The LCM of two numbers is always their product"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Fractions as Numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "a/b as a copies of 1/b",
+            "Equivalent fractions as multiplication by 1",
+            "Reducing by a common factor"
+          ],
+          "target_mental_model": "Predicts which of two fractions is larger and justifies each simplification as removing a factor equal to 1.",
+          "likely_misconceptions": [
+            "A larger denominator means a larger fraction",
+            "(2 + 3)/2 = 3 by cancelling the 2s"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Adding and Subtracting Fractions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Common denominator as a shared unit",
+            "Least common denominator"
+          ],
+          "target_mental_model": "Produces any sum or difference of signed fractions and explains why only like units combine.",
+          "likely_misconceptions": [
+            "a/b + c/d = (a + c)/(b + d)"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Multiplying and Dividing Fractions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "A fraction of a fraction",
+            "Reciprocal",
+            "Division as multiplication by the reciprocal"
+          ],
+          "target_mental_model": "Derives why dividing by c/d means multiplying by d/c and predicts whether a result grows or shrinks.",
+          "likely_misconceptions": [
+            "Multiplication always makes bigger and division always makes smaller",
+            "Either fraction may be flipped when dividing"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Decimals, Percents, and Proportion",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "place value of whole numbers"
+          ],
+          "concepts_introduced": [
+            "Decimals as base-ten fractions",
+            "Percent as a multiplier",
+            "Ratio and proportion"
+          ],
+          "target_mental_model": "Converts between forms and predicts successive percent changes by multiplying factors.",
+          "likely_misconceptions": [
+            "A 20% rise followed by a 20% fall restores the original",
+            "0.45 is greater than 0.5 because 45 is greater than 5"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Powers, Grouping, and Order of Operations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Powers as repeated multiplication",
+            "Operation precedence",
+            "Grouping symbols and the fraction bar"
+          ],
+          "target_mental_model": "Evaluates any numeric expression by identifying what happens first and last, including −3² versus (−3)².",
+          "likely_misconceptions": [
+            "−3² = 9",
+            "All multiplication is done before any division"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Language of Algebra",
+      "summary": "An expression is a tree of operations, and every rewrite needs a named property that licenses it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Variables and Substitution",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Variable as an unspecified number",
+            "Substitution with parentheses",
+            "Expression versus equation"
+          ],
+          "target_mental_model": "Substitutes a signed number or a whole expression for a letter and predicts the result.",
+          "likely_misconceptions": [
+            "A letter labels an object, so 3a means three apples",
+            "Different letters must stand for different numbers"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Expression Trees: Terms and Factors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Last operation names the expression",
+            "Terms are added parts",
+            "Factors are multiplied parts"
+          ],
+          "target_mental_model": "Draws the operation tree of an expression and reads off whether a piece is a term or a factor.",
+          "likely_misconceptions": [
+            "Any matching symbol above and below a fraction bar cancels"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Properties That License Rearrangement",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Commutative property",
+            "Associative property",
+            "Identities",
+            "Inverses"
+          ],
+          "target_mental_model": "Names the property behind each reordering or regrouping and shows with numbers which operations lack it.",
+          "likely_misconceptions": [
+            "Subtraction and division can be reordered or regrouped freely",
+            "Commutative and associative mean the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "The Distributive Property",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Distribution as an area picture",
+            "Expanding",
+            "Factoring out a common factor"
+          ],
+          "target_mental_model": "Moves in both directions between a(b + c) and ab + ac, including with negative factors.",
+          "likely_misconceptions": [
+            "−(a − b) = −a − b",
+            "a(b + c) = ab + c"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Like Terms and the Justification Ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Coefficients and like terms",
+            "A reason written beside every line"
+          ],
+          "target_mental_model": "Simplifies on a blank page, citing a property for each line, then spot-checks with a number.",
+          "likely_misconceptions": [
+            "3x + 2 = 5x",
+            "x + x = x²"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Logic: What Makes a Step True",
+      "summary": "Justifying work requires knowing exactly what a statement claims and which direction an implication runs.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Statements, Quantifiers, and Counterexamples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Statements and truth values",
+            "'For all' and 'there exists'",
+            "Counterexample"
+          ],
+          "target_mental_model": "Sorts algebraic claims into always, sometimes, or never true and disproves a universal claim with one case.",
+          "likely_misconceptions": [
+            "Several confirming examples prove a claim for all numbers",
+            "A counterexample is just an exception to a true rule"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Implication and Equivalence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "If-then implication",
+            "Converse and contrapositive",
+            "If and only if"
+          ],
+          "target_mental_model": "Predicts which direction holds, such as x = 3 forcing x² = 9 but not the reverse.",
+          "likely_misconceptions": [
+            "A statement and its converse say the same thing"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Equality and Solution Sets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Equality as a reversible, chainable relation",
+            "Solution set",
+            "Equivalent equations"
+          ],
+          "target_mental_model": "Tests whether a value satisfies an equation and decides whether two equations have exactly the same solutions.",
+          "likely_misconceptions": [
+            "The = sign means the answer comes next",
+            "= is assignment as in code, so x = x + 1 is a sensible equation"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Your First Direct Proofs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Definitions of even and odd",
+            "Arbitrary-element reasoning",
+            "Hypothesis-to-conclusion chain"
+          ],
+          "target_mental_model": "Proves on a blank page, using only definitions, that the sum of two odd integers is even.",
+          "likely_misconceptions": [
+            "Checking examples counts as a proof",
+            "A proof may start by assuming its conclusion"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Linear Equations and Rearrangement",
+      "summary": "Solving replaces an equation with simpler equivalent ones until the target stands alone.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Moves That Preserve Solutions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Same operation on both sides",
+            "Reversible versus irreversible moves",
+            "Hidden division by zero"
+          ],
+          "target_mental_model": "Predicts whether a proposed move keeps, loses, or adds solutions.",
+          "likely_misconceptions": [
+            "Moving a term across and flipping its sign needs no justification",
+            "Dividing both sides by x is always safe"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Solving Linear Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Undoing operations from the outside in",
+            "Collecting the unknown on one side",
+            "Verification by substitution"
+          ],
+          "target_mental_model": "Solves any one-variable linear equation, including parentheses and fractions, justifying and checking unaided.",
+          "likely_misconceptions": [
+            "Dividing one term instead of the whole side",
+            "An operation applied to only one side is acceptable"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "One, None, or Every Number",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Conditional equation",
+            "Identity",
+            "Contradiction"
+          ],
+          "target_mental_model": "Predicts the number of solutions and correctly interprets endings such as 0 = 0 or 0 = 5.",
+          "likely_misconceptions": [
+            "0 = 0 means x = 0",
+            "Every equation has exactly one solution"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Rearranging Formulas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Other letters as fixed numbers",
+            "Factoring out a repeated target",
+            "Nonzero-divisor conditions"
+          ],
+          "target_mental_model": "Isolates any letter in a formula and states the conditions under which the result is valid.",
+          "likely_misconceptions": [
+            "The target may remain on both sides of the answer",
+            "(a + b)/a = b"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "From Words to Equations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Naming the unknown with units",
+            "Translating relationships rather than word order",
+            "Reasonableness check"
+          ],
+          "target_mental_model": "Builds, solves, and sanity-checks an equation from a verbal situation without a template.",
+          "likely_misconceptions": [
+            "'Six students per professor' translates to 6S = P",
+            "A single keyword determines the operation"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Inequalities and Absolute Value",
+      "summary": "Inequalities describe sets of numbers, and every move must respect position on the number line.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Order and Inequality Moves",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Order as position",
+            "Order-preserving moves",
+            "Reversal under negative factors"
+          ],
+          "target_mental_model": "Shows on a number line why multiplying by a negative reverses an inequality.",
+          "likely_misconceptions": [
+            "Any negative number in sight flips the sign"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Linear Inequalities and Intervals",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Solution sets as intervals",
+            "Interval and endpoint notation",
+            "'And' versus 'or' conditions"
+          ],
+          "target_mental_model": "Solves single and compound inequalities and translates among symbols, graph, and interval.",
+          "likely_misconceptions": [
+            "x < 2 or x > 5 can be written as 2 > x > 5",
+            "An inequality has a single answer"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Absolute Value as Distance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "|x − a| as distance from a",
+            "Case analysis",
+            "Equivalent compound inequalities"
+          ],
+          "target_mental_model": "Predicts the solution set of |x − a| < r or > r from the distance picture, then confirms it by cases.",
+          "likely_misconceptions": [
+            "|a + b| = |a| + |b| for all a and b",
+            "|x| < −3 has solutions if split into cases"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Graphs, Lines, and Systems",
+      "summary": "A graph is the picture of a solution set, so algebra and geometry can check each other.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The Coordinate Plane and Graphs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Ordered pairs",
+            "Graph as the set of all solutions",
+            "Intercepts"
+          ],
+          "target_mental_model": "Predicts whether a point lies on a graph and finds intercepts by algebra.",
+          "likely_misconceptions": [
+            "A graph is a picture of the physical scene",
+            "Only the plotted points belong to the graph"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Similar Triangles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Triangle angle sum",
+            "Similarity",
+            "Equal ratios of corresponding sides"
+          ],
+          "target_mental_model": "Predicts unknown angles and lengths and explains why scaling preserves ratios.",
+          "likely_misconceptions": [
+            "Similar shapes come from adding the same length to each side"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Slope as Rate of Change",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Output change per unit of input",
+            "Constant slope from similar triangles",
+            "Units of a rate"
+          ],
+          "target_mental_model": "Predicts the output change for any input change and explains why any two points on a line give one slope.",
+          "likely_misconceptions": [
+            "Slope is the height of the line",
+            "Slope is run over rise"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Equations of Lines",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Point-slope form",
+            "Slope-intercept and standard forms",
+            "Parallel and perpendicular lines"
+          ],
+          "target_mental_model": "Derives a line's equation from any sufficient data and converts between forms.",
+          "likely_misconceptions": [
+            "In y = mx + b, b is the x-intercept",
+            "A vertical line has slope zero"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Systems: Substitution and Elimination",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Simultaneous solution",
+            "Substitution",
+            "Elimination"
+          ],
+          "target_mental_model": "Solves two-variable systems by either method and verifies the pair in both equations.",
+          "likely_misconceptions": [
+            "Finding one variable finishes the problem",
+            "The single combined equation is equivalent to the whole system"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Counting a System's Solutions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it05",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Intersecting, parallel, and coincident lines",
+            "One, none, or infinitely many solutions"
+          ],
+          "target_mental_model": "Predicts the number of solutions from slopes and intercepts before solving.",
+          "likely_misconceptions": [
+            "Every two lines meet exactly once"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Exponents and Radicals",
+      "summary": "Exponent rules are counting arguments, extended so that the same laws keep holding.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Exponent Laws from Counting Factors",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Product law",
+            "Quotient law",
+            "Power of a power",
+            "Power of a product or quotient"
+          ],
+          "target_mental_model": "Re-derives each law by writing out factors and applies it only where the structure allows.",
+          "likely_misconceptions": [
+            "aᵐ · aⁿ = aᵐⁿ",
+            "(a + b)ⁿ = aⁿ + bⁿ"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Zero and Negative Exponents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Zero exponent",
+            "Negative exponent as reciprocal"
+          ],
+          "target_mental_model": "Derives a⁰ = 1 and a⁻ⁿ = 1/aⁿ (a ≠ 0) from the requirement that the laws keep holding.",
+          "likely_misconceptions": [
+            "A negative exponent makes the value negative",
+            "a⁰ = 0"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Roots, Real Numbers, and Rational Exponents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Principal and nth roots",
+            "Rational and irrational numbers",
+            "Rational exponents"
+          ],
+          "target_mental_model": "Converts between radical and exponent form and predicts when √(x²) is x and when it is −x.",
+          "likely_misconceptions": [
+            "√9 = ±3",
+            "√(x²) = x for every x"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Simplifying Radicals",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Roots of products and quotients",
+            "Extracting perfect powers",
+            "Rationalizing a denominator"
+          ],
+          "target_mental_model": "Simplifies a radical by factoring the radicand and refutes splitting a root across a sum.",
+          "likely_misconceptions": [
+            "√(9 + 16) = 3 + 4"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Polynomials and Factoring",
+      "summary": "Expanding and factoring are the distributive property run forward and backward.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Polynomial Anatomy and Addition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Degree and leading term",
+            "Adding and subtracting polynomials"
+          ],
+          "target_mental_model": "Names degree and leading coefficient and combines polynomials without sign errors.",
+          "likely_misconceptions": [
+            "x² and x³ are like terms",
+            "Subtracting a polynomial negates only its first term"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Multiplying Polynomials",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Term-by-term distribution",
+            "Square of a binomial",
+            "Difference of squares"
+          ],
+          "target_mental_model": "Derives (a ± b)² and (a − b)(a + b) from distribution and recognizes them in both directions.",
+          "likely_misconceptions": [
+            "(a + b)² = a² + b²",
+            "FOIL covers every polynomial product"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Factoring by Common Factors and Grouping",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Factoring as reverse expansion",
+            "Greatest common factor extraction",
+            "Grouping"
+          ],
+          "target_mental_model": "Rewrites a sum as a product and verifies it by expanding.",
+          "likely_misconceptions": [
+            "Factoring out a whole term leaves 0 instead of 1"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Factoring Quadratic Trinomials",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Sum-product pattern",
+            "The ac method",
+            "Special-product recognition"
+          ],
+          "target_mental_model": "Factors ax² + bx + c when integer factors exist and explains why the method works.",
+          "likely_misconceptions": [
+            "Every quadratic factors over the integers",
+            "x² + 9 = (x + 3)²"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "The Zero Product Property",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Zero product property",
+            "Solving by factoring",
+            "Cases joined by 'or'"
+          ],
+          "target_mental_model": "Explains why a product equal to zero, and not some other number, splits into cases, and solves without losing roots.",
+          "likely_misconceptions": [
+            "(x − 2)(x − 3) = 6 gives x − 2 = 6 or x − 3 = 6",
+            "Dividing x² = 5x by x keeps every solution"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Polynomial Division and the Factor Theorem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Long division with remainder",
+            "Remainder theorem",
+            "Factor theorem"
+          ],
+          "target_mental_model": "Predicts a remainder by substitution and uses one known root to factor a cubic.",
+          "likely_misconceptions": [
+            "A root r corresponds to the factor (x + r)"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Rational Expressions",
+      "summary": "Fraction logic still applies to algebraic fractions, provided every denominator stays nonzero.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Simplifying Rational Expressions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Excluded values",
+            "Cancelling factors, never terms"
+          ],
+          "target_mental_model": "States excluded values first, simplifies, and explains why the restrictions survive.",
+          "likely_misconceptions": [
+            "(x + 3)/3 = x",
+            "A cancelled factor no longer restricts x"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Arithmetic with Rational Expressions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Algebraic products and quotients",
+            "Polynomial common denominators",
+            "Complex fractions"
+          ],
+          "target_mental_model": "Combines algebraic and nested fractions using the same logic as numeric fractions.",
+          "likely_misconceptions": [
+            "1/x + 1/y = 1/(x + y)"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Rational Equations and Extraneous Solutions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Clearing denominators",
+            "Extraneous solutions"
+          ],
+          "target_mental_model": "Identifies which candidates must be rejected and which step introduced them.",
+          "likely_misconceptions": [
+            "Every value the algebra produces is a solution"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Quadratics and Nonlinear Equations",
+      "summary": "Harder equations are reduced to solvable cases while tracking whether each step is reversible.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Completing the Square",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Square-root property",
+            "Completing the square"
+          ],
+          "target_mental_model": "Rewrites any quadratic as a(x − h)² + k and justifies the added term with an area picture.",
+          "likely_misconceptions": [
+            "x² = 16 means only x = 4",
+            "A term may be added to one side alone"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Deriving the Quadratic Formula",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it01",
+            "ch06.it04",
+            "ch08.it02",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "General derivation of the formula",
+            "Discriminant",
+            "Line-parabola intersections"
+          ],
+          "target_mental_model": "Derives the formula from ax² + bx + c = 0 on a blank page and predicts the number of real roots or intersections.",
+          "likely_misconceptions": [
+            "Only the square-root part is divided by 2a",
+            "A negative discriminant signals an arithmetic mistake"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it06",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Radical and Hidden-Quadratic Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Irreversibility of squaring",
+            "Checking for extraneous roots",
+            "Substitution into quadratic form"
+          ],
+          "target_mental_model": "Solves radical and quadratic-in-form equations and says where false roots can enter.",
+          "likely_misconceptions": [
+            "Squaring both sides preserves the solution set",
+            "A two-term side is squared term by term"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Sign Analysis for Nonlinear Inequalities",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch04.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Critical points",
+            "Sign chart",
+            "Endpoint inclusion"
+          ],
+          "target_mental_model": "Predicts the sign of a factored or rational expression on every interval.",
+          "likely_misconceptions": [
+            "x² > 4 means x > ±2",
+            "Multiplying by an expression of unknown sign keeps the direction"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "chapter_index": 10,
+      "title": "Geometry You Will Reuse",
+      "summary": "A few geometric facts underpin distance, trigonometry, and calculus word problems.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch10.it01",
+          "item_index": 1,
+          "title": "The Pythagorean Theorem and Its Converse",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it03",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Area proof of the theorem",
+            "Converse of the theorem"
+          ],
+          "target_mental_model": "Reconstructs an area proof and distinguishes using the theorem from using its converse.",
+          "likely_misconceptions": [
+            "a + b = c in a right triangle",
+            "The relation holds in every triangle"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch10.it02",
+          "item_index": 2,
+          "title": "Distance, Midpoint, and Circles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch10.it01",
+            "ch05.it01",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Distance formula",
+            "Midpoint formula",
+            "Circle equation"
+          ],
+          "target_mental_model": "Derives the distance and circle equations from a right triangle rather than recalling them.",
+          "likely_misconceptions": [
+            "√(a² + b²) = a + b",
+            "(x − 2)² + (y + 1)² = 9 is centered at (−2, 1)"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it03",
+          "item_index": 3,
+          "title": "Area, Circumference, and Volume",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it01",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Area formulas",
+            "Circumference and π",
+            "Volume formulas"
+          ],
+          "target_mental_model": "Recalls the formulas calculus problems assume and predicts how scaling a length changes area and volume.",
+          "likely_misconceptions": [
+            "Doubling every length doubles area and volume"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "chapter_index": 11,
+      "title": "Functions",
+      "summary": "Functions are input-output rules that can be composed and sometimes reversed, and they are what calculus acts on.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch11.it01",
+          "item_index": 1,
+          "title": "What Counts as a Function",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "One output per input",
+            "Function notation",
+            "Formula, table, and graph views"
+          ],
+          "target_mental_model": "Decides whether a rule is a function and evaluates inputs such as f(x + h).",
+          "likely_misconceptions": [
+            "f(x) means f times x",
+            "f(a + b) = f(a) + f(b)"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it02",
+          "item_index": 2,
+          "title": "Domain, Range, and Piecewise Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch11.it01",
+            "ch06.it03",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "Natural domain",
+            "Range",
+            "Piecewise definitions"
+          ],
+          "target_mental_model": "Predicts domain from a formula's structure and range from its graph or algebra.",
+          "likely_misconceptions": [
+            "The domain is only the inputs that were plotted",
+            "A piecewise rule is several separate functions"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it03",
+          "item_index": 3,
+          "title": "Transforming Graphs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it01",
+            "ch04.it03",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Parent graphs",
+            "Shifts",
+            "Reflections and stretches"
+          ],
+          "target_mental_model": "Predicts the graph of a·f(b(x − h)) + k and explains why horizontal changes act in reverse.",
+          "likely_misconceptions": [
+            "f(x − 2) shifts the graph left",
+            "The order of transformations never matters"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it04",
+          "item_index": 4,
+          "title": "Composing and Decomposing Functions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch11.it02"
+          ],
+          "concepts_introduced": [
+            "Composition order",
+            "Domain of a composite",
+            "Splitting into inner and outer layers"
+          ],
+          "target_mental_model": "Builds f(g(x)) and peels a complex formula into layers, as the chain rule will later require.",
+          "likely_misconceptions": [
+            "f(g(x)) = f(x) · g(x)",
+            "f(g(x)) = g(f(x))"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch11.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it05",
+          "item_index": 5,
+          "title": "Inverse Functions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "One-to-one",
+            "Inverse as undoing",
+            "Domain restriction",
+            "Reflection in y = x"
+          ],
+          "target_mental_model": "Decides whether an inverse exists, constructs it, and verifies both compositions.",
+          "likely_misconceptions": [
+            "f⁻¹(x) = 1/f(x)",
+            "Every function has an inverse function"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "chapter_index": 12,
+      "title": "Polynomial and Rational Behavior",
+      "summary": "A factored formula predicts the shape of a graph before any point is plotted.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch12.it01",
+          "item_index": 1,
+          "title": "Quadratic Functions and Optimization",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch11.it03",
+            "ch09.it01",
+            "ch09.it02",
+            "ch10.it03"
+          ],
+          "concepts_introduced": [
+            "Vertex form",
+            "Maximum or minimum",
+            "Axis of symmetry"
+          ],
+          "target_mental_model": "Predicts a parabola's shape from its formula and solves an area optimization unaided.",
+          "likely_misconceptions": [
+            "(x + 3)² puts the vertex at x = 3"
+          ],
+          "spiral_links": [
+            "ch09.it01",
+            "ch09.it02",
+            "ch11.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it02",
+          "item_index": 2,
+          "title": "Polynomial Graphs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it02",
+            "ch07.it06",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "Zeros and factors",
+            "Multiplicity",
+            "End behavior"
+          ],
+          "target_mental_model": "Sketches a factored polynomial from its zeros, multiplicities, and leading term.",
+          "likely_misconceptions": [
+            "The graph crosses the axis at every zero",
+            "The constant term controls end behavior"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it03",
+          "item_index": 3,
+          "title": "Rational Function Graphs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Vertical asymptotes",
+            "Holes",
+            "Horizontal asymptotes"
+          ],
+          "target_mental_model": "Predicts behavior near excluded inputs and for very large inputs.",
+          "likely_misconceptions": [
+            "A graph can never cross a horizontal asymptote",
+            "Every excluded value gives a vertical asymptote"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "chapter_index": 13,
+      "title": "Exponentials and Logarithms",
+      "summary": "Exponentials multiply by a constant factor per step, and logarithms count the steps.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch13.it01",
+          "item_index": 1,
+          "title": "Exponential Growth and Decay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it01",
+            "ch06.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Constant ratio versus constant difference",
+            "Initial value and growth factor",
+            "Doubling time and half-life"
+          ],
+          "target_mental_model": "Tells linear from exponential data and predicts later values from the growth factor.",
+          "likely_misconceptions": [
+            "Exponential just means fast",
+            "5% decay means multiplying by 0.05 each step"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it02",
+          "item_index": 2,
+          "title": "Logarithms as Inverse Exponentials",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch13.it01",
+            "ch11.it05"
+          ],
+          "concepts_introduced": [
+            "Logarithm as an exponent",
+            "Domain of a logarithm",
+            "Log graph as a reflection"
+          ],
+          "target_mental_model": "Translates between exponential and log form and estimates logs without a calculator.",
+          "likely_misconceptions": [
+            "log is a quantity multiplied by x",
+            "The log of a negative number is a negative number"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch11.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it03",
+          "item_index": 3,
+          "title": "Deriving the Log Laws",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch13.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Log of a product",
+            "Log of a quotient",
+            "Log of a power",
+            "Change of base"
+          ],
+          "target_mental_model": "Derives each log law from an exponent law and applies it only to products, quotients, and powers.",
+          "likely_misconceptions": [
+            "log(a + b) = log a + log b",
+            "(log x)² = 2 log x"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch13.it04",
+          "item_index": 4,
+          "title": "Solving Exponential and Log Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch13.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Matching bases",
+            "Taking logs of both sides",
+            "Domain check"
+          ],
+          "target_mental_model": "Solves for an unknown exponent or log argument and rejects answers outside the domain.",
+          "likely_misconceptions": [
+            "ln(2ˣ + 1) simplifies to x ln 2"
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it05",
+          "item_index": 5,
+          "title": "The Number e and the Natural Log",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch13.it04"
+          ],
+          "concepts_introduced": [
+            "Compounding more often",
+            "e as a limiting growth factor",
+            "Natural logarithm"
+          ],
+          "target_mental_model": "Watches (1 + 1/n)ⁿ settle toward e and rewrites any exponential in base e.",
+          "likely_misconceptions": [
+            "Compounding more often grows without bound"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch13.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "chapter_index": 14,
+      "title": "Trigonometry for Calculus",
+      "summary": "Sine and cosine are coordinates of a point moving around a circle, which explains their signs and periodicity.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch14.it01",
+          "item_index": 1,
+          "title": "Right-Triangle Ratios",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch10.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Sine",
+            "Cosine",
+            "Tangent"
+          ],
+          "target_mental_model": "Predicts side lengths from an acute angle and explains why triangle size does not matter.",
+          "likely_misconceptions": [
+            "sin(2θ) = 2 sin θ",
+            "Scaling a triangle changes its ratios"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it02",
+          "item_index": 2,
+          "title": "Radians and the Unit Circle",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch14.it01",
+            "ch10.it02",
+            "ch10.it03",
+            "ch11.it01"
+          ],
+          "concepts_introduced": [
+            "Radian measure",
+            "Unit-circle coordinates",
+            "Angles of any size and sign"
+          ],
+          "target_mental_model": "Locates any angle in radians and reads cosine and sine as coordinates.",
+          "likely_misconceptions": [
+            "π radians is about 3.14 degrees",
+            "Sine exists only for acute angles"
+          ],
+          "spiral_links": [
+            "ch10.it02",
+            "ch14.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it03",
+          "item_index": 3,
+          "title": "Special and Reference Angles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch14.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "30-60-90 and 45-45-90 triangles",
+            "Reference angles",
+            "Quadrant signs"
+          ],
+          "target_mental_model": "Reconstructs exact values from two triangles instead of a memorized table.",
+          "likely_misconceptions": [
+            "sin(π/6 + π/3) = sin(π/6) + sin(π/3)"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch10.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it04",
+          "item_index": 4,
+          "title": "Graphs of Trigonometric Functions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch14.it02",
+            "ch11.it03"
+          ],
+          "concepts_introduced": [
+            "Periodicity",
+            "Amplitude and midline",
+            "Period and phase shift",
+            "Tangent asymptotes"
+          ],
+          "target_mental_model": "Sketches a transformed wave by tracking the point on the circle.",
+          "likely_misconceptions": [
+            "sin(2x) has double the period of sin x",
+            "sin(2x − π) is shifted by π"
+          ],
+          "spiral_links": [
+            "ch11.it03",
+            "ch12.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch14.it05",
+          "item_index": 5,
+          "title": "Core Identities",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch14.it03",
+            "ch08.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Pythagorean identity",
+            "Quotient and reciprocal identities",
+            "Angle-sum and double-angle formulas"
+          ],
+          "target_mental_model": "Derives identities from the circle and proves new ones by transforming one side.",
+          "likely_misconceptions": [
+            "sin²θ means sin(sin θ)",
+            "An identity can be proved by assuming it and operating on both sides"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch10.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it06",
+          "item_index": 6,
+          "title": "Inverse Trig and Trig Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch14.it04",
+            "ch14.it05",
+            "ch11.it05",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Inverses on restricted domains",
+            "All solutions from symmetry and period"
+          ],
+          "target_mental_model": "Finds every solution on an interval, not just the calculator's value.",
+          "likely_misconceptions": [
+            "sin⁻¹x = 1/sin x",
+            "A trig equation has only one solution"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch11.it05"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch15",
+      "chapter_index": 15,
+      "title": "Sequences, Sums, and Deeper Proof",
+      "summary": "Counting-number patterns supply calculus with sums and supply proof with induction.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch15.it01",
+          "item_index": 1,
+          "title": "Sequences",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it01",
+            "ch13.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Sequence as a function on integers",
+            "Explicit rule",
+            "Recursive rule"
+          ],
+          "target_mental_model": "Generates terms from either kind of rule and converts between them for arithmetic and geometric patterns.",
+          "likely_misconceptions": [
+            "The index n and the term aₙ are interchangeable"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch13.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch15.it02",
+          "item_index": 2,
+          "title": "Sigma Notation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch15.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Index and bounds",
+            "Index shifting",
+            "Linearity of sums"
+          ],
+          "target_mental_model": "Writes, expands, and re-indexes sums without changing their value.",
+          "likely_misconceptions": [
+            "Σaᵢbᵢ = (Σaᵢ)(Σbᵢ)",
+            "A sum from 0 to n has n terms"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch15.it03",
+          "item_index": 3,
+          "title": "Arithmetic and Geometric Series",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch15.it02",
+            "ch08.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Pairing argument",
+            "Shift-and-subtract argument",
+            "Convergence when |r| < 1"
+          ],
+          "target_mental_model": "Derives both closed forms and predicts whether an infinite geometric series settles.",
+          "likely_misconceptions": [
+            "Infinitely many positive terms must sum to infinity"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch12.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch15.it04",
+          "item_index": 4,
+          "title": "Mathematical Induction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch15.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Base case",
+            "Inductive hypothesis",
+            "Inductive step"
+          ],
+          "target_mental_model": "Proves a sum formula by induction and explains what fails if either part is missing.",
+          "likely_misconceptions": [
+            "The hypothesis assumes the claim for every n",
+            "The base case is optional"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch15.it05",
+          "item_index": 5,
+          "title": "Contrapositive and Contradiction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Proof by contrapositive",
+            "Proof by contradiction"
+          ],
+          "target_mental_model": "Chooses a proof strategy and reconstructs why √2 is irrational.",
+          "likely_misconceptions": [
+            "Contradiction means assuming the converse",
+            "√2 is irrational because its decimal looks long"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch16",
+      "chapter_index": 16,
+      "title": "Counting and Probability On-Ramp",
+      "summary": "Finite probability is careful counting of well-defined sets.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch16.it01",
+          "item_index": 1,
+          "title": "Sets and Events",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Sets and membership",
+            "Union, intersection, and complement",
+            "Sample space and events"
+          ],
+          "target_mental_model": "Models an experiment as a set of outcomes and predicts which satisfy 'and', 'or', and 'not'.",
+          "likely_misconceptions": [
+            "'A or B' excludes outcomes in both"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch16.it02",
+          "item_index": 2,
+          "title": "Counting Ordered Choices",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch16.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Multiplication principle",
+            "Factorial",
+            "Permutations"
+          ],
+          "target_mental_model": "Counts ordered selections step by step and derives the permutation formula.",
+          "likely_misconceptions": [
+            "Choices at successive steps are added"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch16.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch16.it03",
+          "item_index": 3,
+          "title": "Combinations and the Binomial Theorem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch16.it02",
+            "ch07.it02",
+            "ch15.it02"
+          ],
+          "concepts_introduced": [
+            "Combinations",
+            "Dividing out order",
+            "Binomial theorem"
+          ],
+          "target_mental_model": "Explains why one count gives both the number of subsets and the coefficients of (a + b)ⁿ.",
+          "likely_misconceptions": [
+            "Order matters in every selection"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch15.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch16.it04",
+          "item_index": 4,
+          "title": "Probability from Counting",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch16.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Equally likely model",
+            "Complement rule",
+            "Addition rule"
+          ],
+          "target_mental_model": "Predicts probabilities for finite experiments and checks that they lie in [0, 1] and total 1.",
+          "likely_misconceptions": [
+            "All outcomes are equally likely by default",
+            "After a run of heads, tails is due"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch16.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch16.it05",
+          "item_index": 5,
+          "title": "Conditional Probability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch16.it04"
+          ],
+          "concepts_introduced": [
+            "Conditioning as a smaller sample space",
+            "Multiplication rule",
+            "Independence",
+            "Bayes' rule"
+          ],
+          "target_mental_model": "Uses a tree or table to find P(A|B) and shows why it differs from P(B|A).",
+          "likely_misconceptions": [
+            "P(A|B) = P(B|A)",
+            "Mutually exclusive events are independent"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch16.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch16.it06",
+          "item_index": 6,
+          "title": "Random Variables and Expected Value",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch16.it05",
+            "ch15.it02",
+            "ch11.it01"
+          ],
+          "concepts_introduced": [
+            "Random variable",
+            "Expected value"
+          ],
+          "target_mental_model": "Computes an expected value as a weighted sum and reads it as a long-run average.",
+          "likely_misconceptions": [
+            "Expected value is the most likely outcome",
+            "Expected value must be a possible outcome"
+          ],
+          "spiral_links": [
+            "ch11.it01",
+            "ch15.it02"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch17",
+      "chapter_index": 17,
+      "title": "Calculus On-Ramp and Readiness",
+      "summary": "Calculus asks what happens as a change shrinks toward zero, using exactly the algebra built so far.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch17.it01",
+          "item_index": 1,
+          "title": "The Difference Quotient",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch11.it04",
+            "ch05.it03",
+            "ch08.it02",
+            "ch06.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Average rate of change",
+            "Difference quotient",
+            "Conjugate multiplication"
+          ],
+          "target_mental_model": "Simplifies [f(x + h) − f(x)]/h for polynomial, reciprocal, and root functions unaided.",
+          "likely_misconceptions": [
+            "f(x + h) = f(x) + h",
+            "h cancels even when some term lacks it"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch08.it02",
+            "ch11.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch17.it02",
+          "item_index": 2,
+          "title": "Limits as Approach",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it03",
+            "ch04.it03",
+            "ch11.it02"
+          ],
+          "concepts_introduced": [
+            "Limits from tables and graphs",
+            "One-sided limits",
+            "Limit versus value",
+            "Continuity"
+          ],
+          "target_mental_model": "Predicts a limit where a function is undefined and says when no limit exists.",
+          "likely_misconceptions": [
+            "The limit is f(a) by definition",
+            "A limit can never actually be reached"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch12.it03",
+            "ch13.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch17.it03",
+          "item_index": 3,
+          "title": "Evaluating Limits with Algebra",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch17.it01",
+            "ch17.it02"
+          ],
+          "concepts_introduced": [
+            "Substitution when continuous",
+            "Indeterminate form 0/0",
+            "Rewrite before substituting"
+          ],
+          "target_mental_model": "Chooses and justifies a rewrite that turns 0/0 into an evaluable expression.",
+          "likely_misconceptions": [
+            "0/0 equals 0 or 1"
+          ],
+          "spiral_links": [
+            "ch07.it04",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch17.it04",
+          "item_index": 4,
+          "title": "From Secant to Tangent",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch17.it03"
+          ],
+          "concepts_introduced": [
+            "Instantaneous rate of change",
+            "Tangent slope as a limit",
+            "Derivative notation"
+          ],
+          "target_mental_model": "Derives the slope of x² at any point from first principles and states its units in a context.",
+          "likely_misconceptions": [
+            "Instantaneous rate means dividing by h = 0",
+            "A tangent line can meet a curve only once"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch17.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch17.it05",
+          "item_index": 5,
+          "title": "Accumulation and Area",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch17.it02",
+            "ch15.it03",
+            "ch10.it03"
+          ],
+          "concepts_introduced": [
+            "Rectangle sums",
+            "Refinement",
+            "Area as a limit"
+          ],
+          "target_mental_model": "Writes a rectangle sum in sigma notation and predicts whether it overestimates or underestimates.",
+          "likely_misconceptions": [
+            "Area under a curve can only ever be approximate"
+          ],
+          "spiral_links": [
+            "ch10.it03",
+            "ch15.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch17.it06",
+          "item_index": 6,
+          "title": "Capstone: Unaided Readiness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch17.it04",
+            "ch17.it05",
+            "ch16.it06",
+            "ch14.it06",
+            "ch13.it05",
+            "ch15.it04",
+            "ch15.it05",
+            "ch05.it06",
+            "ch12.it01"
+          ],
+          "concepts_introduced": [
+            "Choosing a method from structure",
+            "Self-verification without references"
+          ],
+          "target_mental_model": "Solves mixed, unlabeled problems on a blank page, justifies each step, and catches their own errors.",
+          "likely_misconceptions": [
+            "Following a worked solution means being able to produce it"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it01",
+            "ch08.it03",
+            "ch11.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    }
+  ]
+}

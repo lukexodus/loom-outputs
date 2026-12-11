@@ -1,0 +1,466 @@
+{
+  "topic": "foundations_of_mathematics",
+  "label": "Foundations of Mathematics",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pretraining: Numbers and Notation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Signed Numbers on the Number Line"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Adding and Subtracting Signed Numbers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Multiplying and Dividing Signed Numbers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Factors, Primes, GCF, and LCM"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fractions as Numbers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Adding and Subtracting Fractions"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Multiplying and Dividing Fractions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Decimals, Percents, and Proportion"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Powers, Grouping, and Order of Operations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Language of Algebra",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Variables and Substitution"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Expression Trees: Terms and Factors"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Properties That License Rearrangement"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Distributive Property"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Like Terms and the Justification Ledger"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Logic: What Makes a Step True",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Statements, Quantifiers, and Counterexamples"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Implication and Equivalence"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Equality and Solution Sets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Your First Direct Proofs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Linear Equations and Rearrangement",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Moves That Preserve Solutions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Solving Linear Equations"
+        },
+        {
+          "item_index": 3,
+          "item_title": "One, None, or Every Number"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rearranging Formulas"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From Words to Equations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Inequalities and Absolute Value",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Order and Inequality Moves"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Linear Inequalities and Intervals"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Absolute Value as Distance"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Graphs, Lines, and Systems",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Coordinate Plane and Graphs"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Similar Triangles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Slope as Rate of Change"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Equations of Lines"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Systems: Substitution and Elimination"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Counting a System's Solutions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Exponents and Radicals",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Exponent Laws from Counting Factors"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Zero and Negative Exponents"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Roots, Real Numbers, and Rational Exponents"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Simplifying Radicals"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Polynomials and Factoring",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Polynomial Anatomy and Addition"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Multiplying Polynomials"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Factoring by Common Factors and Grouping"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Factoring Quadratic Trinomials"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Zero Product Property"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Polynomial Division and the Factor Theorem"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Rational Expressions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Simplifying Rational Expressions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Arithmetic with Rational Expressions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rational Equations and Extraneous Solutions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Quadratics and Nonlinear Equations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Completing the Square"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving the Quadratic Formula"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Radical and Hidden-Quadratic Equations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Sign Analysis for Nonlinear Inequalities"
+        }
+      ]
+    },
+    {
+      "chapter_index": 10,
+      "chapter_title": "Geometry You Will Reuse",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Pythagorean Theorem and Its Converse"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Distance, Midpoint, and Circles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Area, Circumference, and Volume"
+        }
+      ]
+    },
+    {
+      "chapter_index": 11,
+      "chapter_title": "Functions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What Counts as a Function"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Domain, Range, and Piecewise Rules"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Transforming Graphs"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Composing and Decomposing Functions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Inverse Functions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 12,
+      "chapter_title": "Polynomial and Rational Behavior",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Quadratic Functions and Optimization"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Polynomial Graphs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rational Function Graphs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 13,
+      "chapter_title": "Exponentials and Logarithms",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Exponential Growth and Decay"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Logarithms as Inverse Exponentials"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deriving the Log Laws"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Solving Exponential and Log Equations"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Number e and the Natural Log"
+        }
+      ]
+    },
+    {
+      "chapter_index": 14,
+      "chapter_title": "Trigonometry for Calculus",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Right-Triangle Ratios"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Radians and the Unit Circle"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Special and Reference Angles"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Graphs of Trigonometric Functions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Core Identities"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Inverse Trig and Trig Equations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 15,
+      "chapter_title": "Sequences, Sums, and Deeper Proof",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Sequences"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Sigma Notation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Arithmetic and Geometric Series"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mathematical Induction"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Contrapositive and Contradiction"
+        }
+      ]
+    },
+    {
+      "chapter_index": 16,
+      "chapter_title": "Counting and Probability On-Ramp",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Sets and Events"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Counting Ordered Choices"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Combinations and the Binomial Theorem"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Probability from Counting"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Conditional Probability"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Random Variables and Expected Value"
+        }
+      ]
+    },
+    {
+      "chapter_index": 17,
+      "chapter_title": "Calculus On-Ramp and Readiness",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Difference Quotient"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Limits as Approach"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Evaluating Limits with Algebra"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Secant to Tangent"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Accumulation and Area"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Unaided Readiness"
+        }
+      ]
+    }
+  ]
+}
