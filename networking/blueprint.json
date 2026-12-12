@@ -1,0 +1,2547 @@
+{
+  "schema_version": 2,
+  "topic": "Networking",
+  "expertise_level": "novice",
+  "learning_goal": "Narrate the end-to-end packet flow from memory and diagnose failures at each layer, from physical framing to TLS and HTTP semantics.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Networking | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Basic arithmetic with whole numbers, including small exponents",
+    "Can open a terminal, run a command, and read its text output",
+    "Can read short code snippets at an audit level"
+  ],
+  "pretraining_gaps": [
+    "Binary and hexadecimal notation, bits vs bytes, powers of two",
+    "Bitwise operations and masking (AND, OR, XOR, shifts)",
+    "Multi-byte integers and byte order (endianness)",
+    "Memory as addressed bytes: buffers, offsets, and fixed header layouts",
+    "Text as bytes, character encodings, and message framing",
+    "Processes, the kernel boundary, system calls, and file descriptors",
+    "Units and delay arithmetic: bit/s vs byte/s, size/rate, rearranging a single equation",
+    "State machines as a tool for describing protocol behavior",
+    "Abstraction: interfaces, contracts, and leaky abstractions",
+    "Modular arithmetic and one-way operations (needed later for cryptography)"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Bytes, Memory, and the Machine Boundary",
+      "summary": "Build the representation, memory, and machine-boundary vocabulary that every later layer assumes.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Bits, bytes, and number bases",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers, including small exponents"
+          ],
+          "concepts_introduced": [
+            "Bit and byte (8 bits)",
+            "Binary and hexadecimal place value",
+            "Powers of two (2^8, 2^16, 2^32)"
+          ],
+          "target_mental_model": "Converts between decimal, binary, and hex by hand for values up to 32 bits and states how many distinct values n bits can hold; sees one hex digit as exactly four bits.",
+          "likely_misconceptions": [
+            "Hex is a different kind of data rather than another notation for the same bits",
+            "Bytes and bits are interchangeable when quoting link speeds"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Bitwise operations and masks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Can read short code snippets at an audit level"
+          ],
+          "concepts_introduced": [
+            "AND, OR, XOR, NOT on bit patterns",
+            "Shifts and masks to extract or set a bit field",
+            "XOR as reversible toggling (a XOR k XOR k = a)"
+          ],
+          "target_mental_model": "Predicts AND/OR/XOR/shift results by hand and writes, unaided, a mask-and-shift expression that extracts a named field (for example the high nibble of a byte).",
+          "likely_misconceptions": [
+            "XOR behaves like OR (forgetting 1 XOR 1 = 0)",
+            "A mask selects a numeric range rather than specific bit positions"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Multi-byte integers and byte order",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Multi-byte integer layout in memory",
+            "Big-endian vs little-endian",
+            "Network byte order and host/network conversion"
+          ],
+          "target_mental_model": "Writes the exact byte sequence of a 16- or 32-bit value in both byte orders and reads a hex dump back into a number, including the on-wire order of ports and IP addresses.",
+          "likely_misconceptions": [
+            "Endianness reverses the bits inside each byte rather than the order of the bytes",
+            "Machines with different byte orders can exchange raw integers without agreeing on a wire order"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Memory as addressed bytes: buffers, offsets, and header layouts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "Can read short code snippets at an audit level"
+          ],
+          "concepts_introduced": [
+            "Address and offset into a byte buffer",
+            "Fixed header as named fields at fixed offsets and widths",
+            "Variable-length payload following a header"
+          ],
+          "target_mental_model": "Treats any packet as a contiguous byte buffer: given a field table (offset, width, name) extracts each field from a hex dump and writes, from a blank file, a parser for a toy 8-byte header.",
+          "likely_misconceptions": [
+            "A packet is a structured object on the wire rather than bytes interpreted under an agreed layout",
+            "Fields always fall on whole-byte boundaries"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Text as bytes and the framing problem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "ASCII and UTF-8 as byte sequences",
+            "Framing by delimiter (LF vs CRLF), length prefix, or fixed size",
+            "Escaping when data can contain the delimiter"
+          ],
+          "target_mental_model": "Given a byte stream, decides where each message ends under each framing scheme, explains why a receiver of a bare stream cannot recover boundaries unless the protocol encodes them, and hand-decodes ASCII/UTF-8 from hex.",
+          "likely_misconceptions": [
+            "One send on the sender always arrives as one receive on the receiver",
+            "A string is characters rather than bytes under an agreed encoding"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Processes, the kernel boundary, and system calls",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Process address space (private memory)",
+            "User mode vs kernel mode and the system-call boundary",
+            "File descriptors as integer handles to kernel resources"
+          ],
+          "target_mental_model": "Explains that an application touches only its own memory and asks the kernel, through system calls, to perform I/O; predicts that data is copied across that boundary and that a descriptor is an index into a per-process table.",
+          "likely_misconceptions": [
+            "An application writes bytes straight to the network card",
+            "A file descriptor is the file itself rather than a small integer handle"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Units, rates, and delay arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers, including small exponents",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "bit/s vs byte/s and SI prefixes",
+            "Delay = size / rate and time = distance / speed (rearranging one equation)",
+            "Percentages and ratios as rates (loss, utilization)"
+          ],
+          "target_mental_model": "Computes the time to push N bytes through an R bit/s link and for a signal to cross D meters, converts units without slips, and rearranges one equation to solve for any variable.",
+          "likely_misconceptions": [
+            "Mbps and MB/s are the same unit",
+            "A faster link makes the signal itself travel faster instead of putting bits on the wire faster"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "State machines: describing behavior over time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Can read short code snippets at an audit level"
+          ],
+          "concepts_introduced": [
+            "States, events, and transitions",
+            "Transition tables and diagrams",
+            "Timeouts as events"
+          ],
+          "target_mental_model": "Traces an event sequence through a state table to its final state and writes a transition table for a small system (for example a stop-and-wait sender), including unexpected events and timeouts.",
+          "likely_misconceptions": [
+            "Behavior is just a fixed sequence of messages rather than a response that depends on the current state",
+            "Only the expected events ever occur (ignoring loss, duplication, and timeouts)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Abstraction, interfaces, and contracts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Interface vs implementation",
+            "Contract: what is promised and what is not",
+            "Leaky abstractions"
+          ],
+          "target_mental_model": "States a component's contract (what it promises upward, what it needs from below) without reading its internals, and predicts where hidden detail leaks through (for example a write call returning before data reaches disk).",
+          "likely_misconceptions": [
+            "An abstraction guarantees everything its name suggests ('reliable' means instant and never failing)",
+            "Hiding details means those details cannot affect behavior"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Clock arithmetic and one-way operations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "Basic arithmetic with whole numbers, including small exponents"
+          ],
+          "concepts_introduced": [
+            "Modular arithmetic (remainder and wraparound)",
+            "Modular exponentiation: easy forward, infeasible to reverse at scale",
+            "Reversible mixing (XOR with a key) vs one-way functions"
+          ],
+          "target_mental_model": "Computes a mod n and small modular powers by hand (for example 5^6 mod 23), explains why g^x mod p is quick to compute but believed infeasible to invert for large p, and separates reversible from one-way operations.",
+          "likely_misconceptions": [
+            "Modular arithmetic is ordinary arithmetic with one extra step at the end rather than wrapping consistently at every step",
+            "One-way means the algorithm is secret rather than infeasible to invert even when it is public"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Big Picture: Packets, Layers, and Diagnosis",
+      "summary": "Frame the Internet as independently forwarded packets in nested layers and set up the skeleton narrative and diagnosis method reused in every chapter.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Networks, nodes, links, and protocols",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Nodes, links, and paths",
+            "Protocol as agreed syntax, semantics, and timing",
+            "Client, server, and peer as roles"
+          ],
+          "target_mental_model": "Describes any interaction as nodes exchanging messages under a protocol, states what a protocol must specify (format, meaning, order, timeouts), and writes a toy request/response protocol with a timeout as a state table.",
+          "likely_misconceptions": [
+            "The Internet is one big network rather than many independently run networks",
+            "'Client' and 'server' are kinds of machine rather than roles in one conversation"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Packets and store-and-forward switching",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Packet = header + payload",
+            "Store-and-forward at each hop",
+            "Packet vs circuit switching (shared capacity)"
+          ],
+          "target_mental_model": "Predicts that each packet is forwarded independently using only its header, sketches a 3 KB message split and moved hop by hop, and explains why sharing a link allows many conversations but creates queues.",
+          "likely_misconceptions": [
+            "All packets of a message follow the same path and arrive in order",
+            "The network reserves capacity for each conversation"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Latency, bandwidth, and the four delays",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Transmission, propagation, processing, and queuing delay",
+            "Bandwidth vs latency vs throughput",
+            "Bandwidth-delay product (bits in flight)"
+          ],
+          "target_mental_model": "From link rate, distance, packet size, and queue length, computes each delay component and total one-way delay by hand, computes bits in flight, and predicts which delay dominates for small vs bulk transfers.",
+          "likely_misconceptions": [
+            "More bandwidth always means lower latency",
+            "Router processing is usually the dominant delay"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Layering and encapsulation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Layer service interface vs peer protocol",
+            "Encapsulation and decapsulation (header stacking)",
+            "TCP/IP model vs the OSI reference model"
+          ],
+          "target_mental_model": "Draws from memory the nested header stack of a web request (frame, IP, TCP, TLS, HTTP), states which layer adds and removes each header, and says which layers a switch and a router inspect.",
+          "likely_misconceptions": [
+            "A layer talks directly to the same layer on the far machine rather than through the layers below it",
+            "OSI's seven layers are seven separate software modules in real stacks"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Names, addresses, ports, and routes: what identifies what",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Identifier scopes: MAC (link), IP (internet), port (process), hostname (human)",
+            "Name vs address vs route (what, where, how)",
+            "Who maps between identifiers (DNS, ARP, the OS)"
+          ],
+          "target_mental_model": "For a browser connecting to a site, says which identifier each layer uses for delivery and which mechanism translates between them (DNS: name to IP, ARP: IP to MAC, OS: port to process).",
+          "likely_misconceptions": [
+            "An IP address permanently identifies a machine rather than an interface at a point in the topology",
+            "A MAC address is used end to end across the Internet"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "The whole journey at low resolution (the skeleton narrative)",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "End-to-end vs hop-by-hop responsibilities",
+            "What changes per router hop (link header, TTL) vs what stays (IP addresses, ports)",
+            "Ordered phases of a web fetch (resolve, connect, secure, request, respond, close)"
+          ],
+          "target_mental_model": "From a blank page, narrates one HTTPS request from application memory to the server and back in six phases, naming layer, identifier, and boundary crossed in each; this skeleton is the retrieval anchor refined in every later chapter.",
+          "likely_misconceptions": [
+            "The client and server are joined by a single direct link",
+            "Routers rewrite source and destination IP addresses at every hop"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Observing packets: capture points, filters, and reading hex",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it04",
+            "Can open a terminal, run a command, and read its text output"
+          ],
+          "concepts_introduced": [
+            "Capture point determines what you can see",
+            "Capture filter vs display filter",
+            "Mapping decoded layers to byte ranges in a hex dump"
+          ],
+          "target_mental_model": "Captures a short web fetch, navigates the decoded layers, maps each to its byte range, and predicts what a capture on the sender, on the wire, and on the receiver can and cannot show.",
+          "likely_misconceptions": [
+            "A capture shows exactly what is on the wire regardless of where it was taken",
+            "Seeing a packet in a capture means the application received it"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "A layered diagnosis method",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Symptom signatures: nothing arrives, wrong thing arrives, right thing arrives late",
+            "Bottom-up, top-down, and divide-and-conquer isolation",
+            "Hypothesis, discriminating test, and negative evidence"
+          ],
+          "target_mental_model": "From an error report, writes ranked layer hypotheses, picks the cheapest test that separates adjacent layers, and records what each result rules in or out; explains 'works from here, not from there' as differential diagnosis.",
+          "likely_misconceptions": [
+            "Always start at the physical layer (or always at the application) whatever the evidence says",
+            "One successful ping proves the network is fine"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Physical Layer: Bits on a Medium",
+      "summary": "Understand how bits become signals on a medium and what physically goes wrong.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "From bits to signals",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Signal as a physical quantity varying over time",
+            "Encoding bits as symbols and recovering them by sampling",
+            "Clock recovery and line coding"
+          ],
+          "target_mental_model": "Explains how bits become a waveform and back, why the receiver needs transitions to stay in sync, and writes the Manchester encoding of a bit string unaided.",
+          "likely_misconceptions": [
+            "The receiver just knows where each bit starts and ends",
+            "A higher voltage means a higher bit rate"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Channel limits and media",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Attenuation, noise, and signal-to-noise ratio",
+            "Bandwidth in Hz vs bit rate and the capacity ceiling",
+            "Media trade-offs: twisted pair, fiber, radio"
+          ],
+          "target_mental_model": "Predicts qualitatively how distance, noise, and spectrum change achievable rate and error rate, picks a medium for a given distance, speed, and environment, and explains why error-free delivery is never guaranteed at this layer.",
+          "likely_misconceptions": [
+            "Bandwidth in Hz and bandwidth in bit/s are the same thing",
+            "Signals travel far faster in fiber than in copper (propagation speeds are similar; attenuation and achievable rate differ)"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Duplex, autonegotiation, and link state",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Half vs full duplex",
+            "Autonegotiation of speed and duplex",
+            "Link up, down, and flapping as states"
+          ],
+          "target_mental_model": "Predicts what a duplex mismatch does (late collisions, errors, throughput collapse that looks like a software fault) and models link state transitions as a small state machine.",
+          "likely_misconceptions": [
+            "Full duplex means a single flow runs at twice the speed",
+            "A lit link light means the link is healthy"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Diagnosing the physical layer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it07",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Interface counters (errors, drops, CRC) and what they imply",
+            "Isolation by swapping cable, port, and transceiver",
+            "Loopback tests and link indicators"
+          ],
+          "target_mental_model": "For 'no link', 'flapping', or 'slow with rising CRC errors', picks the next physical test, reads counters (ip -s link, ethtool) to name cable, transceiver, port, or negotiation, and re-narrates the skeleton stating what layer 1 contributes.",
+          "likely_misconceptions": [
+            "Dropped packets on an interface always mean congestion",
+            "Replacing several parts at once is the fastest way to find a fault"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Link Layer: Frames, MAC Addresses, and Switches",
+      "summary": "See how bits are grouped into frames, addressed by MAC, switched on a LAN, and what fails there.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Framing: turning a bit stream into frames",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Frame delimiting (preamble, start delimiter, inter-frame gap)",
+            "Size limits: 64-byte minimum frame and 1500-byte MTU",
+            "Frame (one link) vs packet (network scope)"
+          ],
+          "target_mental_model": "Explains how a receiver finds frame boundaries in a continuous bit stream, why Ethernet has minimum and maximum sizes, and that a frame lives for exactly one link.",
+          "likely_misconceptions": [
+            "A frame travels unchanged from source host to destination host",
+            "MTU is the maximum size of the whole frame rather than its payload"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Ethernet frame anatomy and MAC addresses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Header fields: destination MAC, source MAC, EtherType",
+            "MAC structure (48 bits, vendor prefix, unicast/multicast/broadcast bits)",
+            "EtherType demultiplexing (IPv4, IPv6, ARP, VLAN tag)"
+          ],
+          "target_mental_model": "Parses an Ethernet header from hex unaided, classifies a MAC as unicast, multicast, or broadcast, names the next-layer protocol, and writes a function that builds a valid header from fields.",
+          "likely_misconceptions": [
+            "MAC addresses are routable across the Internet",
+            "MAC addresses can never change or be spoofed"
+          ],
+          "spiral_links": [
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Detecting corrupted frames: parity, checksums, and CRC",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Error detection vs error correction",
+            "Frame check sequence and silent discard on mismatch",
+            "CRC as an XOR-based polynomial remainder"
+          ],
+          "target_mental_model": "Computes a toy CRC by hand with XOR long division, verifies a received frame leaves remainder zero, and predicts that Ethernet drops bad frames silently so loss appears as counters and upper-layer retransmissions.",
+          "likely_misconceptions": [
+            "A matching CRC proves the data was not altered by an attacker",
+            "Ethernet retransmits frames that fail the check"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Collision and broadcast domains: from hubs to switches",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "CSMA/CD and collisions on shared media",
+            "Collision domain vs broadcast domain",
+            "Hub (repeater) vs switch (bridge)"
+          ],
+          "target_mental_model": "Explains why full-duplex switching removes collisions, which devices split or enlarge each domain, and counts collision and broadcast domains for a given topology.",
+          "likely_misconceptions": [
+            "Modern switched Ethernet still has collisions on every link",
+            "A switch stops broadcasts"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "How a switch learns and forwards",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Source-address learning into a MAC table",
+            "Forward, filter, or flood decision",
+            "Entry aging and unknown-unicast flooding"
+          ],
+          "target_mental_model": "Given a topology and a frame sequence, simulates the MAC table after each frame and states output ports, and writes the switch decision procedure as code from a blank file.",
+          "likely_misconceptions": [
+            "Switches forward by IP address",
+            "A switch knows the topology in advance rather than learning it from source addresses"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "VLANs and trunks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "VLAN as a separate broadcast domain on shared hardware",
+            "802.1Q tag (4 bytes) and its effect on frame size",
+            "Access vs trunk ports"
+          ],
+          "target_mental_model": "Predicts which hosts can exchange frames from VLAN and trunk settings, spots an 802.1Q tag in a hex dump, and explains why traffic between VLANs must pass through a router.",
+          "likely_misconceptions": [
+            "VLANs encrypt or secure traffic by themselves",
+            "Hosts in different VLANs on one switch can talk without a layer-3 device"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Loops, broadcast storms, and spanning tree",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Why layer-2 loops multiply frames (no TTL in Ethernet)",
+            "Broadcast storm and MAC-table flapping",
+            "Spanning tree: elect a root, block redundant ports"
+          ],
+          "target_mental_model": "Predicts a storm from a redundant link, describes how a spanning tree is chosen (root election, shortest path to root), and names which port is blocked in a small topology.",
+          "likely_misconceptions": [
+            "Extra switch-to-switch cables always add resilience and capacity automatically",
+            "Frames caught in a loop eventually expire like IP packets"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Wi-Fi as a shared, lossy link",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "CSMA/CA with per-frame acknowledgments and retries",
+            "Association, SSIDs, and roaming (access point as bridge)",
+            "Signal quality (RSSI, SNR) and rate adaptation"
+          ],
+          "target_mental_model": "Explains why Wi-Fi hides loss behind link-layer retries (showing up as jitter and lower throughput), predicts how distance or interference changes rate, and separates association failures from IP failures.",
+          "likely_misconceptions": [
+            "Full signal bars mean a fast, reliable connection",
+            "Wi-Fi behaves like a full-duplex switched Ethernet link"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it09",
+          "item_index": 9,
+          "title": "Diagnosing the link layer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch03.it06",
+            "ch03.it07",
+            "ch03.it08",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "MAC-table and VLAN evidence from switch and host views",
+            "Loop and storm signatures",
+            "Capturing with link-layer headers to see who talked to whom"
+          ],
+          "target_mental_model": "For 'two hosts on one switch cannot talk' or 'the whole LAN crawled', picks the test that separates VLAN mismatch, loop, bad port, and duplicate MAC, supports it with Ethernet headers from a capture, and re-narrates the skeleton with the link layer expanded.",
+          "likely_misconceptions": [
+            "If the IP settings look right, the link layer must be fine",
+            "A slow LAN is always a bandwidth shortage"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "IPv4 Addressing and Subnetting",
+      "summary": "Treat IPv4 addresses as 32-bit numbers split by prefixes, and compute subnets by hand.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "IPv4 addresses as 32-bit numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "32-bit address written as four octets",
+            "Network part vs host part",
+            "Hierarchy lets routers store prefixes, not hosts"
+          ],
+          "target_mental_model": "Converts dotted decimal to 32-bit binary and back by hand and explains why splitting an address into network and host parts lets one routing entry cover many hosts.",
+          "likely_misconceptions": [
+            "The four octets are unrelated numbers rather than one 32-bit integer",
+            "The network/host boundary always falls on an octet boundary"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Prefixes, subnet masks, and CIDR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Prefix length (/n) and subnet mask",
+            "Network address by AND with the mask",
+            "Broadcast address and usable host range"
+          ],
+          "target_mental_model": "Given an address and prefix, computes network address, broadcast address, and host range by hand and by bitwise expression, and writes a small function that does so from a blank file.",
+          "likely_misconceptions": [
+            "The mask hides hosts rather than marking which bits are network bits",
+            "Every address in a subnet is a usable host"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Subnet arithmetic: same-subnet tests, sizing, and aggregation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Same-subnet test (AND both addresses with the mask)",
+            "Sizing: hosts = 2^(32-n) - 2 and splitting a block",
+            "Route aggregation of adjacent prefixes"
+          ],
+          "target_mental_model": "Decides whether two hosts are on-link to each other, carves a /24 into equal subnets for stated host counts, and merges adjacent prefixes into one summary, all unaided.",
+          "likely_misconceptions": [
+            "A larger prefix number means a larger network",
+            "Addresses sharing the first three octets are always in the same subnet"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Special-purpose and private address space",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Private ranges (RFC 1918) and shared carrier-grade NAT space",
+            "Loopback, link-local (169.254/16), and unspecified addresses",
+            "Multicast and what public/routable means"
+          ],
+          "target_mental_model": "Classifies any IPv4 address by scope at a glance and predicts the implication (169.254.x.x means no DHCP answer arrived; 127.x never leaves the host).",
+          "likely_misconceptions": [
+            "Private addresses cannot communicate even inside the same organization",
+            "A 169.254.x.x address means the cable is bad"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The IP Path: Header, MTU, Forwarding, ARP, and ICMP",
+      "summary": "Follow one IPv4 packet hop by hop: header fields, MTU, host and router decisions, ARP, and ICMP.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "IPv4 header anatomy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Core fields: version, IHL, total length, protocol, source, destination",
+            "Variable header length via IHL and options",
+            "Protocol field as demultiplexer (ICMP 1, TCP 6, UDP 17)"
+          ],
+          "target_mental_model": "Parses an IPv4 header from hex unaided (including 4-bit and 13-bit fields), finds where the payload starts, names the handler for it, and writes the parser from a blank file.",
+          "likely_misconceptions": [
+            "The IP header is always 20 bytes",
+            "Total length equals the Ethernet frame length"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "TTL, header checksum, and per-hop mutation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "TTL decrement as a loop breaker",
+            "Internet checksum (one's-complement sum of 16-bit words)",
+            "Fields routers change per hop vs end-to-end invariants"
+          ],
+          "target_mental_model": "Computes an IPv4 header checksum by hand, verifies a received header, and predicts which fields differ for the same packet on either side of a router (TTL, checksum, link header).",
+          "likely_misconceptions": [
+            "The header checksum protects the payload",
+            "TTL counts seconds"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "MTU, fragmentation, and path MTU discovery",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Fragmentation fields (identification, MF, offset)",
+            "DF bit and path MTU discovery via ICMP 'fragmentation needed'",
+            "PMTU black holes when ICMP is filtered"
+          ],
+          "target_mental_model": "Computes fragment sizes and offsets for a 4000-byte datagram on a 1500-byte link, explains PMTUD, and predicts why a connection can finish its handshake yet hang on larger packets when ICMP is dropped.",
+          "likely_misconceptions": [
+            "Routers reassemble fragments along the path",
+            "Blocking all ICMP is harmless hardening"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Where does the host send it? On-link, gateway, and longest-prefix match",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Routing table entry (prefix, next hop, interface)",
+            "On-link vs via-gateway decision",
+            "Longest-prefix match and the default route"
+          ],
+          "target_mental_model": "From a host's address, mask, and routing table, decides for any destination whether to deliver directly or via which gateway and interface, and implements longest-prefix match on a prefix list from a blank file.",
+          "likely_misconceptions": [
+            "For an off-link destination the host puts the destination's MAC in the frame",
+            "The first matching route wins rather than the most specific"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "ARP: resolving the next hop's MAC address",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "ARP request (broadcast) and reply (unicast)",
+            "Neighbor cache and timeouts",
+            "Gratuitous ARP and duplicate-address symptoms"
+          ],
+          "target_mental_model": "Narrates the frames exchanged on first contact with an on-link or off-link destination (ARP for the destination or for the gateway), reads an ARP packet from hex, and predicts symptoms of a missing, stale, or conflicting cache entry.",
+          "likely_misconceptions": [
+            "The host ARPs for the remote server's MAC address",
+            "ARP entries are permanent once learned"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "What a router does to one packet",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Per-packet steps (validate, look up, decrement TTL, re-encapsulate)",
+            "Data plane vs control plane",
+            "Egress queues and drops"
+          ],
+          "target_mental_model": "Given an incoming frame and a routing table, writes the exact outgoing frame (new link header, TTL-1, new checksum), states when the router drops or sends an ICMP error, and links drops to congested egress queues.",
+          "likely_misconceptions": [
+            "A router rewrites the source and destination IP addresses at every hop",
+            "A router that drops packets is broken"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "ICMP: errors, echo, ping, and traceroute",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "ICMP types and codes (echo, unreachable, time exceeded, fragmentation needed)",
+            "Ping mechanics and what a reply proves",
+            "Traceroute via increasing TTL"
+          ],
+          "target_mental_model": "Explains ping and traceroute from the packets they send, interprets '* * *' and the 'unreachable' variants, and says what a missing reply does and does not prove.",
+          "likely_misconceptions": [
+            "No ping reply proves the host is down",
+            "Traceroute shows the route of all later traffic in both directions"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Diagnosing IPv4 forwarding failures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it05",
+            "ch05.it07",
+            "ch01.it08",
+            "ch03.it09"
+          ],
+          "concepts_introduced": [
+            "Error-to-cause map (network unreachable, no route to host, TTL exceeded, admin prohibited)",
+            "Host-side checks (address, mask, gateway, route lookup, neighbor table)",
+            "Path-side checks (traceroute, MTU probing, asymmetry)"
+          ],
+          "target_mental_model": "For a failing connection, runs a fixed sequence (local config, gateway, ARP, route, path, MTU), reads each tool's output, states which hypothesis survives, and re-narrates the skeleton with IP forwarding and ARP expanded.",
+          "likely_misconceptions": [
+            "Connectivity failures are always symmetric",
+            "A reachable default gateway proves the destination is reachable"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Routing and IPv6",
+      "summary": "Learn how forwarding tables are built (routing protocols, BGP) and how IPv6 reshapes the network layer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Routing: how forwarding tables get filled",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Static vs dynamic routes and the control plane",
+            "Distance-vector (Bellman-Ford) vs link-state (Dijkstra) ideas",
+            "Convergence, transient loops, and TTL as a safety net"
+          ],
+          "target_mental_model": "Hand-runs two distance-vector rounds and a shortest-path computation on a five-node graph, contrasts what each router knows under each approach, and describes the blackholes and loops of an unconverged network.",
+          "likely_misconceptions": [
+            "Routers know the whole topology of the Internet",
+            "Routing changes take effect everywhere instantly"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Between organizations: autonomous systems and BGP",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Autonomous systems and prefix origination",
+            "BGP path-vector announcements and withdrawals",
+            "Policy (customer, provider, peer) over shortest path; hijacks, leaks, and RPKI"
+          ],
+          "target_mental_model": "Describes how an announced prefix propagates and why chosen paths follow business policy, predicts how a hijack or leak redirects or blackholes traffic, and states what traceroute can and cannot reveal about AS paths.",
+          "likely_misconceptions": [
+            "Internet paths are chosen by fewest hops or lowest latency",
+            "BGP verifies by default that the announcer owns the prefix"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "IPv6 addresses and header",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "128-bit addresses and zero-compression",
+            "Fixed 40-byte header, hop limit, no header checksum",
+            "No router fragmentation; source-only fragmentation"
+          ],
+          "target_mental_model": "Expands and compresses IPv6 addresses by hand, parses a 40-byte IPv6 header from hex, and explains how simplification relative to IPv4 shifts work from routers to endpoints.",
+          "likely_misconceptions": [
+            "IPv6 is just IPv4 with longer addresses",
+            "'::' may be used several times in one address"
+          ],
+          "spiral_links": [
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "IPv6 neighbor discovery, autoconfiguration, and dual stack",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Neighbor Discovery over ICMPv6 (replacing ARP)",
+            "Router advertisements, SLAAC, and link-local addresses",
+            "Dual stack and fallback (Happy Eyeballs)"
+          ],
+          "target_mental_model": "Narrates how an IPv6 host forms an address and finds its gateway and neighbors without ARP or DHCP, and predicts that a broken IPv6 path on a dual-stack host often shows up as slow connects rather than clean failure.",
+          "likely_misconceptions": [
+            "Filtering all ICMPv6 is safe hardening",
+            "A host with a broken IPv6 path fails immediately and visibly"
+          ],
+          "spiral_links": [
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Diagnosing routing and IPv6 failures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it04",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Asymmetric paths and reading traceroute/mtr output",
+            "Route-table inspection: which route would this destination use?",
+            "Separating IPv4 from IPv6 reachability on dual-stack hosts"
+          ],
+          "target_mental_model": "For 'works over IPv4 but stalls over IPv6' or 'reachable from site A but not site B', chooses discriminating tests, reads route and path output, names the failing layer-3 mechanism, and re-narrates the skeleton with routing and IPv6 expanded.",
+          "likely_misconceptions": [
+            "Traceroute also shows the return path",
+            "If a route exists, forwarding must work"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Transport Foundations: Ports, UDP, and Reliable-Delivery Principles",
+      "summary": "Derive what a transport layer must add on top of best-effort packets, starting from ports and UDP.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Ports, sockets, and multiplexing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "16-bit port numbers identify services and processes",
+            "Demultiplexing by protocol, destination port, and source address/port",
+            "Well-known vs ephemeral ports"
+          ],
+          "target_mental_model": "Given a set of packets, determines which socket each belongs to, explains how one server port serves many clients, and why clients get random ephemeral source ports.",
+          "likely_misconceptions": [
+            "A port is a physical thing on the machine",
+            "A server needs a separate local port for each connected client"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "UDP: minimal datagram transport",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "8-byte header: ports, length, checksum",
+            "Pseudo-header checksum covering IP addresses",
+            "Datagram service: boundaries kept; no handshake, retransmission, ordering, or congestion control"
+          ],
+          "target_mental_model": "Parses a UDP header from hex, explains why the checksum covers IP addresses, predicts what an application sees under loss, duplication, reordering, and oversized datagrams, and writes a minimal UDP sender and receiver from a blank file.",
+          "likely_misconceptions": [
+            "UDP usually loses data in practice",
+            "UDP delivers a byte stream like TCP rather than discrete datagrams"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Reliability from first principles: loss, duplicates, and timers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it08",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Failure model: loss, corruption, duplication, reordering, delay",
+            "Acknowledgments, timeouts, and retransmission (stop-and-wait)",
+            "Sequence numbers to detect duplicates"
+          ],
+          "target_mental_model": "Derives stop-and-wait from the failure model, argues by cases why a 1-bit sequence number suffices without reordering, traces lost-data, lost-ACK, and early-timeout timelines as a state machine, and computes utilization = send time / (send time + RTT).",
+          "likely_misconceptions": [
+            "An ACK means the application consumed the data",
+            "Retransmitting on timeout is always safe without sequence numbers"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Pipelining: sliding windows, Go-Back-N, and selective repeat",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Window of unacknowledged data (pipelining)",
+            "Cumulative acknowledgments and Go-Back-N",
+            "Selective repeat and receiver buffering"
+          ],
+          "target_mental_model": "Computes the window needed to fill a path (window = bandwidth-delay product), simulates Go-Back-N and selective repeat on a trace with one loss, and states the buffering each needs.",
+          "likely_misconceptions": [
+            "A larger window is always faster regardless of path capacity",
+            "Go-Back-N resends only the lost packet"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "TCP: A Reliable, Flow- and Congestion-Controlled Byte Stream",
+      "summary": "Study TCP's byte stream: handshake, sequence arithmetic, teardown, flow control, loss recovery, and congestion control.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "TCP's service and segment header",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Byte-stream abstraction without message boundaries",
+            "Header fields: ports, sequence/ack numbers, offset, flags, window, checksum",
+            "Options (MSS, window scale, SACK, timestamps)"
+          ],
+          "target_mental_model": "States what TCP promises (ordered, reliable byte stream with flow and congestion control) and what it does not (message boundaries, timing bounds, security), and parses a TCP header from hex including flags and options.",
+          "likely_misconceptions": [
+            "One send equals one receive",
+            "TCP guarantees delivery within a time bound"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Connection setup: the three-way handshake",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "SYN, SYN-ACK, ACK and initial sequence numbers",
+            "Why two messages are not enough on an unreliable channel",
+            "Listen queues, half-open connections, and SYN floods"
+          ],
+          "target_mental_model": "Narrates the handshake with exact flag, sequence, and ack values, argues why each side's initial number must be acknowledged, and predicts outcomes (success, refused via RST, timeout) and the one-RTT cost before data.",
+          "likely_misconceptions": [
+            "The handshake authenticates the peer",
+            "Initial sequence numbers start at zero rather than being chosen unpredictably"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Data transfer: sequence and acknowledgment arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Sequence numbers count bytes; ACK = next byte expected",
+            "Cumulative and delayed ACKs",
+            "Segmentation by MSS and the PSH flag"
+          ],
+          "target_mental_model": "Fills in missing sequence, ack, and length values in a segment transcript by hand and predicts the ACK sent after in-order, out-of-order, and duplicate segments.",
+          "likely_misconceptions": [
+            "Sequence numbers count packets",
+            "The ACK number is the last byte received rather than the next byte expected"
+          ],
+          "spiral_links": [
+            "ch07.it04",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Closing connections: FIN, RST, and TIME_WAIT",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Graceful close, half-close, and the FIN states",
+            "RST as abort and its triggers",
+            "TIME_WAIT and why the closer waits 2 x MSL"
+          ],
+          "target_mental_model": "Traces both sides' states through orderly and abortive closes, explains why TIME_WAIT exists (delayed duplicates, lost final ACK), and tells 'connection refused' from 'reset by peer' from timeout.",
+          "likely_misconceptions": [
+            "Closing a socket instantly frees the port on both sides",
+            "A RST means the peer handled an error gracefully"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Flow control: the receive window",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Advertised window tied to receiver buffer space",
+            "Zero window and window updates",
+            "Window scaling for large bandwidth-delay products"
+          ],
+          "target_mental_model": "Predicts how a slow reader shrinks the window to zero and stalls the sender, computes the throughput ceiling as window / RTT, and explains why window scaling is needed on long fat paths.",
+          "likely_misconceptions": [
+            "The receive window measures network congestion",
+            "The 64 KB window limit cannot be exceeded"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Loss recovery: RTT estimation, RTO, fast retransmit, and SACK",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "RTT sampling and the retransmission timeout (smoothed RTT and variance)",
+            "Fast retransmit on three duplicate ACKs",
+            "Selective acknowledgments and spurious retransmissions"
+          ],
+          "target_mental_model": "Updates smoothed RTT and timeout from samples by the standard single-equation rules, tells timeout-driven from dup-ACK-driven retransmissions in a trace, and predicts exponential backoff under repeated loss.",
+          "likely_misconceptions": [
+            "The retransmission timeout is a fixed constant",
+            "Every retransmission means the original packet was lost"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Congestion control: slow start and AIMD",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it06",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Congestion collapse and the sender-side congestion window",
+            "Slow start and ssthresh",
+            "Additive increase, multiplicative decrease"
+          ],
+          "target_mental_model": "Simulates the congestion window round by round across a loss event, sketches the sawtooth, computes throughput as min(cwnd, rwnd) / RTT, and explains why short flows never leave slow start.",
+          "likely_misconceptions": [
+            "Congestion control is the receiver's job",
+            "Loss always means corruption rather than a full queue"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Modern congestion control, queues, and bufferbloat",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Loss-based (CUBIC) vs model-based (BBR) control",
+            "ECN: marking instead of dropping",
+            "Bufferbloat: oversized queues turn into seconds of delay"
+          ],
+          "target_mental_model": "Explains why a saturated uplink makes pings spike, why loss-based senders fill queues until drops, and which levers (queue management, ECN, pacing) change that.",
+          "likely_misconceptions": [
+            "More router buffering is always better because it reduces loss",
+            "TCP throughput depends only on link bandwidth"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Performance pitfalls: Nagle, delayed ACK, and head-of-line blocking",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Nagle's algorithm meeting delayed ACK (stalls)",
+            "Small writes and header overhead",
+            "Head-of-line blocking from in-order delivery"
+          ],
+          "target_mental_model": "Predicts when write-write-read patterns stall on delayed ACKs, computes header overhead for small payloads, and explains why one lost segment delays later bytes the receiver already holds.",
+          "likely_misconceptions": [
+            "Disabling Nagle (TCP_NODELAY) makes TCP faster in every case",
+            "The receiver discards segments that arrive after a lost one"
+          ],
+          "spiral_links": [
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it10",
+          "item_index": 10,
+          "title": "Diagnosing the transport layer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04",
+            "ch08.it05",
+            "ch08.it06",
+            "ch08.it08",
+            "ch08.it09",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Failure signatures: refused, timed out, reset, stalled",
+            "Socket-state and capture reading (ss, retransmissions, zero window, dup ACKs)",
+            "Resource exhaustion: SYN backlog, ephemeral ports, TIME_WAIT"
+          ],
+          "target_mental_model": "From an error message plus ss output or a capture, names the responsible TCP mechanism, states what evidence would falsify the alternatives, and re-narrates the skeleton with the transport layer expanded.",
+          "likely_misconceptions": [
+            "'Connection timed out' and 'connection refused' mean the same thing",
+            "Many TIME_WAIT sockets always indicate a bug"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "The Host Stack: Following Bytes Through Memory",
+      "summary": "Trace bytes through process memory, kernel buffers, and NIC rings in both directions.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "The sockets API as the application's contract",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it04",
+            "ch00.it06",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Socket lifecycle calls (socket, bind, listen, accept, connect, close)",
+            "send/recv semantics: partial I/O and blocking vs non-blocking",
+            "Return values and errno as the diagnostic interface"
+          ],
+          "target_mental_model": "Writes a minimal TCP echo server and client from a blank file, explains each call's effect on kernel state, and predicts what the application sees when the peer sends two messages back to back or closes early.",
+          "likely_misconceptions": [
+            "send() returning means the peer received the data",
+            "recv() returns exactly one message as sent"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Socket buffers: where data waits in memory",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Send and receive buffers in kernel memory",
+            "Copy across the user/kernel boundary",
+            "Buffer fullness driving blocking, EAGAIN, and the advertised window"
+          ],
+          "target_mental_model": "Traces a 1 MB write through the send buffer (copy, queue, wait for ACKs and window) and a slow reader's effect on the receive buffer and window, and predicts which side blocks when.",
+          "likely_misconceptions": [
+            "Data written by the application goes straight to the wire",
+            "The send buffer empties as soon as bytes are transmitted rather than when they are acknowledged"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Packet buffers and the transmit path",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it02",
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Packet buffer with headers prepended in place",
+            "Segmentation, IP header, route and neighbor lookup, queueing discipline",
+            "NIC transmit descriptor ring and DMA from memory"
+          ],
+          "target_mental_model": "Narrates step by step how bytes in an application buffer become a frame on the wire: copy to socket buffer, TCP segment, IP header, route and neighbor lookup, queue, descriptor ring, DMA read by the NIC, serialization.",
+          "likely_misconceptions": [
+            "The CPU copies each byte onto the wire itself",
+            "Each layer copies the packet into a new buffer"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "The receive path: DMA, interrupts, and demultiplexing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "NIC receive ring and DMA into pre-posted buffers",
+            "Interrupts and polling to batch work",
+            "Upward demultiplexing: EtherType, IP protocol, socket lookup"
+          ],
+          "target_mental_model": "Narrates the reverse journey from NIC to the application's read call and predicts where a packet can vanish (ring full, backlog full, no socket, socket buffer full) and which counter moves.",
+          "likely_misconceptions": [
+            "The CPU is interrupted once per packet at any rate",
+            "A packet that reaches the NIC always reaches a socket"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Offloads and why captures can mislead",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it04",
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Checksum offload (bad checksums in local captures)",
+            "Segmentation and receive offload (TSO/GSO/GRO, frames larger than the MTU)",
+            "Capture point inside the host vs on the wire"
+          ],
+          "target_mental_model": "Explains why a sender-side capture can show 64 KB segments and 'bad' checksums that never appear on the wire, and states how to confirm with a second capture point or by disabling offloads.",
+          "likely_misconceptions": [
+            "A host capture shows exactly the frames on the wire",
+            "A bad-checksum flag in a local capture proves corruption"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Diagnosing the host stack",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it05",
+            "ch08.it10"
+          ],
+          "concepts_introduced": [
+            "Drop counters by stage (NIC ring, backlog, socket buffer, firewall hook)",
+            "Host firewall hooks that drop before the socket",
+            "Tools at each stage: ss, ip -s, ethtool -S, nstat, tcpdump"
+          ],
+          "target_mental_model": "For 'packets arrive but the application never sees them' or 'throughput capped far below link rate', maps each stage to its counter and tool, pinpoints where data disappears, and re-narrates the skeleton with host memory paths expanded.",
+          "likely_misconceptions": [
+            "If tcpdump sees a packet, the application had the chance to read it",
+            "Packet loss always happens in the network rather than inside the host"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "chapter_index": 10,
+      "title": "Names and Bootstrapping: DHCP and DNS",
+      "summary": "Learn how a host obtains configuration and turns names into addresses.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch10.it01",
+          "item_index": 1,
+          "title": "DHCP: how a host gets its configuration",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch05.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "DORA exchange using broadcast before an address exists",
+            "Lease and delivered parameters (address, mask, gateway, DNS)",
+            "Relay agents and the no-server signature"
+          ],
+          "target_mental_model": "Narrates the DHCP exchange with MAC, IP, and ports at each step (0.0.0.0 to 255.255.255.255), predicts what a host looks like when no server answers, and links each delivered parameter to the forwarding decision it enables.",
+          "likely_misconceptions": [
+            "The DHCP client already has an IP address when the conversation starts",
+            "DHCP hands out only an IP address"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it02",
+          "item_index": 2,
+          "title": "The DNS hierarchy and recursive resolution",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch10.it01",
+            "ch07.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Hierarchical namespace and zones (root, TLD, authoritative)",
+            "Stub resolver, recursive resolver, iterative queries",
+            "Caching with TTLs at every level"
+          ],
+          "target_mental_model": "Narrates the exact queries a resolver makes from a cold cache for www.example.com (root, TLD, authoritative) and predicts which answers are cached and for how long.",
+          "likely_misconceptions": [
+            "Your computer asks the root servers directly for every lookup",
+            "DNS changes reach everyone instantly"
+          ],
+          "spiral_links": [
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it03",
+          "item_index": 3,
+          "title": "DNS records and messages on the wire",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch10.it02",
+            "ch00.it05",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Record types (A, AAAA, CNAME, NS, MX, TXT) and CNAME semantics",
+            "Message layout: header flags, question, answer, length-prefixed labels",
+            "UDP 53 with TCP fallback; response codes (NOERROR, NXDOMAIN, SERVFAIL)"
+          ],
+          "target_mental_model": "Hand-encodes a DNS query into bytes and decodes a response from hex, writes a minimal query-and-parse function from a blank file, and picks the record type for a given need.",
+          "likely_misconceptions": [
+            "A CNAME is an HTTP redirect",
+            "NXDOMAIN and an empty NOERROR answer mean the same thing"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it04",
+          "item_index": 4,
+          "title": "Diagnosing name resolution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch10.it03",
+            "ch09.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Host resolution order (hosts file, stub cache, resolver, search domains)",
+            "Failure signatures: NXDOMAIN, SERVFAIL, timeout, stale cache, split horizon",
+            "dig and nslookup: querying specific resolvers and tracing"
+          ],
+          "target_mental_model": "For 'site not found' or 'works on my phone but not my laptop', separates host config, resolver, and authoritative faults with specific queries, predicts why an IP literal works while the name fails, and re-narrates the skeleton with name resolution expanded.",
+          "likely_misconceptions": [
+            "If the browser cannot find the host, the server is down",
+            "Flushing the local cache always fixes stale answers"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch08.it10"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "chapter_index": 11,
+      "title": "Middleboxes: NAT and Stateful Firewalls",
+      "summary": "Understand how NAT and stateful firewalls rewrite or filter flows and how they fail.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch11.it01",
+          "item_index": 1,
+          "title": "NAT and port translation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it04",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Source NAT/PAT: rewriting address and port with a translation table",
+            "Why unsolicited inbound traffic has no mapping (port forwarding)",
+            "Costs: broken end-to-end addressing, embedded-address protocols, CGNAT"
+          ],
+          "target_mental_model": "Writes a packet before and after NAT (source IP, port, checksums) and the table entry created, and predicts what happens to a reply, to unsolicited inbound traffic, and to a protocol that embeds addresses in its payload.",
+          "likely_misconceptions": [
+            "NAT by itself is a security feature that blocks attacks",
+            "NAT changes only the IP address, not the port"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it02",
+          "item_index": 2,
+          "title": "Stateful firewalls and connection tracking",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch11.it01",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Stateless filter vs stateful tracking",
+            "Tracking states and timeouts (new, established, related)",
+            "Default-deny policy and rule order"
+          ],
+          "target_mental_model": "Given a rule set and a packet sequence, predicts which packets pass or drop (including return traffic and ICMP errors) and explains why an idle connection can break when its state entry expires.",
+          "likely_misconceptions": [
+            "Return traffic needs its own explicit allow rule in a stateful firewall",
+            "A firewall DROP and REJECT look the same to the client"
+          ],
+          "spiral_links": [
+            "ch09.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it03",
+          "item_index": 3,
+          "title": "Diagnosing middlebox failures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch11.it02",
+            "ch08.it10",
+            "ch09.it06"
+          ],
+          "concepts_introduced": [
+            "Signatures: SYN with no SYN-ACK, injected RST, silent drop, idle-timeout break",
+            "Asymmetric routing through stateful devices",
+            "Comparing captures on both sides of a middlebox"
+          ],
+          "target_mental_model": "Places captures before and after a NAT or firewall and from the pair decides whether it dropped, rewrote, rejected, or timed out a flow, and predicts why asymmetric paths break stateful inspection.",
+          "likely_misconceptions": [
+            "A client-side capture alone can locate where a packet was dropped",
+            "If the server logs no request, the client never sent one"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "chapter_index": 12,
+      "title": "Security Foundations and TLS",
+      "summary": "Build cryptographic primitives from first principles and narrate the TLS 1.3 handshake and its failures.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch12.it01",
+          "item_index": 1,
+          "title": "Threat model: confidentiality, integrity, authenticity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Confidentiality, integrity, and authenticity",
+            "Passive eavesdropper vs active man-in-the-middle",
+            "Where a packet can be observed or altered along the path"
+          ],
+          "target_mental_model": "Using the skeleton path, lists who could observe or tamper at each hop, states which property defeats which attacker, and explains why CRC, checksums, and TCP provide none of the three.",
+          "likely_misconceptions": [
+            "Checksums and CRCs protect against an attacker",
+            "Encryption alone prevents tampering and impersonation"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it02",
+          "item_index": 2,
+          "title": "Symmetric encryption and authenticated encryption",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it01",
+            "ch00.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Shared key and keystream/block cipher as a black-box contract",
+            "Nonce uniqueness and why reuse is catastrophic",
+            "AEAD: encrypt and authenticate, with associated data"
+          ],
+          "target_mental_model": "Shows with an XOR keystream that encryption and decryption are the same operation, predicts what nonce reuse leaks, and states the AEAD contract (ciphertext plus tag; any change fails verification) without cipher internals.",
+          "likely_misconceptions": [
+            "Encrypting data also guarantees it was not modified",
+            "A nonce is a secret"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it03",
+          "item_index": 3,
+          "title": "Hashes, MACs, and key derivation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Hash as fixed-size fingerprint (collision and preimage resistance)",
+            "MAC/HMAC: a keyed hash proves integrity and origin",
+            "Key derivation: one secret expanded into independent keys"
+          ],
+          "target_mental_model": "States what a hash promises and does not (no secrecy, no authenticity), explains why HMAC needs a key, and says why a handshake derives separate keys per direction.",
+          "likely_misconceptions": [
+            "A bare hash proves who sent the data",
+            "Hashing is encryption you can reverse with the right key"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it04",
+          "item_index": 4,
+          "title": "Key exchange and forward secrecy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch12.it03",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Diffie-Hellman: agreeing on a secret over a public channel",
+            "Ephemeral keys and forward secrecy",
+            "Elliptic-curve version as the same idea in a different group"
+          ],
+          "target_mental_model": "Performs a small Diffie-Hellman exchange by hand (p = 23, g = 5), shows an eavesdropper sees only public values, explains that ephemeral keys protect recorded traffic from later key theft, and notes that plain DH does not authenticate the peer.",
+          "likely_misconceptions": [
+            "Diffie-Hellman proves who the other party is",
+            "A shared secret must be sent to the peer before it can be used"
+          ],
+          "spiral_links": [
+            "ch12.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it05",
+          "item_index": 5,
+          "title": "Digital signatures and public-key identity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it03",
+            "ch12.it04"
+          ],
+          "concepts_introduced": [
+            "Key pair: private key signs, public key verifies",
+            "Signature binds a message hash to a key",
+            "Identity gap: a public key does not say whose it is"
+          ],
+          "target_mental_model": "Describes sign and verify as a black-box contract, predicts that an altered message fails verification, and explains why a name-to-key binding needs a trusted third party.",
+          "likely_misconceptions": [
+            "A signature encrypts the message so it is secret",
+            "Holding someone's public key tells you who they are"
+          ],
+          "spiral_links": [
+            "ch12.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it06",
+          "item_index": 6,
+          "title": "Certificates, chains of trust, and revocation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch12.it05",
+            "ch10.it03"
+          ],
+          "concepts_introduced": [
+            "X.509 fields (subject alt names, issuer, validity, public key, key usage)",
+            "Chain building: leaf, intermediate, root in a trust store",
+            "Expiry, revocation, and automated renewal (ACME)"
+          ],
+          "target_mental_model": "Given a chain, checks name match, validity dates, and issuer signatures up to a trusted root, explains why servers must send intermediates, and predicts the failure for expired, mismatched-name, self-signed, and incomplete-chain cases.",
+          "likely_misconceptions": [
+            "Browsers match the hostname against the Common Name rather than the subject alternative names",
+            "A certificate proves a site is trustworthy rather than that the key belongs to that name"
+          ],
+          "spiral_links": [
+            "ch10.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it07",
+          "item_index": 7,
+          "title": "The TLS 1.3 handshake, step by step",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch12.it04",
+            "ch12.it06",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "ClientHello (SNI, key share, versions, ALPN) and ServerHello",
+            "Server authentication: Certificate, CertificateVerify, Finished",
+            "Key schedule: handshake and application keys; 1-RTT after TCP"
+          ],
+          "target_mental_model": "Narrates the handshake message by message with what is encrypted from which point and what each side now knows, counts round trips from a cold start (TCP plus TLS), and lists what an on-path observer can still see.",
+          "likely_misconceptions": [
+            "TLS authenticates the client as well as the server by default",
+            "The server name is always hidden from on-path observers"
+          ],
+          "spiral_links": [
+            "ch10.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch12.it08",
+          "item_index": 8,
+          "title": "The TLS record layer on the wire",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it07",
+            "ch08.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Record header: type, version, length, then protected payload",
+            "Records over a TCP byte stream (framing again)",
+            "Alerts and close_notify vs abrupt TCP close"
+          ],
+          "target_mental_model": "Reads a TLS record header from hex, explains why TLS needs its own framing above TCP's byte stream, predicts that one record can span segments, and tells a clean TLS close from a FIN or RST that may mean truncation.",
+          "likely_misconceptions": [
+            "Each TCP segment carries exactly one TLS record",
+            "A TCP FIN proves the whole response arrived intact"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it09",
+          "item_index": 9,
+          "title": "Versions, resumption, and 0-RTT",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch12.it07",
+            "ch12.it08"
+          ],
+          "concepts_introduced": [
+            "TLS 1.2 vs 1.3: round trips and negotiable weak options",
+            "Session resumption (tickets, PSK) saving a round trip",
+            "0-RTT early data and replay risk"
+          ],
+          "target_mental_model": "Compares handshake round trips and exposed information across versions, predicts latency saved by resumption, and states which requests are safe as 0-RTT early data.",
+          "likely_misconceptions": [
+            "Resuming a session skips authentication entirely",
+            "0-RTT data is as safe from replay as normal data"
+          ],
+          "spiral_links": [
+            "ch08.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it10",
+          "item_index": 10,
+          "title": "Diagnosing TLS failures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch12.it08",
+            "ch12.it09",
+            "ch10.it04",
+            "ch08.it10"
+          ],
+          "concepts_introduced": [
+            "Certificate failures (expired, not yet valid from clock skew, name mismatch, unknown issuer, missing intermediate)",
+            "Negotiation failures (version, cipher, ALPN mismatch; missing SNI giving the wrong certificate)",
+            "Tools: openssl s_client, curl -v, capture of hellos and alerts"
+          ],
+          "target_mental_model": "From 'certificate verify failed' or 'handshake failure', reads the alert and certificate output to name the exact mechanism, states how a capture would look for each, and re-narrates the skeleton with TLS expanded and its round-trip cost.",
+          "likely_misconceptions": [
+            "A TLS error means the network is down",
+            "Turning off certificate verification only silences a warning rather than removing server authentication"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch11.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "chapter_index": 13,
+      "title": "HTTP Semantics and Operation",
+      "summary": "Master HTTP message syntax, semantics, caching, connection management, and intermediaries.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch13.it01",
+          "item_index": 1,
+          "title": "HTTP messages: request/response anatomy and framing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch09.it01",
+            "ch12.it08"
+          ],
+          "concepts_introduced": [
+            "Request line or status line, headers, and body",
+            "Framing: CRLF delimiters, Content-Length, chunked encoding",
+            "Header syntax, case-insensitive names, and the Host header"
+          ],
+          "target_mental_model": "Writes a raw HTTP/1.1 request and parses a response from bytes by hand and in code (finding the header end and body length), and predicts what a parser does when Content-Length is wrong or missing.",
+          "likely_misconceptions": [
+            "A single recv() returns exactly one complete HTTP message",
+            "Header names are case-sensitive"
+          ],
+          "spiral_links": [
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it02",
+          "item_index": 2,
+          "title": "Methods and semantics: safe, idempotent, cacheable",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch13.it01"
+          ],
+          "concepts_introduced": [
+            "Resources, representations, and URL parts (scheme, authority, path, query)",
+            "Method semantics (GET, HEAD, POST, PUT, PATCH, DELETE) and safe/idempotent",
+            "Why retries and prefetching depend on those properties"
+          ],
+          "target_mental_model": "For an API operation, picks the method, says whether it is safe, idempotent, and cacheable, and what a client or intermediary may do automatically (retry, prefetch, cache); decomposes a URL into parts.",
+          "likely_misconceptions": [
+            "POST is inherently more secure than GET",
+            "Idempotent means every repetition returns the same response rather than the same server-side effect"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it03",
+          "item_index": 3,
+          "title": "Status codes and what they promise",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch13.it02"
+          ],
+          "concepts_introduced": [
+            "Status classes (1xx-5xx) and who is at fault",
+            "Redirect semantics (301, 302, 307, 308) and method preservation",
+            "Intermediary-generated (502, 503, 504) vs origin errors"
+          ],
+          "target_mental_model": "From a status code and headers, says whether the client, origin, or an intermediary is likely responsible and what to do next (retry, follow the redirect with or without changing method, fix the request).",
+          "likely_misconceptions": [
+            "A 200 status means the business action succeeded",
+            "502 and 504 are always produced by the origin application"
+          ],
+          "spiral_links": [
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it04",
+          "item_index": 4,
+          "title": "Context headers: Host, content negotiation, and cookies",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch13.it03",
+            "ch10.it02",
+            "ch12.it07"
+          ],
+          "concepts_introduced": [
+            "Host header and name-based virtual hosting",
+            "Content negotiation and representation metadata (Content-Type, Accept, Content-Encoding)",
+            "Cookies: client-carried state in a stateless protocol"
+          ],
+          "target_mental_model": "Explains why one IP and port can serve many sites (Host, SNI), why one URL can return different representations, and how a cookie turns stateless requests into a session; reads headers from a trace and predicts server choices.",
+          "likely_misconceptions": [
+            "The server finds the site from the IP address alone",
+            "HTTP itself remembers the user between requests"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it05",
+          "item_index": 5,
+          "title": "Caching and conditional requests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch13.it04"
+          ],
+          "concepts_introduced": [
+            "Freshness (Cache-Control, max-age) and shared vs private caches",
+            "Validation (ETag, If-None-Match, 304)",
+            "Vary and cache keys"
+          ],
+          "target_mental_model": "From response headers and a request timeline, decides whether a browser or shared cache may reuse, must revalidate, or must refetch, and states what a 304 saves (the body) and what it does not (the round trip).",
+          "likely_misconceptions": [
+            "no-cache means do not store",
+            "A 304 response resends the body"
+          ],
+          "spiral_links": [
+            "ch10.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it06",
+          "item_index": 6,
+          "title": "Connection management: persistent connections, HTTP/2, and HTTP/3",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch13.it05",
+            "ch08.it09",
+            "ch12.it09"
+          ],
+          "concepts_introduced": [
+            "Persistent connections and the cost of new ones (TCP plus TLS round trips)",
+            "HTTP/2 multiplexing, binary framing, and TCP-level head-of-line blocking",
+            "HTTP/3 over QUIC (UDP-based streams with built-in TLS 1.3)"
+          ],
+          "target_mental_model": "Computes request latency for cold vs reused connections, explains how multiplexing removes HTTP-level blocking but not TCP-level blocking, and why QUIC moves reliability and encryption into a UDP-based transport.",
+          "likely_misconceptions": [
+            "HTTP/2 speeds up every request on a lossy link regardless of transport",
+            "HTTP/3 is HTTP/2 running over TCP"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch08.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it07",
+          "item_index": 7,
+          "title": "Intermediaries: proxies, CDNs, and load balancers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch13.it06",
+            "ch11.it01"
+          ],
+          "concepts_introduced": [
+            "Forward vs reverse proxy and TLS termination",
+            "Layer-4 vs layer-7 load balancing and health checks",
+            "Preserving client identity (X-Forwarded-For, PROXY protocol); hop-by-hop vs end-to-end headers"
+          ],
+          "target_mental_model": "Draws the separate TCP and TLS connections in a client, CDN, load balancer, origin path, predicts what each hop sees (source IP, Host, certificate), and says which intermediary can generate a given status code.",
+          "likely_misconceptions": [
+            "A request is one TCP connection from the browser to the origin",
+            "The origin sees the real client IP by default"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it08",
+          "item_index": 8,
+          "title": "Diagnosing HTTP-level failures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch13.it03",
+            "ch13.it07",
+            "ch12.it10"
+          ],
+          "concepts_introduced": [
+            "Timing breakdown (DNS, connect, TLS, first byte, transfer) to localize a phase",
+            "Reading status and headers to separate client, intermediary, and origin faults",
+            "Redirect loops, wrong Host/SNI routing, caching surprises"
+          ],
+          "target_mental_model": "For a slow or failing request, uses a timing breakdown and headers to say which phase and hop is responsible, chooses the next test, and re-narrates the skeleton including HTTP semantics.",
+          "likely_misconceptions": [
+            "A slow page means the network is slow",
+            "A 5xx always means the origin application crashed"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch10.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "chapter_index": 14,
+      "title": "Capstone: Narrate and Diagnose End to End",
+      "summary": "Integrate every layer: narrate the full flow unaided, account for latency, and diagnose cross-layer faults.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch14.it01",
+          "item_index": 1,
+          "title": "Narrating the full packet flow from a blank page",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it09",
+            "ch05.it08",
+            "ch06.it05",
+            "ch08.it10",
+            "ch09.it06",
+            "ch10.it04",
+            "ch11.it03",
+            "ch12.it10",
+            "ch13.it08"
+          ],
+          "concepts_introduced": [
+            "Layer-by-layer timeline of one cold HTTPS fetch",
+            "Nested encapsulation at each step (bytes in memory and on the wire)",
+            "Round-trip accounting for DNS, TCP, TLS, and HTTP"
+          ],
+          "target_mental_model": "Without notes, narrates a cold fetch of an https URL (system call and buffers, DHCP-given config, DNS, ARP, TCP handshake, TLS handshake, HTTP exchange, teardown), stating at each step the headers present, addresses used, what each device rewrites, which capture or counter would show it, and the total round trips.",
+          "likely_misconceptions": [
+            "Packet flow is one linear pass through the layers rather than interleaved conversations (DNS, ARP, TCP, TLS)",
+            "Only the final HTTP exchange affects user-visible latency"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch14.it02",
+          "item_index": 2,
+          "title": "Latency and throughput accounting end to end",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch14.it01",
+            "ch13.it06",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Round-trip budget for cold vs warm paths",
+            "Slow start and window limits on short transfers",
+            "Which delay dominates (propagation, transmission, queuing, server time)"
+          ],
+          "target_mental_model": "From RTT, bandwidth, object size, and protocol versions, computes time to first byte and total fetch time for cold and warm connections by hand and says which change (closer server, resumption, HTTP/3) saves the most.",
+          "likely_misconceptions": [
+            "A short transfer runs at the link bandwidth",
+            "Shrinking the request is the best lever for a small cold transfer"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch12.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it03",
+          "item_index": 3,
+          "title": "Differential diagnosis across layers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch14.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Cross-layer symptom signatures (Wi-Fi retries to TCP timeouts, clock skew to certificate errors, MTU black hole to stalled TLS hello)",
+            "Discriminating tests and the evidence trail (claim, test, result, conclusion)",
+            "Hypothesis revision when evidence conflicts or faults are intermittent"
+          ],
+          "target_mental_model": "Given artifacts from a broken scenario (counters, neighbor and route tables, ss output, a capture, a certificate chain, curl timings), names the failing layer and mechanism, rules out two alternatives with evidence, and revises when a test contradicts the first guess.",
+          "likely_misconceptions": [
+            "A fault lives at the layer where the error message appears",
+            "The first plausible explanation is the answer"
+          ],
+          "spiral_links": [
+            "ch03.it08",
+            "ch05.it03",
+            "ch12.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch14.it04",
+          "item_index": 4,
+          "title": "Teach-back: the layered runbook",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch14.it02",
+            "ch14.it03"
+          ],
+          "concepts_introduced": [
+            "One-page packet-flow narrative produced from memory",
+            "Learner-authored symptom-to-test table per layer",
+            "Blind-recall audit to find gaps"
+          ],
+          "target_mental_model": "From a blank page produces a one-page packet-flow narrative and a symptom-to-test runbook for each layer, then audits both against traces and fixes at least three gaps.",
+          "likely_misconceptions": [
+            "Rereading notes is equivalent to narrating from memory",
+            "A runbook should list every possible check rather than the most discriminating next test"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch01.it08",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "topic": "networking",
+  "label": "Networking",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Foundations: Bytes, Memory, and the Machine Boundary",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bits, bytes, and number bases"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Bitwise operations and masks"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Multi-byte integers and byte order"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Memory as addressed bytes: buffers, offsets, and header layouts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Text as bytes and the framing problem"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Processes, the kernel boundary, and system calls"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Units, rates, and delay arithmetic"
+        },
+        {
+          "item_index": 8,
+          "item_title": "State machines: describing behavior over time"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Abstraction, interfaces, and contracts"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Clock arithmetic and one-way operations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Big Picture: Packets, Layers, and Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Networks, nodes, links, and protocols"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Packets and store-and-forward switching"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Latency, bandwidth, and the four delays"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Layering and encapsulation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Names, addresses, ports, and routes: what identifies what"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The whole journey at low resolution (the skeleton narrative)"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Observing packets: capture points, filters, and reading hex"
+        },
+        {
+          "item_index": 8,
+          "item_title": "A layered diagnosis method"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Physical Layer: Bits on a Medium",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From bits to signals"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Channel limits and media"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Duplex, autonegotiation, and link state"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Diagnosing the physical layer"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Link Layer: Frames, MAC Addresses, and Switches",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Framing: turning a bit stream into frames"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Ethernet frame anatomy and MAC addresses"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Detecting corrupted frames: parity, checksums, and CRC"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Collision and broadcast domains: from hubs to switches"
+        },
+        {
+          "item_index": 5,
+          "item_title": "How a switch learns and forwards"
+        },
+        {
+          "item_index": 6,
+          "item_title": "VLANs and trunks"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Loops, broadcast storms, and spanning tree"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Wi-Fi as a shared, lossy link"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Diagnosing the link layer"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "IPv4 Addressing and Subnetting",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "IPv4 addresses as 32-bit numbers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Prefixes, subnet masks, and CIDR"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Subnet arithmetic: same-subnet tests, sizing, and aggregation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Special-purpose and private address space"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The IP Path: Header, MTU, Forwarding, ARP, and ICMP",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "IPv4 header anatomy"
+        },
+        {
+          "item_index": 2,
+          "item_title": "TTL, header checksum, and per-hop mutation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "MTU, fragmentation, and path MTU discovery"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Where does the host send it? On-link, gateway, and longest-prefix match"
+        },
+        {
+          "item_index": 5,
+          "item_title": "ARP: resolving the next hop's MAC address"
+        },
+        {
+          "item_index": 6,
+          "item_title": "What a router does to one packet"
+        },
+        {
+          "item_index": 7,
+          "item_title": "ICMP: errors, echo, ping, and traceroute"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Diagnosing IPv4 forwarding failures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Routing and IPv6",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Routing: how forwarding tables get filled"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Between organizations: autonomous systems and BGP"
+        },
+        {
+          "item_index": 3,
+          "item_title": "IPv6 addresses and header"
+        },
+        {
+          "item_index": 4,
+          "item_title": "IPv6 neighbor discovery, autoconfiguration, and dual stack"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Diagnosing routing and IPv6 failures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Transport Foundations: Ports, UDP, and Reliable-Delivery Principles",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Ports, sockets, and multiplexing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "UDP: minimal datagram transport"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reliability from first principles: loss, duplicates, and timers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Pipelining: sliding windows, Go-Back-N, and selective repeat"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "TCP: A Reliable, Flow- and Congestion-Controlled Byte Stream",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "TCP's service and segment header"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Connection setup: the three-way handshake"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Data transfer: sequence and acknowledgment arithmetic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Closing connections: FIN, RST, and TIME_WAIT"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Flow control: the receive window"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Loss recovery: RTT estimation, RTO, fast retransmit, and SACK"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Congestion control: slow start and AIMD"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Modern congestion control, queues, and bufferbloat"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Performance pitfalls: Nagle, delayed ACK, and head-of-line blocking"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Diagnosing the transport layer"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "The Host Stack: Following Bytes Through Memory",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The sockets API as the application's contract"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Socket buffers: where data waits in memory"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Packet buffers and the transmit path"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The receive path: DMA, interrupts, and demultiplexing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Offloads and why captures can mislead"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnosing the host stack"
+        }
+      ]
+    },
+    {
+      "chapter_index": 10,
+      "chapter_title": "Names and Bootstrapping: DHCP and DNS",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "DHCP: how a host gets its configuration"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The DNS hierarchy and recursive resolution"
+        },
+        {
+          "item_index": 3,
+          "item_title": "DNS records and messages on the wire"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Diagnosing name resolution"
+        }
+      ]
+    },
+    {
+      "chapter_index": 11,
+      "chapter_title": "Middleboxes: NAT and Stateful Firewalls",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "NAT and port translation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Stateful firewalls and connection tracking"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Diagnosing middlebox failures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 12,
+      "chapter_title": "Security Foundations and TLS",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Threat model: confidentiality, integrity, authenticity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Symmetric encryption and authenticated encryption"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hashes, MACs, and key derivation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Key exchange and forward secrecy"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Digital signatures and public-key identity"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Certificates, chains of trust, and revocation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The TLS 1.3 handshake, step by step"
+        },
+        {
+          "item_index": 8,
+          "item_title": "The TLS record layer on the wire"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Versions, resumption, and 0-RTT"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Diagnosing TLS failures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 13,
+      "chapter_title": "HTTP Semantics and Operation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "HTTP messages: request/response anatomy and framing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Methods and semantics: safe, idempotent, cacheable"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Status codes and what they promise"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Context headers: Host, content negotiation, and cookies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Caching and conditional requests"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Connection management: persistent connections, HTTP/2, and HTTP/3"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Intermediaries: proxies, CDNs, and load balancers"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Diagnosing HTTP-level failures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 14,
+      "chapter_title": "Capstone: Narrate and Diagnose End to End",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Narrating the full packet flow from a blank page"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Latency and throughput accounting end to end"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Differential diagnosis across layers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Teach-back: the layered runbook"
+        }
+      ]
+    }
+  ]
+}
