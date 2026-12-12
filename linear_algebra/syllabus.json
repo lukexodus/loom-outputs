@@ -1,0 +1,266 @@
+{
+  "topic": "linear_algebra",
+  "label": "Linear Algebra",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Foundations: Algebra, Geometry, and Reasoning",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Signed Numbers and Fractions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Variables, Powers, and Distribution"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Solving One Linear Equation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Points, Axes, and Lines"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Two Equations, Two Unknowns"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Area, Square Roots, and Pythagoras"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Angles, Cosine, and Sine"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Quadratic Equations"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Functions and Composition"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Subscripts and Summation"
+        },
+        {
+          "item_index": 11,
+          "item_title": "From Examples to Derivations"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Readiness Gate: Unaided Mixed Practice"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Vectors: Arrows First, Numbers Second",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Vectors as Movements"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Adding, Scaling, and Subtracting"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deriving Vector Algebra Rules"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Length and Unit Vectors"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Dot Product as a Shadow"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Deriving the Component Formula"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Vector Workshop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Reachability: Span, Independence, and Basis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Linear Combinations and Span"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Linear Independence"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Basis and Coordinates"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Three Dimensions and Beyond"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Reachability Workshop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Matrices as Motions of Space",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Linear Transformations"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Matrix-Vector Multiplication"
+        },
+        {
+          "item_index": 3,
+          "item_title": "A Gallery of Motions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Matrix Sums, Multiples, and Identity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided: Motion to Matrix and Back"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Combining Motions: Matrix Operations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Multiplication as Composition"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Products of Compatible Shapes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Which Algebra Rules Survive"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Transpose and Symmetry"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Matrix Operations Workshop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Undoing and Collapsing: Determinants, Inverses, and Systems",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Determinant as Area Scaling"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inverse Matrices"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Gaussian Elimination"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Null Space, Column Space, and Rank"
+        },
+        {
+          "item_index": 5,
+          "item_title": "3×3 Determinants"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Synthesis: When Can a Motion Be Undone?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Eigenvalues and Eigenvectors",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Directions That Do Not Turn"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving the Characteristic Equation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Finding Eigenvectors"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Trace and Determinant Checks"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Missing and Repeated Eigen-Directions"
+        },
+        {
+          "item_index": 6,
+          "item_title": "3×3 Eigen-Problems"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Eigen Workshop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Eigen-Decomposition",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Change of Basis"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Diagonalization"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Matrix Powers and Long-Run Behavior"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Orthonormal Bases and Orthogonal Matrices"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Symmetric Matrices"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Decompose from a Blank Page"
+        }
+      ]
+    }
+  ]
+}

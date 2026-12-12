@@ -1,0 +1,1389 @@
+{
+  "schema_version": 2,
+  "topic": "Linear Algebra",
+  "expertise_level": "novice",
+  "learning_goal": "Derive and compute by hand: vectors, matrix operations, eigen-decomposition, with geometric intuition before formalism and worked-to-unassisted practice.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Linear Algebra | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "whole-number arithmetic",
+    "rearranging a single equation"
+  ],
+  "pretraining_gaps": [
+    "[Inference] Signed-number and fraction arithmetic",
+    "[Inference] Powers, like terms, and distribution",
+    "[Inference] Linear equations and two-variable systems",
+    "[Inference] Coordinate plane and graphs of lines",
+    "[Inference] Area, square roots, and the Pythagorean theorem",
+    "[Inference] Angles, cosine, and sine",
+    "[Inference] Quadratic equations",
+    "[Inference] Functions and composition",
+    "[Inference] Subscript and summation notation",
+    "[Inference] Derivation, counterexample, and if-then reasoning"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Algebra, Geometry, and Reasoning",
+      "summary": "[Inference] Secure the number, symbol, picture, and argument skills that later derivations rest on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Signed Numbers and Fractions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "whole-number arithmetic"
+          ],
+          "concepts_introduced": [
+            "signed-number arithmetic",
+            "absolute value",
+            "order of operations",
+            "fraction arithmetic"
+          ],
+          "target_mental_model": "Predict the sign of an expression, then compute it exactly with negatives and fractions, without a calculator.",
+          "likely_misconceptions": [
+            "[Inference] −3² and (−3)² are equal.",
+            "[Inference] Fractions are added by adding tops and adding bottoms."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Variables, Powers, and Distribution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "variable as placeholder",
+            "integer powers",
+            "like terms",
+            "distributive property"
+          ],
+          "target_mental_model": "Expand and simplify expressions such as 3(x − 2y) − (x + y), then test the result by substituting numbers.",
+          "likely_misconceptions": [
+            "[Inference] A minus sign before a bracket changes only the first term inside.",
+            "[Inference] (a + b)² equals a² + b²."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Solving One Linear Equation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "equation as balance",
+            "inverse operations",
+            "check by substitution"
+          ],
+          "target_mental_model": "Isolate an unknown and explain why each step keeps the same solutions.",
+          "likely_misconceptions": [
+            "[Inference] Moving a term across the equals sign is unrelated to doing the same thing to both sides."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Points, Axes, and Lines",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "axes and origin",
+            "ordered pair",
+            "line as all solutions of an equation"
+          ],
+          "target_mental_model": "Plot a line from its equation and decide by substitution whether a point lies on it.",
+          "likely_misconceptions": [
+            "[Inference] The order inside (x, y) does not matter."
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Two Equations, Two Unknowns",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "simultaneous solution",
+            "substitution method",
+            "elimination method",
+            "zero or infinitely many solutions"
+          ],
+          "target_mental_model": "Predict from two sketched lines whether there are one, zero, or infinitely many solutions, then compute them.",
+          "likely_misconceptions": [
+            "[Inference] Two equations in two unknowns always have exactly one solution."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Area, Square Roots, and Pythagoras",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "area of rectangles and triangles",
+            "square root",
+            "Pythagorean theorem",
+            "distance between points"
+          ],
+          "target_mental_model": "Derive the Pythagorean theorem from an area picture and use it to find a distance.",
+          "likely_misconceptions": [
+            "[Inference] √(a² + b²) equals a + b."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Angles, Cosine, and Sine",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "angle in degrees",
+            "cosine and sine on the unit circle",
+            "key angle values"
+          ],
+          "target_mental_model": "Read cos θ and sin θ as the across and up coordinates of a point on the unit circle, and predict their signs.",
+          "likely_misconceptions": [
+            "[Inference] Cosine and sine are never negative because they come from triangle sides."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Quadratic Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "factoring",
+            "zero-product property",
+            "quadratic formula",
+            "discriminant"
+          ],
+          "target_mental_model": "Solve by factoring or formula, predict the number of real roots from the discriminant, and check each root.",
+          "likely_misconceptions": [
+            "[Inference] The zero-product property also works when a product equals a nonzero number."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Functions and Composition",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "function as input-output rule",
+            "composition",
+            "order of composition"
+          ],
+          "target_mental_model": "Trace an input through two functions and explain why f(g(x)) can differ from g(f(x)).",
+          "likely_misconceptions": [
+            "[Inference] In f(g(x)), f acts first because it is written first."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Subscripts and Summation",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "indexed names",
+            "row-column double subscript",
+            "summation sign Σ"
+          ],
+          "target_mental_model": "Expand a short Σ expression and locate entry a₂₃ in a grid.",
+          "likely_misconceptions": [
+            "[Inference] The first subscript of a matrix entry names the column."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "From Examples to Derivations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "definition versus consequence",
+            "general argument with symbols",
+            "counterexample",
+            "if-then and its converse"
+          ],
+          "target_mental_model": "Justify every line of a short symbolic argument and disprove a false rule with one specific case.",
+          "likely_misconceptions": [
+            "[Inference] A few working examples prove a rule.",
+            "[Inference] If 'A implies B' is true, then 'B implies A' is also true."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Readiness Gate: Unaided Mixed Practice",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07",
+            "ch00.it08",
+            "ch00.it09",
+            "ch00.it10",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "method selection",
+            "self-checking"
+          ],
+          "target_mental_model": "From a blank page, pick a method for an unlabeled problem, solve it, check it, and explain each step.",
+          "likely_misconceptions": [
+            "[Inference] Following a worked solution means being able to produce it unaided."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it08",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Vectors: Arrows First, Numbers Second",
+      "summary": "[Inference] Every vector formula should be traceable back to a movement you can draw.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Vectors as Movements",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "vector as displacement arrow",
+            "components",
+            "vector equality"
+          ],
+          "target_mental_model": "Draw an arrow from its components, and recover components as tip minus tail from any starting point.",
+          "likely_misconceptions": [
+            "[Inference] The same arrow drawn from a different start is a different vector.",
+            "[Inference] A vector is a location rather than a movement."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Adding, Scaling, and Subtracting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "tip-to-tail addition",
+            "scalar multiplication",
+            "vector subtraction"
+          ],
+          "target_mental_model": "Sketch u + v, cu, and u − v first, then confirm each with components.",
+          "likely_misconceptions": [
+            "[Inference] The length of u + v is always the sum of the two lengths."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Deriving Vector Algebra Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "commutativity of addition",
+            "distributivity of scaling",
+            "component-wise derivation"
+          ],
+          "target_mental_model": "Derive u + v = v + u and c(u + v) = cu + cv from number rules, and match each to a picture.",
+          "likely_misconceptions": [
+            "[Inference] Checking one numeric pair of vectors proves the rule."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Length and Unit Vectors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "length (norm)",
+            "unit vector",
+            "normalization"
+          ],
+          "target_mental_model": "Compute a length, rescale a nonzero vector to length 1, and predict how scaling by c changes length.",
+          "likely_misconceptions": [
+            "[Inference] Scaling by −2 gives a negative length."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "The Dot Product as a Shadow",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "projection as shadow",
+            "dot product",
+            "perpendicularity test"
+          ],
+          "target_mental_model": "Predict from a sketch whether u·v is positive, zero, or negative, and compute it as signed shadow length times length.",
+          "likely_misconceptions": [
+            "[Inference] The dot product of two vectors is another vector."
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Deriving the Component Formula",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "standard unit vectors",
+            "symmetry and linearity of the dot product",
+            "component formula",
+            "cosine of the angle between vectors"
+          ],
+          "target_mental_model": "Derive u·v = u₁v₁ + u₂v₂ from the shadow picture, then compute projections and cos θ.",
+          "likely_misconceptions": [
+            "[Inference] The component formula is unrelated to the shadow picture."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Unaided Vector Workshop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "choosing an operation from a geometric question",
+            "sketch-based sanity check"
+          ],
+          "target_mental_model": "Translate a new picture or word problem into vector operations, compute unaided, and reject answers the sketch rules out.",
+          "likely_misconceptions": [
+            "[Inference] A familiar formula guarantees a correct answer without checking the picture."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Reachability: Span, Independence, and Basis",
+      "summary": "[Inference] One question organizes the chapter: which points can you reach by scaling and adding these arrows?",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Linear Combinations and Span",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "linear combination",
+            "span",
+            "span as point, line, or plane"
+          ],
+          "target_mental_model": "Predict what two given arrows can reach before solving any equation.",
+          "likely_misconceptions": [
+            "[Inference] Any two vectors span the whole plane."
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Linear Independence",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "redundant vector",
+            "linear dependence and independence",
+            "zero-combination test"
+          ],
+          "target_mental_model": "Decide independence from a picture and by solving c₁v₁ + c₂v₂ = 0.",
+          "likely_misconceptions": [
+            "[Inference] Vectors that are not perpendicular must be dependent."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Basis and Coordinates",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "basis",
+            "coordinates relative to a basis",
+            "dimension"
+          ],
+          "target_mental_model": "Find a vector's coordinates in a tilted basis and explain why the arrow stays put while its numbers change.",
+          "likely_misconceptions": [
+            "[Inference] A vector's coordinates are the same in every basis."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Three Dimensions and Beyond",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "n-component vectors",
+            "lines, planes, and span in 3D",
+            "dot product and length in n dimensions"
+          ],
+          "target_mental_model": "Carry vector operations from 2D into n components, and spot dependence in 3D cases visible by inspection.",
+          "likely_misconceptions": [
+            "[Inference] Any three nonzero vectors span all of 3D."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Unaided Reachability Workshop",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "span and independence diagnosis",
+            "defending a claim with picture and algebra"
+          ],
+          "target_mental_model": "For unseen vectors, state the span, test independence, find coordinates, and defend each claim without prompts.",
+          "likely_misconceptions": [
+            "[Inference] Adding more vectors always enlarges the span."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Matrices as Motions of Space",
+      "summary": "[Inference] A matrix is first a record of how space moves, and only then a grid of numbers.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Linear Transformations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "transformation of vectors",
+            "linearity",
+            "fixed origin and evenly spaced grid"
+          ],
+          "target_mental_model": "Judge from a rule or before-and-after grid whether a motion is linear, and predict where a combination lands from where the basis lands.",
+          "likely_misconceptions": [
+            "[Inference] Sliding the whole plane sideways is a linear transformation."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Matrix-Vector Multiplication",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it10",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "columns as landing places of basis vectors",
+            "product as a combination of columns",
+            "row-dot-column shortcut"
+          ],
+          "target_mental_model": "Build a 2×2 matrix from where the basis lands, compute Av two ways, and explain why they agree.",
+          "likely_misconceptions": [
+            "[Inference] The rows of a matrix show where the basis vectors land."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "A Gallery of Motions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "scaling",
+            "shear",
+            "rotation matrix",
+            "reflection and projection"
+          ],
+          "target_mental_model": "Predict a matrix's effect on the unit square, and derive the rotation matrix from the unit circle.",
+          "likely_misconceptions": [
+            "[Inference] Every linear transformation preserves lengths and angles."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Matrix Sums, Multiples, and Identity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "matrix shape m×n",
+            "entry-wise addition and scaling",
+            "identity matrix"
+          ],
+          "target_mental_model": "Compute sums and multiples, and show that (A − cI)v equals Av − cv for a square matrix A.",
+          "likely_misconceptions": [
+            "[Inference] A − cI subtracts c from every entry of A."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Unaided: Motion to Matrix and Back",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "building a matrix from a description",
+            "test-vector verification"
+          ],
+          "target_mental_model": "Write the matrix for a described motion from a blank page, and sketch the effect of an unseen matrix.",
+          "likely_misconceptions": [
+            "[Inference] Checking one input vector is enough to pin down a 2×2 matrix."
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Combining Motions: Matrix Operations",
+      "summary": "[Inference] Multiplication rules are derived from doing one motion after another rather than memorized.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Multiplication as Composition",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "composing transformations",
+            "columns of AB as A applied to columns of B",
+            "right-to-left order"
+          ],
+          "target_mental_model": "Derive the 2×2 product from 'apply B, then A' and predict when swapping the order changes the result.",
+          "likely_misconceptions": [
+            "[Inference] AB means apply A first, then B.",
+            "[Inference] AB equals BA, as with numbers."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Products of Compatible Shapes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it04",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "shape compatibility",
+            "row-by-column rule",
+            "entry formula with Σ"
+          ],
+          "target_mental_model": "Predict the shape of a product, say when it is undefined, and compute any entry unaided.",
+          "likely_misconceptions": [
+            "[Inference] Matrices are multiplied entry by entry."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Which Algebra Rules Survive",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "associativity",
+            "distributivity",
+            "non-commutativity",
+            "failure of cancellation"
+          ],
+          "target_mental_model": "Justify associativity as repeated composition and build counterexamples to commuting and cancelling.",
+          "likely_misconceptions": [
+            "[Inference] AB = 0 forces A = 0 or B = 0."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it11",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Transpose and Symmetry",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "transpose",
+            "symmetric matrix",
+            "dot product as uᵀv",
+            "transpose of a product"
+          ],
+          "target_mental_model": "Derive (AB)ᵀ = BᵀAᵀ entry by entry and rewrite u·v as uᵀv.",
+          "likely_misconceptions": [
+            "[Inference] (AB)ᵀ equals AᵀBᵀ."
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Unaided Matrix Operations Workshop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "planning shapes and order",
+            "checking a product with test vectors"
+          ],
+          "target_mental_model": "Evaluate multi-step matrix expressions from a blank page and check them against composition.",
+          "likely_misconceptions": [
+            "[Inference] Factors may be reordered to make a calculation easier."
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Undoing and Collapsing: Determinants, Inverses, and Systems",
+      "summary": "[Inference] Asking whether a motion can be undone links determinants, inverses, elimination, and rank.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Determinant as Area Scaling",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "area scale factor",
+            "orientation flip",
+            "2×2 determinant formula",
+            "zero determinant as collapse"
+          ],
+          "target_mental_model": "Derive ad − bc from an area picture and predict the sign of the determinant before computing.",
+          "likely_misconceptions": [
+            "[Inference] A determinant cannot be negative because area is positive.",
+            "[Inference] det(A + B) equals det A + det B."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Inverse Matrices",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "inverse as undo",
+            "2×2 inverse formula",
+            "invertibility condition"
+          ],
+          "target_mental_model": "Derive the 2×2 inverse by solving AB = I, verify it, and explain why a collapsed plane cannot be restored.",
+          "likely_misconceptions": [
+            "[Inference] The inverse is found by taking the reciprocal of each entry."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Gaussian Elimination",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "augmented matrix",
+            "row operations",
+            "echelon form",
+            "pivot and free variables"
+          ],
+          "target_mental_model": "Reduce a system, explain why each row operation keeps the solutions, and write all solutions.",
+          "likely_misconceptions": [
+            "[Inference] A row of all zeros means there is no solution."
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Null Space, Column Space, and Rank",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "null space",
+            "column space",
+            "rank"
+          ],
+          "target_mental_model": "Predict which directions a matrix sends to zero and what its outputs can reach, then compute both.",
+          "likely_misconceptions": [
+            "[Inference] A nonzero matrix can send only the zero vector to zero."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "3×3 Determinants",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "volume scale factor",
+            "linearity in each column",
+            "cofactor expansion",
+            "triangular shortcut"
+          ],
+          "target_mental_model": "Derive the expansion down one column, apply it with correct signs, and predict a zero determinant for dependent columns.",
+          "likely_misconceptions": [
+            "[Inference] Every term in a cofactor expansion has a plus sign."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Unaided Synthesis: When Can a Motion Be Undone?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Ax = b as a reachability question",
+            "equivalent invertibility conditions"
+          ],
+          "target_mental_model": "For a square matrix, connect nonzero determinant, independent columns, zero-only null space, and unique solutions, justifying each link.",
+          "likely_misconceptions": [
+            "[Inference] A zero determinant means Ax = b never has a solution."
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it01",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Eigenvalues and Eigenvectors",
+      "summary": "[Inference] Look for the directions a motion does not turn, then derive the algebra that finds them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Directions That Do Not Turn",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "eigenvector",
+            "eigenvalue",
+            "negative and zero eigenvalues"
+          ],
+          "target_mental_model": "In scalings, reflections, projections, and shears, point to the preserved lines and state each stretch factor before any algebra.",
+          "likely_misconceptions": [
+            "[Inference] An eigenvector is always left completely unchanged by the matrix.",
+            "[Inference] The zero vector counts as an eigenvector."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Deriving the Characteristic Equation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch03.it04",
+            "ch05.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "rewriting Av = λv as (A − λI)v = 0",
+            "nonzero solutions require zero determinant",
+            "characteristic polynomial"
+          ],
+          "target_mental_model": "Derive det(A − λI) = 0 from the definition, justify every step, and solve it for 2×2 matrices.",
+          "likely_misconceptions": [
+            "[Inference] Av − λv factors as (A − λ)v."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it04",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Finding Eigenvectors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "null space of A − λI",
+            "eigenspace",
+            "freedom of scale"
+          ],
+          "target_mental_model": "Solve for every eigenvector belonging to each eigenvalue and verify Av = λv.",
+          "likely_misconceptions": [
+            "[Inference] Each eigenvalue has exactly one eigenvector."
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Trace and Determinant Checks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "trace",
+            "eigenvalue sum equals trace",
+            "eigenvalue product equals determinant"
+          ],
+          "target_mental_model": "Derive both checks for 2×2 matrices and use them to catch eigenvalue errors.",
+          "likely_misconceptions": [
+            "[Inference] The eigenvalues are always the diagonal entries."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Missing and Repeated Eigen-Directions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "no real eigenvalues",
+            "repeated eigenvalue",
+            "defective matrix"
+          ],
+          "target_mental_model": "Predict which of rotation, uniform scaling, and shear lack two independent real eigenvectors, then confirm with algebra.",
+          "likely_misconceptions": [
+            "[Inference] Every 2×2 matrix has two independent real eigenvectors.",
+            "[Inference] A repeated eigenvalue always means only one eigenvector direction."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "3×3 Eigen-Problems",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it05",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "3×3 characteristic polynomial",
+            "keeping factored form",
+            "eigenspaces in 3D"
+          ],
+          "target_mental_model": "Solve 3×3 cases whose cubic factors by hand and give a basis for each eigenspace.",
+          "likely_misconceptions": [
+            "[Inference] The cubic should be multiplied out before looking for roots."
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it05",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Unaided Eigen Workshop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it05",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "blank-page eigen workflow",
+            "verifying eigenpairs"
+          ],
+          "target_mental_model": "Predict, compute, and check the eigenpairs of an unseen matrix with no template.",
+          "likely_misconceptions": [
+            "[Inference] Row-reducing A first leaves its eigenvalues unchanged."
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Eigen-Decomposition",
+      "summary": "[Inference] In the right coordinates, many complicated motions become independent stretches along separate directions.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Change of Basis",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07",
+            "ch02.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "basis matrix P",
+            "P⁻¹ as coordinate translator",
+            "same motion in new coordinates"
+          ],
+          "target_mental_model": "Convert vectors into and out of a new basis, and read P⁻¹AP as translate, act, translate back.",
+          "likely_misconceptions": [
+            "[Inference] P converts standard coordinates into new-basis coordinates."
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Diagonalization",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "diagonal matrix",
+            "AP = PD",
+            "diagonalizability condition"
+          ],
+          "target_mental_model": "Derive A = PDP⁻¹ from the eigenvector equations, build P and D in matching order, and rebuild A as a check.",
+          "likely_misconceptions": [
+            "[Inference] The order in D need not match the order of eigenvectors in P.",
+            "[Inference] Only matrices with distinct eigenvalues can be diagonalized."
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Matrix Powers and Long-Run Behavior",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Aⁿ = PDⁿP⁻¹",
+            "dominant eigenvalue",
+            "growth, decay, and steady direction"
+          ],
+          "target_mental_model": "When one eigenvalue has the largest absolute value, predict the long-run behavior of repeated application and confirm by hand.",
+          "likely_misconceptions": [
+            "[Inference] Aⁿ is found by raising each entry of A to the power n."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Orthonormal Bases and Orthogonal Matrices",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "orthonormal basis",
+            "coordinates by dot products",
+            "orthogonal matrix with Qᵀ = Q⁻¹"
+          ],
+          "target_mental_model": "Derive QᵀQ = I from perpendicular unit columns and change coordinates without solving a system.",
+          "likely_misconceptions": [
+            "[Inference] Perpendicular columns of any length make a matrix orthogonal."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Symmetric Matrices",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "real eigenvalues",
+            "perpendicular eigenvectors",
+            "A = QDQᵀ",
+            "circle-to-ellipse picture"
+          ],
+          "target_mental_model": "Show a 2×2 symmetric matrix has real eigenvalues, derive why eigenvectors with different eigenvalues are perpendicular, and sketch its effect on the unit circle.",
+          "likely_misconceptions": [
+            "[Inference] Every matrix has perpendicular eigenvectors."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch04.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Capstone: Decompose from a Blank Page",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "choosing a decomposition",
+            "end-to-end derivation and verification"
+          ],
+          "target_mental_model": "For an unseen matrix, decide whether it diagonalizes, derive and compute the decomposition unaided, verify it, and explain it geometrically.",
+          "likely_misconceptions": [
+            "[Inference] A correct calculation alone shows understanding of the geometry."
+          ],
+          "spiral_links": [
+            "ch06.it07",
+            "ch07.it02",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    }
+  ]
+}
