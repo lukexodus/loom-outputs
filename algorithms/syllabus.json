@@ -1,0 +1,374 @@
+{
+  "topic": "algorithms",
+  "label": "Algorithms",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pretraining: Foundations Every Later Chapter Assumes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Quantifiers, negation, and implication"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Writing code I: state, conditionals, functions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Sets, functions, and sequences"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing code II: loops and arrays"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Integer tools: floor, ceiling, remainder, binary"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Algebra I: multi-step rewriting"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Algebra II: inequalities, bounds, thresholds"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Exponents"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Logarithms"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Summation notation"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Geometric series and bounding sums"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Direct proof, counterexample, contradiction"
+        },
+        {
+          "item_index": 13,
+          "item_title": "Induction: weak, strong, well-ordering"
+        },
+        {
+          "item_index": 14,
+          "item_title": "Recursion: definitions, unfolding, call stack"
+        },
+        {
+          "item_index": 15,
+          "item_title": "Discrete probability: outcomes, events, independence"
+        },
+        {
+          "item_index": 16,
+          "item_title": "Random variables and expectation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Problems, Algorithms, and Cost",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Problems, instances, and levels of abstraction"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A cost model: primitive steps and input size"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Counting steps in loops"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Best, worst, and average case"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Asymptotic Growth",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Growth ladders and the doubling test"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Big-O from the definition"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Omega, Theta, and what a bound means"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Asymptotic algebra and dominance proofs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Correctness of Iterative Algorithms",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Specifications, testing, and kinds of correctness"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Loop invariants: initialization, maintenance, exit"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Termination: variant functions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deriving invariants from the postcondition"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Binary search: boundary invariants and logarithmic cost"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Recursion and Recurrences",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Correctness of recursive algorithms by induction"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving a recurrence from recursive code"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Solving recurrences by unrolling"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Recursion trees and the three regimes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Substitution method: proving a guessed bound"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Deriving the master pattern from the recursion tree"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Recurrences beyond the template"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Divide and Conquer",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The divide-conquer-combine pattern"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Merge sort: merging by invariant"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Quicksort: partition and unbalanced recursion"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fewer subproblems, smaller exponent: Karatsuba"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Lower bound for comparison sorting"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Data Structures as Cost Contracts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Abstract data types and representation invariants"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Amortized analysis: dynamic arrays"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Binary heaps: invariant and logarithmic operations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Binary search trees and why balance gives log height"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Graphs: Modeling and Traversal",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Graphs as models: vertices, edges, paths, trees"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Representations and input size (V, E)"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Breadth-first search: layers and fewest-edge paths"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Depth-first search, cycles, and topological order"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Greedy Algorithms",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Greedy commitment and stays-ahead proofs"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Exchange arguments: minimizing maximum lateness"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When greedy is valid: choice property and substructure"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Disjoint sets: union-find with union by size"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Minimum spanning trees: cut property, Kruskal, Prim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Dynamic Programming",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Overlap, memoization, tabulation, and cost"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Finding the state and recurrence by enumerating choices"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Proving a DP correct: substructure and induction over order"
+        },
+        {
+          "item_index": 4,
+          "item_title": "One-dimensional DP: weighted intervals and coin change"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Two-dimensional DP: LCS and edit distance"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Knapsack and pseudo-polynomial time"
+        },
+        {
+          "item_index": 7,
+          "item_title": "State-shape patterns: prefix, interval, subset, tree"
+        }
+      ]
+    },
+    {
+      "chapter_index": 10,
+      "chapter_title": "Weighted Shortest Paths",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Weighted paths and relaxation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Dijkstra's algorithm: greedy proof and heap cost"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Bellman-Ford: dynamic programming over path length"
+        }
+      ]
+    },
+    {
+      "chapter_index": 11,
+      "chapter_title": "Randomized Algorithms",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Expected cost over the algorithm's own coins"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Randomized quicksort: expected comparisons"
+        }
+      ]
+    },
+    {
+      "chapter_index": 12,
+      "chapter_title": "Reductions and Intractability",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Decision problems, polynomial time, and certificates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Polynomial-time reductions: direction and two-way correctness"
+        },
+        {
+          "item_index": 3,
+          "item_title": "NP-completeness and a chain of reductions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 13,
+      "chapter_title": "Synthesis: Diagnosing Unfamiliar Problems",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Diagnosing a problem from its structure"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Unaided drills and transfer: specification to proof to cost"
+        }
+      ]
+    }
+  ]
+}

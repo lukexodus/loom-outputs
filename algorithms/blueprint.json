@@ -1,0 +1,1987 @@
+{
+  "schema_version": 2,
+  "topic": "Algorithms",
+  "expertise_level": "novice",
+  "learning_goal": "Derive recurrences and prove correctness unaided; recognise patterns from first principles instead of recalling names.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Algorithms | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Integer and fraction arithmetic",
+    "Rearranging a single equation for one unknown",
+    "Reading short programs at auditing level",
+    "Everyday if-then, and, or, not reasoning in natural language"
+  ],
+  "pretraining_gaps": [
+    "Formal logic: quantifiers and their order, negation, implication, contrapositive",
+    "Writing code from a blank page: state, conditionals, functions, loops, arrays",
+    "Sets, functions, and sequences as precise objects",
+    "Integer tools: floor, ceiling, remainders, binary representation",
+    "Multi-step algebra: expanding, factoring, substituting, simplifying fractions",
+    "Inequality manipulation, bounding, and 'eventually true' thresholds, without calculus",
+    "Exponents and logarithms as doubling and halving",
+    "Summation notation, arithmetic and geometric series, bounding sums",
+    "Proof technique: direct proof, counterexample, contradiction, weak and strong induction",
+    "Recursion as a definition and as a running program (call stack)",
+    "Discrete probability and expectation: counting, independence, indicator variables, linearity"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pretraining: Foundations Every Later Chapter Assumes",
+      "summary": "Build, with unaided practice, the logic, code-writing, algebra, proof, recursion, and probability tools that all later chapters use.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Quantifiers, negation, and implication",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday if-then, and, or, not reasoning in natural language"
+          ],
+          "concepts_introduced": [
+            "For-all and there-exists, and why their order matters",
+            "Negating quantified statements",
+            "Implication, contrapositive, and converse"
+          ],
+          "target_mental_model": "Can negate a nested quantified claim mechanically and say which of converse or contrapositive is equivalent to an implication.",
+          "likely_misconceptions": [
+            "[Inference] The negation of 'for all x, P' is 'for all x, not P'",
+            "[Inference] 'If P then Q' also guarantees 'if Q then P'"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Writing code I: state, conditionals, functions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading short programs at auditing level",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Variables as changing state",
+            "Conditionals and boolean expressions",
+            "Turning a written specification into a function"
+          ],
+          "target_mental_model": "Can write, from a blank page, a function meeting a one-sentence specification and hand-trace it on three inputs.",
+          "likely_misconceptions": [
+            "[Inference] Being able to read code means being able to write it",
+            "[Inference] The assignment x = x + 1 states an equation"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Sets, functions, and sequences",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Set and membership",
+            "Function as a rule from inputs to outputs",
+            "Sequence as a function on 0, 1, 2, ..."
+          ],
+          "target_mental_model": "Can describe a function by domain and rule, list sequence terms from a rule, and read a_n versus a_(n-1) unambiguously.",
+          "likely_misconceptions": [
+            "[Inference] A function must be given by a single formula",
+            "[Inference] A set remembers order and duplicates"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Writing code II: loops and arrays",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Loop as repeated state update",
+            "Array indexing from zero",
+            "Accumulator pattern"
+          ],
+          "target_mental_model": "Can write loops from a blank page that sum, count, or find the maximum of an array, tracing variables each iteration.",
+          "likely_misconceptions": [
+            "[Inference] Off-by-one errors are best fixed by trial and error",
+            "[Inference] The last valid index of an array equals its length"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Integer tools: floor, ceiling, remainder, binary",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Integer and fraction arithmetic",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Floor and ceiling",
+            "Divisibility and remainder (mod)",
+            "Binary representation and powers of two"
+          ],
+          "target_mental_model": "Can compute floor and ceiling, test divisibility, convert binary and decimal, and explain why k bits distinguish 2^k values.",
+          "likely_misconceptions": [
+            "[Inference] Floor is the same as rounding to the nearest integer",
+            "[Inference] ceiling(n/2) equals floor(n/2) + 1 for every n"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Algebra I: multi-step rewriting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Rearranging a single equation for one unknown",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Expanding and factoring",
+            "Substituting an expression for a symbol",
+            "Simplifying fractions and nested fractions"
+          ],
+          "target_mental_model": "Can substitute the formula for T(n/2) into T(n) = 2T(n/2) + n and simplify step by step, justifying each rewrite.",
+          "likely_misconceptions": [
+            "[Inference] a/(b+c) equals a/b + a/c",
+            "[Inference] (a+b)^2 equals a^2 + b^2"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Algebra II: inequalities, bounds, thresholds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Inequality rules including the sign flip",
+            "Bounding an expression by a simpler one",
+            "Threshold n0: claims true from some point on"
+          ],
+          "target_mental_model": "Can show 3n^2 + 5n <= 8n^2 for n >= 1, find the n0 after which n^2 >= 100n, and state 'eventually true' with quantifiers.",
+          "likely_misconceptions": [
+            "[Inference] Multiplying both sides of an inequality by any number keeps its direction",
+            "[Inference] A claim true for small n stays true for larger n"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Exponents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Exponent as repeated multiplication (doubling)",
+            "Exponent laws for products, quotients, powers",
+            "Zero and negative exponents"
+          ],
+          "target_mental_model": "Can simplify 2^(k+1) / 2^k and (2^a)^b, rebuilding each law from the repeated-multiplication picture.",
+          "likely_misconceptions": [
+            "[Inference] 2^a * 2^b equals 2^(ab)",
+            "[Inference] Doubling an exponent doubles the value"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Logarithms",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Logarithm as the inverse of an exponent",
+            "log2 n as the number of halvings from n to 1",
+            "Log laws and change of base"
+          ],
+          "target_mental_model": "Can evaluate log2 of powers of two, explain why repeated halving takes about log2 n steps, and change bases by a constant factor.",
+          "likely_misconceptions": [
+            "[Inference] log(a+b) equals log a + log b",
+            "[Inference] Logarithms in different bases grow at different rates"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Summation notation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Sigma notation (index, bounds, summand)",
+            "Splitting sums and pulling out constants",
+            "Arithmetic series 1 + 2 + ... + n by pairing"
+          ],
+          "target_mental_model": "Can translate an accumulating loop to sigma notation and back, and derive n(n+1)/2 by pairing without recall.",
+          "likely_misconceptions": [
+            "[Inference] A sum from i = a to b has b - a terms",
+            "[Inference] The sum of products equals the product of sums"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Geometric series and bounding sums",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Geometric series closed form by multiply-and-subtract",
+            "Ratio below 1: first term controls; above 1: last term controls",
+            "Crude and split bounds on a sum",
+            "Harmonic sum bounded by grouping in powers of two"
+          ],
+          "target_mental_model": "Can derive 1 + r + ... + r^k, say which end dominates, and show 1 + 1/2 + ... + 1/n <= 1 + log2 n.",
+          "likely_misconceptions": [
+            "[Inference] A sum of terms that shrink toward zero must stay bounded",
+            "[Inference] 1 + 2 + 4 + ... + 2^k is about k times its largest term"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Direct proof, counterexample, contradiction",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Direct proof (assume hypothesis, derive conclusion)",
+            "Counterexample to refute a for-all claim",
+            "Proof by contradiction"
+          ],
+          "target_mental_model": "Can write a justified proof that the sum of two even integers is even, refute a false universal claim, and structure a contradiction proof.",
+          "likely_misconceptions": [
+            "[Inference] Checking several examples proves a universal claim",
+            "[Inference] A proof may start by assuming the conclusion"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Induction: weak, strong, well-ordering",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch00.it10",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Base case and inductive step (assume P(k), prove P(k+1))",
+            "Where the induction hypothesis is used",
+            "Strong induction and multiple base cases",
+            "Well-ordering: positive integers cannot descend forever"
+          ],
+          "target_mental_model": "Can prove 1+...+n = n(n+1)/2, 2^n > n, and unique prime factorization existence, labeling base case, hypothesis, and its exact use.",
+          "likely_misconceptions": [
+            "[Inference] The inductive step may assume P(n) for all n",
+            "[Inference] One base case always suffices"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it14",
+          "item_index": 14,
+          "title": "Recursion: definitions, unfolding, call stack",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch00.it06",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Recursive definition: base case plus rule on smaller input",
+            "Unfolding by repeated substitution",
+            "Call stack and call tree",
+            "Writing recursive functions with correct base cases"
+          ],
+          "target_mental_model": "Can unfold a(n) = a(n-1) + 3, write recursive factorial, sum, and power from a blank page, and draw the call tree of Fibonacci(5).",
+          "likely_misconceptions": [
+            "[Inference] A recursive definition without a base case is still well-defined",
+            "[Inference] All recursive calls share one copy of local variables"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it15",
+          "item_index": 15,
+          "title": "Discrete probability: outcomes, events, independence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Sample space and outcomes",
+            "Counting outcomes (product rule, n!)",
+            "Event and probability as favorable over total",
+            "Independence: probabilities multiply"
+          ],
+          "target_mental_model": "Can list small sample spaces, count arrangements, compute event probabilities, and tell independent from mutually exclusive events.",
+          "likely_misconceptions": [
+            "[Inference] Outcomes are always equally likely",
+            "[Inference] Independent events cannot both happen"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it16",
+          "item_index": 16,
+          "title": "Random variables and expectation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it15"
+          ],
+          "concepts_introduced": [
+            "Random variable as a number attached to outcomes",
+            "Expected value as a probability-weighted average",
+            "Indicator variables",
+            "Linearity of expectation"
+          ],
+          "target_mental_model": "Can show the expected number of heads in n fair flips is n/2 via indicator variables, without enumerating outcomes.",
+          "likely_misconceptions": [
+            "[Inference] An expected value must be a value the variable can take",
+            "[Inference] Linearity of expectation requires independence"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it15"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Problems, Algorithms, and Cost",
+      "summary": "Separate what must be computed from how it is computed and from what it costs as a function of input size.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Problems, instances, and levels of abstraction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Problem as input-output specification (pre/postcondition)",
+            "Instance versus problem",
+            "Abstraction levels: specification, algorithm, program"
+          ],
+          "target_mental_model": "Can turn a vague task into a precise specification and label statements as specification, algorithm, or code.",
+          "likely_misconceptions": [
+            "[Inference] An algorithm is the same as a program in some language",
+            "[Inference] A specification says how to compute the answer"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "A cost model: primitive steps and input size",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Primitive operation (unit-cost step)",
+            "Input size n, including size in bits for numbers",
+            "Cost function T(n)"
+          ],
+          "target_mental_model": "Can state what counts as one step, choose the size measure, and explain why seconds on one machine are not T(n).",
+          "likely_misconceptions": [
+            "[Inference] Running time is seconds measured on one machine",
+            "[Inference] The size of a number is its value"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Counting steps in loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Single loop as a sum",
+            "Nested loops as a double sum",
+            "Doubling or halving loops give logarithms"
+          ],
+          "target_mental_model": "Can write a loop nest's iteration count as a summation and evaluate it: n, n(n-1)/2, and ceil(log2 n) for 'i = 1; while i < n: i = 2i'.",
+          "likely_misconceptions": [
+            "[Inference] Nested loops always cost n squared",
+            "[Inference] A loop that halves its variable costs about n steps"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Best, worst, and average case",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it16"
+          ],
+          "concepts_introduced": [
+            "Cost depends on the instance, not only on n",
+            "Worst case: maximum over instances of size n",
+            "Best and average case as different summaries"
+          ],
+          "target_mental_model": "Can give best, worst, and average step counts of linear search as functions of n and say which answers 'can this be too slow?'",
+          "likely_misconceptions": [
+            "[Inference] Worst case is a rare input rather than a guarantee for all inputs",
+            "[Inference] Average case needs no assumption about the input distribution"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it16"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Asymptotic Growth",
+      "summary": "Compare cost functions by what happens eventually, using definitions you can apply rather than rules you recall.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Growth ladders and the doubling test",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Doubling test: how cost changes when n doubles",
+            "Growth ladder: log n, n, n log n, n^2, 2^n",
+            "Constant factors versus growth rate"
+          ],
+          "target_mental_model": "Can predict T(2n)/T(n) for each rung and say which cost wins at large n despite a 1000x constant handicap.",
+          "likely_misconceptions": [
+            "[Inference] The smaller constant factor always means faster",
+            "[Inference] log n is a large factor comparable to n"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Big-O from the definition",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Definition: exists c, n0 with f(n) <= c*g(n) for all n >= n0",
+            "Choosing witnesses c and n0",
+            "Disproving Big-O by negating the quantifiers"
+          ],
+          "target_mental_model": "Can prove 3n^2 + 5n + 7 = O(n^2) by exhibiting witnesses and prove n^2 is not O(n) by negation.",
+          "likely_misconceptions": [
+            "[Inference] The constants c and n0 may depend on n",
+            "[Inference] The '=' in f(n) = O(g(n)) is ordinary equality"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Omega, Theta, and what a bound means",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Big-Omega as a lower bound",
+            "Big-Theta as matching upper and lower bounds",
+            "Bound versus case are independent ideas"
+          ],
+          "target_mental_model": "Can prove f = Theta(g) as two inequalities and say 'linear search is Theta(n) in the worst case and Theta(1) in the best case'.",
+          "likely_misconceptions": [
+            "[Inference] Big-O means worst case and Big-Omega means best case",
+            "[Inference] O(n^2) says the algorithm takes about n^2 steps"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Asymptotic algebra and dominance proofs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it09",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Sum and product rules derived from the definition",
+            "Logarithm base is only a constant factor",
+            "Polynomial below exponential by ratio argument and induction",
+            "Why the growth ladder is a theorem"
+          ],
+          "target_mental_model": "Can prove f + g = O(max(f, g)), simplify (n^2 + n log n + 50) log n, and prove n^3 <= 2^n for n >= 10.",
+          "likely_misconceptions": [
+            "[Inference] O(n) - O(n) cancels to zero",
+            "[Inference] Constants in exponents can be dropped, so 2^(2n) is O(2^n)"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it13",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Correctness of Iterative Algorithms",
+      "summary": "A correctness proof is an induction over loop iterations, and the loop invariant is its induction hypothesis.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Specifications, testing, and kinds of correctness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Precondition and postcondition as a contract",
+            "Tests expose bugs but cannot prove their absence",
+            "Partial correctness versus termination"
+          ],
+          "target_mental_model": "Can write a contract for given code, produce a failing input when wrong, and separate 'if it halts it is right' from 'it halts'.",
+          "likely_misconceptions": [
+            "[Inference] Passing many tests means the algorithm is correct",
+            "[Inference] Termination is a detail that can be skipped"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Loop invariants: initialization, maintenance, exit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it04",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Loop invariant: true before every iteration test",
+            "Initialization and maintenance as induction on iterations",
+            "Invariant plus exit condition implies the postcondition"
+          ],
+          "target_mental_model": "Can state an invariant for an array-sum loop and prove all three obligations in writing.",
+          "likely_misconceptions": [
+            "[Inference] An invariant must hold after every line of the loop body",
+            "[Inference] The invariant is just the postcondition restated"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Termination: variant functions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Variant: nonnegative integer that strictly decreases",
+            "Well-ordering as the reason a variant forces termination",
+            "Recognizing loops with no valid variant"
+          ],
+          "target_mental_model": "Can choose a variant such as hi - lo, prove it decreases and stays nonnegative, and explain why a possibly constant measure fails.",
+          "likely_misconceptions": [
+            "[Inference] Any quantity that keeps changing guarantees termination",
+            "[Inference] A real-valued quantity that always shrinks guarantees termination"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Deriving invariants from the postcondition",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Generalize the postcondition by replacing a constant with a loop variable",
+            "Prefix invariants: the processed part is already correct",
+            "Strengthening an invariant that fails to maintain"
+          ],
+          "target_mental_model": "Can derive invariants for linear search, array maximum, and selection sort from the final claim, then write the loop they imply.",
+          "likely_misconceptions": [
+            "[Inference] Good invariants come from inspiration rather than derivation",
+            "[Inference] An invariant should mention only the loop counter, not the data"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Binary search: boundary invariants and logarithmic cost",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Invariant on a search interval",
+            "Interval conventions and off-by-one choices",
+            "Halving bounds iterations by floor(log2 n) + 1"
+          ],
+          "target_mental_model": "Can write binary search from a blank page under a stated convention, prove it with invariant and variant, and derive the iteration bound.",
+          "likely_misconceptions": [
+            "[Inference] Binary search works on any array",
+            "[Inference] Off-by-one errors are fixed by trying lo+1 or hi-1 until tests pass"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Recursion and Recurrences",
+      "summary": "A recursive algorithm's correctness is an induction and its cost is a recurrence, both read off the same structure.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Correctness of recursive algorithms by induction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it13",
+            "ch00.it14",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Base cases plus reduction to smaller instances",
+            "Correctness by strong induction on input size",
+            "Obligation: each call gets a smaller valid instance"
+          ],
+          "target_mental_model": "Can prove recursive maximum and repeated-squaring power correct by stating P(n), the base case, and why calls are valid and smaller.",
+          "likely_misconceptions": [
+            "[Inference] Trust requires tracing the whole recursion rather than assuming smaller calls are correct",
+            "[Inference] The hypothesis may be assumed for the same size n"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch00.it14"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Deriving a recurrence from recursive code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch01.it03",
+            "ch00.it14"
+          ],
+          "concepts_introduced": [
+            "Cost of a call = local work + costs of its recursive calls",
+            "Base-case cost",
+            "Reading off T(n) = a*T(n/b) + f(n) or T(n) = T(n-1) + f(n)"
+          ],
+          "target_mental_model": "From unseen recursive code, can write the recurrence with base case by counting calls, subproblem sizes, and local work.",
+          "likely_misconceptions": [
+            "[Inference] The recurrence is the answer rather than an equation to solve",
+            "[Inference] The subproblem size is always n/2"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it14"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Solving recurrences by unrolling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it06",
+            "ch00.it09",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Unroll k levels and spot the pattern",
+            "Solve for the depth where the base case is reached",
+            "Sum the per-level costs"
+          ],
+          "target_mental_model": "Can solve T(n) = T(n-1) + c, T(n) = T(n/2) + c, and T(n) = 2T(n/2) + n by unrolling, showing the k-th form, depth, and sum.",
+          "likely_misconceptions": [
+            "[Inference] A pattern seen after two unrollings is automatically right for all k",
+            "[Inference] The recursion depth is always n"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Recursion trees and the three regimes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Nodes per level and work per node",
+            "Total cost as a sum over levels",
+            "Root-dominated, balanced, and leaf-dominated level costs"
+          ],
+          "target_mental_model": "Can draw the tree for T(n) = a*T(n/b) + n^d, compute level-i cost n^d (a/b^d)^i, and decide which level dominates.",
+          "likely_misconceptions": [
+            "[Inference] Work per level is the same in every recursion tree",
+            "[Inference] The number of leaves equals n"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Substitution method: proving a guessed bound",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch00.it13",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Guess from a tree, then verify by induction",
+            "Strengthening the hypothesis",
+            "One fixed constant c throughout the induction"
+          ],
+          "target_mental_model": "Can prove T(n) <= c*n*log2 n for T(n) = 2T(n/2) + n and expose why a 'proof' that it is O(n) is invalid.",
+          "likely_misconceptions": [
+            "[Inference] A failed induction attempt proves the guessed bound false",
+            "[Inference] The constant in the hypothesis may change between steps"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Deriving the master pattern from the recursion tree",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Leaf count a^(log_b n) = n^(log_b a)",
+            "Compare a/b^d with 1 to get three cases",
+            "Where the simple template stops applying"
+          ],
+          "target_mental_model": "Can derive the three-case solution of T(n) = a*T(n/b) + Theta(n^d) from geometric series and spot f(n) like n log n needing a tree argument.",
+          "likely_misconceptions": [
+            "[Inference] Memorizing the case table suffices for any recurrence",
+            "[Inference] Every recurrence of the form aT(n/b) + f(n) fits the table"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Recurrences beyond the template",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Subtractive recurrences such as T(n) = T(n-1) + n",
+            "Unequal splits bounded by shortest and longest paths",
+            "Exponential growth of two-term recurrences"
+          ],
+          "target_mental_model": "Can show T(n) = T(n/3) + T(2n/3) + n is Theta(n log n), solve T(n) = T(n-1) + n, and show T(n) = T(n-1) + T(n-2) grows exponentially.",
+          "likely_misconceptions": [
+            "[Inference] Only equal-size splits can be analyzed",
+            "[Inference] If subproblem sizes sum to n the total cost is linear"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Divide and Conquer",
+      "summary": "Split, solve smaller copies, combine, and let the recurrence show where the work and the opportunities lie.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The divide-conquer-combine pattern",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Divide, conquer, combine",
+            "Independent subproblems of the same type",
+            "Cost split: divide plus combine = f(n)"
+          ],
+          "target_mental_model": "Can ask whether a problem splits into independent copies and how cheaply answers combine, and write the recurrence before coding.",
+          "likely_misconceptions": [
+            "[Inference] Divide and conquer always means halving an array",
+            "[Inference] Splitting a problem always makes it faster"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Merge sort: merging by invariant",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Merge of two sorted lists with a loop invariant",
+            "Sort correct by strong induction plus merge correctness",
+            "T(n) = 2T(n/2) + Theta(n) gives Theta(n log n)"
+          ],
+          "target_mental_model": "Can write merge and merge sort from a blank page, prove both correct, and derive Theta(n log n).",
+          "likely_misconceptions": [
+            "[Inference] Merging must compare every element with every other",
+            "[Inference] Merge sort naturally sorts in place with constant extra space"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it01",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Quicksort: partition and unbalanced recursion",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Partition around a pivot with a three-region invariant",
+            "Balanced split: T(n) = 2T(n/2) + Theta(n)",
+            "Worst split: T(n) = T(n-1) + Theta(n)"
+          ],
+          "target_mental_model": "Can write partition with its invariant, prove quicksort correct, derive best and worst cases, and name a worst-case input for a first-element pivot.",
+          "likely_misconceptions": [
+            "[Inference] A sorted array is a best case with the first element as pivot",
+            "[Inference] After partitioning, the pivot sits in the middle"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Fewer subproblems, smaller exponent: Karatsuba",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it06",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Four half-size products for n-digit multiplication",
+            "An algebraic identity that saves one product",
+            "Exponent log2(3) from the recurrence"
+          ],
+          "target_mental_model": "Can derive T(n) = 4T(n/2) + n and T(n) = 3T(n/2) + n, solve both, and re-derive the one-product-saving identity.",
+          "likely_misconceptions": [
+            "[Inference] Fewer multiplications always means faster at every input size",
+            "[Inference] The extra additions change the asymptotic exponent"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Lower bound for comparison sorting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it11",
+            "ch00.it15"
+          ],
+          "concepts_introduced": [
+            "Decision tree of comparisons",
+            "At least n! leaves, so height at least log2(n!)",
+            "log2(n!) = Omega(n log n)"
+          ],
+          "target_mental_model": "Can build the 3-element decision tree, argue n! leaves are needed, and bound log2(n!) below using the top half of the factors.",
+          "likely_misconceptions": [
+            "[Inference] The bound applies to sorting algorithms that do not compare elements",
+            "[Inference] A lower bound proof must analyze one specific algorithm"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch00.it11",
+            "ch00.it15"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Data Structures as Cost Contracts",
+      "summary": "Treat a data structure as an interface with a cost contract, and prove the implementation preserves its invariant.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Abstract data types and representation invariants",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Interface versus implementation",
+            "Stack and queue contracts",
+            "Representation invariant preserved by every operation"
+          ],
+          "target_mental_model": "Can specify stack and queue contracts, implement each with an array from a blank page, and state the invariant each operation preserves.",
+          "likely_misconceptions": [
+            "[Inference] The interface forces a particular memory layout",
+            "[Inference] An invariant only needs to hold after the last operation"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Amortized analysis: dynamic arrays",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it11",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Amortized cost: total over a sequence divided by its length",
+            "Aggregate method with doubling",
+            "Accounting method with prepaid credits"
+          ],
+          "target_mental_model": "Can prove n appends to a doubling array cost at most 3n using both an aggregate sum and a credit invariant.",
+          "likely_misconceptions": [
+            "[Inference] Amortized cost is an average over random inputs",
+            "[Inference] Every single operation is cheap in an amortized-cheap structure"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Binary heaps: invariant and logarithmic operations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Binary tree vocabulary and array indexing",
+            "Heap-order invariant",
+            "Sift-up and sift-down bounded by height floor(log2 n)"
+          ],
+          "target_mental_model": "Can derive parent and child index formulas, write insert and extract-min, prove heap order is preserved, and explain O(log n) cost.",
+          "likely_misconceptions": [
+            "[Inference] A heap is fully sorted",
+            "[Inference] Heap order relates siblings to each other"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Binary search trees and why balance gives log height",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it13",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "BST order invariant and structural induction",
+            "Cost equals height, between about log2 n and n",
+            "Minimum nodes N(h) = N(h-1) + N(h-2) + 1 forces O(log n) height"
+          ],
+          "target_mental_model": "Can prove BST search correct by structural induction, derive the balanced-tree node recurrence, and show N(h) >= 2^(h/2) so height <= 2 log2 n.",
+          "likely_misconceptions": [
+            "[Inference] The BST invariant only compares a node with its two children",
+            "[Inference] BST operations always take O(log n)"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch04.it07",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Graphs: Modeling and Traversal",
+      "summary": "Many problems are graph problems in disguise; model them, choose a representation, and prove a traversal invariant.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Graphs as models: vertices, edges, paths, trees",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Vertex, edge, directed versus undirected",
+            "Path, cycle, connectivity",
+            "Tree as a connected acyclic graph"
+          ],
+          "target_mental_model": "Can turn a puzzle such as word ladder into a graph by saying what vertices and edges mean, and decide connectivity and cycles on small graphs.",
+          "likely_misconceptions": [
+            "[Inference] The geometry of a drawing is part of the graph",
+            "[Inference] The number of edges is always proportional to the number of vertices"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Representations and input size (V, E)",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Adjacency matrix versus adjacency list",
+            "Sparse versus dense: E from 0 to about V^2",
+            "Degree sum equals 2E by double counting"
+          ],
+          "target_mental_model": "Can state space and neighbor-listing costs of both representations in V and E, build each from an edge list, and prove the degree sum is 2E.",
+          "likely_misconceptions": [
+            "[Inference] An adjacency matrix is always better because edge lookup is constant",
+            "[Inference] E is proportional to V"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Breadth-first search: layers and fewest-edge paths",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch06.it01",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Queue-driven frontier expansion",
+            "Invariant: queue holds distance-d vertices then distance-(d+1) vertices",
+            "Cost O(V + E) by counting each vertex and edge once"
+          ],
+          "target_mental_model": "Can write BFS from a blank page, prove it computes fewest-edge distances via the queue invariant, and derive O(V + E).",
+          "likely_misconceptions": [
+            "[Inference] BFS finds minimum-weight paths in weighted graphs",
+            "[Inference] BFS needs no visited marks"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch03.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Depth-first search, cycles, and topological order",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch04.it01",
+            "ch00.it14"
+          ],
+          "concepts_introduced": [
+            "Recursive exploration with discovery and finish times",
+            "A directed graph has a cycle iff DFS finds a back edge",
+            "Decreasing finish time is a topological order of a DAG"
+          ],
+          "target_mental_model": "Can write DFS from a blank page, compute timestamps by hand, and prove the cycle and topological-order claims by cases on edge type.",
+          "likely_misconceptions": [
+            "[Inference] DFS visits vertices in the same order as BFS",
+            "[Inference] A DAG has a unique topological order"
+          ],
+          "spiral_links": [
+            "ch00.it14",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Greedy Algorithms",
+      "summary": "Commit to a local choice only after proving it can never hurt; the proof, not the idea, makes it an algorithm.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Greedy commitment and stays-ahead proofs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it12",
+            "ch00.it13",
+            "ch03.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Candidate greedy rules killed by small counterexamples",
+            "Stays-ahead argument by induction on the k-th choice",
+            "Interval scheduling: sort, then one scan"
+          ],
+          "target_mental_model": "Can refute earliest-start and shortest-first, state earliest-finish, and prove it optimal by showing the k-th greedy interval finishes no later than any other schedule's k-th.",
+          "likely_misconceptions": [
+            "[Inference] A greedy rule that works on several examples is correct",
+            "[Inference] An optimal schedule is unique"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch00.it13",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Exchange arguments: minimizing maximum lateness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Exchange: transform an optimal solution toward the greedy one without worsening it",
+            "Inversions between greedy order and another order",
+            "Earliest-deadline-first for maximum lateness"
+          ],
+          "target_mental_model": "Can prove earliest-deadline-first optimal by showing an adjacent swap never increases maximum lateness and inducting on inversions.",
+          "likely_misconceptions": [
+            "[Inference] An exchange argument assumes the greedy answer is optimal",
+            "[Inference] Each swap must strictly improve the solution"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "When greedy is valid: choice property and substructure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Greedy-choice property",
+            "Optimal substructure: the remainder is a smaller instance of the same problem",
+            "Fractional knapsack succeeds where 0/1 knapsack fails"
+          ],
+          "target_mental_model": "Can verify both properties for interval scheduling by exchange and pinpoint which fails for 0/1 knapsack with a counterexample.",
+          "likely_misconceptions": [
+            "[Inference] Optimal substructure alone justifies a greedy algorithm",
+            "[Inference] Greedy is valid for every optimization problem"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Disjoint sets: union-find with union by size",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch06.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Find and union as an interface on partitions",
+            "Forest representation with union by size",
+            "Depth grows only when an element's set at least doubles"
+          ],
+          "target_mental_model": "Can write union-find from a blank page, state its invariant, and prove find costs O(log n) by the doubling argument.",
+          "likely_misconceptions": [
+            "[Inference] Union by size and arbitrary union have the same worst-case depth",
+            "[Inference] Find must scan the whole set"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Minimum spanning trees: cut property, Kruskal, Prim",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04",
+            "ch07.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Spanning tree and cut",
+            "Cut property with an exchange proof",
+            "Kruskal and Prim as two uses of the cut property"
+          ],
+          "target_mental_model": "Can prove the cut property by exchange, derive Kruskal and Prim from it, and analyze each as O(E log V).",
+          "likely_misconceptions": [
+            "[Inference] A shortest-path tree from one vertex is a minimum spanning tree",
+            "[Inference] The minimum spanning tree is always unique"
+          ],
+          "spiral_links": [
+            "ch08.it02",
+            "ch08.it04",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Dynamic Programming",
+      "summary": "Dynamic programming is recursion with memory: define the subproblem, enumerate choices for the recurrence, and prove it by induction.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Overlap, memoization, tabulation, and cost",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it07",
+            "ch07.it04",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Overlapping subproblems make naive Fibonacci exponential",
+            "Memoization: cache results of calls",
+            "Bottom-up tabulation in dependency order",
+            "Cost = number of states times work per state"
+          ],
+          "target_mental_model": "Can derive naive Fibonacci's call recurrence, write memoized and bottom-up versions from a blank page, and compute cost as states times transitions.",
+          "likely_misconceptions": [
+            "[Inference] Recursion is inherently inefficient",
+            "[Inference] The bottom-up fill order can be chosen arbitrarily"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Finding the state and recurrence by enumerating choices",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "State: the information the remaining decisions depend on",
+            "Recurrence by enumerating every first or last choice",
+            "Base cases and where the answer lives"
+          ],
+          "target_mental_model": "For a new problem such as rod cutting, can name the state, list every choice, write the recurrence and base cases, and locate the answer.",
+          "likely_misconceptions": [
+            "[Inference] A good state is whatever is convenient to index in code",
+            "[Inference] Base cases are details to fill in last"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Proving a DP correct: substructure and induction over order",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it02",
+            "ch08.it03",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Cut-and-paste proof of optimal substructure",
+            "Recurrence correct by induction on subproblem order",
+            "Longest simple path lacks optimal substructure"
+          ],
+          "target_mental_model": "Can write a three-part DP proof: choice plus optimal sub-solutions, all choices covered, induction over a well-founded order.",
+          "likely_misconceptions": [
+            "[Inference] If a recurrence matches sample answers no proof is needed",
+            "[Inference] Every optimization problem has optimal substructure"
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "One-dimensional DP: weighted intervals and coin change",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03",
+            "ch08.it01",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Weighted interval scheduling: take or skip the last interval",
+            "Predecessor lookup by binary search",
+            "Coin change where greedy fails and DP succeeds"
+          ],
+          "target_mental_model": "Can derive and prove OPT(j) = max(OPT(j-1), w_j + OPT(p(j))), write it from a blank page, and build a coin system where greedy fails.",
+          "likely_misconceptions": [
+            "[Inference] The earliest-finish rule still works once intervals carry weights",
+            "[Inference] Greedy coin change is right for every coin system"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Two-dimensional DP: LCS and edit distance",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "State as a pair of prefix lengths",
+            "Recurrence by cases on the last characters",
+            "Reconstructing a solution by tracing stored choices"
+          ],
+          "target_mental_model": "Can derive both recurrences from last-character cases, fill tables by hand, write both from a blank page, and recover an alignment in Theta(mn).",
+          "likely_misconceptions": [
+            "[Inference] A subsequence must be contiguous",
+            "[Inference] Table values alone give the solution without tracing choices"
+          ],
+          "spiral_links": [
+            "ch09.it02",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Knapsack and pseudo-polynomial time",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it05",
+            "ch08.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "State: items considered and remaining capacity",
+            "Time Theta(nW)",
+            "Pseudo-polynomial: polynomial in the number W, exponential in its bit length"
+          ],
+          "target_mental_model": "Can derive and prove the 0/1 knapsack recurrence and explain why Theta(nW) is not polynomial in input size, since W takes about log2 W bits.",
+          "likely_misconceptions": [
+            "[Inference] Theta(nW) is polynomial time in the input size",
+            "[Inference] A dynamic program shows knapsack is easy in every sense"
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "State-shape patterns: prefix, interval, subset, tree",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Prefix and suffix states for sequences",
+            "Interval states for split-point problems",
+            "Subset and tree-node states"
+          ],
+          "target_mental_model": "Given an unfamiliar problem, can choose a state shape by asking what remains after a decision, and derive an interval recurrence for ordering a chain of products with given per-product cost.",
+          "likely_misconceptions": [
+            "[Inference] Every DP is a table indexed by a prefix",
+            "[Inference] Adding more state variables is free"
+          ],
+          "spiral_links": [
+            "ch09.it02",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "chapter_index": 10,
+      "title": "Weighted Shortest Paths",
+      "summary": "Shortest-path algorithms are a greedy proof (Dijkstra) and a dynamic-programming proof (Bellman-Ford) over one relaxation invariant.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch10.it01",
+          "item_index": 1,
+          "title": "Weighted paths and relaxation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Path weight and shortest-path distance",
+            "Relaxation: improve an estimate through one edge",
+            "Upper-bound invariant: estimates never fall below true distance"
+          ],
+          "target_mental_model": "Can perform relaxations by hand and prove by induction that estimates never drop below true distance, using the triangle inequality.",
+          "likely_misconceptions": [
+            "[Inference] Fewest edges means smallest weight",
+            "[Inference] A relaxation can push an estimate below the true distance"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it02",
+          "item_index": 2,
+          "title": "Dijkstra's algorithm: greedy proof and heap cost",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch10.it01",
+            "ch08.it03",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Settle the closest unsettled vertex",
+            "Invariant: a settled vertex's estimate is its true distance, needing non-negative weights",
+            "Cost O((V + E) log V) with a binary heap"
+          ],
+          "target_mental_model": "Can write Dijkstra from a blank page, prove the invariant while marking where non-negativity is used, and build a negative-edge counterexample.",
+          "likely_misconceptions": [
+            "[Inference] Adding a large constant to every weight removes negative edges without changing the answer",
+            "[Inference] A vertex's estimate is final once first assigned"
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch06.it03",
+            "ch10.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch10.it03",
+          "item_index": 3,
+          "title": "Bellman-Ford: dynamic programming over path length",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch10.it01",
+            "ch09.it03",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Subproblem: shortest path using at most k edges",
+            "A shortest simple path has at most V-1 edges",
+            "Negative-cycle detection and cost O(VE)"
+          ],
+          "target_mental_model": "Can derive the at-most-k-edges recurrence, prove round k realizes it, show an improvement in round V certifies a reachable negative cycle, and write it from a blank page.",
+          "likely_misconceptions": [
+            "[Inference] Shortest paths always exist when edges may be negative",
+            "[Inference] Relaxing each edge once is enough"
+          ],
+          "spiral_links": [
+            "ch09.it03",
+            "ch10.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "chapter_index": 11,
+      "title": "Randomized Algorithms",
+      "summary": "Randomness moves bad luck from the input to the algorithm's coin flips, where expectation can measure it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch11.it01",
+          "item_index": 1,
+          "title": "Expected cost over the algorithm's own coins",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it16",
+            "ch01.it04",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Las Vegas versus Monte Carlo",
+            "Expectation over internal coins versus average over inputs",
+            "Independent repetition shrinks failure probability"
+          ],
+          "target_mental_model": "Can say which guarantee is random for a given algorithm, explain why random pivots give the same expected bound for every input, and compute repetitions needed for a target failure probability.",
+          "likely_misconceptions": [
+            "[Inference] Average-case analysis and expectation over internal coins are the same thing",
+            "[Inference] Randomized algorithms are only probably correct"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it16",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch11.it02",
+          "item_index": 2,
+          "title": "Randomized quicksort: expected comparisons",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch11.it01",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Indicator X_ij for 'elements i and j are ever compared'",
+            "Pr[compared] = 2/(j-i+1)",
+            "Harmonic sum gives O(n log n)"
+          ],
+          "target_mental_model": "Can derive E[comparisons] as a sum over pairs of 2/(j-i+1), bound it by O(n log n), and justify the pair probability.",
+          "likely_misconceptions": [
+            "[Inference] Expected cost is the average of the best and worst cases",
+            "[Inference] Summing indicator variables requires them to be independent"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch00.it16",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "chapter_index": 12,
+      "title": "Reductions and Intractability",
+      "summary": "Reductions transfer algorithms downward and hardness upward, turning 'I recognise this problem' into a proof.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch12.it01",
+          "item_index": 1,
+          "title": "Decision problems, polynomial time, and certificates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch09.it06",
+            "ch03.it01",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Decision problem (yes/no)",
+            "Class P: polynomial time measured in input bits",
+            "Certificate and polynomial-time verifier: the class NP"
+          ],
+          "target_mental_model": "Can recast an optimization problem as a decision problem, give a certificate and verifier for Independent Set, and explain why easy to verify does not obviously mean easy to solve.",
+          "likely_misconceptions": [
+            "[Inference] NP stands for 'not polynomial'",
+            "[Inference] Pseudo-polynomial time counts as polynomial time"
+          ],
+          "spiral_links": [
+            "ch09.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it02",
+          "item_index": 2,
+          "title": "Polynomial-time reductions: direction and two-way correctness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch12.it01",
+            "ch07.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Reduction A <=p B maps instances of A to instances of B",
+            "Direction: B easy implies A easy; A hard implies B hard",
+            "Two-way proof: yes maps to yes and yes pulls back to yes"
+          ],
+          "target_mental_model": "Can say which direction a hardness reduction must go and prove Independent Set to Clique via the complement graph correct both ways in polynomial time.",
+          "likely_misconceptions": [
+            "[Inference] To prove B is hard, reduce B to a known hard problem",
+            "[Inference] Showing only that yes-instances map to yes-instances makes a reduction correct"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch12.it03",
+          "item_index": 3,
+          "title": "NP-completeness and a chain of reductions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch12.it02"
+          ],
+          "concepts_introduced": [
+            "NP-complete: in NP and every NP problem reduces to it",
+            "Gadget reduction from 3-SAT to Independent Set",
+            "Independent Set to Vertex Cover by complement"
+          ],
+          "target_mental_model": "Taking SAT's NP-completeness as given, can build the 3-SAT to Independent Set reduction, prove both directions, derive Vertex Cover, and list what an NP-completeness proof must contain.",
+          "likely_misconceptions": [
+            "[Inference] A problem in NP is automatically NP-complete",
+            "[Inference] NP-complete problems can never be solved, so exact search and heuristics are pointless"
+          ],
+          "spiral_links": [
+            "ch12.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "chapter_index": 13,
+      "title": "Synthesis: Diagnosing Unfamiliar Problems",
+      "summary": "Combine every proof obligation into a diagnostic habit, then produce complete solutions unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch13.it01",
+          "item_index": 1,
+          "title": "Diagnosing a problem from its structure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch07.it01",
+            "ch08.it03",
+            "ch09.it03",
+            "ch12.it02"
+          ],
+          "concepts_introduced": [
+            "Structural questions: independent pieces, safe local choice, overlapping subproblems, hidden graph, known problem in disguise",
+            "Each technique's proof obligation",
+            "Small-instance counterexample before commitment"
+          ],
+          "target_mental_model": "Given an unseen problem, can write its specification, ask the structural questions in order, name each technique's proof obligation, and reject techniques whose obligation fails on a small instance.",
+          "likely_misconceptions": [
+            "[Inference] A technique can be chosen by matching keywords in the problem statement",
+            "[Inference] Filling in a technique's template meets its proof obligation"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch08.it03",
+            "ch09.it03",
+            "ch12.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch13.it02",
+          "item_index": 2,
+          "title": "Unaided drills and transfer: specification to proof to cost",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch13.it01",
+            "ch04.it06",
+            "ch03.it02",
+            "ch10.it03",
+            "ch11.it02"
+          ],
+          "concepts_introduced": [
+            "Full solution from a blank page: specification, code, cost, proof",
+            "Choosing the proof tool: invariant, induction, exchange, cut-and-paste, contradiction",
+            "Interleaved problems whose surface features mislead",
+            "Self-audit checklist: edge cases, termination, base cases, units"
+          ],
+          "target_mental_model": "Can solve fresh, interleaved problems end to end with no hints, justify the technique by the property that holds or fails, and audit the result against the checklist.",
+          "likely_misconceptions": [
+            "[Inference] A solution is finished once the code passes sample tests",
+            "[Inference] Problems that look alike are solved by the same technique"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it06",
+            "ch08.it01",
+            "ch10.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
