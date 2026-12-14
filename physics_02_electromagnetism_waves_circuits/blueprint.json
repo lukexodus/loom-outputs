@@ -1,0 +1,2088 @@
+{
+  "schema_version": 2,
+  "topic": "Physics 02 — Electromagnetism, Waves & Circuits",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen electrostatics, DC/AC circuit, magnetic-induction, or wave-optics problem, reason from fields, conservation of charge/energy, and Maxwell-Faraday causality to compute circuit/field behavior unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Physics | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with signed numbers, fractions and ratios",
+    "Rearranging a single equation to isolate one unknown",
+    "Reading values and trends from an x-y graph",
+    "Squares, square roots and whole-number powers",
+    "Running and reading a short Python script"
+  ],
+  "pretraining_gaps": [
+    "SI units, metric prefixes, scientific notation and scaling",
+    "Right-triangle trigonometry, radians and sphere/cylinder geometry",
+    "Vectors, dot and cross products, torque",
+    "Velocity, acceleration, Newton's laws and circular motion",
+    "Derivatives as rates of change and the derivative rules used here",
+    "Integrals as accumulation and basic antiderivatives",
+    "Exponentials, natural logarithms and first-order rate equations",
+    "Work, path sums, potential energy and energy conservation",
+    "Sinusoids and simple harmonic motion",
+    "Simultaneous linear equations"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Measurement, Vectors, Rates, Energy & Oscillation",
+      "summary": "Build the geometric, rate, accumulation and energy tools in which every field and circuit law is written.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Units, Prefixes & Scaling Sense",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic with signed numbers, fractions and ratios",
+            "Squares, square roots and whole-number powers"
+          ],
+          "concepts_introduced": [
+            "SI units and metric prefixes",
+            "Scientific notation",
+            "Dimensional consistency check",
+            "Linear and inverse-square scaling"
+          ],
+          "target_mental_model": "Anchor: converting a 2 mm gap, a 5 µs pulse and a 3 km cable into SI. Reject answers with wrong units and predict how an output changes when an input doubles. Boundary: a unit check exposes wrong formulas but cannot catch a missing pure number such as 2 or π.",
+          "likely_misconceptions": [
+            "A prefix is decoration, so 5 µs can be entered as 5",
+            "If the units match, the formula must be right"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Triangles, Radians & Round-Object Geometry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Sine, cosine and tangent as side ratios",
+            "Radian as arc length over radius",
+            "Sphere and cylinder areas and volumes"
+          ],
+          "target_mental_model": "Anchor: a ladder against a wall and a wheel rolling through one radius of arc. Split a slanted length into perpendicular legs and say how sphere and cylinder areas grow with radius. Boundary: side ratios need a right triangle; sin θ ≈ θ needs θ in radians and below about 0.2.",
+          "likely_misconceptions": [
+            "Cosine always gives the x-component, wherever the angle is measured from",
+            "Degrees and radians can be swapped freely in formulas"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Vectors: Arrows You Can Add",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Vector components",
+            "Vector addition",
+            "Magnitude and direction",
+            "Unit vector"
+          ],
+          "target_mental_model": "Anchor: a treasure-map walk of 3 m east then 4 m north. Add arrows by components and recover the resultant's size and direction. Boundary: magnitudes add directly only when arrows point the same way.",
+          "likely_misconceptions": [
+            "The magnitude of a sum equals the sum of the magnitudes",
+            "A negative component means a negative magnitude"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Rates of Change: Derivatives from a Stopwatch",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading values and trends from an x-y graph"
+          ],
+          "concepts_introduced": [
+            "Average rate of change",
+            "Instantaneous rate as a shrinking-interval limit",
+            "Derivative as tangent slope",
+            "Velocity and acceleration"
+          ],
+          "target_mental_model": "Anchor: a cart's position table sampled at shrinking time steps. Estimate rates numerically and sketch the derivative graph of a curve. Boundary: no derivative exists at a jump or sharp corner, such as an idealized switching event.",
+          "likely_misconceptions": [
+            "A large value implies a large rate of change",
+            "Zero velocity implies zero acceleration"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Force, Acceleration & Circular Motion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Free-body diagram",
+            "Newton's second and third laws",
+            "Centripetal acceleration"
+          ],
+          "target_mental_model": "Anchor: a ball whirled on a string. From a free-body diagram, predict the acceleration's direction and the force needed to stay on the circle. Boundary: inertial frames and speeds far below light.",
+          "likely_misconceptions": [
+            "Motion needs a force in the direction of motion",
+            "An outward centrifugal force acts on the ball in the ground frame"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Dot Product, Cross Product & Torque",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Dot product as aligned amount",
+            "Cross product and right-hand rule",
+            "Torque"
+          ],
+          "target_mental_model": "Anchor: pushing a box at an angle and turning a bolt with a wrench. Predict when each product vanishes and find a cross product's direction by hand. Boundary: the cross product is a 3D operation that flips sign when the order swaps.",
+          "likely_misconceptions": [
+            "A × B equals B × A",
+            "A cross product lies in the same plane as its two inputs"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "The Derivative Rules This Course Uses",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Power rule",
+            "Derivatives of sine and cosine",
+            "Chain rule for a scaled input"
+          ],
+          "target_mental_model": "Anchor: a script comparing finite-difference slopes against each rule. Produce derivatives of At^n and A sin(kt) unaided. Boundary: the sine and cosine rules hold only for angles in radians.",
+          "likely_misconceptions": [
+            "The derivative of sin(kt) is cos(kt), dropping k",
+            "Adding a constant to a function changes its derivative"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Accumulation: Integrals as Sums of Slivers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Riemann sum",
+            "Signed area under a curve",
+            "Definite integral with limits"
+          ],
+          "target_mental_model": "Anchor: water collected from a tap whose flow varies. Turn 'add all the small pieces' into a numerical sum, then an integral, and predict its sign from the graph. Boundary: a finite-step sum is approximate; for well-behaved functions the error shrinks with the step.",
+          "likely_misconceptions": [
+            "An integral is only a symbol rule, not a sum",
+            "Area below the axis counts as positive"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Exponentials & Natural Logarithms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "Squares, square roots and whole-number powers"
+          ],
+          "concepts_introduced": [
+            "e^x as the function equal to its own rate",
+            "Natural logarithm as the inverse",
+            "Derivative of e^(kt)"
+          ],
+          "target_mental_model": "Anchor: a balance compounded ever more often. Predict equal-ratio change in equal times and use ln to solve for when a value is reached. Boundary: ln takes only positive, dimensionless arguments.",
+          "likely_misconceptions": [
+            "The power rule applies to e^(kt)",
+            "ln(a + b) equals ln a + ln b"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Undoing Rates: The Antiderivatives You Need",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Integrated rate equals net change",
+            "Antiderivatives of powers including 1/r²",
+            "Integral of 1/r as ln r",
+            "Antiderivatives of sine, cosine and exponential"
+          ],
+          "target_mental_model": "Anchor: recovering distance from a speedometer log. Evaluate the definite integrals used in fields, potentials and transients and check them numerically. Boundary: 1/r and 1/r² cannot be integrated through r = 0.",
+          "likely_misconceptions": [
+            "The integral of 1/r² is ln(r²)",
+            "Limits can be dropped once the antiderivative is written"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Self-Limiting Change: First-Order Rate Equations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it10",
+            "Running and reading a short Python script"
+          ],
+          "concepts_introduced": [
+            "Rate proportional to the remaining gap",
+            "Time constant",
+            "Initial and final values",
+            "Euler time-stepping"
+          ],
+          "target_mental_model": "Anchor: a cooling cup of coffee. From dx/dt = (x_final − x)/τ, sketch x(t) before solving, write the solution, and write the one-line update rule that simulates it. Boundary: linear single-storage systems with constant τ and x_final.",
+          "likely_misconceptions": [
+            "The final value is reached exactly after one or five time constants",
+            "Each time constant removes the same absolute amount"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Work, Path Sums & Energy Conservation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Work as a sum of F·Δl along a path",
+            "Kinetic energy and the work-energy theorem",
+            "Conservative force and potential energy"
+          ],
+          "target_mental_model": "Anchor: carrying a box to a shelf by two different routes. Compute work along a path and decide whether a potential energy can be defined. Boundary: only conservative forces have a potential energy; friction does not.",
+          "likely_misconceptions": [
+            "Work is force times distance regardless of direction",
+            "Potential energy belongs to one object rather than an interacting system"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Oscillation: Sinusoids & Simple Harmonic Motion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Amplitude, angular frequency and phase",
+            "Rate of a sinusoid leads by a quarter cycle",
+            "Equation x'' = −ω²x"
+          ],
+          "target_mental_model": "Anchor: a mass on a spring. Predict position, velocity and energy at any phase and read ω straight from the equation of motion. Boundary: needs a restoring effect proportional to displacement and no damping.",
+          "likely_misconceptions": [
+            "Speed is greatest where displacement is greatest",
+            "A larger amplitude gives a higher frequency"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it14",
+          "item_index": 14,
+          "title": "Simultaneous Equations Without Guesswork",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Substitution",
+            "Elimination",
+            "Independent equations",
+            "Back-substitution check"
+          ],
+          "target_mental_model": "Anchor: recovering two unknown ticket prices from two receipts. Solve two or three linear equations by hand and verify in every original. Boundary: a unique solution needs as many independent, consistent equations as unknowns.",
+          "likely_misconceptions": [
+            "Any N equations fix N unknowns, even if one repeats another",
+            "A negative answer signals an algebra mistake"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Charge, Electric Field & Gauss's Law",
+      "summary": "Charges set up a field in space that superposition builds piece by piece and Gauss's law shortcuts when symmetry allows.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Charge: Two Signs, Counted & Conserved",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Positive and negative charge",
+            "Conservation of charge",
+            "Quantization in units of e"
+          ],
+          "target_mental_model": "Anchor: a balloon rubbed on hair. Track where electrons go and keep the isolated system's total charge fixed. Boundary: conservation applies to the whole isolated system, not each object; the graininess of charge is invisible at everyday scales.",
+          "likely_misconceptions": [
+            "Rubbing creates charge",
+            "A neutral object contains no charges"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Conductors, Insulators & Induced Charge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Mobile versus bound charge",
+            "Polarization",
+            "Charging by induction and grounding"
+          ],
+          "target_mental_model": "Anchor: a charged rod near a metal can and paper scraps. Predict how charge shifts or polarizes and why neutral objects are attracted. Boundary: conductor versus insulator is a matter of degree and timescale; strong fields break insulators down.",
+          "likely_misconceptions": [
+            "Only charged objects can be attracted by a charged rod",
+            "Positive charges flow through a metal toward the rod"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Coulomb's Law & Superposition of Forces",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Inverse-square force between point charges",
+            "Coulomb constant and ε₀",
+            "Vector superposition of forces"
+          ],
+          "target_mental_model": "Anchor: three charges at the corners of a right triangle. Draw each force arrow, resolve and add. Boundary: applies to static point charges (or fixed spherically symmetric ones seen from outside) in vacuum.",
+          "likely_misconceptions": [
+            "The larger charge pushes harder on the smaller one",
+            "Doubling the separation halves the force"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "The Electric Field: A Property of Each Point in Space",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Field as force per unit test charge",
+            "Field of a point charge",
+            "Force F = qE"
+          ],
+          "target_mental_model": "Anchor: a table of force-per-coulomb readings around one charged sphere. Draw the field before any second charge exists, then predict the force on either sign. Boundary: a probing charge must be too small to rearrange the sources.",
+          "likely_misconceptions": [
+            "The field exists only while a test charge is present",
+            "A released charge's velocity always points along the field"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Adding Fields: Field Maps & the Dipole",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "Running and reading a short Python script"
+          ],
+          "concepts_introduced": [
+            "Superposition of fields",
+            "Field lines",
+            "Electric dipole"
+          ],
+          "target_mental_model": "Anchor: a Python arrow plot of a +q/−q pair. Sketch two-charge fields from symmetry and far-field limits, then verify. Boundary: field lines show direction (and only roughly strength); they are not particle paths.",
+          "likely_misconceptions": [
+            "Field lines are the trajectories of released charges",
+            "Field lines can cross where two charges' fields overlap"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Charged Rings & Rods: Slice, Then Integrate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Line and surface charge density",
+            "Charge element dq",
+            "Symmetry cancellation of components",
+            "Field integral"
+          ],
+          "target_mental_model": "Anchor: a uniformly charged ring seen from its axis, then a rod seen end-on. Choose dq, draw dE, keep the surviving component and integrate. Boundary: at distances much larger than the object, the result must reduce to a point charge.",
+          "likely_misconceptions": [
+            "dE magnitudes can be integrated without resolving components",
+            "Any spread-out charge acts like a point charge at its center"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Electric Flux: Field Through a Surface",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it08",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Area vector",
+            "Flux as E·ΔA",
+            "Surface integral over patches",
+            "Outward sign convention for closed surfaces"
+          ],
+          "target_mental_model": "Anchor: rain through a tilted hoop. Predict the sign and size of flux through flat, tilted and closed surfaces. Boundary: nothing actually flows; flux sums only the field component normal to each patch.",
+          "likely_misconceptions": [
+            "Flux is the field strength at the surface",
+            "Zero net flux means zero field everywhere on the surface"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Gauss's Law: Enclosed Charge Fixes Net Flux",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Gauss's law",
+            "Gaussian surface as an imaginary boundary",
+            "Link to the inverse-square law"
+          ],
+          "target_mental_model": "Anchor: one point charge inside spheres of two radii. State net flux by counting enclosed charge and explain why radius cancels. Boundary: always true, but by itself it gives only net flux, not the field at each point.",
+          "likely_misconceptions": [
+            "Outside charges have no effect on E at the surface",
+            "Changing the surface's shape changes the net flux"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "Symmetry Shortcuts: Sphere, Line & Plane",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Spherical symmetry",
+            "Cylindrical symmetry",
+            "Planar symmetry",
+            "Choosing a surface that makes the flux trivial"
+          ],
+          "target_mental_model": "Anchor: a charged ball, long wire and wide sheet side by side. Judge whether symmetry allows solving for E, pick the surface and derive each falloff. Boundary: infinite-line and sheet results hold near real objects, far from ends and edges.",
+          "likely_misconceptions": [
+            "E equals Q/(ε₀ × area) for any shape",
+            "A large charged sheet's field weakens with distance like a point charge's"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Electric Potential, Conductors & Capacitance",
+      "summary": "Energy per unit charge turns vector field problems into scalar bookkeeping and explains how capacitors store energy.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Voltage: Electric Energy per Unit Charge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it12",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Electric potential energy",
+            "Potential difference ΔV = ΔU/q",
+            "Volt and electron-volt"
+          ],
+          "target_mental_model": "Anchor: a proton crossing the gap between two charged plates. Treat potential like height: predict which way each sign speeds up and its kinetic energy gain. Boundary: a single-valued potential requires a static field; the induced fields of ch05 break it.",
+          "likely_misconceptions": [
+            "Voltage and potential energy are the same thing",
+            "A point has a voltage independent of any reference"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Field and Potential: Sum Forward, Slope Back",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "ΔV = −∫E·dl",
+            "E as the negative slope of V",
+            "Equipotential surfaces",
+            "Path independence"
+          ],
+          "target_mental_model": "Anchor: a hill's contour map beside a parallel-plate diagram. Convert E graphs to V graphs and back, drawing equipotentials perpendicular to field lines. Boundary: E_x = −dV/dx gives only the x-component.",
+          "likely_misconceptions": [
+            "V = 0 at a point implies E = 0 there",
+            "Every charge is pushed toward lower potential"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Potential from Many Charges & Assembly Energy",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Point-charge potential kq/r",
+            "Scalar superposition",
+            "Configuration energy counted by pairs"
+          ],
+          "target_mental_model": "Anchor: bringing three charges in from far away one at a time. Compute V without components and the work to assemble a configuration. Boundary: choosing V = 0 at infinity fails for idealized infinite lines and sheets.",
+          "likely_misconceptions": [
+            "Potentials add as vectors",
+            "System energy is Σ qV, overlooking that this counts every pair twice"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Conductors in Electrostatic Equilibrium",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it08",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Zero field inside conducting material",
+            "Excess charge resides on surfaces",
+            "Conductor as an equipotential",
+            "Electrostatic shielding"
+          ],
+          "target_mental_model": "Anchor: a hollow metal can with a charge held inside. Reason from 'mobile charge moves until the net force is zero' to where charge sits. Boundary: static equilibrium only; once charge keeps flowing (ch03), E inside is not zero.",
+          "likely_misconceptions": [
+            "E = 0 inside because a metal contains no charges",
+            "An ungrounded metal shell hides an enclosed charge from the outside"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Capacitance: Holding Separated Charge",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it09",
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Capacitance C = Q/V",
+            "Parallel-plate field",
+            "C = ε₀A/d"
+          ],
+          "target_mental_model": "Anchor: two parallel plates held at a fixed voltage, then isolated. Derive C from Gauss's law and ΔV and predict the effect of changing area or gap. Boundary: gap much smaller than plate size, and field below breakdown.",
+          "likely_misconceptions": [
+            "A charged capacitor holds a large net charge",
+            "Capacitance rises when more voltage is applied"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Energy Stored in the Field",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Stored energy from accumulating V dq",
+            "U = ½CV²",
+            "Electric energy density"
+          ],
+          "target_mental_model": "Anchor: ferrying charge between plates one small packet at a time. Explain the one half as charging against a rising voltage and locate the energy in the gap. Boundary: ½ε₀E² is for vacuum; a linear dielectric replaces ε₀ with κε₀.",
+          "likely_misconceptions": [
+            "Stored energy is QV",
+            "The energy sits on the metal plates rather than in the field"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Dielectrics: Matter Inside the Gap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Polarization reduces the internal field",
+            "Dielectric constant κ",
+            "Fixed-charge versus fixed-voltage conditions"
+          ],
+          "target_mental_model": "Anchor: sliding a glass slab into a charged capacitor. Decide whether Q or V is held fixed and propagate the change to E and U. Boundary: constant κ assumes a linear material below breakdown.",
+          "likely_misconceptions": [
+            "A dielectric always increases stored energy",
+            "Polarization means charge flows across the gap"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Capacitors in Series & Parallel",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Parallel shares voltage",
+            "Series shares charge",
+            "Equivalent capacitance"
+          ],
+          "target_mental_model": "Anchor: two capacitors wired both ways to one voltage supply. Derive combination rules from equipotential wires and charge conservation, then reduce a mixed network. Boundary: equal series charge assumes initially uncharged plates and an isolated middle node.",
+          "likely_misconceptions": [
+            "Series capacitances simply add",
+            "Series capacitors always have equal voltages"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "DC Circuits, Kirchhoff's Rules & RC Transients",
+      "summary": "A circuit is charge conservation at nodes plus energy conservation around loops, with capacitors adding memory and delay.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Current: Charge in Motion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Current I = dq/dt",
+            "Conventional current direction",
+            "Drift velocity",
+            "Current density"
+          ],
+          "target_mental_model": "Anchor: counting charge through one cross-section of a copper wire. Picture slow electron drift set up quickly by a field along the whole wire. Boundary: a current-carrying conductor is not in electrostatic equilibrium, so E inside is nonzero.",
+          "likely_misconceptions": [
+            "Current is used up as it passes through a bulb",
+            "Electrons race from switch to bulb at near light speed"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Resistance, Resistivity & Ohm's Law",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Resistance R = V/I",
+            "Resistivity and R = ρL/A",
+            "Ohmic versus non-ohmic behavior"
+          ],
+          "target_mental_model": "Anchor: measured I–V tables for a resistor and an LED. Predict R from material and shape and decide from data whether Ohm's law applies. Boundary: constant R fails for diodes, LEDs and strongly heated filaments.",
+          "likely_misconceptions": [
+            "Every device obeys V = IR with a constant R",
+            "Raising the voltage raises an ohmic resistor's resistance"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Sources, EMF & Power",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it12",
+            "ch02.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "EMF as energy supplied per charge",
+            "Internal resistance",
+            "Power P = VI",
+            "Sign of delivered versus absorbed power"
+          ],
+          "target_mental_model": "Anchor: a worn battery dimming a bulb. Trace energy from chemistry to heat and compute terminal voltage and power. Boundary: the EMF-plus-series-resistor model ignores how the battery changes as it drains.",
+          "likely_misconceptions": [
+            "A battery supplies the same current to any load",
+            "EMF is a force measured in newtons"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Junction Rule: Charge Does Not Pile Up at a Node",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Schematic node and branch",
+            "Assumed current direction",
+            "Kirchhoff's current law"
+          ],
+          "target_mental_model": "Anchor: a water-pipe tee beside its three-wire schematic. Put an arrow on every branch and write charge balance at each node. Boundary: assumes junctions store no net charge, unlike a single capacitor plate.",
+          "likely_misconceptions": [
+            "Current splits equally at every junction",
+            "The first branch reached takes its share before the others are considered"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Loop Rule: Voltage Changes Sum to Zero",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Rises and drops when traversing elements",
+            "Kirchhoff's voltage law",
+            "Ground reference and node voltage"
+          ],
+          "target_mental_model": "Anchor: a hiking loop that returns to the same altitude. Tally potential changes around any loop, using ground as sea level. Boundary: assumes negligible changing magnetic flux through the loop, revisited in ch05.",
+          "likely_misconceptions": [
+            "Crossing a resistor is always a drop, whatever the direction",
+            "Ground soaks up current regardless of the rest of the circuit"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Series, Parallel & Dividers Derived",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Series equivalence",
+            "Parallel equivalence",
+            "Voltage and current dividers",
+            "Short and open circuits"
+          ],
+          "target_mental_model": "Anchor: a two-resistor voltage divider. Identify series and parallel by connectivity, not drawing layout, and test zero and infinite resistance limits. Boundary: bridge-like networks cannot be reduced by series-parallel steps alone.",
+          "likely_misconceptions": [
+            "Resistors drawn side by side are in parallel",
+            "Adding a parallel branch increases total resistance"
+          ],
+          "spiral_links": [
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Multi-Loop Circuits, Systematically",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it14",
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Branch-current method",
+            "Node-voltage method",
+            "Power-balance check"
+          ],
+          "target_mental_model": "Anchor: two batteries feeding a shared resistor. Choose independent equations for an unseen multi-loop circuit, solve, and audit that delivered power equals absorbed power. Boundary: linear solving assumes ideal sources and ohmic elements.",
+          "likely_misconceptions": [
+            "Every visible loop adds an independent equation",
+            "A negative current means the solution failed"
+          ],
+          "spiral_links": [
+            "ch00.it14",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Thévenin Equivalents & Real Meters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Thévenin voltage and resistance",
+            "Ideal ammeter and voltmeter",
+            "Loading effect"
+          ],
+          "target_mental_model": "Anchor: a voltmeter disturbing a high-resistance divider. Replace a network at two terminals with one source and one resistor and predict what a load does. Boundary: linear networks only, and the equivalence holds only at those terminals.",
+          "likely_misconceptions": [
+            "To find Thévenin resistance, voltage sources become open circuits",
+            "A real meter reads a circuit without affecting it"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it09",
+          "item_index": 9,
+          "title": "RC Charging: A Circuit with Memory",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch02.it05",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Capacitor current i = C dv/dt",
+            "Charging equation from the loop rule",
+            "Time constant RC",
+            "Initial and final circuit behavior"
+          ],
+          "target_mental_model": "Anchor: a capacitor charging through a resistor, step-simulated in a short script. Write the loop rule as a rate equation and sketch v and i before solving. Boundary: ideal R and C, step input, no leakage.",
+          "likely_misconceptions": [
+            "Electrons cross the capacitor gap to complete the current",
+            "The capacitor fills at a constant rate until full"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it10",
+          "item_index": 10,
+          "title": "Discharge, Switching & Energy Accounting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it08",
+            "ch03.it09"
+          ],
+          "concepts_introduced": [
+            "Continuity of capacitor voltage",
+            "Initial-final-τ method",
+            "Energy dissipated while charging"
+          ],
+          "target_mental_model": "Anchor: a camera flash charging slowly and dumping quickly. Solve any one-capacitor switched circuit from v just before, v long after and τ = R_th C. Boundary: voltage continuity fails only in the zero-resistance, infinite-current idealization.",
+          "likely_misconceptions": [
+            "Capacitor voltage jumps the instant a switch flips",
+            "All energy drawn from the battery ends up in the capacitor"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it11",
+          "item_index": 11,
+          "title": "RC Delay in Digital Logic",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it08",
+            "ch03.it10"
+          ],
+          "concepts_introduced": [
+            "Logic threshold crossing",
+            "Half-swing delay t = τ ln 2",
+            "Capacitive load from fan-out"
+          ],
+          "target_mental_model": "Anchor: one logic gate driving several gate inputs. Estimate threshold-crossing time and how delay grows with each added input. Boundary: transistors are only roughly linear R and C; long, fast wires need wave treatment.",
+          "likely_misconceptions": [
+            "Digital signals switch instantaneously",
+            "Propagation delay always equals one time constant"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch03.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Magnetic Forces & Sources of Magnetic Field",
+      "summary": "Moving charges feel sideways magnetic forces and also produce circulating magnetic fields.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Magnetic Force on a Moving Charge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it12",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Magnetic field B",
+            "Lorentz force q(E + v×B)",
+            "Magnetic force does no work on a point charge"
+          ],
+          "target_mental_model": "Anchor: an electron beam bent by a bar magnet. Predict force direction for either charge sign and when it vanishes. Boundary: the split into E and B depends on the observer, so work in one lab frame.",
+          "likely_misconceptions": [
+            "Magnetic force pushes charges along B toward a pole",
+            "A stationary charge feels a force from a steady magnetic field"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Circles, Helices & Crossed Fields",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Cyclotron radius",
+            "Cyclotron period",
+            "Velocity selector"
+          ],
+          "target_mental_model": "Anchor: a mass spectrometer. Predict orbit radius, period and the speed that passes crossed fields undeflected. Boundary: uniform fields, speeds far below light, radiation ignored.",
+          "likely_misconceptions": [
+            "Faster particles take longer to complete an orbit",
+            "The magnetic field speeds the particle up"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Forces & Torques on Current Loops",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Force on a wire IL×B",
+            "Magnetic dipole moment",
+            "Torque on a loop",
+            "Commutator in a DC motor"
+          ],
+          "target_mental_model": "Anchor: a rectangular coil between magnet poles. Sum the side forces to show why it twists without translating and how a motor keeps turning. Boundary: zero net force holds in a uniform field only.",
+          "likely_misconceptions": [
+            "A current loop in a uniform field accelerates as a whole",
+            "A DC motor keeps spinning without reversing its loop current"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Currents Make Fields: Biot–Savart",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Field of a current element",
+            "Long straight wire field",
+            "Field at a loop center",
+            "Force between parallel currents"
+          ],
+          "target_mental_model": "Anchor: compass needles around a current-carrying wire. Build B from current pieces, use the right-hand grip and predict whether two wires attract. Boundary: steady currents; the long-wire result needs a length much greater than the distance.",
+          "likely_misconceptions": [
+            "B points radially from a wire like E from a line charge",
+            "Parallel currents repel because like things repel"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Ampère's Law & Solenoids",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it12",
+            "ch01.it09",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Circulation ∮B·dl",
+            "Signed enclosed current",
+            "Symmetric Amperian loop",
+            "Solenoid field"
+          ],
+          "target_mental_model": "Anchor: a long solenoid. Choose a loop that makes circulation trivial and derive fields in wires and solenoids. Boundary: this form holds for steady currents only; a charging capacitor breaks it, repaired in ch07.",
+          "likely_misconceptions": [
+            "Currents outside the loop contribute nothing to B on the loop",
+            "Ampère's law can be solved for B for any wire shape"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch01.it08",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Magnetic Flux, No Monopoles & Magnets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Magnetic flux",
+            "Zero net magnetic flux through closed surfaces",
+            "Ferromagnets as aligned atomic dipoles"
+          ],
+          "target_mental_model": "Anchor: cutting a bar magnet in half. Contrast closed-surface flux for E and B and explain why two magnets result. Boundary: no monopole has been observed; tiny current loops are only a classical stand-in for a quantum effect.",
+          "likely_misconceptions": [
+            "Cutting a magnet isolates a north pole",
+            "Field lines stop at the poles instead of continuing through the magnet"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Induction, Inductance & RL/LC Transients",
+      "summary": "Changing magnetic flux drives an EMF whose direction respects energy conservation, giving circuits inertia and oscillation.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Faraday's Law: Change Makes EMF",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it03",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "EMF from the rate of flux change",
+            "Flux linkage over N turns",
+            "Changing field, area or angle"
+          ],
+          "target_mental_model": "Anchor: pushing a magnet into a coil wired to a meter. Turn a flux-time graph into an EMF graph and name what is changing. Boundary: EMF follows the rate, not the size, of flux; sliding-contact circuits need care in defining the loop.",
+          "likely_misconceptions": [
+            "A strong steady field through a coil induces current",
+            "Induction happens only when a magnet moves"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Lenz's Law: Direction from Energy Conservation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Opposition to the change in flux",
+            "Induced-direction procedure",
+            "Eddy-current braking"
+          ],
+          "target_mental_model": "Anchor: a magnet drifting slowly down a copper tube. Predict induced current direction and show the opposite choice would create free energy. Boundary: an open loop has an EMF but no sustained current, so no braking.",
+          "likely_misconceptions": [
+            "The induced field always opposes the external field",
+            "Energy removed by magnetic braking simply vanishes"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Motional EMF & Generators",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it13",
+            "ch04.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Motional EMF Bℓv",
+            "Charge separation by magnetic force",
+            "Rotating-loop generator"
+          ],
+          "target_mental_model": "Anchor: a metal bar sliding on rails. Derive its EMF from both magnetic force and flux change, then predict a generator's sinusoid. Boundary: Bℓv needs field, velocity and bar mutually perpendicular, with a uniform field.",
+          "likely_misconceptions": [
+            "Any loop moving through a uniform field has a net EMF",
+            "A rotating loop naturally outputs constant voltage"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Induced Electric Fields: When the Loop Rule Breaks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Maxwell-Faraday law ∮E·dl = −dΦ_B/dt",
+            "Non-conservative electric field",
+            "Path-dependent voltmeter readings"
+          ],
+          "target_mental_model": "Anchor: two voltmeters on the same two points, routed on opposite sides of a changing solenoid, disagreeing. Compute the circulating E with or without a wire. Boundary: lumped circuit rules survive if changing flux stays inside components.",
+          "likely_misconceptions": [
+            "No wire means no induced electric field",
+            "Voltage between two points stays path-independent while flux changes"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Inductance & Magnetic Energy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Self-inductance and v = L di/dt",
+            "Mutual inductance",
+            "Stored energy ½LI²",
+            "Magnetic energy density"
+          ],
+          "target_mental_model": "Anchor: a solenoid used as an inductor. Derive its L and treat it as electrical inertia against changes in current. Boundary: constant L assumes no core saturation.",
+          "likely_misconceptions": [
+            "An inductor opposes current itself, even when steady",
+            "An air-core coil's inductance grows with current"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "RL Transients & the Inductive Kick",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it11",
+            "ch03.it10",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Continuity of inductor current",
+            "Time constant L/R",
+            "Flyback voltage and diode protection"
+          ],
+          "target_mental_model": "Anchor: an electromagnet coil being switched off. Apply initial-final-τ to RL circuits and predict the voltage spike on opening. Boundary: an ideal switch predicts an unbounded spike; real circuits arc or provide a diode path.",
+          "likely_misconceptions": [
+            "Opening the switch stops inductor current instantly",
+            "A larger resistance makes an RL circuit respond more slowly"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "LC Oscillation & Damped RLC",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it13",
+            "ch03.it10",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Natural frequency 1/√(LC)",
+            "Energy exchange between electric and magnetic stores",
+            "Damping by resistance"
+          ],
+          "target_mental_model": "Anchor: a charged capacitor released into a coil. Map charge, current, L and C onto a mass-spring system and draw quarter-cycle energy snapshots. Boundary: ideal LC never decays; real losses damp it, and heavy damping removes oscillation.",
+          "likely_misconceptions": [
+            "Current is zero when the capacitor is fully discharged",
+            "Resistance only shrinks the amplitude and can never stop oscillation"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "AC Circuits, Phasors & Resonance",
+      "summary": "In sinusoidal steady state, circuit rate equations become the addition of rotating arrows.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Alternating Sources & RMS",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it13",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Sinusoidal source",
+            "Root-mean-square value",
+            "Average power in a resistor"
+          ],
+          "target_mental_model": "Anchor: the same heater run from AC and from DC. Find the DC value giving equal heating and convert between peak and RMS. Boundary: RMS = peak/√2 holds for pure sinusoids only.",
+          "likely_misconceptions": [
+            "A 230 V mains rating is the peak voltage",
+            "Average power is zero because average voltage is zero"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Phasors: Sinusoids as Rotating Arrows",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it13",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Phasor and its projection",
+            "Phase lead and lag",
+            "Adding same-frequency sinusoids as vectors"
+          ],
+          "target_mental_model": "Anchor: the shadow of a rotating clock hand. Add shifted sinusoids as arrows and check against a plotted sum. Boundary: one common frequency, linear sums, steady state.",
+          "likely_misconceptions": [
+            "Peak values of series voltages add arithmetically",
+            "A phasor points in a real direction in space"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Reactance: R, C & L Under AC",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it09",
+            "ch05.it05",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Resistor current in phase",
+            "Capacitive reactance with current leading",
+            "Inductive reactance with current lagging"
+          ],
+          "target_mental_model": "Anchor: a simulated sine source driving R, C and L one at a time. Derive each phase shift by differentiation and predict low- and high-frequency limits. Boundary: ideal linear parts after transients have died.",
+          "likely_misconceptions": [
+            "Reactance dissipates heat like resistance",
+            "A capacitor blocks AC just as it blocks steady DC"
+          ],
+          "spiral_links": [
+            "ch03.it09",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Series RLC: Impedance & Phase Angle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it05",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Common-current reference phasor",
+            "Impedance magnitude",
+            "Source phase angle"
+          ],
+          "target_mental_model": "Anchor: one numeric series RLC circuit. Draw the voltage triangle and compute current amplitude and phase for unseen values. Boundary: the loop rule adds instantaneous values or phasors, never bare RMS magnitudes.",
+          "likely_misconceptions": [
+            "Z = R + X_L + X_C",
+            "No element voltage can exceed the source voltage"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Parallel AC Branches: Add Current Arrows",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Common-voltage reference phasor",
+            "Phasor form of the junction rule",
+            "Cancellation of opposed L and C currents"
+          ],
+          "target_mental_model": "Anchor: R, L and C branches across one source. Find the source current and explain why it can be smaller than a branch current. Boundary: ideal branches with no winding or wire resistance.",
+          "likely_misconceptions": [
+            "Source current is the sum of branch current amplitudes",
+            "Parallel impedances add directly"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Resonance, Quality Factor & Power Factor",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it07",
+            "ch06.it01",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Resonant frequency",
+            "Quality factor and bandwidth",
+            "Power factor cos φ"
+          ],
+          "target_mental_model": "Anchor: tuning a radio. Predict resonant behavior, sharpness and the real power absorbed. Boundary: added series resistance broadens resonance, whereas a larger parallel resistance sharpens it.",
+          "likely_misconceptions": [
+            "At resonance the individual L and C voltages are zero",
+            "V_rms × I_rms is always the power consumed"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "RC & RL Filters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch03.it11",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Frequency-dependent voltage divider",
+            "Cutoff frequency",
+            "Low-pass versus high-pass"
+          ],
+          "target_mental_model": "Anchor: removing hiss from audio with one resistor and one capacitor. Sketch output/input against frequency and tie the cutoff to τ. Boundary: assumes negligible load current; loading shifts the response.",
+          "likely_misconceptions": [
+            "A low-pass filter removes everything above cutoff",
+            "The RC divider ratio is X_C/(R + X_C)"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch03.it08",
+            "ch03.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Transformers & Power Delivery",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch05.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Turns ratio",
+            "Ideal power balance",
+            "Line loss I²R and high-voltage transmission"
+          ],
+          "target_mental_model": "Anchor: a power line from plant to house. Follow the shared changing flux and compute why transmission uses high voltage. Boundary: ideal ratios ignore leakage flux, winding resistance and core losses.",
+          "likely_misconceptions": [
+            "A transformer works on steady DC",
+            "Stepping voltage up creates extra power"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Maxwell's Equations & Electromagnetic Waves",
+      "summary": "Completing Ampère's law closes a set of four field laws that predicts light.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Displacement Current: Repairing Ampère",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it05",
+            "ch03.it09",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Two-surface capacitor paradox",
+            "Displacement current ε₀ dΦ_E/dt",
+            "Ampère-Maxwell law"
+          ],
+          "target_mental_model": "Anchor: a loop around the lead of a charging capacitor. Show that two surfaces on one loop disagree without the new term, and compute B in the gap. Boundary: inside good conductors at circuit frequencies the term is negligible.",
+          "likely_misconceptions": [
+            "Displacement current is charge crossing the gap",
+            "Magnetic fields arise only where charges flow"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Maxwell's Four Laws as One System",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it08",
+            "ch04.it06",
+            "ch05.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Flux laws versus circulation laws",
+            "Charges and currents as the underlying sources",
+            "Charge conservation built into the laws"
+          ],
+          "target_mental_model": "Anchor: re-reading the point charge, solenoid and capacitor through all four laws. Pick which law constrains which field. Boundary: each law relates quantities at the same instant, not a delayed chain; influences from sources travel at finite speed.",
+          "likely_misconceptions": [
+            "A changing field creates the other field a moment later, leapfrog style",
+            "Each law applies only to its own textbook setup"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it04",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Traveling Waves: Shapes That Move",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Waveform f(x − vt)",
+            "Wavelength, frequency and v = λf",
+            "Wave number and phase kx − ωt",
+            "Rate in x versus rate in t"
+          ],
+          "target_mental_model": "Anchor: a pulse sent along a rope. Freeze the wave in space or watch one point over time, taking each rate separately. Boundary: an unchanging shape assumes a non-dispersive medium.",
+          "likely_misconceptions": [
+            "The medium travels along with the wave",
+            "Raising the source frequency makes the wave travel faster"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "From Maxwell to Light",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Thin-loop use of the two circulation laws",
+            "Speed c = 1/√(μ₀ε₀)",
+            "Mutually perpendicular E, B and travel direction",
+            "E = cB, in phase"
+          ],
+          "target_mental_model": "Anchor: a flat front of E advancing through two thin rectangular loops. Reproduce both loop steps, obtain the speed and find B from E. Boundary: plane traveling waves in vacuum, far from sources.",
+          "likely_misconceptions": [
+            "E and B are a quarter cycle apart and take turns",
+            "Electromagnetic waves need a material medium"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Sources of Radiation & the Spectrum",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch05.it07",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Accelerating charges radiate",
+            "Dipole antenna",
+            "Spectrum ordered by frequency and wavelength"
+          ],
+          "target_mental_model": "Anchor: a two-rod antenna driven by an oscillator. Say what its charges are doing and place radio through gamma rays on one axis. Boundary: classical theory does not explain atomic line spectra or photon effects.",
+          "likely_misconceptions": [
+            "Radio waves and visible light are different kinds of phenomena",
+            "A steady current in a straight wire radiates"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Energy Flow: Intensity & the Poynting Vector",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch05.it05",
+            "ch06.it01",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Poynting vector",
+            "Time-averaged intensity",
+            "Radiation pressure",
+            "Inverse-square spreading"
+          ],
+          "target_mental_model": "Anchor: sunlight on a panel, then a battery-resistor loop. Compute power through an area and trace circuit energy through the surrounding fields. Boundary: inverse-square spreading assumes an isotropic point source and no absorption.",
+          "likely_misconceptions": [
+            "Intensity is proportional to field amplitude, not its square",
+            "Circuit energy is carried inside the wire by the moving electrons"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it03",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Polarization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Polarization direction",
+            "Malus's law",
+            "Unpolarized light through a polarizer"
+          ],
+          "target_mental_model": "Anchor: three polarizing sheets. Project E onto each axis in turn and predict transmitted intensity. Boundary: Malus's law needs linearly polarized input and ideal polarizers.",
+          "likely_misconceptions": [
+            "Adding a polarizer can only reduce the transmitted light",
+            "Transmitted intensity is I cos θ"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Wave Optics & Course Integration",
+      "summary": "Phase differences decide interference and diffraction, and choosing the right physical model ties the course together.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Superposition & Coherence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch07.it03",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Superposition of waves",
+            "Phase difference from path difference",
+            "Constructive and destructive interference",
+            "Coherence"
+          ],
+          "target_mental_model": "Anchor: two dippers in a ripple tank. Add waves as phasors and predict intensity from phase difference. Boundary: a steady pattern needs coherent sources; for incoherent sources, average intensities add.",
+          "likely_misconceptions": [
+            "Destructive interference destroys energy",
+            "Two sources always give twice the intensity of one"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Reflection & Refraction from Wavefronts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Index of refraction",
+            "Frequency fixed while wavelength changes",
+            "Huygens wavelets",
+            "Snell's law"
+          ],
+          "target_mental_model": "Anchor: a marching rank crossing from pavement into mud. Build the bent wavefront and predict which way a ray turns, including total internal reflection. Boundary: ray reasoning needs features much larger than the wavelength.",
+          "likely_misconceptions": [
+            "Light's frequency changes on entering glass",
+            "Light bends away from the normal when it slows down"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Young's Double Slit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Path difference d sin θ",
+            "Bright and dark fringe conditions",
+            "Small-angle fringe spacing"
+          ],
+          "target_mental_model": "Anchor: a laser through two slits. Place every fringe and predict how each parameter moves them. Boundary: screen distance much larger than slit spacing, coherent single wavelength; the linear spacing formula needs small angles.",
+          "likely_misconceptions": [
+            "Each slit casts its own bright stripe",
+            "Moving the slits closer packs the fringes closer"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Thin-Film Colors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Optical path length",
+            "Half-cycle shift on reflection from a higher index",
+            "Film interference conditions"
+          ],
+          "target_mental_model": "Anchor: colors on a soap film. Count both extra travel and reflection flips before declaring bright or dark. Boundary: near-normal incidence and a film thinner than the light's coherence length.",
+          "likely_misconceptions": [
+            "Path difference alone decides bright or dark",
+            "The vacuum wavelength applies inside the film"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Single-Slit Diffraction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Wavelets across an aperture",
+            "Dark condition a sin θ = mλ",
+            "Central maximum width"
+          ],
+          "target_mental_model": "Anchor: a laser through a slowly narrowing slit. Pair or chain wavelet phasors to find the minima and predict spreading. Boundary: far-field pattern only; m = 0 is the bright center, not a minimum.",
+          "likely_misconceptions": [
+            "a sin θ = mλ marks bright fringes as in the double slit",
+            "A narrower slit gives a narrower pattern"
+          ],
+          "spiral_links": [
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Gratings & the Limit of Resolution",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Grating principal maxima",
+            "Single-slit envelope over multi-slit fringes",
+            "Rayleigh criterion"
+          ],
+          "target_mental_model": "Anchor: a DVD's rainbow and two distant headlights. Predict grating angles, missing orders and whether an aperture resolves two sources. Boundary: 1.22λ/D is a convention for diffraction-limited circular apertures.",
+          "likely_misconceptions": [
+            "Adding more slits moves the principal maxima",
+            "Enough magnification reveals arbitrarily fine detail"
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Diagnose the Regime, Then Solve",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it07",
+            "ch05.it04",
+            "ch06.it06",
+            "ch07.it02",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Static, quasi-static or wave regime selection",
+            "Charge and energy audit",
+            "Limiting-case verification"
+          ],
+          "target_mental_model": "Anchor: a wireless charging pad, a radio antenna and a coated glass surface. For an unseen mixed problem, name the governing law and why, solve, then audit. Boundary: lumped circuit analysis needs a circuit much smaller than the wavelength.",
+          "likely_misconceptions": [
+            "Choose whichever formula contains the given symbols",
+            "Circuit rules apply at any size and frequency"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch03.it07",
+            "ch03.it11",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

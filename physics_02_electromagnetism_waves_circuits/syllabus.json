@@ -1,0 +1,368 @@
+{
+  "topic": "physics_02_electromagnetism_waves_circuits",
+  "label": "Physics 02 — Electromagnetism, Waves & Circuits",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Measurement, Vectors, Rates, Energy & Oscillation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Units, Prefixes & Scaling Sense"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Triangles, Radians & Round-Object Geometry"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Vectors: Arrows You Can Add"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rates of Change: Derivatives from a Stopwatch"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Force, Acceleration & Circular Motion"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Dot Product, Cross Product & Torque"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Derivative Rules This Course Uses"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Accumulation: Integrals as Sums of Slivers"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Exponentials & Natural Logarithms"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Undoing Rates: The Antiderivatives You Need"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Self-Limiting Change: First-Order Rate Equations"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Work, Path Sums & Energy Conservation"
+        },
+        {
+          "item_index": 13,
+          "item_title": "Oscillation: Sinusoids & Simple Harmonic Motion"
+        },
+        {
+          "item_index": 14,
+          "item_title": "Simultaneous Equations Without Guesswork"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Charge, Electric Field & Gauss's Law",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Charge: Two Signs, Counted & Conserved"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Conductors, Insulators & Induced Charge"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Coulomb's Law & Superposition of Forces"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Electric Field: A Property of Each Point in Space"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Adding Fields: Field Maps & the Dipole"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Charged Rings & Rods: Slice, Then Integrate"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Electric Flux: Field Through a Surface"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Gauss's Law: Enclosed Charge Fixes Net Flux"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Symmetry Shortcuts: Sphere, Line & Plane"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Electric Potential, Conductors & Capacitance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Voltage: Electric Energy per Unit Charge"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Field and Potential: Sum Forward, Slope Back"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Potential from Many Charges & Assembly Energy"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Conductors in Electrostatic Equilibrium"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capacitance: Holding Separated Charge"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Energy Stored in the Field"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Dielectrics: Matter Inside the Gap"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capacitors in Series & Parallel"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "DC Circuits, Kirchhoff's Rules & RC Transients",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Current: Charge in Motion"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Resistance, Resistivity & Ohm's Law"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Sources, EMF & Power"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Junction Rule: Charge Does Not Pile Up at a Node"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Loop Rule: Voltage Changes Sum to Zero"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Series, Parallel & Dividers Derived"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Multi-Loop Circuits, Systematically"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Thévenin Equivalents & Real Meters"
+        },
+        {
+          "item_index": 9,
+          "item_title": "RC Charging: A Circuit with Memory"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Discharge, Switching & Energy Accounting"
+        },
+        {
+          "item_index": 11,
+          "item_title": "RC Delay in Digital Logic"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Magnetic Forces & Sources of Magnetic Field",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Magnetic Force on a Moving Charge"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Circles, Helices & Crossed Fields"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Forces & Torques on Current Loops"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Currents Make Fields: Biot–Savart"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Ampère's Law & Solenoids"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Magnetic Flux, No Monopoles & Magnets"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Induction, Inductance & RL/LC Transients",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Faraday's Law: Change Makes EMF"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Lenz's Law: Direction from Energy Conservation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Motional EMF & Generators"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Induced Electric Fields: When the Loop Rule Breaks"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Inductance & Magnetic Energy"
+        },
+        {
+          "item_index": 6,
+          "item_title": "RL Transients & the Inductive Kick"
+        },
+        {
+          "item_index": 7,
+          "item_title": "LC Oscillation & Damped RLC"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "AC Circuits, Phasors & Resonance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Alternating Sources & RMS"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Phasors: Sinusoids as Rotating Arrows"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reactance: R, C & L Under AC"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Series RLC: Impedance & Phase Angle"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Parallel AC Branches: Add Current Arrows"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Resonance, Quality Factor & Power Factor"
+        },
+        {
+          "item_index": 7,
+          "item_title": "RC & RL Filters"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Transformers & Power Delivery"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Maxwell's Equations & Electromagnetic Waves",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Displacement Current: Repairing Ampère"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Maxwell's Four Laws as One System"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Traveling Waves: Shapes That Move"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Maxwell to Light"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sources of Radiation & the Spectrum"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Energy Flow: Intensity & the Poynting Vector"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Polarization"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Wave Optics & Course Integration",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Superposition & Coherence"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reflection & Refraction from Wavefronts"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Young's Double Slit"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Thin-Film Colors"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Single-Slit Diffraction"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Gratings & the Limit of Resolution"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Diagnose the Regime, Then Solve"
+        }
+      ]
+    }
+  ]
+}
