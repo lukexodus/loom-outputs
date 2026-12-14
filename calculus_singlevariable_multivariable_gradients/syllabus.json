@@ -1,0 +1,282 @@
+{
+  "topic": "calculus_singlevariable_multivariable_gradients",
+  "label": "Calculus — Single-Variable & Multivariable Gradients",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: the algebra, functions, trigonometry, summation, vectors, and matrices calculus silently assumes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Functions as input-output rules: notation, domain, range, graphs"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Composition and decomposition: building and splitting function pipelines"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Expanding products and binomial powers, and testing algebra with numbers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Factoring and completing the square"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fractions and radicals with variables: common denominators, cancellation, conjugates"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Solving equations: the zero-product property and systems of two equations"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Lines, slope, and secant lines: average rate of change"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Exponent laws, inverse functions, and logarithms"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Trigonometry from the unit circle: radians, sine, cosine, Pythagorean identity"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Absolute value, distance, and inequalities"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Summation notation and closed-form sums"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Vectors, the dot product, norm, and angle"
+        },
+        {
+          "item_index": 13,
+          "item_title": "Matrices as linear maps: composition, products, and rotations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Limits: from average change to instantaneous change",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The speedometer problem: average rate over a shrinking interval"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Computing limits by algebra: substitution, factor-and-cancel, conjugates"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The closeness game: the epsilon-delta definition of a limit"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Limit laws, one-sided limits, and limits at infinity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Continuity: when the limit equals the value"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The derivative from first principles",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The derivative at a point: the limit of secant slopes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The derivative as a function: notation, power rule, and linearity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Local linearity: the derivative as the best linear approximation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "When derivatives fail: continuity, corners, cusps, vertical tangents"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Differentiation rules and the chain rule",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The product rule from rectangles and limits"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The reciprocal and quotient rules"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The chain rule: composing local linear approximations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Exponentials and logarithms: defining e, then differentiating e^x, ln x, a^x"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The squeeze theorem and the limit sin(θ)/θ → 1"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Derivatives of sine, cosine, and tangent from limits"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Using derivatives: shape, implicit relations, and one-variable optimization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Critical points and the shape of a graph"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Curvature and quadratic approximation: the second-derivative test"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Implicit differentiation and related rates"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Optimization by modeling: objective, constraint, and endpoints"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Accumulation: the integral and the Fundamental Theorem of Calculus",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Accumulation from rates: distance from speed and area under a rate graph"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Riemann sums and the definite integral as a limit"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Properties of the integral: signed area, additivity, linearity, bounds"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Fundamental Theorem, part 1: the derivative of accumulated area"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Fundamental Theorem, part 2: antiderivatives and evaluating integrals"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Substitution: the chain rule run backward"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Functions of several variables and partial derivatives",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Functions of two variables: surfaces, level curves, and slices"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Partial derivatives from the limit definition"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Higher-order partials, mixed partials, and many variables"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Gradients, directional derivatives, and tangent planes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Linear approximation in two variables: the tangent plane"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The gradient and the directional derivative"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Steepest ascent: why the gradient points uphill"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Gradients and level sets: perpendicularity and contour spacing"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Jacobians and the multivariable chain rule",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The chain rule along a path: d/dt f(x(t), y(t))"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Vectors of functions and the Jacobian matrix"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The multivariable chain rule: Jacobians multiply"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Multivariable optimization and the bridge to Physics 02 and Machine Learning",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Critical points and the Hessian test for two variables"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Constrained optimization: the chain rule along a constraint gives Lagrange's condition"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Gradient descent by hand: update rule, step size, and divergence"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Backpropagation by hand: the Jacobian chain rule on a tiny computational graph"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Physics bridge: force as negative gradient, power by the chain rule, equilibria as critical points"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: derive, optimize, and verify a multivariable problem unaided"
+        }
+      ]
+    }
+  ]
+}

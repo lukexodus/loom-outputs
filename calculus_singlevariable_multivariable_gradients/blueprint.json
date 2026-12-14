@@ -1,0 +1,1429 @@
+{
+  "schema_version": 2,
+  "topic": "Calculus — Single-Variable & Multivariable Gradients",
+  "expertise_level": "novice",
+  "learning_goal": "Derive derivatives, integrals, partial derivatives, gradients, and Jacobians from limits and accumulation, and apply the multivariable chain rule to optimization problems by hand — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Calculus | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with integers, fractions, and decimals, including order of operations",
+    "Plotting and reading points (x, y) on a Cartesian coordinate plane",
+    "Rearranging a single linear equation to isolate one unknown",
+    "The Pythagorean theorem for right triangles",
+    "Area of rectangles, triangles, and circles; volume of a box",
+    "Tracing a short input-to-output code snippet by hand (audit-level reading)"
+  ],
+  "pretraining_gaps": [
+    "Function notation, evaluating f at expressions such as f(x+h), domain and range, and graphs as point sets",
+    "Composition and decomposition of functions (inside-out evaluation, outer and inner functions)",
+    "Multi-step algebra: expanding products and binomial powers, and testing identities with numbers and counterexamples",
+    "Factoring and completing the square",
+    "Algebra with fractions and radicals: common denominators, cancelling factors, conjugates",
+    "Solving beyond one linear equation: zero-product property, quadratics, and systems of two equations",
+    "Lines, slope as a rate, and secant lines (average rate of change)",
+    "Exponent laws, inverse functions, and logarithms",
+    "Trigonometry from the unit circle: radians, sine and cosine, the Pythagorean identity",
+    "Absolute value as distance, inequalities, and interval notation",
+    "Summation (sigma) notation and closed-form sums",
+    "Vectors, the dot product, norms, and angles",
+    "Matrices as linear maps: matrix-vector products, matrix products as composition, rotations"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: the algebra, functions, trigonometry, summation, vectors, and matrices calculus silently assumes",
+      "summary": "Rebuild every pre-calculus skill the later derivations lean on, through worked traces and unaided drills, so no later step rests on an unexplained manipulation.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Functions as input-output rules: notation, domain, range, graphs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic with integers, fractions, and decimals, including order of operations",
+            "Plotting and reading points (x, y) on a Cartesian coordinate plane",
+            "Tracing a short input-to-output code snippet by hand (audit-level reading)"
+          ],
+          "concepts_introduced": [
+            "Function as a rule giving exactly one output per input, written f(x)",
+            "Domain and range: where the rule works and what it can produce",
+            "Graph as the set of points (x, f(x))"
+          ],
+          "target_mental_model": "Can evaluate f at numbers and at expressions such as f(x+h), read a graph as (input, output) pairs, and find where a rule breaks (division by zero, even root of a negative). Boundary: a curve giving one input two outputs is not a function.",
+          "likely_misconceptions": [
+            "f(x+h) means f(x) + h",
+            "Every equation relating x and y defines y as a function of x"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Composition and decomposition: building and splitting function pipelines",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Composition (f∘g)(x) = f(g(x)), evaluated inside-out",
+            "Decomposing a formula into an inner and an outer function",
+            "Order matters: f∘g and g∘f usually differ"
+          ],
+          "target_mental_model": "Can evaluate a pipeline numerically in order and split (3x+1)^5 or sqrt(1 - x^2) into inner and outer functions unaided. Boundary: f∘g is defined only where g(x) lands inside f's domain.",
+          "likely_misconceptions": [
+            "f(g(x)) is the product f(x)·g(x)",
+            "f(g(x)) = g(f(x))"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Expanding products and binomial powers, and testing algebra with numbers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Arithmetic with integers, fractions, and decimals, including order of operations"
+          ],
+          "concepts_introduced": [
+            "Distributive law: expanding (a+b)(c+d) term by term",
+            "Binomial expansions (a+b)^2, (a+b)^3 and the leading pattern of (a+b)^n",
+            "Substitution check: testing an identity with numbers, refuting a false one with a counterexample"
+          ],
+          "target_mental_model": "Can expand (x+h)^2 and (x+h)^3 without error, predict the first two terms of (x+h)^n (x^n + n·x^(n-1)·h), and expose a false identity by substituting numbers. Boundary: one passing example never proves an identity; one failing example disproves it.",
+          "likely_misconceptions": [
+            "(a+b)^2 = a^2 + b^2",
+            "Checking one numeric example proves an identity for all values"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Factoring and completing the square",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Common factors and the difference of squares",
+            "Factoring quadratics by reversing expansion",
+            "Completing the square, which yields the quadratic formula and the discriminant"
+          ],
+          "target_mental_model": "Can factor x^2 - 9 and x^2 + 5x + 6, rewrite ax^2 + bx + c as a(x + b/(2a))^2 + (c - b^2/(4a)), and tell when a quadratic stays positive (a > 0 and b^2 - 4ac < 0). Boundary: not every quadratic factors over the integers, but completing the square always works.",
+          "likely_misconceptions": [
+            "x^2 - 9 = (x - 3)^2",
+            "x^2 + 9 factors over the real numbers as (x + 3)(x - 3)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Fractions and radicals with variables: common denominators, cancellation, conjugates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Combining fractions over a common denominator and simplifying complex fractions",
+            "Cancel common factors, never common terms",
+            "Conjugate multiplication to remove a radical from a numerator or denominator"
+          ],
+          "target_mental_model": "Can simplify (1/(x+h) - 1/x)/h to -1/(x(x+h)) and (sqrt(x+h) - sqrt(x))/h to 1/(sqrt(x+h) + sqrt(x)) with every step justified. Boundary: cancellation is valid only for factors, and only where the cancelled factor is nonzero.",
+          "likely_misconceptions": [
+            "(x+3)/3 = x + 1 (cancelling a term)",
+            "sqrt(a+b) = sqrt(a) + sqrt(b)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Solving equations: the zero-product property and systems of two equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "Rearranging a single linear equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Zero-product property: a·b = 0 means a = 0 or b = 0 (solving by factoring or the quadratic formula)",
+            "Substitution: solve one equation for a variable, then substitute into the other",
+            "Elimination, and checking every candidate in all original equations"
+          ],
+          "target_mental_model": "Can solve {x^2 - 1 = 0, y = 2x} and {2x = λ, 2y = 2λ, x + 2y = 5} by hand and verify each candidate in every equation. Boundary: dividing by an expression that might be zero loses solutions (x^2 = 3x does not reduce to x = 3).",
+          "likely_misconceptions": [
+            "Dividing both sides of x^2 = 3x by x is harmless",
+            "A solution of one equation in a system is a solution of the system"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Lines, slope, and secant lines: average rate of change",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Plotting and reading points (x, y) on a Cartesian coordinate plane",
+            "Rearranging a single linear equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Slope as rise over run, Δy/Δx, with units (meters per second)",
+            "Point-slope form of a line",
+            "Secant line through two points of a curve as the average rate of change over an interval"
+          ],
+          "target_mental_model": "Can compute the slope and equation of the line through two graph points and read slope as output change per unit input change, with units. Boundary: a vertical line has no slope, and a secant slope describes an interval, not an instant.",
+          "likely_misconceptions": [
+            "Slope is y/x rather than the ratio of changes Δy/Δx",
+            "The average rate over an interval equals the rate at every moment inside it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Exponent laws, inverse functions, and logarithms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Exponent laws, including negative and fractional exponents, and the exponential function a^x",
+            "Inverse function as an undo-pipeline: f(f^-1(y)) = y",
+            "Logarithm as the inverse of an exponential, with the product and power laws"
+          ],
+          "target_mental_model": "Can simplify x^(-1), x^(1/2) expressions, undo a pipeline step by step to find an inverse, and solve a^x = b with logs. Boundary: logs need positive inputs, and an inverse exists only for one-to-one functions.",
+          "likely_misconceptions": [
+            "a^m · a^n = a^(mn)",
+            "log(a + b) = log(a) + log(b)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Trigonometry from the unit circle: radians, sine, cosine, Pythagorean identity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Plotting and reading points (x, y) on a Cartesian coordinate plane",
+            "The Pythagorean theorem for right triangles"
+          ],
+          "concepts_introduced": [
+            "Radian measure as arc length on the unit circle, with sector area θ/2",
+            "cos θ and sin θ as the (x, y) coordinates of a point on the unit circle",
+            "Pythagorean identity sin^2 θ + cos^2 θ = 1",
+            "Exact values at 0, π/6, π/4, π/3, π/2 from special triangles"
+          ],
+          "target_mental_model": "Can convert degrees and radians, place sin and cos of standard angles on the unit circle, and derive sin^2 + cos^2 = 1 from the circle's equation. Boundary: arc length = rθ and sector area = r^2θ/2 hold only in radians.",
+          "likely_misconceptions": [
+            "sin(a + b) = sin a + sin b",
+            "Radians are just another unit like degrees, so any formula survives changing the angle unit"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Absolute value, distance, and inequalities",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single linear equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Absolute value |a - b| as the distance between numbers; |x - a| < δ means a - δ < x < a + δ",
+            "Solving linear inequalities (flip the direction when multiplying by a negative) and interval notation",
+            "Triangle inequality |a + b| ≤ |a| + |b| and the tolerance budget it enables"
+          ],
+          "target_mental_model": "Can translate a closeness statement into an interval, solve |2x - 6| < 4 unaided, and show |u| < ε/2 and |v| < ε/2 imply |u + v| < ε. Boundary: the triangle inequality is an inequality, not an equality.",
+          "likely_misconceptions": [
+            "|a + b| = |a| + |b|",
+            "Multiplying both sides of an inequality by a negative number keeps its direction"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Summation notation and closed-form sums",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "Arithmetic with integers, fractions, and decimals, including order of operations"
+          ],
+          "concepts_introduced": [
+            "Sigma notation as a compact loop over an index, with linearity (pull out constants, split sums)",
+            "Sum of the first n integers, n(n+1)/2, by pairing",
+            "Sum of squares, n(n+1)(2n+1)/6, by telescoping (k+1)^3 - k^3"
+          ],
+          "target_mental_model": "Can expand and evaluate sums such as Σ(2k+1) from k=1 to 4, and derive and apply the integer and square sum formulas unaided. Boundary: closed forms depend on the index range; a sum from m to n has n - m + 1 terms.",
+          "likely_misconceptions": [
+            "Σk^2 = (Σk)^2",
+            "A sum from k = 0 to n has n terms"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Vectors, the dot product, norm, and angle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it03",
+            "The Pythagorean theorem for right triangles"
+          ],
+          "concepts_introduced": [
+            "Vectors as ordered lists and as arrows, with addition and scaling",
+            "Dot product u·v = Σ u_i v_i, norm |u| = sqrt(u·u), and unit vectors",
+            "Angle formula u·v = |u||v|cos θ, derived from the law of cosines"
+          ],
+          "target_mental_model": "Can compute dot products and lengths by hand, normalize a vector, and use u·v to get angles, projections, and perpendicularity. Boundary: the angle formula needs nonzero vectors, and scaling a vector scales u·v but not the angle.",
+          "likely_misconceptions": [
+            "The dot product of two vectors is a vector",
+            "u·v = 0 only when u or v is the zero vector"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Matrices as linear maps: composition, products, and rotations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it12",
+            "ch00.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Matrix-vector product as a linear map (each row dots the input vector)",
+            "Matrix product as composition of maps; shapes (m×k)(k×n) = m×n",
+            "Rotation matrices, and the angle-addition identities derived by composing rotations"
+          ],
+          "target_mental_model": "Can multiply a 2×2 or 2×3 matrix by a vector, multiply two matrices unaided, predict the output shape, and derive sin(a+b) and cos(a+b) from R(a)R(b). Boundary: matrix multiplication is not commutative, and inner shapes must match.",
+          "likely_misconceptions": [
+            "AB = BA for matrices",
+            "A matrix product multiplies entries position by position"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Limits: from average change to instantaneous change",
+      "summary": "Replace the impossible zero-length interval with a limit: the value a quotient settles toward as the interval shrinks.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The speedometer problem: average rate over a shrinking interval",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Average rate over [t, t+h] for s(t) = t^2, computed in a table with h = 1, 0.1, 0.01, 0.001",
+            "Limit as the value a quantity settles toward, not its value at h = 0",
+            "0/0 as a signal to simplify first, not an answer"
+          ],
+          "target_mental_model": "Can build the shrinking-h table by hand, read off the speed the averages settle toward, and confirm it by simplifying (s(t+h) - s(t))/h = 2t + h. Boundary: a table suggests but never proves a limit, and plugging in h = 0 first gives meaningless 0/0.",
+          "likely_misconceptions": [
+            "Instantaneous speed is undefined because no time elapses",
+            "The limit is the value obtained by plugging in h = 0"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Computing limits by algebra: substitution, factor-and-cancel, conjugates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Direct substitution when the expression is well-behaved at the point",
+            "Factor-and-cancel to resolve 0/0; the limit ignores the point itself",
+            "Conjugate multiplication for radicals and simplification of complex fractions"
+          ],
+          "target_mental_model": "Can evaluate lim (x^2 - 9)/(x - 3) as x→3 and lim ((1/(a+h)) - 1/a)/h as h→0 by hand, justifying each step. Boundary: cancellation changes the function only at x = a, and nonzero/0 signals blow-up rather than something to simplify.",
+          "likely_misconceptions": [
+            "0/0 means the limit does not exist",
+            "In (x^2 - 4)/(x - 2) you may cancel the x^2 against the x"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The closeness game: the epsilon-delta definition of a limit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Limit as a challenge-response game: for every tolerance ε there is a closeness δ",
+            "Why 0 < |x - a| < δ excludes x = a",
+            "A full ε-δ proof for a linear function"
+          ],
+          "target_mental_model": "Can prove lim (2x + 1) = 7 as x→3 by choosing δ = ε/2, and explain why a jump has no limit (some ε cannot be met). Boundary: the definition tests a proposed limit rather than finding it, and nonlinear cases need extra bounding steps.",
+          "likely_misconceptions": [
+            "δ is one fixed small number that works for every ε",
+            "The definition tells you what the limit is"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Limit laws, one-sided limits, and limits at infinity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Limit laws (sum, product, quotient), justified by an error budget, with the nonzero-denominator condition",
+            "One-sided limits; a two-sided limit exists only if both sides agree",
+            "Limits as n → ∞: 1/n → 0, and r^n → 0 when |r| < 1"
+          ],
+          "target_mental_model": "Can justify the sum law with an ε/2 + ε/2 budget, show lim |x|/x at 0 does not exist, and evaluate lim (1/6)(1 + 1/n)(2 + 1/n) = 1/3 as n→∞ unaided. Boundary: laws need both limits to exist, and the quotient law fails if the denominator's limit is 0.",
+          "likely_misconceptions": [
+            "If the left-hand limit exists, the limit exists",
+            "Infinity is a number you can plug in (∞/∞ = 1)"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Continuity: when the limit equals the value",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Continuity at a point: f(a) exists, the limit exists, and they are equal",
+            "Removable, jump, and infinite discontinuities",
+            "Sums, products, quotients, and compositions of continuous functions are continuous where defined"
+          ],
+          "target_mental_model": "Can test the three conditions at a point, classify a discontinuity, and repair a removable one by redefining f(a). Boundary: 1/x is continuous at every point of its domain, and continuity at a point says nothing about behavior far away.",
+          "likely_misconceptions": [
+            "If the limit exists at a, f is continuous at a",
+            "1/x is a discontinuous function"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The derivative from first principles",
+      "summary": "Define the derivative as the limit of secant slopes and read it as the best local linear approximation that every later chapter generalizes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The derivative at a point: the limit of secant slopes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Difference quotient (f(a+h) - f(a))/h as the slope of a secant line",
+            "f'(a) as the limit of the difference quotient, derived by hand for x^2, 1/x, and sqrt(x)",
+            "Tangent line as the limit of secants; derivative as instantaneous rate with units"
+          ],
+          "target_mental_model": "Can derive f'(a) from the definition for x^2, 1/x, and sqrt(x), write the tangent line y = f(a) + f'(a)(x - a), and state the rate with units. Boundary: the two-sided limit must exist; a vertical tangent has no finite derivative.",
+          "likely_misconceptions": [
+            "A tangent line meets the curve at exactly one point and never crosses it",
+            "The difference quotient at a small h already is the derivative"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The derivative as a function: notation, power rule, and linearity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Derivative function f'(x) and notation f', dy/dx, d/dx",
+            "Power rule d/dx x^n = n·x^(n-1) derived by binomial expansion for positive integers",
+            "Linearity: constant-multiple and sum rules from the limit laws"
+          ],
+          "target_mental_model": "Can derive d/dx x^4 by expanding (x+h)^4 and differentiate any polynomial term by term. Boundary: the proof covers positive integer exponents; 1/x and sqrt(x) were checked by hand, and the general exponent is settled once e and ln exist.",
+          "likely_misconceptions": [
+            "d/dx 5 = 5",
+            "The power rule applies to 2^x because it contains a power"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Local linearity: the derivative as the best linear approximation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Linear approximation f(a+h) ≈ f(a) + f'(a)h",
+            "Error that shrinks faster than h (exactly h^2 for x^2); 'differentiable' means locally linear",
+            "Differentials dy ≈ f'(x)dx as bookkeeping for small changes"
+          ],
+          "target_mental_model": "Can estimate sqrt(4.1) and (2.03)^2 from tangent lines and predict how the error scales when h is halved. Boundary: the approximation is trustworthy only near a, and dy/dx is a limit, not a literal quotient of tiny numbers.",
+          "likely_misconceptions": [
+            "The tangent-line estimate is as accurate far from a as near a",
+            "Halving h halves the approximation error"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "When derivatives fail: continuity, corners, cusps, vertical tangents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Differentiable implies continuous, derived by multiplying the quotient by h",
+            "Failure modes: corner (|x|), cusp, vertical tangent (x^(1/3)), jump",
+            "One-sided derivatives and the zoom-in test for local linearity"
+          ],
+          "target_mental_model": "Can derive that differentiability implies continuity and show with one-sided quotients that |x| has no derivative at 0. Boundary: continuity does not imply differentiability, and smooth-looking graphs such as x^(1/3) can have vertical tangents.",
+          "likely_misconceptions": [
+            "Every continuous function is differentiable",
+            "A graph with no visible corners must be differentiable everywhere"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Differentiation rules and the chain rule",
+      "summary": "Derive each rule from the limit or from local linearity so the derivative of any composite formula can be produced unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The product rule from rectangles and limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Product rule (fg)' = f'g + fg'",
+            "Derivation by adding and subtracting f(x+h)g(x), and by a rectangle whose sides change",
+            "Why the corner term Δf·Δg vanishes in the limit"
+          ],
+          "target_mental_model": "Can derive the product rule two ways and check it on x^2·x^3 against the power rule. Boundary: both factors must be differentiable at x, and (fg)' is not f'g'.",
+          "likely_misconceptions": [
+            "(fg)' = f'g'",
+            "The tiny corner rectangle Δf·Δg survives in the derivative"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The reciprocal and quotient rules",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Reciprocal rule (1/g)' = -g'/g^2 derived from the difference quotient",
+            "Quotient rule (f/g)' = (f'g - fg')/g^2 from f·(1/g)",
+            "Domain caveat: valid only where g(x) ≠ 0"
+          ],
+          "target_mental_model": "Can derive the reciprocal rule with a common denominator, build the quotient rule from the product rule, and test it on x^5/x^2. Boundary: valid only where g ≠ 0, and swapping the numerator order flips the sign.",
+          "likely_misconceptions": [
+            "(f/g)' = f'/g'",
+            "The numerator can be written f·g' - f'·g"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "The chain rule: composing local linear approximations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "(f∘g)'(x) = f'(g(x))·g'(x): rates multiply along a pipeline",
+            "Derivation by feeding the inner linear approximation into the outer, with the repair for Δu = 0",
+            "Outer-inner bookkeeping with each layer labeled"
+          ],
+          "target_mental_model": "Can derive the chain rule from two linear approximations and differentiate (3x+1)^5 and sqrt(1 - x^2) unaided, then verify one case by expanding first. Boundary: both functions must be differentiable where used, and 'cancelling du' is only a mnemonic that hides the Δu = 0 case.",
+          "likely_misconceptions": [
+            "(f∘g)'(x) = f'(x)·g'(x)",
+            "d/dx (3x+1)^5 = 5(3x+1)^4"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Exponentials and logarithms: defining e, then differentiating e^x, ln x, a^x",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch02.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "The constant e as the base where (e^h - 1)/h → 1, located by a numeric experiment",
+            "d/dx e^x = e^x, and d/dx a^x = a^x·ln a via a^x = e^(x ln a)",
+            "d/dx ln x = 1/x by differentiating e^(ln x) = x with the chain rule"
+          ],
+          "target_mental_model": "Can tabulate (a^h - 1)/h for several bases, find the base where it equals 1, and derive the three derivatives unaided. Boundary: existence of that limit is taken from numerical evidence here, and the power rule never applies to a variable exponent.",
+          "likely_misconceptions": [
+            "d/dx e^x = x·e^(x-1)",
+            "d/dx ln(g(x)) = 1/g(x)"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The squeeze theorem and the limit sin(θ)/θ → 1",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Squeeze theorem: a function trapped between two functions with the same limit shares it",
+            "Area comparison on the unit circle: sin θ < θ < tan θ for 0 < θ < π/2",
+            "lim sin θ/θ = 1 and lim (cos θ - 1)/θ = 0 as θ → 0"
+          ],
+          "target_mental_model": "Can draw the triangle-sector-triangle picture, squeeze sin θ/θ between cos θ and 1, and derive (cos θ - 1)/θ → 0 with a conjugate. Boundary: valid only in radians, and the argument for θ > 0 extends by symmetry because sin θ/θ is even.",
+          "likely_misconceptions": [
+            "sin θ/θ → 0 because the numerator → 0",
+            "The limit is still 1 when θ is measured in degrees"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Derivatives of sine, cosine, and tangent from limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it05",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "d/dx sin x = cos x via the angle-addition identity and the two trig limits",
+            "d/dx cos x = -sin x, and tan x via the quotient rule",
+            "Chain rule with trig layers, such as d/dx sin(3x^2)"
+          ],
+          "target_mental_model": "Can split (sin(x+h) - sin x)/h into sin x·(cos h - 1)/h + cos x·sin h/h, take limits, and then differentiate sin(3x^2) and tan x unaided. Boundary: radians only; in degrees an extra π/180 factor appears.",
+          "likely_misconceptions": [
+            "d/dx cos x = +sin x",
+            "d/dx sin(3x) = cos(3x)"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Using derivatives: shape, implicit relations, and one-variable optimization",
+      "summary": "Turn derivative values into decisions about where a function rises, bends, and attains extremes under constraints.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Critical points and the shape of a graph",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "The sign of f' gives local increase or decrease, from the difference quotient",
+            "Fermat's theorem: an interior local extremum forces f'(c) = 0 (or f' undefined)",
+            "Critical points, and why f' = 0 alone is not enough (x^3)"
+          ],
+          "target_mental_model": "Can show that right- and left-hand difference quotients have opposite signs at an interior extremum, find critical points, and classify them with a sign chart of f'. Boundary: needs an interior point and differentiability; extrema can sit at endpoints or corners, and global monotonicity on an interval relies on the Mean Value Theorem, used here but not proved.",
+          "likely_misconceptions": [
+            "f'(c) = 0 guarantees a local max or min",
+            "Every maximum occurs where f' = 0"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Curvature and quadratic approximation: the second-derivative test",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Second derivative as the rate of change of slope (concavity)",
+            "Quadratic approximation f(a+h) ≈ f(a) + f'(a)h + (1/2)f''(a)h^2 by matching value, slope, and curvature",
+            "Second-derivative test, and why f'' = 0 is inconclusive (x^3 versus x^4)"
+          ],
+          "target_mental_model": "Can derive the 1/2 by matching derivatives of c0 + c1·h + c2·h^2, explain why f'' > 0 gives a local minimum, and apply the test to cubic and quartic examples. Boundary: the quadratic fit is local, and f'' = 0 leaves min, max, or neither.",
+          "likely_misconceptions": [
+            "f'' > 0 means f is increasing",
+            "f'' = 0 means an inflection point"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Implicit differentiation and related rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Differentiate both sides of F(x, y) = c, treating y as an unknown function of x",
+            "Solve for dy/dx to get the slope of a curve that is not a function graph",
+            "Related rates: differentiate every quantity with respect to time using the chain rule"
+          ],
+          "target_mental_model": "Can find the slope of x^2 + y^2 = 25 at (3, 4) and solve a sliding-ladder problem by writing the relation, differentiating in t, and substituting afterwards. Boundary: dy/dx is undefined at vertical tangents, and instantaneous values are substituted only after differentiating.",
+          "likely_misconceptions": [
+            "d/dx (y^2) = 2y",
+            "Plug in the instantaneous values before differentiating a related-rates relation"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Optimization by modeling: objective, constraint, and endpoints",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch01.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Objective and constraint: translate a word problem into f(x, y) and g(x, y) = c",
+            "Eliminate the constraint to get a one-variable objective with its domain",
+            "Closed-interval method: compare critical points and endpoints"
+          ],
+          "target_mental_model": "Can set up and solve 'maximize the area enclosed by 40 m of fence' and 'minimize the surface of a can of fixed volume' unaided, justify the answer, and check units. Boundary: the Extreme Value Theorem (used, not proved) needs continuity on a closed bounded interval; on open domains an optimum may not exist.",
+          "likely_misconceptions": [
+            "The first critical point found is the optimum without checking endpoints",
+            "Differentiating with the second variable held constant is fine even though the constraint ties it to the first"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Accumulation: the integral and the Fundamental Theorem of Calculus",
+      "summary": "Build the integral as a limit of accumulating small contributions, then show that accumulation and rate of change are inverse operations.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Accumulation from rates: distance from speed and area under a rate graph",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it07",
+            "Area of rectangles, triangles, and circles; volume of a box"
+          ],
+          "concepts_introduced": [
+            "Accumulation = rate × time when the rate is constant",
+            "Area under a rate graph as accumulated quantity, with units (m/s × s = m)",
+            "Approximating a varying rate by constant-rate slices (left, right, midpoint)"
+          ],
+          "target_mental_model": "Can estimate distance from a table of speeds by summing slices, explain why finer slices help, and bracket the truth with left and right sums for a monotone rate. Boundary: left and right sums bracket the area only for monotone functions, and 'area' means signed accumulation, not the geometry of the path.",
+          "likely_misconceptions": [
+            "The area under a velocity graph is the area of the region the object moves through",
+            "A left-endpoint sum always underestimates"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Riemann sums and the definite integral as a limit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it11",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Riemann sum Σ f(x_i)Δx with Δx = (b - a)/n",
+            "Definite integral as the limit of Riemann sums as n → ∞",
+            "Computing the integral of x^2 from 0 to b from the definition, using the sum-of-squares formula"
+          ],
+          "target_mental_model": "Can write an n-slice right-endpoint sum for x^2 on [0, b], simplify it with the sum-of-squares formula, and take n → ∞ to get b^3/3 unaided. Boundary: the limit exists, independent of sample points, for continuous f; no finite sum, however large n, is the integral.",
+          "likely_misconceptions": [
+            "Left and right endpoint sums converge to different values",
+            "A very large finite n gives the exact integral"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Properties of the integral: signed area, additivity, linearity, bounds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Signed (net) area versus total area; swapping limits flips the sign",
+            "Additivity over intervals and linearity of the integral",
+            "Bounds m(b - a) ≤ integral ≤ M(b - a) and average value"
+          ],
+          "target_mental_model": "Can compute net area from a graph, split an integral at an interior point, and bound an integral between min × width and max × width. Boundary: linearity does not extend to products, and net area can be zero while total area is not.",
+          "likely_misconceptions": [
+            "The integral of f·g equals the integral of f times the integral of g",
+            "An integral cannot be negative because area is never negative"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Fundamental Theorem, part 1: the derivative of accumulated area",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch02.it01",
+            "ch01.it05",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Accumulation function A(x), the integral of f(t) from a to x",
+            "A'(x) = f(x): the sliver over [x, x+h] is about f(x)·h, squeezed by continuity",
+            "Variable upper limit with the chain rule: d/dx of the integral up to g(x) is f(g(x))·g'(x)"
+          ],
+          "target_mental_model": "Can bound (A(x+h) - A(x))/h between the min and max of f on [x, x+h], squeeze to A'(x) = f(x), and differentiate the integral of sin t from 0 to x^2 unaided. Boundary: f must be continuous at x, and the lower limit only shifts A by a constant.",
+          "likely_misconceptions": [
+            "d/dx of the integral of f from a to x equals f(x) - f(a)",
+            "d/dx of the integral of f from 0 to x^2 equals f(x^2)"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "The Fundamental Theorem, part 2: antiderivatives and evaluating integrals",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch02.it02",
+            "ch03.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Antiderivative F with F' = f; any two differ by a constant C",
+            "Evaluation theorem: integral from a to b of f = F(b) - F(a), derived from A(x) = F(x) + C",
+            "Reversing the derivative table: x^n (n ≠ -1), e^x, 1/x giving ln|x|, sin, cos"
+          ],
+          "target_mental_model": "Can derive the evaluation theorem from A' = f, evaluate the integral of x^2 from 0 to 3 and confirm it against the limit definition, and verify any antiderivative by differentiating. Boundary: f must be continuous on [a, b] (the integral of 1/x^2 from -1 to 1 is not -2), and n = -1 needs ln|x|.",
+          "likely_misconceptions": [
+            "The integral of x^n is x^(n+1)/(n+1) for every n, including -1",
+            "The constant C can always be dropped"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Substitution: the chain rule run backward",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Spot an inner function u(x) whose derivative appears as a factor",
+            "du = u'(x)dx bookkeeping justified by the chain rule",
+            "Definite integrals: change the limits to u-values"
+          ],
+          "target_mental_model": "Can derive the rule by differentiating F(u(x)), evaluate the integral of 2x·cos(x^2) and of x·e^(x^2) from 0 to 1 unaided, and verify by differentiating. Boundary: the leftover integrand must be exactly u'(x) times a function of u.",
+          "likely_misconceptions": [
+            "Any inner function works as u even when its derivative is absent",
+            "After substituting in a definite integral, keep the original x-limits"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Functions of several variables and partial derivatives",
+      "summary": "Extend 'rate of change' to many inputs by freezing all but one and reusing the single-variable limit.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Functions of two variables: surfaces, level curves, and slices",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "z = f(x, y) as a height surface over the plane",
+            "Level curves f(x, y) = c as contour lines; contour spacing shows steepness",
+            "Slices: freezing one variable gives a one-variable function"
+          ],
+          "target_mental_model": "Can sketch the bowl x^2 + y^2, the saddle x^2 - y^2, and a plane from their contours and slices, and read steep versus flat regions off a contour map. Boundary: pictures work for one or two inputs, while the algebra later works for any number of inputs.",
+          "likely_misconceptions": [
+            "Level curves are paths that climb the surface",
+            "Closer contour lines mean flatter terrain"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Partial derivatives from the limit definition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "∂f/∂x = lim [f(x+h, y) - f(x, y)]/h: vary one input, freeze the rest",
+            "Computing partials by treating other variables as constants, checked against the limit first",
+            "Geometric meaning: slope of a cross-section along an axis"
+          ],
+          "target_mental_model": "Can derive both partials of x^2·y + y^3 from the limit, repeat them by the shortcut, and read each as a slice slope with units. Boundary: a partial describes change along one axis only, not when both inputs move.",
+          "likely_misconceptions": [
+            "Other variables are set to zero when taking ∂/∂x",
+            "If both partials exist at a point, f is continuous there and has a tangent plane"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Higher-order partials, mixed partials, and many variables",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Second partials f_xx, f_xy, f_yx, f_yy and the order-of-differentiation notation",
+            "Equality of mixed partials when second partials are continuous, checked by hand",
+            "Partials in n variables: ∂/∂x_i and a parameter vector w = (w_1, ..., w_n)"
+          ],
+          "target_mental_model": "Can compute all four second partials of x^3·y^2 + e^(xy), confirm f_xy = f_yx, and write the partials of a loss L(w_1, ..., w_n). Boundary: mixed-partial symmetry is a theorem with a continuity condition, not a notational law.",
+          "likely_misconceptions": [
+            "f_xy and f_yx are equal for every function",
+            "∂²f/∂x∂y means differentiate with respect to x first"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Gradients, directional derivatives, and tangent planes",
+      "summary": "Show that a differentiable multivariable function is locally a linear function of the step and that the gradient is the vector encoding it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Linear approximation in two variables: the tangent plane",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch02.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "f(a+h, b+k) ≈ f(a, b) + f_x·h + f_y·k, from two single-variable linearizations",
+            "Tangent plane z = f(a, b) + f_x(x - a) + f_y(y - b); a tangent hyperplane in n variables",
+            "Differentiable means the error shrinks faster than the step length; continuous partials suffice"
+          ],
+          "target_mental_model": "Can derive the linearization by changing x then y, write the tangent plane of x^2·y at (1, 2), and estimate f nearby. Boundary: existing partials are not enough (xy/(x^2 + y^2), with value 0 at the origin, has both partials there but no tangent plane).",
+          "likely_misconceptions": [
+            "Having ∂f/∂x and ∂f/∂y at a point guarantees a tangent plane",
+            "The tangent plane is accurate far from the point of tangency"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The gradient and the directional derivative",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Gradient ∇f as the vector of partial derivatives",
+            "Directional derivative D_u f = lim [f(p + t·u) - f(p)]/t for a unit vector u",
+            "D_u f = ∇f · u, derived from the linear approximation"
+          ],
+          "target_mental_model": "Can compute D_u f for x^2·y at (1, 2) in direction (3, 4)/5 from both the limit and ∇f · u, and explain why u must be a unit vector. Boundary: the formula needs differentiability, not just existing partials.",
+          "likely_misconceptions": [
+            "Any direction vector works without normalizing it",
+            "The gradient lives in graph space rather than in the input plane"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Steepest ascent: why the gradient points uphill",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "D_u f = |∇f| cos θ, so the rate depends on the angle between u and ∇f",
+            "Steepest ascent direction ∇f/|∇f| at rate |∇f|; steepest descent is -∇f",
+            "Zero first-order change perpendicular to ∇f; ∇f = 0 means no preferred direction"
+          ],
+          "target_mental_model": "Can derive the steepest-ascent direction and rate, compute them for x^2 + 3y^2 at (1, 1), and explain why perpendicular moves leave f unchanged to first order. Boundary: 'steepest' is local and first-order, and the gradient can point away from the global maximum.",
+          "likely_misconceptions": [
+            "The gradient points toward the global maximum",
+            "The steepest rate of ascent equals the larger partial derivative"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Gradients and level sets: perpendicularity and contour spacing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "∇f is perpendicular to the level curve, derived from zero first-order change along it",
+            "Normal vector of a level curve or surface gives its tangent line or plane",
+            "Closer contours mean larger |∇f|"
+          ],
+          "target_mental_model": "Can derive ∇f · T = 0 for a level-curve tangent T, write the tangent line to x^2 + y^2 = 25 at (3, 4) from ∇f, and rank steepness on a contour map. Boundary: requires ∇f ≠ 0; at ∇f = 0 a level set can cross itself or degenerate.",
+          "likely_misconceptions": [
+            "The gradient is tangent to the level curve",
+            "Level curves of different heights can cross"
+          ],
+          "spiral_links": [
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Jacobians and the multivariable chain rule",
+      "summary": "Compose local linear maps: the derivative of a composition is the product of derivatives, now as a product of Jacobian matrices.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "The chain rule along a path: d/dt f(x(t), y(t))",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Path r(t) = (x(t), y(t)) and its velocity r'(t)",
+            "d/dt f(r(t)) = ∇f(r(t)) · r'(t), derived from the linear approximation",
+            "Total derivative df/dt versus partial derivative ∂f/∂t when f also depends on t explicitly"
+          ],
+          "target_mental_model": "Can derive the rule by dividing Δf ≈ f_x·Δx + f_y·Δy by Δt, verify it on x^2·y along (cos t, sin t) by substituting first, and tell df/dt from ∂f/∂t. Boundary: f and the path must be differentiable, and ∇f is evaluated at r(t), not at t.",
+          "likely_misconceptions": [
+            "Only one term matters: df/dt = f_x·x'(t)",
+            "∂f/∂t and df/dt are the same thing"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Vectors of functions and the Jacobian matrix",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Maps F from n inputs to m outputs (polar to Cartesian, a neural-network layer)",
+            "Jacobian J_ij = ∂F_i/∂x_j: rows are component gradients, columns are input partials",
+            "Local linear approximation F(x + h) ≈ F(x) + J(x)h, and det J as the local area scale factor (|det J| = r for polar)"
+          ],
+          "target_mental_model": "Can build the 2×2 Jacobian of (r, θ) → (r cos θ, r sin θ) and a 2×3 Jacobian unaided, state its m×n shape, use it to estimate F nearby, and explain why polar area scales by r. Boundary: the approximation is first-order and local, and det J = 0 means the map locally collapses.",
+          "likely_misconceptions": [
+            "Any arrangement of the partials is an equally valid Jacobian",
+            "The Jacobian determinant gives exact area scaling for large regions"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "The multivariable chain rule: Jacobians multiply",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "For F = G∘H, J_F(x) = J_G(H(x)) · J_H(x), derived by composing linear approximations",
+            "Matrix shapes track dependencies; tree diagram: multiply along paths, add across paths",
+            "Worked case: ∂f/∂r and ∂f/∂θ for f(r cos θ, r sin θ)"
+          ],
+          "target_mental_model": "Can derive the Jacobian-product rule, get ∂f/∂r = f_x cos θ + f_y sin θ, and check it by substituting first. Boundary: both maps must be differentiable, order and shapes matter, and the outer Jacobian is evaluated at H(x).",
+          "likely_misconceptions": [
+            "∂f/∂r = (∂f/∂x)(∂x/∂r), cancelling ∂x and ignoring the y path",
+            "Jacobians can be multiplied in either order"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Multivariable optimization and the bridge to Physics 02 and Machine Learning",
+      "summary": "Use gradients, Hessians, and the chain rule to locate, classify, and reach optima, and recognize the same machinery in force fields and neural-network training.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Critical points and the Hessian test for two variables",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch06.it03",
+            "ch07.it02",
+            "ch08.it01",
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Critical point ∇f = 0, from Fermat's argument along every line through the point",
+            "Second-order approximation f(p+h) ≈ f(p) + ∇f · h + (1/2)hᵀHh",
+            "Classification by f_xx and D = f_xx·f_yy - f_xy^2, derived by completing the square; D = 0 is inconclusive"
+          ],
+          "target_mental_model": "Can find and classify the critical points of x^3 - 3x + y^2 and x^2 - 3xy + y^2 by hand. Boundary: the test is local, D = 0 is inconclusive, and boundaries or non-differentiable points need separate checks.",
+          "likely_misconceptions": [
+            "A zero gradient implies a minimum or maximum",
+            "A minimum along both the x-slice and the y-slice means a local minimum"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Constrained optimization: the chain rule along a constraint gives Lagrange's condition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch07.it04",
+            "ch08.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Constraint curve g(x, y) = c as a path; an optimum means d/dt f(r(t)) = 0",
+            "∇f = λ∇g, since both are normal to the constraint curve",
+            "Solving {∇f = λ∇g, g = c} by hand and cross-checking by substitution"
+          ],
+          "target_mental_model": "Can derive ∇f = λ∇g from the path chain rule, solve 'maximize xy subject to x + y = 10' and 'extremize x^2 + y^2 on 2x + y = 5' both ways, and read λ as sensitivity to c. Boundary: needs ∇g ≠ 0, and the conditions only produce candidates.",
+          "likely_misconceptions": [
+            "At a constrained optimum ∇f must be zero",
+            "Lagrange multipliers always find the global optimum"
+          ],
+          "spiral_links": [
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Gradient descent by hand: update rule, step size, and divergence",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch09.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Update x ← x - η∇f(x): the steepest-descent step",
+            "On f = (1/2)(a·x^2 + b·y^2) each coordinate is multiplied by (1 - ηa) and (1 - ηb) per step",
+            "Convergence iff 0 < η < 2/max(a, b); zig-zag when curvatures differ"
+          ],
+          "target_mental_model": "Can run three steps on x^2 + 3y^2 by hand, derive the per-step factor and the condition η < 2/a, and explain zig-zag. Boundary: exact for quadratics and local for general f; on non-convex surfaces descent finds local minima or saddles only.",
+          "likely_misconceptions": [
+            "A larger step size always converges faster",
+            "Gradient descent always reaches the global minimum"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Backpropagation by hand: the Jacobian chain rule on a tiny computational graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Computational graph: a loss as a composition of simple local functions",
+            "Forward pass stores values; backward pass multiplies local derivatives along paths and sums over paths",
+            "Worked loss L = (σ(wx + b) - y)^2, with σ' = σ(1 - σ) derived from the quotient and chain rules"
+          ],
+          "target_mental_model": "Can draw the dependency graph, derive σ' = σ(1 - σ), and compute ∂L/∂w and ∂L/∂b with exact numbers by a forward then backward pass. Boundary: ReLU is non-differentiable at 0, and saturated sigmoids give vanishing gradients.",
+          "likely_misconceptions": [
+            "Backpropagation is a different calculus from the chain rule",
+            "Local derivatives are evaluated at the inputs rather than at the stored forward-pass values"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Physics bridge: force as negative gradient, power by the chain rule, equilibria as critical points",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch09.it01",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "F = -∇U: force points down the potential landscape (1-D: U = -∫F dx)",
+            "dU/dt = ∇U · v along a trajectory, from the path chain rule",
+            "Equilibria are critical points of U; stability is read from the Hessian"
+          ],
+          "target_mental_model": "Can compute F = -∇U for U = k(x^2 + y^2)/2 and U = mgy, show dU/dt = -F · v, and classify the equilibria of x^4/4 - x^2/2 + y^2. Boundary: F = -∇U holds only for conservative forces; friction has no potential.",
+          "likely_misconceptions": [
+            "Force points toward higher potential energy",
+            "Every force is the negative gradient of some potential"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Capstone: derive, optimize, and verify a multivariable problem unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch09.it03",
+            "ch09.it04",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Draw the dependency graph before differentiating",
+            "Central-difference gradient check (f(x+h) - f(x-h))/(2h), with O(h^2) error from Taylor expansion",
+            "End-to-end workflow: model, gradient, update or constraint, verify (units, special cases, numeric check)"
+          ],
+          "target_mental_model": "Given an unfamiliar composite objective, can derive its gradient by hand, run two descent steps or solve a constrained optimum, and write a short numerical gradient check from a blank page. Boundary: a passing check at one point supports but does not prove a derivation, and h trades truncation error against round-off.",
+          "likely_misconceptions": [
+            "A numerical match at one point proves the derivation is right everywhere",
+            "Smaller h always gives a better numerical derivative"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}
