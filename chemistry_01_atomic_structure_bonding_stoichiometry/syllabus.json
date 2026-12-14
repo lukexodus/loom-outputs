@@ -1,0 +1,260 @@
+{
+  "topic": "chemistry_01_atomic_structure_bonding_stoichiometry",
+  "label": "Chemistry 01 — Atomic Structure, Bonding & Stoichiometry",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Numbers, Units, and the Physical Ideas Beneath Chemistry",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Scientific Notation, Exponent Rules, and SI Prefixes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Unit-Factor Method: Units That Cancel"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ratio, Proportion, Percent, and Isolating One Unknown"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Measured vs Exact Numbers: Significant Figures and Rounding"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Solving Small Linear Systems by Substitution"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Electric Charge and Coulomb's Law"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Potential Energy, Stability, and Energy-versus-Distance Curves"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Arrows That Add: Vectors, Symmetry, and Angles"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Waves and Light: Wavelength, Frequency, and the Speed Relation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Conservation of Mass and the Nuclear Atom",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Matter, Change, and the Closed-System Mass Ledger"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Fixed Mass Ratios: Definite and Multiple Proportions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dalton's Atomic Model: Explaining the Mass Laws"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reading Formulas and Counting Atoms"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Evidence for Subatomic Structure: Electron, Nucleus, Proton, Neutron"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Atomic Number, Mass Number, and Nuclear Notation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Isotopes, Ions, and Average Atomic Mass"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The Mole and Chemical Formulas",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Counting by Weighing: The Mole and Avogadro's Constant"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Molar Mass and the Mass ↔ Mole Bridge"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Conversion Chains: Mass, Moles, Particles, and Atoms Within a Formula"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Percent Composition, Empirical Formulas, and Molecular Formulas"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Balanced Equations and Stoichiometry",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Balancing by Inspection: The Atom Ledger"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Balancing by Algebra: Solving the Conservation System"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mole Ratios and Mass-to-Mass Stoichiometry"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Limiting Reagent and Excess Reactant"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Theoretical, Actual, and Percent Yield"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Electron Shells and Orbitals: Quantization and Filling Rules from Electrostatics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Line Spectra and Energy Levels: The Evidence for Quantization"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Confinement Makes Quantization: Standing Waves, Orbitals, and n"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Subshells and Orbitals: l, mₗ, mₛ and the 2n² Capacity"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Many-Electron Atoms: Shielding, Penetration, and Effective Nuclear Charge"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Building Ground-State Configurations: Aufbau, Pauli, Hund"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The Periodic Table as a Shell Map: Periodic Trends from Zeff and Distance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Periodic Table as a Map of Electron Configurations"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Effective Nuclear Charge Across Periods and Down Groups"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Atomic and Ionic Radius"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Ionization Energy and Electron Affinity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Electronegativity and Metallic Character"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Chemical Bonding as Energy Minimization: Ionic, Covalent, and Lewis Structures",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Bonds Form: Attraction, Repulsion, and the Energy Minimum"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Ionic Bonding: Electron Transfer, Ion Charges, and the Lattice"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ionic Formulas and Lattice Energy: Charge Neutrality and Coulomb Scaling"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Covalent Bonding: Shared Pairs, Bond Order, and the Octet Heuristic"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Drawing Lewis Structures: A Deterministic Procedure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Formal Charge, Resonance, and Octet Exceptions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Molecular Geometry and Polarity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bond Polarity and the Ionic–Covalent–Metallic Spectrum"
+        },
+        {
+          "item_index": 2,
+          "item_title": "VSEPR Part 1: Electron-Domain Geometry"
+        },
+        {
+          "item_index": 3,
+          "item_title": "VSEPR Part 2: Molecular Geometry with Lone Pairs (Up to Four Domains)"
+        },
+        {
+          "item_index": 4,
+          "item_title": "VSEPR Part 3: Five and Six Domains and Lone-Pair Placement"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Molecular Polarity: Summing Bond Dipoles by Symmetry"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Intermolecular Forces, Bulk Properties, and the Integrated Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "London Dispersion Forces: Fluctuating Charge Clouds and Polarizability"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Dipole–Dipole Forces and Hydrogen Bonding"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ion–Dipole Forces, Ranking Intermolecular Forces, and Predicting Properties"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capstone: From an Unseen Formula or Reaction to Structure and Yield"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1338 @@
+{
+  "schema_version": 2,
+  "topic": "Chemistry 01 — Atomic Structure, Bonding & Stoichiometry",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen chemical reaction or molecular formula, predict bonding geometry, polarity, intermolecular forces, and exact stoichiometric yields/limiting-reagent outcomes from atomic structure and conservation of mass — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Chemistry | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Basic arithmetic (whole numbers, fractions, decimals) with a calculator",
+    "Reading values from tables and simple x-y graphs",
+    "Everyday familiarity with heating, boiling, dissolving, and burning",
+    "Reading technical English and writing answers by hand with units"
+  ],
+  "pretraining_gaps": [
+    "Scientific notation, exponent rules, and SI prefixes (an atom is about 10⁻¹⁰ m across; a mole is about 6 × 10²³ entities)",
+    "Unit-factor (dimensional-analysis) chains, including squared and cubed units",
+    "Ratio, proportion, percent, and relative-frequency reasoning; isolating one unknown in a single formula",
+    "Significant figures and rounding discipline for measured versus exact numbers",
+    "Solving small linear systems (2–3 unknowns) by substitution, needed for algebraic equation balancing",
+    "Electric charge and Coulomb's law as proportional reasoning",
+    "Potential energy, stability, and reading energy-versus-distance curves",
+    "Vector (arrow) addition, symmetry cancellation, and angles in degrees, needed for dipole sums and molecular shape",
+    "Wave basics and light (wavelength, frequency, c = λν), needed for spectra and standing-wave quantization"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Numbers, Units, and the Physical Ideas Beneath Chemistry",
+      "summary": "Install the quantitative tools (powers of ten, unit factors, ratios, small linear systems) and the physical ideas (charge, energy, vector sums, waves) that every later chapter calls on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Scientific Notation, Exponent Rules, and SI Prefixes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic (whole numbers, fractions, decimals) with a calculator",
+            "Reading technical English and writing answers by hand with units"
+          ],
+          "concepts_introduced": [
+            "Scientific notation (a × 10ⁿ)",
+            "Exponent rules for multiplying and dividing powers of ten",
+            "SI prefixes from pico to kilo"
+          ],
+          "target_mental_model": "Can convert any size between decimal, scientific, and prefixed forms, multiply and divide numbers like 6.02 × 10²³ by 1.67 × 10⁻²⁴ by hand, and state how many orders of magnitude separate an atom (~10⁻¹⁰ m) from its nucleus (~10⁻¹⁵ m), unaided. Boundary: order-of-magnitude reasoning gives scale, not precision.",
+          "likely_misconceptions": [
+            "A negative exponent makes the number negative (10⁻³ is 0.001)",
+            "Adding two numbers in scientific notation means adding their exponents (exponents combine only under multiplication and division)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Unit-Factor Method: Units That Cancel",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Units as algebraic quantities that multiply and cancel",
+            "Conversion factor as a fraction equal to 1",
+            "Chained conversions, including squared and cubed units"
+          ],
+          "target_mental_model": "Can convert 2.5 g/cm³ to kg/m³ or 90 km/h to m/s by writing every factor as a fraction and cancelling units visibly, rejecting any setup whose leftover unit is wrong, unaided. Boundary: factors must be exact equalities, and a cubed unit means the whole factor (number and unit) is cubed.",
+          "likely_misconceptions": [
+            "Multiply or divide by whichever gives a plausible-looking number (unit cancellation decides the setup)",
+            "1 m³ = 100 cm³ (the factor must be cubed: 10⁶ cm³)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Ratio, Proportion, Percent, and Isolating One Unknown",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Ratio and proportion (scaling a recipe)",
+            "Percent and relative frequency as part ÷ whole × 100",
+            "Isolating one unknown in a single formula"
+          ],
+          "target_mental_model": "Can scale a recipe (3 eggs make 18 pancakes; eggs for 42?), compute a percent and its reverse, turn snapshot counts into relative frequencies, and rearrange ρ = m/V or d = v·t for any variable, unaided. Boundary: proportional scaling holds only for relationships linear through zero (area versus radius is not).",
+          "likely_misconceptions": [
+            "A ratio can be flipped without changing meaning (3 g A per 1 g B is not 3 g B per 1 g A)",
+            "Any convenient whole can serve as the percent base (the base is the quantity the question names)"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Measured vs Exact Numbers: Significant Figures and Rounding",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Measured numbers carry uncertainty; counted and defined numbers are exact",
+            "Counting significant figures",
+            "Carry extra digits, round once at the end"
+          ],
+          "target_mental_model": "Can state the significant figures of any value, report products and quotients to the fewest significant figures and sums to the least precise decimal place, and defer rounding to the last step, unaided. Boundary: these rules are a bookkeeping shortcut for uncertainty, not real error analysis.",
+          "likely_misconceptions": [
+            "Trailing zeros after a decimal point carry no information (5.00 g has three significant figures)",
+            "Rounding every intermediate result keeps answers cleaner and equally accurate (it compounds error)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Solving Small Linear Systems by Substitution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Unknown coefficients as variables, one equation per constraint",
+            "Substitution to eliminate one unknown at a time",
+            "Anchor one variable at 1, then clear fractions to smallest whole numbers"
+          ],
+          "target_mental_model": "Can solve systems such as a = 2c and 2a = 3b by anchoring one variable, substituting stepwise, clearing fractions, and verifying by back-substitution, unaided. Boundary: with more unknowns than independent equations the answer is a proportional family, so anchoring fixes the scale rather than losing generality.",
+          "likely_misconceptions": [
+            "Fewer equations than unknowns means no answer (it means a proportional family)",
+            "A fractional solution means the setup is wrong (multiply through by the common denominator)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Electric Charge and Coulomb's Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Positive and negative charge: like repel, unlike attract",
+            "Coulomb's law: force ∝ q₁q₂ / r²",
+            "Net charge as signed addition"
+          ],
+          "target_mental_model": "Can predict force direction between any two charges and, by proportional reasoning, how force changes when a charge doubles (×2) or separation triples (÷9), with a sketch, unaided. Boundary: exact for static point charges; inside atoms it is an effective-charge story (nucleus minus shielding) because electrons are spread-out clouds.",
+          "likely_misconceptions": [
+            "Force grows as charges move apart (it falls as 1/r²)",
+            "A neutral object has no charge (it holds equal positive and negative charge, which can be unevenly arranged and still attract)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Potential Energy, Stability, and Energy-versus-Distance Curves",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "Reading values from tables and simple x-y graphs"
+          ],
+          "concepts_introduced": [
+            "Potential energy as energy stored in an arrangement (joules, kilojoules)",
+            "Systems tend toward lower potential energy (stability)",
+            "Energy-versus-separation curve: position and depth of the minimum"
+          ],
+          "target_mental_model": "Can read an energy-versus-separation graph, state the equilibrium separation and the energy needed to pull the pair apart (well depth), and predict that opposite charges release energy approaching and cost energy separating, unaided. Boundary: 'seek lower energy' is a tendency, not a guarantee; kinetic barriers and entropy can block or reverse it.",
+          "likely_misconceptions": [
+            "Stable means unreactive (it means lower in energy than the alternative)",
+            "Pulling attracted objects apart releases energy (it must be supplied)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Arrows That Add: Vectors, Symmetry, and Angles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic (whole numbers, fractions, decimals) with a calculator",
+            "Reading values from tables and simple x-y graphs"
+          ],
+          "concepts_introduced": [
+            "Vector: magnitude and direction, with angles in degrees",
+            "Head-to-tail addition; opposite equal arrows cancel",
+            "Equal arrows in a symmetric arrangement sum to zero"
+          ],
+          "target_mental_model": "Can add two or three planar arrows head-to-tail (graphically and by x–y components) and decide by symmetry whether equal arrows at 180°, 120°, or 90° spacing cancel, unaided. Boundary: cancellation needs equal magnitudes and exact symmetry; one unequal or missing arrow leaves a net arrow.",
+          "likely_misconceptions": [
+            "Adding arrows means adding lengths (direction matters; opposite arrows subtract)",
+            "Any symmetric-looking arrangement cancels (magnitudes must also be equal)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Waves and Light: Wavelength, Frequency, and the Speed Relation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Wavelength, frequency, and period",
+            "Speed relation c = λν for light",
+            "Electromagnetic spectrum ordering from radio to gamma"
+          ],
+          "target_mental_model": "Can label wavelength and amplitude on a wave, convert between wavelength and frequency of light using c = 3.00 × 10⁸ m/s (nm to m, Hz to s⁻¹), and order radio, infrared, visible, ultraviolet, and X-rays, unaided. Boundary: c = λν uses each wave's own speed (sound differs); the spectrum is one continuous family distinguished by wavelength.",
+          "likely_misconceptions": [
+            "Higher-frequency light has longer wavelength (at fixed speed they are inversely related)",
+            "Colours travel at different speeds in a vacuum (they share c and differ in λ and ν)"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Conservation of Mass and the Nuclear Atom",
+      "summary": "Start from measurable facts (mass is conserved, compounds have fixed mass ratios, charged beams deflect) and let the atomic and nuclear models emerge as the simplest explanations.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Matter, Change, and the Closed-System Mass Ledger",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday familiarity with heating, boiling, dissolving, and burning",
+            "Basic arithmetic (whole numbers, fractions, decimals) with a calculator"
+          ],
+          "concepts_introduced": [
+            "Element, compound, and mixture",
+            "Physical versus chemical change (new substances form)",
+            "Conservation of mass in a closed system"
+          ],
+          "target_mental_model": "Given steel wool burned in open air versus a sealed flask, or vinegar plus baking soda in an open versus sealed bag, can decide whether the system is closed, predict the balance reading, and account for gas mass, unaided. Boundary: mass is conserved in chemical change; nuclear reactions are outside this course.",
+          "likely_misconceptions": [
+            "Burning destroys matter (ash weighs less because gases escaped; steel wool gains oxygen)",
+            "Gases weigh nothing, so they cannot change a balance reading"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Fixed Mass Ratios: Definite and Multiple Proportions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Law of definite proportions",
+            "Mass ratio as a compound's fingerprint",
+            "Law of multiple proportions (small whole-number ratios)"
+          ],
+          "target_mental_model": "From mass data for water from different sources or for two carbon oxides (same carbon mass, oxygen masses 2:1), can compute mass ratios, show a compound's ratio is fixed while a mixture's varies, and explain why whole-number ratios hint at discrete units, unaided. Boundary: holds to measurement precision for ordinary compounds; some solids (certain iron oxides) vary slightly.",
+          "likely_misconceptions": [
+            "A compound is just its elements mixed (mixtures vary, compounds do not)",
+            "A compound's mass ratio depends on how it was made"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Dalton's Atomic Model: Explaining the Mass Laws",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Atoms are rearranged, never created or destroyed, in chemical change",
+            "Compounds as fixed small whole-number atom ratios",
+            "Model limits: indivisible, identical-per-element atoms (revisited later)"
+          ],
+          "target_mental_model": "Can use a particle diagram to explain why mass is conserved and why a compound's mass ratio is fixed, and redraw a before/after diagram of a reaction with every atom accounted for, unaided. Boundary: later evidence refines Dalton's indivisible identical atoms, but the rearrangement logic of mass conservation survives.",
+          "likely_misconceptions": [
+            "In a reaction atoms change into other elements (they only regroup)",
+            "Atoms blend into a new substance inside a compound (each atom is retained; only the grouping changes)"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Reading Formulas and Counting Atoms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Element symbols, subscripts, parentheses, and state labels (s, l, g, aq)",
+            "Coefficient multiplies the whole formula",
+            "Atom-tally table for one side of an equation"
+          ],
+          "target_mental_model": "Given Ca(OH)₂, Al₂(SO₄)₃, or 3Fe(NO₃)₂, can produce a full atom tally, treating a formula as a multiset of atoms and a coefficient as a multiplier, unaided. Boundary: a formula gives atom ratios only, not shape or connectivity (C₂H₆O is ethanol or dimethyl ether).",
+          "likely_misconceptions": [
+            "Changing a subscript is another way to fix an imbalance (it changes the substance)",
+            "A coefficient multiplies only the first symbol (it multiplies every atom in the formula)"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Evidence for Subatomic Structure: Electron, Nucleus, Proton, Neutron",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it06",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Electron from cathode-ray deflection (negative, tiny mass)",
+            "Nucleus from alpha-particle scattering (tiny, dense, positive)",
+            "Proton and neutron: charges and relative masses"
+          ],
+          "target_mental_model": "Can predict how a charged beam bends in an electric field, explain what gold-foil scattering (most pass, a few recoil) implies about a small dense positive centre, and state the atom-to-nucleus size ratio (~10⁵), unaided. Boundary: these experiments establish the nuclear atom but not how electrons are arranged; classical orbits cannot be the answer.",
+          "likely_misconceptions": [
+            "The atom is a solid ball (it is mostly empty space around a tiny nucleus)",
+            "Electrons orbit like planets on fixed paths (classical orbits would radiate energy away)"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Atomic Number, Mass Number, and Nuclear Notation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Atomic number Z sets element identity",
+            "Mass number A = protons + neutrons",
+            "Neutral atom: electrons = protons"
+          ],
+          "target_mental_model": "Given ²³Na or ³⁵Cl, can state protons, neutrons, and electrons for the neutral atom, write the symbol from particle counts, and explain why changing Z changes the element but changing N does not, unaided. Boundary: mass number is a nucleon count, not a mass.",
+          "likely_misconceptions": [
+            "An element is defined by its electrons or neutrons (it is defined by Z)",
+            "Mass number is the atom's mass in grams"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Isotopes, Ions, and Average Atomic Mass",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Isotopes: same Z, different neutron count",
+            "Ion charge = protons − electrons",
+            "Abundance-weighted average atomic mass"
+          ],
+          "target_mental_model": "Can give particle counts for any isotope or ion (³⁷Cl⁻, ²⁷Al³⁺) and compute an average atomic mass from isotope masses and abundances with correct significant figures, unaided. Boundary: isotopes behave almost identically in chemistry; chemical change never alters Z, so nuclear processes are out of scope.",
+          "likely_misconceptions": [
+            "Isotopes are different elements with different chemistry (same Z means same electron structure)",
+            "The table's atomic mass is one typical atom's mass (it is a weighted average, rarely whole)"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The Mole and Chemical Formulas",
+      "summary": "The mole turns countable atoms into weighable grams, so mass measurements translate into atom-count ratios and back.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Counting by Weighing: The Mole and Avogadro's Constant",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Mole as a counting unit: 6.022 × 10²³ entities",
+            "Atomic mass in u equals molar mass in g/mol (one number, two scales)",
+            "Naming the entity counted (atoms, molecules, formula units, ions)"
+          ],
+          "target_mental_model": "Can explain the mole by analogy with 'dozen', show why 12.01 u per atom and 12.01 g per mole of carbon share a number (N_A atoms × mass per atom), and always name the entity counted, unaided. Boundary: 1 mol O₂ holds 6.022 × 10²³ molecules but twice as many atoms; the u-to-g/mol equality is exact far beyond this course's precision.",
+          "likely_misconceptions": [
+            "A mole is a mass or volume (it is a count)",
+            "A mole of any substance has the same mass (the count matches, the mass per entity differs)"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Molar Mass and the Mass ↔ Mole Bridge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it04",
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Molar mass from the atom tally",
+            "Grams ↔ moles by unit factor",
+            "Magnitude sanity check"
+          ],
+          "target_mental_model": "Given CaCO₃, Al₂(SO₄)₃, or C₆H₁₂O₆, can compute molar mass by hand from the atom tally and convert both ways between grams and moles with visible unit cancellation and managed significant figures, unaided. Boundary: molar masses describe natural-isotope samples, not one specific isotopic molecule.",
+          "likely_misconceptions": [
+            "Always multiply by molar mass to get moles (set it up as a unit factor so units cancel)",
+            "Subscripts inside parentheses can be skipped when summing mass (multiply through)"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Conversion Chains: Mass, Moles, Particles, and Atoms Within a Formula",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Moles ↔ particles via Avogadro's constant",
+            "Atoms per formula as a multiplier",
+            "Multi-step unit-factor chains with significant-figure discipline"
+          ],
+          "target_mental_model": "Can chain 25.0 g Al₂(SO₄)₃ → mol compound → mol O atoms → number of O atoms, writing every factor and unit and checking final magnitude, unaided. Boundary: a chain counts only entities the formula contains (ionic solids have formula units, not molecules).",
+          "likely_misconceptions": [
+            "Avogadro's constant converts grams straight to particles (grams need molar mass first)",
+            "Formula units and atoms are interchangeable (one Al₂(SO₄)₃ unit holds 17 atoms)"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Percent Composition, Empirical Formulas, and Molecular Formulas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Percent composition by mass, forward and reverse (assume 100 g)",
+            "Empirical formula: moles, divide by smallest, scale to whole numbers",
+            "Molecular formula = n × empirical formula, n from molar mass"
+          ],
+          "target_mental_model": "Given mass or percent data plus a molar mass, can derive empirical and molecular formulas by hand and compute percent composition, linking the result to definite proportions, unaided. Boundary: one molecular formula can fit several structures (isomers); ratios like 1.5 or 1.33 must be scaled (×2, ×3), not rounded.",
+          "likely_misconceptions": [
+            "Round 1.5 to 2 (a half-integer ratio means doubling every ratio)",
+            "The empirical formula is the molecular formula (the latter is a whole-number multiple)"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Balanced Equations and Stoichiometry",
+      "summary": "A balanced equation is an atom ledger whose coefficients are mole ratios, and the scarcest reactant sets the ceiling on every yield.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Balancing by Inspection: The Atom Ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Balanced equation as atom conservation",
+            "Inspection order: most complex species first, free elements last",
+            "Verification by recounting atoms (and net charge for ions)"
+          ],
+          "target_mental_model": "Given C₃H₈ + O₂ → CO₂ + H₂O, Fe + O₂ → Fe₂O₃, or Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O, can balance with whole-number coefficients using an atom-tally table and verify every element, unaided. Boundary: inspection suits small reactions; redox in solution needs electron bookkeeping, outside this course.",
+          "likely_misconceptions": [
+            "Change a subscript to make counts match (subscripts define the substance)",
+            "Balanced means equal numbers of molecules on both sides (atoms are conserved, molecule counts can change)"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Balancing by Algebra: Solving the Conservation System",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "One unknown coefficient per species, one equation per element",
+            "Anchor one coefficient at 1 and solve by substitution",
+            "Clear fractions to smallest whole numbers and verify"
+          ],
+          "target_mental_model": "For C₄H₁₀ + O₂ → CO₂ + H₂O (fractional intermediate) and Al₂(SO₄)₃ + Ca(OH)₂ → Al(OH)₃ + CaSO₄, can write the element equations, solve by substitution, clear fractions, and verify with the atom ledger, unaided. Boundary: the method balances a given species list but cannot say whether a reaction occurs or what the products are.",
+          "likely_misconceptions": [
+            "Algebra can predict a reaction's products (it only balances stated species)",
+            "No unique answer means unsolvable (anchor one coefficient)"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Mole Ratios and Mass-to-Mass Stoichiometry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Coefficients are mole ratios, not mass ratios",
+            "Four-step bridge: mass A → mol A → mol B → mass B",
+            "Whole-reaction mass-conservation check"
+          ],
+          "target_mental_model": "Given a balanced equation and one species' mass, can derive any other species' mass by hand with every unit factor written, and confirm reactant mass equals product mass for complete reaction, unaided. Boundary: ratios hold only for the equation as balanced and assume the reaction goes to completion.",
+          "likely_misconceptions": [
+            "Coefficients are mass ratios (2 H₂ : 1 O₂ is 2:1 in moles, 1:8 in grams)",
+            "Mass is not conserved when mole totals change"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Limiting Reagent and Excess Reactant",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Limiting reagent as the reactant that runs out first",
+            "Identify by moles ÷ coefficient, or by product computed from each reactant",
+            "Excess remaining = initial − consumed"
+          ],
+          "target_mental_model": "Given masses of two or three reactants and a balanced equation, can identify the limiting reagent, compute product formed and excess left (moles and grams), check total mass, and justify the choice in one sentence, unaided. Boundary: 'limiting' is set by mole ratios under the equation as written, not by the smaller mass, and assumes complete reaction.",
+          "likely_misconceptions": [
+            "The reactant with less mass is limiting (compare moles against coefficients)",
+            "The excess reactant is used up too (some remains; the amount follows from the limiting reagent)"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Theoretical, Actual, and Percent Yield",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Theoretical yield from the limiting reagent",
+            "Percent yield = actual ÷ theoretical × 100",
+            "Why actual yield falls short: incomplete reaction, side reactions, losses"
+          ],
+          "target_mental_model": "Given a recipe-style problem, can compute theoretical yield, percent yield, or the actual mass implied by a stated percent yield, and explain what a result above 100% signals (impurities, wet product), unaided. Boundary: assumes one reaction path to the stated product; competing reactions make yields below 100% normal.",
+          "likely_misconceptions": [
+            "Theoretical yield can come from any reactant (it must come from the limiting reagent)",
+            "A yield above 100% means extra product formed (mass is conserved; suspect impurities or error)"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Electron Shells and Orbitals: Quantization and Filling Rules from Electrostatics",
+      "summary": "From line spectra to quantum numbers, electrons occupy discrete energy states set by electrostatic attraction and confinement, and a few filling rules build every ground-state configuration.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Line Spectra and Energy Levels: The Evidence for Quantization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it07",
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Emission line spectrum as an element's fingerprint",
+            "Photons: E = hν = hc/λ equals the gap between two levels",
+            "Bohr energy levels for hydrogen (n = 1, 2, 3, …)"
+          ],
+          "target_mental_model": "Can explain why heated gases emit only certain colours, compute photon energy or wavelength from a level gap with supplied constants, restate it per mole of photons (kJ/mol), and rank n = 3→2 versus 2→1 emission, unaided. Boundary: Bohr is quantitative only for one-electron species (H, He⁺, Li²⁺) and wrongly pictures orbiting paths.",
+          "likely_misconceptions": [
+            "Electrons can have any energy, so atoms should emit a continuous rainbow",
+            "Any downward jump emits the same colour whichever levels are involved"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Confinement Makes Quantization: Standing Waves, Orbitals, and n",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it06",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Confined waves allow only discrete standing-wave modes (string analogy)",
+            "Orbital as a probability-density map built from repeated position snapshots",
+            "Principal quantum number n sets shell energy and size"
+          ],
+          "target_mental_model": "Can use a vibrating-string analogy to explain discrete allowed energies, sketch a 1s probability-density picture, and state how n relates to energy and average distance in hydrogen, unaided. Boundary: electrons have no trajectories; the 90% surface is a drawing convention; exact solutions exist only for one-electron atoms.",
+          "likely_misconceptions": [
+            "An orbital is the path the electron travels (it is a probability distribution)",
+            "The 90% boundary is a hard wall (probability fades smoothly)"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Subshells and Orbitals: l, mₗ, mₛ and the 2n² Capacity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Subshell quantum number l (s, p, d, f shapes)",
+            "Magnetic quantum number mₗ: 2l + 1 orbitals per subshell",
+            "Spin mₛ: two values"
+          ],
+          "target_mental_model": "Given n, can list every allowed (l, mₗ) pair, count orbitals (n²) and maximum electrons (2n²) with two spin states per orbital, and sketch s and p shapes, unaided. Boundary: allowed-value rules (l = 0 to n−1, mₗ = −l to +l) come from the wave equation and are taken as given, checked against shell capacities 2, 8, 18, 32.",
+          "likely_misconceptions": [
+            "Spin is literal rotation of the electron (it is an intrinsic two-valued property)",
+            "All subshells in a shell share one energy (true only for one-electron atoms)"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Many-Electron Atoms: Shielding, Penetration, and Effective Nuclear Charge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Shielding of the nucleus by other electrons",
+            "Penetration: s reaches nearer the nucleus than p, d, f",
+            "Effective nuclear charge Zeff ≈ Z − shielding"
+          ],
+          "target_mental_model": "Can use Coulomb's law to explain why 2s lies below 2p in lithium and 4s below 3d in potassium, and give a first-pass Zeff as Z minus core electrons while flagging that it under-counts the true pull, unaided. Boundary: Zeff is a model parameter, and the n + l ordering is a heuristic for neutral ground-state atoms.",
+          "likely_misconceptions": [
+            "An outer electron feels the full nuclear charge Z (inner electrons screen much of it)",
+            "Inner electrons shield fully and same-shell electrons not at all (a first approximation, not fact)"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Building Ground-State Configurations: Aufbau, Pauli, Hund",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Aufbau: fill lowest-energy orbitals first",
+            "Pauli exclusion: no two electrons share all four quantum numbers",
+            "Hund's rule: fill degenerate orbitals singly with parallel spins",
+            "Orbital-box and noble-gas-core notation"
+          ],
+          "target_mental_model": "For Z = 1–36 and simple ions, can write full and noble-gas-shorthand configurations plus orbital boxes, count unpaired electrons, and name the rule justifying each placement, unaided. Boundary: Cr and Cu deviate from the simple order, and transition-metal cations lose 4s before 3d; rules describe isolated ground-state atoms.",
+          "likely_misconceptions": [
+            "Electrons fill one orbital fully before the next of the same subshell (Hund: singly first)",
+            "Every element follows the filling order (Cr and Cu are exceptions)"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Periodic Table as a Shell Map: Periodic Trends from Zeff and Distance",
+      "summary": "Every periodic trend answers one electrostatic question: how strongly is the outermost electron pulled, and from how far away?",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The Periodic Table as a Map of Electron Configurations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Periods track the shell; blocks (s, p, d, f) track the subshell",
+            "Groups share a valence configuration",
+            "Valence versus core electrons"
+          ],
+          "target_mental_model": "Can place any element from its configuration and back, read period, block, and group, and separate valence from core electrons, unaided. Boundary: group number gives valence count for main groups only; helium sits in Group 18 with two valence electrons because n = 1 is full at two.",
+          "likely_misconceptions": [
+            "The table is an arbitrary mass-ordered layout (it is ordered by Z and its shape is the filling pattern)",
+            "Elements in a period share valence count (groups do; periods share shell number)"
+          ],
+          "spiral_links": [
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Effective Nuclear Charge Across Periods and Down Groups",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Zeff rises across a period (Z grows, same-shell shielding is weak)",
+            "Zeff changes little down a group (added core shells shield)",
+            "Outer-electron attraction scales as Zeff / r²"
+          ],
+          "target_mental_model": "Can compare Na versus Cl or F versus I and say which outer electron is pulled harder by combining Zeff and shell distance in a Coulomb-style argument, unaided. Boundary: reliable for trend directions, not magnitudes; d- and f-block insertions weaken shielding and bump Zeff.",
+          "likely_misconceptions": [
+            "More protons always means a stronger pull (core shielding offsets part of it)",
+            "Zeff is the nuclear charge Z"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Atomic and Ionic Radius",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Radius shrinks across a period and grows down a group",
+            "Cations are smaller and anions larger than parent atoms",
+            "Isoelectronic series: radius falls as Z rises"
+          ],
+          "target_mental_model": "Can rank atoms and ions by size with the causal chain (shell number, then Zeff): Na⁺ < Na, Cl⁻ > Cl, O²⁻ > F⁻ > Na⁺ > Mg²⁺, unaided. Boundary: radii are operational definitions (covalent, ionic, van der Waals) with no sharp atomic edge; d- and f-block irregularities (lanthanide contraction) exist.",
+          "likely_misconceptions": [
+            "More protons or electrons means a bigger atom (across a period added protons pull the shell inward)",
+            "An atom is a hard sphere (it is a fuzzy cloud)"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Ionization Energy and Electron Affinity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch00.it07",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "First ionization energy and its trend",
+            "Successive ionization energies jump at a core shell",
+            "Electron affinity: energy change on adding an electron"
+          ],
+          "target_mental_model": "Can predict IE trends and the Be→B and N→O dips causally, infer valence count from a successive-IE jump, convert IE between J per atom and kJ/mol, and separate IE (always a cost) from EA (variable), unaided. Boundary: EA trends are irregular (Cl more negative than F), so EA is not a clean Zeff-and-distance story.",
+          "likely_misconceptions": [
+            "Removing an electron releases energy because atoms want full shells (it always costs; payback comes later, e.g. lattice formation)",
+            "EA is IE with the sign flipped for the same atom (they describe different species)"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Electronegativity and Metallic Character",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Electronegativity as pull on shared electrons (relative scale)",
+            "Trend: rises toward the upper right, excluding noble gases",
+            "Metallic versus nonmetallic character"
+          ],
+          "target_mental_model": "Can order any three main-group elements by electronegativity and metallic character with a Zeff-and-distance justification, and explain why electronegativity describes an atom in a bond, unaided. Boundary: not directly measurable (Pauling and Mulliken agree on order, not value) and undefined for most noble gases.",
+          "likely_misconceptions": [
+            "Electronegativity is a fixed isolated-atom property like mass (it is relative to a bonding partner)",
+            "Most electronegative means most negative electron affinity (F is most electronegative; Cl's EA is more negative)"
+          ],
+          "spiral_links": [
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Chemical Bonding as Energy Minimization: Ionic, Covalent, and Lewis Structures",
+      "summary": "A bond is an energy minimum reached when nuclear–electron attraction outweighs repulsion, and ionic and covalent bonding are two limits of the same electrostatic trade-off.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why Bonds Form: Attraction, Repulsion, and the Energy Minimum",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Bond as a potential-energy minimum between atoms",
+            "Bond length and bond energy (kJ/mol) as well position and depth",
+            "Lewis dot symbols for valence electrons"
+          ],
+          "target_mental_model": "Can narrate the H₂ energy curve (nuclei attract shared electron density; nucleus–nucleus and electron–electron repulsion rise at short range), read bond length and energy off a curve, and draw Lewis dot symbols, unaided. Boundary: dots and lines are bookkeeping; real bonding is delocalized electron density, and one curve describes one bond between two atoms.",
+          "likely_misconceptions": [
+            "Breaking a bond releases energy (breaking costs, forming releases)",
+            "A bond is a physical stick (it is shared electron density that lowers energy)"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Ionic Bonding: Electron Transfer, Ion Charges, and the Lattice",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Main-group ion charge from the nearest stable valence configuration",
+            "Ionic solid as an extended alternating lattice, not molecules",
+            "Net energy: ionization cost against electron gain and lattice attraction"
+          ],
+          "target_mental_model": "Can predict common main-group ion charges (Mg²⁺, Al³⁺, O²⁻, Cl⁻), explain why NaCl is a lattice, and narrate why ionic compounds form although making ions costs energy (lattice payback), unaided. Boundary: works for Groups 1, 2, 13, 15–17; transition metals vary, Sn and Pb form two charges, no bond is 100% ionic.",
+          "likely_misconceptions": [
+            "NaCl exists as discrete NaCl molecules (it is an extended lattice; the formula is a ratio)",
+            "Atoms transfer electrons because they want full shells (net energy, including lattice attraction, favours it)"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Ionic Formulas and Lattice Energy: Charge Neutrality and Coulomb Scaling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Charge-neutrality rule for ionic formulas",
+            "Formula unit as the smallest repeating ratio",
+            "Lattice-energy scaling with q₁q₂ / r"
+          ],
+          "target_mental_model": "Given two ions (polyatomic ions supplied), can write the neutral formula (Al³⁺ + O²⁻ → Al₂O₃; Ca²⁺ + OH⁻ → Ca(OH)₂) and rank lattice energies (MgO > NaCl; NaF > NaI) by charge product and ion size, unaided. Boundary: variable-charge metals need stated charges; q₁q₂ / r ranking holds for similar simple binary lattices only.",
+          "likely_misconceptions": [
+            "Swap charges into subscripts without reducing (Mg²⁺ with O²⁻ is MgO, not Mg₂O₂)",
+            "Larger ions give stronger ionic bonds (bigger radius weakens attraction)"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Covalent Bonding: Shared Pairs, Bond Order, and the Octet Heuristic",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "A shared pair lowers energy by attracting both nuclei",
+            "Single, double, triple bonds: bond order sets length and strength",
+            "Octet and duet rules as a stability heuristic"
+          ],
+          "target_mental_model": "Can explain why two nonmetals share electrons (neither can pay the ionization cost; sharing lowers energy), predict C≡C shorter and stronger than C=C and C–C, and state octet/duet as heuristics, unaided. Boundary: most reliable for period-2 C, N, O, F; fails for BF₃, NO, and SF₆.",
+          "likely_misconceptions": [
+            "Covalent bonds always share equally (the split depends on electronegativity)",
+            "The octet rule is a law every atom obeys"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Drawing Lewis Structures: A Deterministic Procedure",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch05.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Total valence-electron count, adjusted for ion charge",
+            "Skeleton: central atom joined by single bonds",
+            "Lone-pair placement and promoting lone pairs to multiple bonds"
+          ],
+          "target_mental_model": "Given H₂O, NH₃, CO₂, HCN, or NH₄⁺, can run the procedure (count, skeleton, complete octets, convert lone pairs to multiple bonds, recount) and produce a correct structure on paper, unaided. Boundary: the procedure yields a candidate; choosing between candidates needs formal charge, and isomers need connectivity given.",
+          "likely_misconceptions": [
+            "Hydrogen can be central or form more than one bond (it takes a duet, one bond)",
+            "Count all electrons of each atom (only valence electrons, adjusted for charge)"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Formal Charge, Resonance, and Octet Exceptions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Formal charge = valence − nonbonding − bonds",
+            "Resonance: one delocalized hybrid drawn as several contributors",
+            "Octet exceptions: incomplete, expanded, odd-electron"
+          ],
+          "target_mental_model": "Can compute formal charges, choose the best candidate (smallest charges, negative on the more electronegative atom), draw resonance forms for O₃, NO₃⁻, CO₃²⁻ with hybrid bond order, and recognise BF₃, SF₆, NO as exceptions, unaided. Boundary: formal charge is equal-sharing accounting, not real atomic charge.",
+          "likely_misconceptions": [
+            "Resonance forms are separate molecules flipping back and forth (the real species is one hybrid)",
+            "Formal charge is the real charge on an atom"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Molecular Geometry and Polarity",
+      "summary": "Electron-pair repulsion fixes molecular shape, and shape combined with bond polarity decides whether bond dipoles cancel or add.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Bond Polarity and the Ionic–Covalent–Metallic Spectrum",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Bond dipole from electronegativity difference (δ⁺/δ⁻, arrow)",
+            "Continuum from nonpolar covalent to polar covalent to ionic",
+            "Metallic bonding: delocalized valence electrons shared among many nuclei"
+          ],
+          "target_mental_model": "Given two atoms, can classify the bond, mark δ⁺/δ⁻, and order bonds by polarity (C–H < C–O < O–H < Na–Cl) from the periodic table alone, unaided. Boundary: ΔEN cut-offs are rules of thumb; metal–nonmetal pairs with modest ΔEN (AlCl₃, BeCl₂) are strongly covalent.",
+          "likely_misconceptions": [
+            "Bonds are purely ionic or purely covalent (they form a continuum)",
+            "The more electronegative atom becomes partially positive (it pulls density toward itself and becomes δ⁻)"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "VSEPR Part 1: Electron-Domain Geometry",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Electron domain: a bonding region (single, double, or triple) or a lone pair",
+            "Repulsion gives maximum separation (linear to octahedral)",
+            "Reading wedge-and-dash 3D drawings"
+          ],
+          "target_mental_model": "From a Lewis structure, can count domains on a central atom, name the electron-domain geometry for 2–6 domains with ideal angles (180°, 120°, 109.5°, 90°/120°, 90°), and draw it with wedges and dashes, unaided. Boundary: VSEPR treats one central atom at a time and is least reliable for transition-metal and heavy centres.",
+          "likely_misconceptions": [
+            "A double or triple bond counts as several domains (each multiple bond is one domain)",
+            "Geometry follows the number of attached atoms (it follows domains, lone pairs included)"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "VSEPR Part 2: Molecular Geometry with Lone Pairs (Up to Four Domains)",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Lone pairs take more space than bonding pairs, compressing angles",
+            "AXE notation maps domain counts to shapes (bent, trigonal pyramidal, …)",
+            "Electron geometry versus molecular geometry"
+          ],
+          "target_mental_model": "For CO₂, BF₃, SO₂, CH₄, NH₃, H₂O, NH₄⁺, can give electron and molecular geometry and approximate angles, and explain why H₂O (~104.5°) is more compressed than NH₃ (~107°) and CH₄ (109.5°), unaided. Boundary: angles are trends; multiple bonds and electronegative substituents shift them by several degrees.",
+          "likely_misconceptions": [
+            "Water and ammonia are tetrahedral in shape (electron geometry is tetrahedral; shapes are bent and pyramidal)",
+            "Lone pairs do not affect angles because they are not atoms"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "VSEPR Part 3: Five and Six Domains and Lone-Pair Placement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Axial versus equatorial positions in trigonal bipyramidal geometry",
+            "Lone pairs prefer equatorial sites (see-saw, T-shaped, linear)",
+            "Six domains: square pyramidal and square planar"
+          ],
+          "target_mental_model": "For PCl₅, SF₄, ClF₃, XeF₂, SF₆, BrF₅, XeF₄, can name electron and molecular geometry, justify lone-pair placement by minimizing 90° repulsions, and give ideal angles, unaided. Boundary: expanded-octet structures are a Lewis convention for period 3+ atoms, and VSEPR remains a rule of thumb for heavy centres.",
+          "likely_misconceptions": [
+            "All sites in a trigonal bipyramid are equivalent (axial and equatorial differ)",
+            "Two lone pairs on an octahedral centre sit adjacent (they sit opposite, giving square planar)"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Molecular Polarity: Summing Bond Dipoles by Symmetry",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch07.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Molecular dipole as vector sum of bond dipoles",
+            "Symmetric equal dipoles cancel (CO₂, BF₃, CCl₄, SF₆, XeF₄)",
+            "Lone pairs and unlike substituents break symmetry (H₂O, NH₃, CHCl₃, SF₄)"
+          ],
+          "target_mental_model": "Given a formula, can run formula → Lewis structure → geometry → bond dipoles → vector sum to decide polar or nonpolar and the net-dipole direction, and explain why CO₂ and CCl₄ are nonpolar while H₂O and CHCl₃ are polar, unaided. Boundary: symmetry decides zero versus nonzero, not magnitude; lone-pair contributions matter (NH₃ versus NF₃).",
+          "likely_misconceptions": [
+            "Polar bonds always make a polar molecule (symmetry can cancel them)",
+            "Polarity follows from the formula alone (CO₂ and SO₂ share a pattern but differ in shape)"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Intermolecular Forces, Bulk Properties, and the Integrated Capstone",
+      "summary": "Intermolecular forces are Coulomb attractions between partial charges and fluctuating charge clouds, and ranking them predicts bulk properties before a capstone joins structure and stoichiometry on unseen reactions.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "London Dispersion Forces: Fluctuating Charge Clouds and Polarizability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch05.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Instantaneous dipole induces a dipole in a neighbour",
+            "Polarizability grows with electron-cloud size",
+            "Dispersion acts between all molecules; contact area (shape) matters"
+          ],
+          "target_mental_model": "Can explain via Coulomb attraction why nonpolar substances condense, rank boiling points in CH₄ < C₂H₆ < C₅H₁₂ and F₂ < Cl₂ < Br₂ < I₂, and say why a branched isomer boils lower than its straight-chain isomer, unaided. Boundary: dispersion is weak per contact but additive, so in large molecules it can outweigh dipole–dipole effects.",
+          "likely_misconceptions": [
+            "Nonpolar molecules do not attract each other (instantaneous dipoles give every molecule dispersion)",
+            "Boiling water breaks covalent bonds (it overcomes intermolecular forces only)"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Dipole–Dipole Forces and Hydrogen Bonding",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Dipole–dipole attraction between permanent partial charges",
+            "Hydrogen bonding: H on N, O, or F with a lone pair on N, O, or F nearby",
+            "Counting donors and acceptors explains why water outdoes HF"
+          ],
+          "target_mental_model": "Given a formula, can decide whether permanent dipoles exist and whether an N/O/F–H donor and a lone-pair acceptor are present, and explain why H₂O boils far above H₂S and why HF, H₂O, NH₃ have anomalously high boiling points, unaided. Boundary: C–H never qualifies as a donor, and hydrogen bonds remain far weaker than covalent bonds.",
+          "likely_misconceptions": [
+            "A hydrogen bond is a covalent bond to hydrogen (it is an intermolecular attraction)",
+            "Any molecule containing hydrogen can hydrogen-bond (H must be bonded to N, O, or F)"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Ion–Dipole Forces, Ranking Intermolecular Forces, and Predicting Properties",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Ion–dipole attraction explains dissolving ionic solids in polar solvents",
+            "Decision procedure: ions, polarity, N/O/F–H, size, shape",
+            "Boiling point and solubility ('like dissolves like') from the force ranking"
+          ],
+          "target_mental_model": "Given several unseen formulas, can list every intermolecular force present, rank expected boiling points, and decide solubility in water versus hexane with justification, unaided. Boundary: a heuristic, not a law; size and shape can override polarity, and ionic solids can be insoluble when lattice energy exceeds hydration.",
+          "likely_misconceptions": [
+            "Polar always boils higher than nonpolar (a heavy nonpolar molecule can outboil a light polar one)",
+            "Ionic compounds are always water-soluble (AgCl and CaCO₃ are not)"
+          ],
+          "spiral_links": [
+            "ch06.it03",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Capstone: From an Unseen Formula or Reaction to Structure and Yield",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "End-to-end workflow: formula → structure → geometry → polarity → forces → balanced equation → limiting reagent → yield",
+            "Self-audit by conservation of atoms, charge, and mass",
+            "Flagging species or reactions outside the model"
+          ],
+          "target_mental_model": "Given an unseen reaction and reagent masses, can predict bonding type, geometry, polarity, and intermolecular forces of each substance, then balance the equation and compute limiting reagent, theoretical yield, and percent yield with an atom/charge/mass audit, unaided. Boundary: the toolkit covers main-group molecular and simple ionic species; complexes, aqueous equilibria, and redox balancing are flagged, not forced.",
+          "likely_misconceptions": [
+            "Structure and stoichiometry are separate toolkits (the formula, atom tally, and molar mass feed both)",
+            "A plausible final number proves the setup is right (compensating errors can still look plausible)"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it04",
+            "ch06.it05",
+            "ch07.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
