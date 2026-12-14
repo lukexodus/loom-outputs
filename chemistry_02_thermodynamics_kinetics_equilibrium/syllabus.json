@@ -1,0 +1,288 @@
+{
+  "topic": "chemistry_02_thermodynamics_kinetics_equilibrium",
+  "label": "Chemistry 02 — Thermodynamics, Kinetics & Equilibrium",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Particles, Counting, Energy, and Math Tools",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Particles, Bonds, and Phases"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Counting Particles with Moles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Balanced Equations and Limiting Reactants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Energy, Temperature, and Heat at the Particle Scale"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Concentration, Gases, and Pressure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Exponentials and Logarithms"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Slopes, Proportionality, and Straight-Line Plots"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Counting Arrangements and Likelihood"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Charge, Current, and Voltage"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Enthalpy: Keeping the Energy Books",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "System, Surroundings, and the First Law"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Calorimetry: Measuring Reaction Heat"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Enthalpy and Thermochemical Equations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Bond Enthalpies: Where Reaction Heat Comes From"
+        },
+        {
+          "item_index": 5,
+          "item_title": "State Functions and Hess's Law"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Standard Enthalpies of Formation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Entropy: Why Things Spread Out",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Microstates: Why Spreading Out Wins"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Entropy and the Spreading of Energy"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Predicting the Sign of the System's Entropy Change"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Standard Molar Entropies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Second Law: System Plus Surroundings"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Gibbs Free Energy: One Test for Spontaneity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Building Gibbs Free Energy from the Second Law"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Temperature and the Four Sign Cases"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Standard Free Energy and Its Limits"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Coupled Reactions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Reaction Rates and Rate Laws",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Measuring Reaction Rate"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Collision Model"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rate Laws from Initial-Rate Experiments"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Concentration over Time and Half-Life"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Barriers, Mechanisms, and Catalysis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Activation Energy and Energy Profiles"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Temperature and the Arrhenius Equation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Elementary Steps and Mechanisms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Rate-Determining Step"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fast Pre-Equilibrium Mechanisms"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Catalysis"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Chemical Equilibrium and Reaction Control",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Dynamic Equilibrium"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Writing and Transforming K"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reaction Quotient and Direction"
+        },
+        {
+          "item_index": 4,
+          "item_title": "ICE Tables"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Disturbing Equilibrium: Le Châtelier as Q versus K"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Free Energy Meets Equilibrium"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Temperature, Catalysts, and the Position of Equilibrium"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Kinetic versus Thermodynamic Control"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Acids, Bases, and pH",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Proton Transfer and Conjugate Pairs"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Water's Equilibrium and the pH Scale"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Strong, Weak, and Acid Constants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "pH of Acid, Base, and Salt Solutions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Buffers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Titration Curves"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Redox, Electrochemistry, and Whole-System Transfer",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Oxidation Numbers and Electron Bookkeeping"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Balancing with Half-Reactions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Galvanic Cells"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Standard Cell Potentials"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Linking Voltage, Free Energy, and K"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Nernst Equation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Electrolysis"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Transfer I: Can It Go, How Far, How Fast?"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Transfer II: Coupled Acid–Base and Redox Systems"
+        }
+      ]
+    }
+  ]
+}

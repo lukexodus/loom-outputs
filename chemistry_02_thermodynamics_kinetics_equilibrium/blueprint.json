@@ -1,0 +1,1545 @@
+{
+  "schema_version": 2,
+  "topic": "Chemistry 02 — Thermodynamics, Kinetics & Equilibrium",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen chemical system, predict reaction spontaneity (enthalpy, entropy, Gibbs free energy), rate-law mechanisms, equilibrium shifts, acid-base pH, and redox/electrochemical cell behavior from mechanism — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Chemistry | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with decimals, fractions, percentages, and negative numbers",
+    "Rearranging a single equation to isolate one unknown",
+    "Reading values from a labeled table or x-y graph",
+    "Tracing a repeated update rule by hand (code-reading level)"
+  ],
+  "pretraining_gaps": [
+    "Particle picture of matter: atoms, molecules, ions, bonds, intermolecular attractions, and phases (Chemistry 01)",
+    "Moles, molar mass, balanced equations, mole ratios, and limiting reactants (Chemistry 01)",
+    "Particle kinetic and potential energy, energy conservation, and heat versus temperature (Physics 01)",
+    "Molarity, dilution, partial pressure, and the ideal gas law",
+    "Scientific notation, exponentials, and base-10 and natural logarithms",
+    "Slope as rate of change, proportionality, and straight-line replots without calculus",
+    "Counting arrangements and probability as a fraction of equally likely outcomes",
+    "Electric charge, current, and voltage as energy per charge"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Particles, Counting, Energy, and Math Tools",
+      "summary": "Rebuild the tools every later chapter runs on: what particles are, how to count them, where energy goes, and how to read logs, slopes, arrangements, and voltage.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Particles, Bonds, and Phases",
+          "knowledge_type": "conceptual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Atoms, molecules, and ions",
+            "Bonds within particles versus attractions between particles",
+            "Phase labels (s, l, g, aq) as particle arrangements"
+          ],
+          "target_mental_model": "Given a formula and phase label, draws the particles and names what holds them together, e.g. NaCl(s) versus NaCl(aq). Boundary: the covalent/ionic split is a model; real bonds fall on a continuum.",
+          "likely_misconceptions": [
+            "Boiling water breaks the O–H bonds",
+            "Dissolved NaCl drifts around as intact NaCl molecules"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Counting Particles with Moles",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Arithmetic with decimals, fractions, percentages, and negative numbers"
+          ],
+          "concepts_introduced": [
+            "Mole as a counting unit",
+            "Molar mass",
+            "Unit-tracked conversion among mass, moles, and particles"
+          ],
+          "target_mental_model": "Converts among grams, moles, and particle count for an unfamiliar substance by letting units cancel. Boundary: molar mass is an isotope-weighted average, so it describes bulk samples, not one particular atom.",
+          "likely_misconceptions": [
+            "Equal masses of different substances hold equal numbers of particles",
+            "A mole is a unit of mass"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Balanced Equations and Limiting Reactants",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Balancing as conservation of atoms and charge",
+            "Coefficients as mole ratios",
+            "Limiting reactant"
+          ],
+          "target_mental_model": "Balances a new equation and states what is consumed, formed, and left over from any starting amounts. Boundary: assumes the reaction runs to completion, an assumption Chapter 6 removes.",
+          "likely_misconceptions": [
+            "Changing subscripts is a valid way to balance",
+            "The reactant with the smaller mass is always limiting"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Energy, Temperature, and Heat at the Particle Scale",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Kinetic and potential energy of particles",
+            "Conservation of energy",
+            "Kelvin temperature versus heat as energy in transit"
+          ],
+          "target_mental_model": "Traces where energy goes when particles attract, separate, or collide, keeping temperature and heat distinct. Boundary: temperature tracks average kinetic energy only, so a melting solid absorbs heat without warming.",
+          "likely_misconceptions": [
+            "Heat and temperature are the same quantity",
+            "Pulling attracting particles apart releases energy"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Concentration, Gases, and Pressure",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Molarity and dilution",
+            "Ideal gas law PV = nRT",
+            "Partial pressure"
+          ],
+          "target_mental_model": "Computes concentrations and partial pressures before and after diluting, mixing, or compressing. Boundary: ideal-gas behavior breaks down at high pressure and low temperature.",
+          "likely_misconceptions": [
+            "Diluting a solution reduces the moles of solute",
+            "Heavier gas molecules exert more partial pressure than the same number of light ones at equal T and V"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Exponentials and Logarithms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with decimals, fractions, percentages, and negative numbers"
+          ],
+          "concepts_introduced": [
+            "Powers of ten and scientific notation",
+            "log10 and ln as inverses of exponentiation",
+            "Log rules: products add, powers multiply"
+          ],
+          "target_mental_model": "Converts between exponential and log forms and predicts how a log shifts when its input is multiplied. Boundary: logarithms accept only positive, unitless inputs.",
+          "likely_misconceptions": [
+            "log(a + b) equals log a + log b",
+            "Doubling a number doubles its logarithm"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Slopes, Proportionality, and Straight-Line Plots",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading values from a labeled table or x-y graph",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Slope as change in y per change in x",
+            "Direct versus inverse proportionality",
+            "Replotting data to fit y = mx + b"
+          ],
+          "target_mental_model": "Reads rates and constants from a graph and picks a replot that straightens a curve. Boundary: a good line over a narrow range does not license far extrapolation.",
+          "likely_misconceptions": [
+            "Any two quantities that rise together are directly proportional",
+            "A curve has the same slope everywhere"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Counting Arrangements and Likelihood",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic with decimals, fractions, percentages, and negative numbers"
+          ],
+          "concepts_introduced": [
+            "Listing equally likely outcomes",
+            "Multiplication rule for independent choices",
+            "Probability as a fraction of outcomes"
+          ],
+          "target_mental_model": "Counts arrangements of a few coins or labeled particles and says which overall result is most likely and why. Boundary: counting fractions gives probability only when the basic outcomes are equally likely.",
+          "likely_misconceptions": [
+            "HHHH is less likely than the specific sequence HTHT",
+            "After a run of heads, tails is due"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Charge, Current, and Voltage",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Electric charge in coulombs",
+            "Current as charge per time",
+            "Voltage as energy per unit charge"
+          ],
+          "target_mental_model": "Computes charge from current and time, and energy from charge and voltage. Boundary: voltage is always a difference between two points, never a property of one point alone.",
+          "likely_misconceptions": [
+            "Current is used up as it goes around a circuit",
+            "Voltage is the amount of charge stored"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Enthalpy: Keeping the Energy Books",
+      "summary": "Every reaction is an energy ledger: draw a boundary, track what crosses it, and trace the balance back to bonds broken and formed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "System, Surroundings, and the First Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "System versus surroundings",
+            "Heat (q) and work (w) with sign convention",
+            "Expansion work w = −PΔV",
+            "First law ΔU = q + w"
+          ],
+          "target_mental_model": "Draws a system boundary and predicts the signs of q, w, and ΔU for a flask or piston. Boundary: w = −PΔV applies to a volume change against constant external pressure.",
+          "likely_misconceptions": [
+            "Exothermic reactions create energy",
+            "Positive q means the system gave off heat"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Calorimetry: Measuring Reaction Heat",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Specific heat capacity",
+            "q = mcΔT",
+            "Heat balance q_reaction = −q_surroundings"
+          ],
+          "target_mental_model": "Turns a measured temperature change into heat per mole of reaction with the correct sign. Boundary: assumes an insulated calorimeter and constant heat capacity; losses to cup and air bias the result.",
+          "likely_misconceptions": [
+            "If the water warms, the reaction absorbed heat",
+            "Equal heat raises every substance's temperature equally"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Enthalpy and Thermochemical Equations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Enthalpy change as heat at constant pressure",
+            "Exothermic versus endothermic energy-level diagrams",
+            "ΔH scales with coefficients and flips sign on reversal"
+          ],
+          "target_mental_model": "Reads a thermochemical equation and predicts heat released or absorbed for any amount, in either direction. Boundary: q equals ΔH only at constant pressure with no non-expansion work; a sealed rigid calorimeter measures ΔU.",
+          "likely_misconceptions": [
+            "Doubling an equation's coefficients leaves ΔH unchanged",
+            "An exothermic reaction needs no energy input to get started"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Bond Enthalpies: Where Reaction Heat Comes From",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Bond breaking absorbs energy and bond forming releases it",
+            "Average bond enthalpy",
+            "ΔH ≈ Σ(bonds broken) − Σ(bonds formed)"
+          ],
+          "target_mental_model": "Estimates ΔH for an unfamiliar gas-phase reaction from structures and explains its sign as a net bond trade. Boundary: average values give estimates only and ignore attractions between molecules in liquids and solids.",
+          "likely_misconceptions": [
+            "Breaking a bond releases energy",
+            "A fuel alone stores the combustion heat, independent of oxygen and the product bonds"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "State Functions and Hess's Law",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "State versus path functions",
+            "Hess's law",
+            "Reversing, scaling, and adding equations"
+          ],
+          "target_mental_model": "Assembles a target reaction from given equations and computes its ΔH, even for a route never run in the lab. Boundary: species and phases must match exactly to cancel, and all equations must share the same conditions.",
+          "likely_misconceptions": [
+            "Heat q is a state function in every process",
+            "Hess's-law steps must be the real reaction mechanism"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Standard Enthalpies of Formation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Standard state",
+            "Formation enthalpy ΔHf° (zero for elements in reference form)",
+            "ΔH°rxn as products minus reactants"
+          ],
+          "target_mental_model": "Computes ΔH° from a formation table and justifies the subtraction as a Hess cycle. Boundary: tabulated values hold at the stated temperature (usually 298 K) and standard pressure.",
+          "likely_misconceptions": [
+            "ΔHf° = 0 means an element contains no energy",
+            "Standard state is the same as gas STP at 0 °C"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Entropy: Why Things Spread Out",
+      "summary": "Direction comes from counting: processes run toward outcomes that can happen in overwhelmingly more ways, counting both system and surroundings.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Microstates: Why Spreading Out Wins",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Microstate versus macrostate",
+            "Multiplicity W",
+            "Dominance of the likeliest macrostate at large numbers"
+          ],
+          "target_mental_model": "Enumerates particle-in-box arrangements and explains why a gas spreads and essentially never un-spreads. Boundary: with only a few particles reversals are common; one-way behavior emerges from huge numbers.",
+          "likely_misconceptions": [
+            "Gas expands because particles seek empty space",
+            "Unmixing is forbidden by a force rather than being overwhelmingly improbable"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Entropy and the Spreading of Energy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Boltzmann entropy S = kB ln W",
+            "Sharing energy packets among particles",
+            "Multiplicities multiply while entropies add"
+          ],
+          "target_mental_model": "Counts W for tiny energy-sharing systems and predicts that energy flows hot to cold because total W rises. Boundary: S = kB ln W assumes the accessible microstates are equally likely.",
+          "likely_misconceptions": [
+            "Entropy just means visible messiness",
+            "Entropy is a form of energy"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Predicting the Sign of the System's Entropy Change",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Entropy ordering of solid, liquid, and gas",
+            "Net change in moles of gas",
+            "Effects of mixing, dissolving, and heating"
+          ],
+          "target_mental_model": "Predicts the sign of ΔS for an unfamiliar process from particle pictures and names the dominant factor. Boundary: shortcuts weaken when gas moles are unchanged or dissolved ions order nearby water.",
+          "likely_misconceptions": [
+            "Dissolving always increases entropy",
+            "More moles of product always means more entropy, whatever the phases"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Standard Molar Entropies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Third-law zero point",
+            "Standard molar entropy S°",
+            "ΔS°rxn as products minus reactants"
+          ],
+          "target_mental_model": "Computes ΔS°rxn from a table and checks its sign against a particle-level prediction. Boundary: aqueous-ion values are set relative to H+(aq), so some are negative.",
+          "likely_misconceptions": [
+            "Elements have S° = 0, just as they have ΔHf° = 0",
+            "An ordered crystal has zero entropy even at room temperature"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "The Second Law: System Plus Surroundings",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Total entropy change of system and surroundings",
+            "ΔSsurr = −ΔHsys/T",
+            "Spontaneity as ΔStotal > 0"
+          ],
+          "target_mental_model": "Judges whether water freezes at −10 °C versus +10 °C, or whether any new process can occur, by adding both entropy changes. Boundary: −ΔH/T assumes large surroundings at constant T and a constant-pressure process.",
+          "likely_misconceptions": [
+            "A spontaneous process must raise the system's own entropy",
+            "Water freezing violates the second law"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Gibbs Free Energy: One Test for Spontaneity",
+      "summary": "ΔG repackages the second law into system-only quantities, turning enthalpy, entropy, and temperature into one direction test.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Building Gibbs Free Energy from the Second Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Gibbs energy G = H − TS",
+            "ΔG = ΔH − TΔS",
+            "ΔG < 0 as the direction test"
+          ],
+          "target_mental_model": "Rebuilds ΔG from total entropy and uses its sign to call the spontaneous direction. Boundary: valid at constant T and P, and silent about speed.",
+          "likely_misconceptions": [
+            "ΔG < 0 means the reaction is fast",
+            "Every exothermic reaction is spontaneous"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Temperature and the Four Sign Cases",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Four sign combinations of ΔH and ΔS",
+            "Crossover temperature T = ΔH/ΔS",
+            "ΔG versus T as a straight line"
+          ],
+          "target_mental_model": "Predicts the temperature range where a new process is favorable, from signs first and numbers second. Boundary: a crossover exists only when ΔH and ΔS share a sign, and treating them as constant breaks across phase changes.",
+          "likely_misconceptions": [
+            "Endothermic processes can never be spontaneous",
+            "ΔH in kJ and ΔS in J/K can be combined without conversion"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Standard Free Energy and Its Limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "ΔG° from ΔGf° values or from ΔH° − TΔS°",
+            "Standard versus actual conditions",
+            "−ΔG as maximum non-expansion work"
+          ],
+          "target_mental_model": "Computes ΔG° two ways and states exactly which mixture it describes. Boundary: ΔG° assumes every species is in its standard state, and ΔGf° tables hold only at their listed temperature.",
+          "likely_misconceptions": [
+            "ΔG° decides direction at any concentrations",
+            "A real device can extract all of −ΔG as useful work"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Coupled Reactions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Additivity of ΔG",
+            "Coupling through a shared intermediate"
+          ],
+          "target_mental_model": "Pairs reactions so an uphill change becomes favorable and identifies the species that links them. Boundary: adding ΔG values on paper is not enough; a real shared-species pathway must exist.",
+          "likely_misconceptions": [
+            "Any nearby favorable reaction will drive an unfavorable one",
+            "ATP releases energy because breaking its phosphate bond releases energy"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Reaction Rates and Rate Laws",
+      "summary": "How fast is a separate question from whether: measure rates, then let experiments reveal how concentration and time control them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Measuring Reaction Rate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Rate as concentration change per time",
+            "Coefficient-normalized rate",
+            "Average, instantaneous, and initial rate"
+          ],
+          "target_mental_model": "Reads concentration–time data and reports one consistent reaction rate across all species. Boundary: assumes constant volume and no significant buildup of intermediates.",
+          "likely_misconceptions": [
+            "Rate stays constant from start to finish",
+            "All species change equally fast regardless of coefficients"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "The Collision Model",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Collision frequency depends on concentration and surface area",
+            "Reaction requires enough energy and a suitable orientation"
+          ],
+          "target_mental_model": "Predicts how concentration, surface area, and temperature change the number of successful collisions. Boundary: describes single molecular encounters; it cannot read a rate law from an overall equation.",
+          "likely_misconceptions": [
+            "Every collision produces a reaction",
+            "Molecules react because they want lower energy"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Rate Laws from Initial-Rate Experiments",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Rate law: rate = k[A]^m[B]^n",
+            "Experimentally determined reaction order",
+            "Method of initial rates",
+            "Units of k follow overall order"
+          ],
+          "target_mental_model": "Extracts orders, k, and its units from a new data table and predicts an unmeasured rate. Boundary: holds for the temperature and concentration range tested; a change of mechanism can change the law.",
+          "likely_misconceptions": [
+            "Orders equal the coefficients of the balanced equation",
+            "k changes when concentrations change"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Concentration over Time and Half-Life",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it06",
+            "ch00.it07",
+            "Tracing a repeated update rule by hand (code-reading level)"
+          ],
+          "concepts_introduced": [
+            "Time-stepping a rate law",
+            "Linear plots for zeroth, first, and second order",
+            "Half-life"
+          ],
+          "target_mental_model": "Hand-simulates decay, diagnoses order from data, and predicts amount or time remaining. Boundary: closed-form laws assume a single-reactant rate law and negligible reverse reaction; time-stepping needs small steps.",
+          "likely_misconceptions": [
+            "Half-life is constant for every reaction order",
+            "After two half-lives a first-order reactant is gone"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Barriers, Mechanisms, and Catalysis",
+      "summary": "A rate law is a fingerprint of the molecular steps and energy barriers a reaction actually passes through.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Activation Energy and Energy Profiles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Transition state",
+            "Forward and reverse activation energy",
+            "Barrier difference approximately equals ΔH"
+          ],
+          "target_mental_model": "Sketches a labeled energy profile and reads both barriers and ΔH from it. Boundary: a one-hump curve represents a single elementary step along a simplified reaction coordinate.",
+          "likely_misconceptions": [
+            "A more exothermic reaction must be faster",
+            "The transition state is an intermediate you could isolate"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Temperature and the Arrhenius Equation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it03",
+            "ch00.it06",
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Fraction of molecules with energy above Ea",
+            "Arrhenius equation k = A·e^(−Ea/RT)",
+            "Plot of ln k versus 1/T has slope −Ea/R"
+          ],
+          "target_mental_model": "Extracts Ea from rate constants at several temperatures and predicts k at a new one. Boundary: treats A and Ea as constant and breaks when the mechanism changes with temperature.",
+          "likely_misconceptions": [
+            "Heating speeds reactions mainly through more frequent collisions",
+            "Raising temperature lowers the activation energy"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it07",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Elementary Steps and Mechanisms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Elementary step and molecularity",
+            "Elementary-step rate law follows molecularity",
+            "Intermediates in steps that sum to the overall equation"
+          ],
+          "target_mental_model": "Checks that a proposed mechanism sums correctly, flags intermediates, and writes each step's rate law. Boundary: coefficients give orders only for elementary steps, not for overall equations.",
+          "likely_misconceptions": [
+            "The balanced overall equation shows what actually collides",
+            "An intermediate and a transition state are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Rate-Determining Step",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Rate-determining step",
+            "Rate law from a slow first step",
+            "Testing a mechanism against data"
+          ],
+          "target_mental_model": "Predicts the rate law a mechanism implies and rejects mechanisms the data contradict. Boundary: assumes one step is far slower than the rest; agreement supports but never proves a mechanism.",
+          "likely_misconceptions": [
+            "A mechanism matching the rate law is thereby proven",
+            "The first step is always rate-determining"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Fast Pre-Equilibrium Mechanisms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Reversible elementary step",
+            "Pre-equilibrium condition: forward rate equals reverse rate",
+            "Eliminating an intermediate from the rate law"
+          ],
+          "target_mental_model": "Derives a rate law when a slow step follows a fast reversible one, including inverse or fractional orders. Boundary: valid only if the first step reverses much faster than the next step consumes the intermediate.",
+          "likely_misconceptions": [
+            "Intermediate concentrations may stay in the final rate law",
+            "A fast reversible step stops once its rates balance"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Catalysis",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Alternative pathway with lower activation energy",
+            "Catalyst consumed then regenerated",
+            "Saturation of surfaces and enzymes"
+          ],
+          "target_mental_model": "Spots the catalyst in a mechanism and predicts what changes (rate) and what does not (ΔH, ΔG). Boundary: surface and enzyme rates level off at high substrate concentration, and catalysts can be poisoned or denatured.",
+          "likely_misconceptions": [
+            "A catalyst takes no part in the reaction",
+            "A catalyst changes the overall ΔH or ΔG"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Chemical Equilibrium and Reaction Control",
+      "summary": "Equilibrium is a balance of opposing rates, located by K and reachable from either side, and it differs from what you observe when kinetics is in control.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Dynamic Equilibrium",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch04.it04",
+            "Tracing a repeated update rule by hand (code-reading level)"
+          ],
+          "concepts_introduced": [
+            "Dynamic equilibrium of a closed system",
+            "Approach from either direction",
+            "K = kf/kr for an elementary reaction"
+          ],
+          "target_mental_model": "Time-steps a reversible reaction from any start until opposing rates match, and explains why molecules keep reacting. Boundary: needs a closed system at constant T; a flowing system can hold steady without being at equilibrium.",
+          "likely_misconceptions": [
+            "At equilibrium the reaction has stopped",
+            "At equilibrium reactant and product concentrations are equal"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Writing and Transforming K",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Equilibrium constant expression",
+            "Pure solids and liquids have activity 1",
+            "K under reversing, scaling, and adding equations"
+          ],
+          "target_mental_model": "Writes K for a new, possibly heterogeneous, equation and transforms it when the equation changes. Boundary: concentrations and pressures stand in for activities only in dilute solutions and near-ideal gases.",
+          "likely_misconceptions": [
+            "A large K means the reaction is fast",
+            "Adding more solid shifts the equilibrium"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Reaction Quotient and Direction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Reaction quotient Q",
+            "Comparing Q with K to set direction"
+          ],
+          "target_mental_model": "Predicts which way any given mixture will move before solving for anything else. Boundary: gives direction, never speed, and solid-containing equilibria are reached only if some of each solid remains.",
+          "likely_misconceptions": [
+            "K changes when you start with different amounts",
+            "One value of K means one unique set of equilibrium concentrations"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "ICE Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it03",
+            "Rearranging a single equation to isolate one unknown",
+            "Tracing a repeated update rule by hand (code-reading level)"
+          ],
+          "concepts_introduced": [
+            "Initial–change–equilibrium table",
+            "One change variable scaled by coefficients",
+            "Small-x shortcut with a check, and successive approximation"
+          ],
+          "target_mental_model": "Solves for the equilibrium composition of a new system and verifies it by substituting back into K. Boundary: the small-x shortcut is unreliable once x exceeds about 5% of the initial amount.",
+          "likely_misconceptions": [
+            "Every species changes by the same x regardless of coefficients",
+            "Initial concentrations can go straight into K"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Disturbing Equilibrium: Le Châtelier as Q versus K",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Disturbances move Q while K holds at fixed T",
+            "Adding or removing species",
+            "Volume changes and inert gases"
+          ],
+          "target_mental_model": "Predicts shift direction and new composition after adding, removing, diluting, or compressing, justified through Q. Boundary: a shift usually offsets only part of a disturbance (special cases such as CO2 pressure over limestone restore fully); inert gas at constant volume changes nothing.",
+          "likely_misconceptions": [
+            "Adding reactant changes K",
+            "The system always shifts until the disturbance is completely undone"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Free Energy Meets Equilibrium",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch03.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "ΔG = ΔG° + RT ln Q",
+            "ΔG° = −RT ln K",
+            "Equilibrium as the minimum of G along reaction progress"
+          ],
+          "target_mental_model": "Computes ΔG for a real mixture, converts between ΔG° and K, and reconciles both with Q versus K. Boundary: ΔG describes the composition at that instant and relies on ideal approximations for activities.",
+          "likely_misconceptions": [
+            "ΔG° = 0 at equilibrium",
+            "A positive ΔG° means no product forms at all"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it03",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Temperature, Catalysts, and the Position of Equilibrium",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it06",
+            "ch05.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Temperature changes K in a direction set by ΔH",
+            "van 't Hoff plot of ln K versus 1/T",
+            "Catalysts speed the approach without changing K"
+          ],
+          "target_mental_model": "Predicts how yield and rate each respond to temperature and catalyst, using ammonia synthesis as the test case. Boundary: a straight van 't Hoff line assumes constant ΔH° and ΔS° over the range.",
+          "likely_misconceptions": [
+            "Heating raises yield because it raises rate",
+            "A catalyst shifts equilibrium toward products"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch05.it02",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Kinetic versus Thermodynamic Control",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07",
+            "ch05.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Kinetic control: the lowest barrier wins",
+            "Thermodynamic control: the lowest G dominates",
+            "Reversibility, time, and temperature select the regime",
+            "Metastability"
+          ],
+          "target_mental_model": "From a two-pathway energy profile (e.g. HBr adding to butadiene), predicts the major product at short versus long times and low versus high temperature. Boundary: thermodynamic control needs products to interconvert within the experiment's time; otherwise relative barriers decide.",
+          "likely_misconceptions": [
+            "The most stable product is always the major one",
+            "A mixture that shows no change must be at equilibrium"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Acids, Bases, and pH",
+      "summary": "Acid–base chemistry is equilibrium applied to proton transfer: find the dominant donor and acceptor, then solve.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Proton Transfer and Conjugate Pairs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Acids donate and bases accept protons",
+            "Conjugate acid–base pairs",
+            "Amphoteric species"
+          ],
+          "target_mental_model": "Labels donors, acceptors, and conjugate pairs in unfamiliar proton transfers. Boundary: covers proton transfer only; Lewis acids such as BF3 need a broader model.",
+          "likely_misconceptions": [
+            "A base must contain OH−",
+            "Bare H+ ions drift freely in water"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Water's Equilibrium and the pH Scale",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it02",
+            "ch06.it07",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Water autoionization and Kw",
+            "pH and pOH as negative logs",
+            "Neutrality as equal H3O+ and OH−"
+          ],
+          "target_mental_model": "Converts among [H3O+], [OH−], pH, and pOH and judges acidity at any temperature. Boundary: neutral is pH 7.00 only near 25 °C, and very dilute acids or bases cannot ignore water's own ions.",
+          "likely_misconceptions": [
+            "Neutral always means pH 7",
+            "pH 2 is twice as acidic as pH 4"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch06.it02",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Strong, Weak, and Acid Constants",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Essentially complete ionization of strong acids and bases",
+            "Ka, Kb, and pKa",
+            "Ka × Kb = Kw for a conjugate pair"
+          ],
+          "target_mental_model": "Ranks strengths from constants and predicts which side a proton transfer favors. Boundary: complete ionization is a dilute-solution idealization, and water levels all strong acids to H3O+.",
+          "likely_misconceptions": [
+            "Strong means concentrated",
+            "Every weak acid has a strong conjugate base"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "pH of Acid, Base, and Salt Solutions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Finding the dominant equilibrium",
+            "Percent ionization and dilution",
+            "Acidic and basic salts"
+          ],
+          "target_mental_model": "Classifies an unseen solute and computes the solution's pH. Boundary: the one-equilibrium method fails when water competes (very dilute or very weak), and polyprotic acids need stepwise treatment.",
+          "likely_misconceptions": [
+            "Every salt solution is neutral",
+            "Diluting a weak acid lowers its percent ionization"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch06.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Buffers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch06.it05",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Buffer as a weak conjugate pair",
+            "Henderson–Hasselbalch equation",
+            "Stoichiometry first, then equilibrium",
+            "Buffer capacity and range"
+          ],
+          "target_mental_model": "Predicts buffer pH before and after adding strong acid or base and designs a buffer for a target pH. Boundary: works near pKa ± 1 with ample amounts of both partners and fails once either is used up.",
+          "likely_misconceptions": [
+            "A buffer holds pH perfectly constant",
+            "Any acid mixed with any base makes a buffer"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch06.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Titration Curves",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Equivalence and half-equivalence points",
+            "Choosing the method by titration region",
+            "Indicator selection"
+          ],
+          "target_mental_model": "Sketches and computes the key points of a new titration from moles and constants. Boundary: treats monoprotic systems, and an indicator must change color inside the steep region.",
+          "likely_misconceptions": [
+            "The equivalence point is always at pH 7",
+            "A weak acid needs less base than an equal number of moles of strong acid"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Redox, Electrochemistry, and Whole-System Transfer",
+      "summary": "Separating electron loss from gain turns free energy into voltage, and the final units demand every model at once on unseen systems.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Oxidation Numbers and Electron Bookkeeping",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Oxidation as electron loss and reduction as gain",
+            "Oxidation numbers assigned by electronegativity",
+            "Oxidizing and reducing agents"
+          ],
+          "target_mental_model": "Identifies what is oxidized, what is reduced, and both agents in an unfamiliar equation. Boundary: oxidation numbers are bookkeeping, not real charges, and can be fractional averages.",
+          "likely_misconceptions": [
+            "Oxidation requires oxygen",
+            "The oxidizing agent is the species that gets oxidized"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Balancing with Half-Reactions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Half-reactions",
+            "Balancing atoms and charge with H2O and H+ or OH−",
+            "Matching electrons lost and gained"
+          ],
+          "target_mental_model": "Balances a redox equation in acidic or basic solution and verifies both atoms and charge. Boundary: this recipe is for aqueous media, where the medium dictates which species may be added.",
+          "likely_misconceptions": [
+            "Balancing atoms alone is enough",
+            "Electrons may remain in the overall equation"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Galvanic Cells",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch00.it09",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Separated half-cells route electrons through a wire",
+            "Anode for oxidation and cathode for reduction",
+            "Salt bridge and ion migration",
+            "Cell notation"
+          ],
+          "target_mental_model": "Draws a cell for a spontaneous redox reaction and traces electrons, cations, and anions. Boundary: no ionic path means no sustained current, and real voltage sags under load.",
+          "likely_misconceptions": [
+            "Electrons travel through the salt bridge",
+            "The anode is always the positive terminal"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Standard Cell Potentials",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Reduction potential relative to the hydrogen electrode",
+            "E°cell = E°cathode − E°anode",
+            "Potential does not scale with coefficients"
+          ],
+          "target_mental_model": "Predicts electron-flow direction and E°cell for any pair from a reduction table. Boundary: applies at standard states and predicts feasibility, not speed.",
+          "likely_misconceptions": [
+            "Doubling a half-reaction doubles its E°",
+            "A single half-cell has an absolute, directly measurable voltage"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Linking Voltage, Free Energy, and K",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch06.it06",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Faraday constant",
+            "ΔG° = −nFE°",
+            "Converting E° to K"
+          ],
+          "target_mental_model": "Moves among E°, ΔG°, and K and justifies every sign. Boundary: n counts electrons transferred in the equation as written, and the relations hold at one stated temperature.",
+          "likely_misconceptions": [
+            "A positive E°cell marks a nonspontaneous reaction",
+            "n is the electrons of both half-reactions added together"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it03",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "The Nernst Equation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Nernst equation E = E° − (RT/nF) ln Q",
+            "Concentration cells",
+            "Zero voltage at equilibrium"
+          ],
+          "target_mental_model": "Predicts voltage at nonstandard concentrations and how it drifts as a cell discharges. Boundary: gives the zero-current voltage and loses accuracy in concentrated solutions.",
+          "likely_misconceptions": [
+            "A dead battery has run out of electrons",
+            "E° = 0 means a concentration cell can give no voltage"
+          ],
+          "spiral_links": [
+            "ch06.it03",
+            "ch06.it05",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Electrolysis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch00.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "External voltage drives a nonspontaneous reaction",
+            "Charge to moles of electrons to mass",
+            "Competing reactions and overpotential"
+          ],
+          "target_mental_model": "Predicts likely electrode products and the mass formed for a given current and time. Boundary: E° alone can mispredict products because of concentration, water competition, and overpotential; mass estimates assume full current efficiency.",
+          "likely_misconceptions": [
+            "Electrode signs match those of a galvanic cell",
+            "Electrolyzing any aqueous salt plates out its metal"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it09",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Transfer I: Can It Go, How Far, How Fast?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch05.it06",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Diagnostic order: direction, extent, then speed",
+            "Matching each question to a model and checking its conditions"
+          ],
+          "target_mental_model": "For a never-seen synthesis or decomposition, makes an unaided, justified call on spontaneity, equilibrium response, rate law, and controlling regime. Boundary: states which calls are unreliable and what data would settle them.",
+          "likely_misconceptions": [
+            "Thermodynamics alone predicts what you will observe",
+            "A formula applies whether or not its conditions hold"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it03",
+            "ch05.it04",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Transfer II: Coupled Acid–Base and Redox Systems",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it08",
+            "ch08.it07",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "pH enters Q and shifts cell potential",
+            "Ordering simultaneous equilibria by dominance"
+          ],
+          "target_mental_model": "For an unseen aqueous system such as a corroding metal or a pH-sensitive cell, predicts pH, reaction direction, voltage, and response to disturbance from mechanism. Boundary: equilibrium potentials cannot predict corrosion or reaction rates.",
+          "likely_misconceptions": [
+            "pH has no effect on redox direction",
+            "A favorable cell potential guarantees rapid corrosion"
+          ],
+          "spiral_links": [
+            "ch06.it08",
+            "ch07.it04",
+            "ch07.it05",
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
