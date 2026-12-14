@@ -1,0 +1,1405 @@
+{
+  "schema_version": 2,
+  "topic": "Physics 01 — Classical Mechanics & Conservation Laws",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen mechanics scenario (kinematics, forces, work-energy, momentum, rotational motion, or oscillations), construct the free-body or conservation model from first principles and solve for unknown quantities unaided, without formula-sheet memorisation.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Physics | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with signed numbers, fractions and decimals",
+    "Rearranging a single linear equation for one unknown",
+    "Reading and plotting points on x–y axes"
+  ],
+  "pretraining_gaps": [
+    "SI units, unit conversion and dimensional checking",
+    "Squares, square roots, scaling laws and substitution across two equations",
+    "Rate of change as graph slope (no formal derivatives)",
+    "Accumulated change as signed area (no formal integrals)",
+    "Similar triangles, Pythagoras and right-triangle trigonometry",
+    "Vector components, addition and subtraction",
+    "Time-step update loops, hand-traced and then written unaided"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Units, Rates, Triangles, Arrows and Time Steps",
+      "summary": "Rebuild the few mathematical moves mechanics runs on, each anchored in a physical instance before any notation.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Quantities, Units, and the Dimension Check",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic with signed numbers, fractions and decimals"
+          ],
+          "concepts_introduced": [
+            "Quantity as number × unit",
+            "SI base units (m, kg, s) and derived units",
+            "Dimensional consistency check"
+          ],
+          "target_mental_model": "Converts units by multiplying by one and rejects any equation whose two sides carry different units. Boundary: a unit check can prove an equation wrong but never right, and cannot detect a missing ½.",
+          "likely_misconceptions": [
+            "Units are labels added at the end. Refute: carry them through v × t and v ÷ t; only one yields metres",
+            "Matching units prove an equation. Refute: d = vt and d = 2vt both pass"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Algebra Moves: Squares, Scaling, and Two Linked Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single linear equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Undoing a square with a square root",
+            "Proportional and square-law scaling",
+            "Substitution to eliminate one of two unknowns"
+          ],
+          "target_mental_model": "Predicts how y = kx and y = kx² respond to doubling x, and solves a two-equation system from a blank page. Boundary: a square root offers ± candidates, so the physical situation must choose the sign.",
+          "likely_misconceptions": [
+            "Doubling any input doubles the output. Refute: double a square's side and count the tiles",
+            "√(a² + b²) = a + b. Refute: a = 3 and b = 4 give 5, not 7"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Rate of Change as Slope",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading and plotting points on x–y axes"
+          ],
+          "concepts_introduced": [
+            "Average rate as Δquantity ÷ Δtime",
+            "Instantaneous rate as the slope of a zoomed-in curve",
+            "Signed slope"
+          ],
+          "target_mental_model": "Reads a tank-level graph and states where the filling rate is positive, negative, zero or largest, estimating values from a tangent. Boundary: at a sharp corner or jump there is no single instantaneous rate.",
+          "likely_misconceptions": [
+            "A large value means a large rate. Refute: a full, undisturbed tank has a high level and zero rate",
+            "The average rate holds at every instant. Refute: a journey that includes stops at red lights"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Accumulation as Signed Area",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Change as signed area under a rate graph",
+            "Summing thin strips",
+            "Slope and area as reverse operations"
+          ],
+          "target_mental_model": "Rebuilds the change in a tank's volume from its flow-rate graph by adding rectangle and triangle areas with signs. Boundary: area gives only the change; the starting value must be supplied separately.",
+          "likely_misconceptions": [
+            "Area is always positive. Refute: draining is negative flow and the volume falls",
+            "The area is the final value. Refute: two tanks with identical flow graphs but different starting levels"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Triangles: Similarity, Pythagoras, Sine and Cosine",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Similar triangles keep side ratios fixed",
+            "Pythagorean theorem",
+            "Sine, cosine, tangent and their inverses"
+          ],
+          "target_mental_model": "From a ramp's length and angle, draws the triangle and produces rise and run from the ratio definitions, checking the 0° and 90° limits. Boundary: these side-ratio definitions apply directly only to right triangles.",
+          "likely_misconceptions": [
+            "Cosine always gives x and sine always gives y. Refute: measure the angle from the vertical and they swap",
+            "Sine grows in proportion to the angle. Refute: sin 60° is not twice sin 30°"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Vectors as Arrows: Components, Sums, and Changes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Magnitude-direction and signed components",
+            "Tip-to-tail addition",
+            "Subtraction as the change arrow Δ"
+          ],
+          "target_mental_model": "Moves both ways between an arrow and its components on chosen basis vectors (reactivating Linear Algebra), and adds or subtracts arrows graphically and numerically. Boundary: magnitudes add directly only for parallel arrows pointing the same way.",
+          "likely_misconceptions": [
+            "Magnitudes add like ordinary numbers. Refute: 3 m east then 4 m north ends 5 m from the start",
+            "Equal lengths mean equal vectors. Refute: 5 m/s east versus 5 m/s west"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Time-Stepping: Trace It, Then Write It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "State variables",
+            "Update rule: new = old + rate × Δt",
+            "Loop over small time steps"
+          ],
+          "target_mental_model": "Hand-traces a filling-tank update table, then writes the loop from a blank file and predicts how a smaller Δt changes the error. Boundary: stepping is an approximation whose error depends on Δt and on how quickly the rate changes.",
+          "likely_misconceptions": [
+            "A step already uses the end-of-step rate. Refute: trace one coarse step and mark which value was read",
+            "Computer output is exact. Refute: halve Δt and watch the answer move"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Kinematics: Describing Motion",
+      "summary": "Motion is position, its rate, and that rate's rate, expressed as arrows in a chosen frame, before asking why it changes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Frames, Position, and Displacement",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Reference frame: origin, axes, positive direction, clock",
+            "Displacement versus distance travelled",
+            "Point-particle model"
+          ],
+          "target_mental_model": "Declares a frame before writing any number and predicts that moving the origin changes positions but not displacements. Boundary: the particle model fails when size or spin matters; classical mechanics fails near light speed and at atomic scales.",
+          "likely_misconceptions": [
+            "Displacement equals distance travelled. Refute: one full lap of a track",
+            "Negative position means moving backwards. Refute: walk in the +x direction starting from x = −5 m"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Velocity and Acceleration as Rates of Change",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Velocity as rate of change of position",
+            "Acceleration as rate of change of velocity",
+            "Linked x–t, v–t and a–t graphs"
+          ],
+          "target_mental_model": "Turns a spoken motion story into all three graphs, reading slopes in one direction and areas in the other. Boundary: averages over long intervals can hide reversals, so instantaneous values need a short enough window.",
+          "likely_misconceptions": [
+            "Negative acceleration always means slowing down. Refute: v < 0 with a < 0 is speeding up",
+            "Faster means larger acceleration. Refute: a jet cruising at constant velocity"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Constant Acceleration, Rebuilt from One Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "v = v₀ + at from slope",
+            "Δx from trapezium area",
+            "Eliminating t to link v² and Δx"
+          ],
+          "target_mental_model": "Re-derives all three relations from a sketched v–t line, picks one by knowns and unknowns, and reaches an unknown time in two simple solves instead of a quadratic. Boundary: valid only while a is constant; split the motion into stages wherever it changes.",
+          "likely_misconceptions": [
+            "These equations fit any motion. Refute: apply them to a stop-and-go trip and compare with the graph area",
+            "Average velocity is always (v₀ + v) ÷ 2. Refute: a curved v–t graph"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Free Fall",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Uniform downward acceleration g ≈ 9.8 m/s²",
+            "One sign convention through rise, apex and fall",
+            "Idealisation: negligible air resistance"
+          ],
+          "target_mental_model": "Predicts velocity and height of a thrown ball on the way up, at the top and on the way down from one equation set. Boundary: needs negligible drag and heights small compared with Earth's radius.",
+          "likely_misconceptions": [
+            "Heavier objects fall faster. Refute: tie a light and a heavy stone together and ask how the pair must fall",
+            "Acceleration is zero at the top. Refute: velocity is still changing by 9.8 m/s each second as it passes through zero"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Projectiles: Two Motions, One Clock",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Resolving launch velocity",
+            "Independent horizontal and vertical motion",
+            "Time as the link between axes"
+          ],
+          "target_mental_model": "Builds separate x and y tables for an unseen launch, finds time on one axis and carries it to the other. Boundary: needs uniform gravity and negligible drag; realistic air drag depends on total speed and couples the axes.",
+          "likely_misconceptions": [
+            "A forward throwing force keeps the ball going and wears off (impetus). Refute: name what touches it after release",
+            "A horizontally launched ball lands later than a dropped one. Refute: their vertical tables are identical"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Circular Motion: Accelerating at Constant Speed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Velocity tangent to the path",
+            "Inward acceleration from Δv",
+            "v²/r from similar triangles"
+          ],
+          "target_mental_model": "Subtracts two velocity arrows to show that Δv points inward and reconstructs a = v²/r, predicting the effect of doubling v or r. Boundary: if speed also changes there is an additional tangential component.",
+          "likely_misconceptions": [
+            "Constant speed means zero acceleration. Refute: the velocity arrow turns, so Δv is not zero",
+            "A released object flies radially outward. Refute: it leaves along the tangent"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Newton's Laws and the Free-Body Diagram",
+      "summary": "Every force is an interaction with a nameable agent, the net force sets acceleration rather than velocity, and the free-body diagram is the model.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Force as Interaction and the Law of Inertia",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Force as a push or pull by a named agent",
+            "Net force as a vector sum",
+            "Newton's first law and inertial frames"
+          ],
+          "target_mental_model": "For a gliding puck, names every agent and predicts straight-line constant velocity whenever the force arrows sum to zero. Boundary: holds in inertial frames; inside a braking bus, objects seem to accelerate with no agent.",
+          "likely_misconceptions": [
+            "Motion needs a force stored in the object (impetus). Refute: a puck on ever-smoother ice slides ever farther",
+            "Constant velocity needs a net forward force. Refute: at steady cruise, drive and resistance sum to zero"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Second Law: Net Force Changes Velocity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Mass as resistance to velocity change",
+            "ΣF = ma, component by component",
+            "The newton as kg·m/s²"
+          ],
+          "target_mental_model": "Time-steps a puck from force to Δv to Δx and predicts that a sideways push curves the path rather than redirecting it instantly. Boundary: this form assumes constant mass and an inertial frame.",
+          "likely_misconceptions": [
+            "Force is proportional to velocity. Refute: a steady net force adds the same Δv each second at any speed",
+            "Objects always move in the direction of the net force. Refute: a ball still rising while gravity pulls down"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Third Law: Pairs Act on Different Bodies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Interaction pair: equal, opposite, same type",
+            "Third-law pair versus balanced forces"
+          ],
+          "target_mental_model": "Finds any force's partner by swapping agent and target, and explains why a truck and a fly feel equal forces but unequal accelerations. Boundary: a pair never cancels on one body's diagram; it cancels only when both bodies are inside the system.",
+          "likely_misconceptions": [
+            "The heavier or faster body exerts the larger force. Refute: two colliding force sensors read equal",
+            "Weight and normal force on a book are a third-law pair. Refute: both act on the book, and in an accelerating lift they differ"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Free-Body Diagrams from First Principles",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Choosing the system",
+            "Inventory of contact and long-range forces",
+            "Diagram to component equations"
+          ],
+          "target_mental_model": "For an unseen scene, circles the system, names an agent for each contact force plus gravity, draws the arrows and writes both component equations unaided. Boundary: a point diagram discards where forces act, which matters once rotation does.",
+          "likely_misconceptions": [
+            "ma, or a force of motion, is drawn as an extra arrow. Refute: no agent can be named for it",
+            "Forces the object exerts on others belong on its diagram. Refute: they change the others' motion, not its own"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Weight, Normal Force, and Scale Readings",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Weight as Earth's pull mg",
+            "Normal force solved from ΣF = ma",
+            "Scale reading and loss of contact"
+          ],
+          "target_mental_model": "Predicts a bathroom-scale reading in a lift, under an angled push or in free fall by solving for N rather than assuming it. Boundary: a surface can only push (N ≥ 0); N = 0 means contact is lost.",
+          "likely_misconceptions": [
+            "Normal force always equals mg. Refute: accelerate the lift or push down at an angle",
+            "Free fall or orbit means gravity is off. Refute: gravity causes that motion; only the contact force vanishes"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Force Models: Slopes, Friction, Ropes, Curves, Springs and Drag",
+      "summary": "Each new force law is just a rule for one more arrow on the same free-body diagram.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Inclines and Tilted Axes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Aligning axes with the surface (change of basis)",
+            "Resolving weight along and into the slope",
+            "Limit checks at 0° and 90°"
+          ],
+          "target_mental_model": "Rebuilds mg sin θ and mg cos θ from the drawn triangle, then verifies both on flat and vertical surfaces. Boundary: N = mg cos θ only if no other force has a perpendicular component and the incline is not accelerating.",
+          "likely_misconceptions": [
+            "N = mg on a slope. Refute: at 90° the surface is not pressed at all",
+            "A downhill force acts in addition to weight. Refute: it is a component of mg, so drawing both double-counts"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Static and Kinetic Friction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Static friction adjusts up to μ_s N",
+            "Kinetic friction μ_k N opposes relative sliding",
+            "Assume-stick-then-test procedure"
+          ],
+          "target_mental_model": "Assumes sticking, solves for the friction required, compares it with the maximum and switches to sliding if exceeded. Boundary: this is an empirical approximation that fails for fluids and for very soft or adhesive surfaces.",
+          "likely_misconceptions": [
+            "Static friction always equals μ_s N. Refute: an unpushed box on a level floor feels none",
+            "Friction always opposes motion. Refute: static friction drives a walker forward"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Tension and Connected Bodies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Tension as a rope's pull along itself",
+            "Ideal rope and pulley assumptions",
+            "Shared acceleration linking two diagrams"
+          ],
+          "target_mental_model": "Draws one diagram per body for an Atwood or table-and-hanger system, links them through tension and acceleration, and solves the pair. Boundary: equal tension needs a massless rope and a massless, frictionless pulley; a slack rope has zero tension and drops the link.",
+          "likely_misconceptions": [
+            "Tension always equals the hanging weight. Refute: the hanging mass could then never accelerate",
+            "A rope pulled with 100 N at each end carries 200 N. Refute: it is the same as tying one end to a wall, giving 100 N"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Circular-Motion Dynamics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it05",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Centripetal as a net inward sum, not a new force",
+            "Radial axis choice",
+            "Lose-contact condition"
+          ],
+          "target_mental_model": "For a flat bend, a crest or a vertical loop, sets the sum of real inward components equal to mv²/r and finds when N or T reaches zero. Boundary: outward centrifugal terms appear only when working in the rotating frame.",
+          "likely_misconceptions": [
+            "A centrifugal force pushes riders outward. Refute: from the ground no agent pushes out; inertia carries them straight on",
+            "Centripetal force is an extra arrow. Refute: name its agent and find tension, friction, gravity or N"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Ideal Springs and Hooke's Law",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Displacement from natural length",
+            "Restoring force F = −kx",
+            "Stiffness k as a graph slope"
+          ],
+          "target_mental_model": "Reads k from hanging-mass data and predicts force size and direction for stretch or compression. Boundary: linear only within the elastic range, for a spring of negligible mass.",
+          "likely_misconceptions": [
+            "x is the spring's total length. Refute: at natural length the force is zero although the length is not",
+            "A spring pulls equally hard at any stretch. Refute: the sloped force-stretch data"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Drag and Terminal Velocity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Speed-dependent drag",
+            "Terminal velocity as force balance",
+            "Stepping a changing acceleration"
+          ],
+          "target_mental_model": "Sketches the expected v–t curve, then writes the falling-with-drag loop and identifies terminal speed from ΣF = 0. Boundary: constant-acceleration relations break here, and the drag law itself changes with speed and fluid.",
+          "likely_misconceptions": [
+            "No forces act at terminal velocity. Refute: drag and weight are both present and cancel",
+            "Opening a parachute throws the skydiver upward. Refute: acceleration is upward while velocity stays downward"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Work and Energy Conservation",
+      "summary": "Energy is a ledger: choose a system and two snapshots, then account for every transfer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Work: Force Along a Displacement",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Work as signed parallel force × displacement",
+            "Dot product as projection",
+            "Variable-force work as F–x area"
+          ],
+          "target_mental_model": "Predicts the sign of each force's work from arrow geometry and computes it by projection or graph area. Boundary: with no displacement of the point of application there is no work, however tiring the effort.",
+          "likely_misconceptions": [
+            "Holding a heavy box still does work on it. Refute: a shelf does the same job with no energy supply",
+            "The normal force never does work. Refute: the floor of a rising lift"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Kinetic Energy and the Work-Energy Theorem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Deriving ½mv² from the second law",
+            "Net work equals ΔK",
+            "Kinetic energy as a non-negative scalar"
+          ],
+          "target_mental_model": "Re-derives the theorem and predicts that doubling speed quadruples stopping distance under the same braking force. Boundary: exact for a particle; self-propelled or deforming bodies also convert internal energy.",
+          "likely_misconceptions": [
+            "Doubling speed doubles kinetic energy. Refute: compare the two stopping distances",
+            "Kinetic energy has a direction. Refute: equal speeds east and west give equal K"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Potential Energy: Gravity and Springs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Path-independent (conservative) work",
+            "Gravitational mgh with a chosen zero",
+            "Spring ½kx² from triangle area"
+          ],
+          "target_mental_model": "Treats stored energy as belonging to a system's configuration and derives both expressions from work. Boundary: mgh assumes uniform g near Earth; friction has no potential energy because its work depends on the path.",
+          "likely_misconceptions": [
+            "Potential energy belongs to one object alone. Refute: with no Earth, lifting stores nothing",
+            "Potential energy cannot be negative. Refute: put the zero level above the object"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Conserving Mechanical Energy with Bar Charts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "System and snapshot selection",
+            "Energy bar chart",
+            "K_i + U_i = K_f + U_f"
+          ],
+          "target_mental_model": "Draws before and after bars for a ramp, swing or spring launcher and turns them into one equation. Boundary: holds only when no external or non-conservative force does net work; it yields speeds and positions, not times or directions.",
+          "likely_misconceptions": [
+            "A steeper track gives more speed for the same drop. Refute: only the height change enters the chart",
+            "Equal final speed means equal travel time. Refute: race two differently shaped frictionless tracks"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Friction and the Full Energy Ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Thermal energy f_k × sliding distance",
+            "External work across the system boundary",
+            "Total energy accounting"
+          ],
+          "target_mental_model": "Books friction, motors and pushes as explicit ledger entries and states where every joule went. Boundary: the thermal term uses sliding distance; a non-slipping contact generates none.",
+          "likely_misconceptions": [
+            "Friction destroys energy. Refute: the missing mechanical energy reappears as warmed surfaces",
+            "Energy is conserved only without friction. Refute: the total still balances; only the mechanical share drops"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Power and Efficiency",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Power as rate of energy transfer (watt)",
+            "P = F·v",
+            "Efficiency as useful output over input"
+          ],
+          "target_mental_model": "Estimates the motor power needed to lift or drive at a stated speed, including losses. Boundary: F·v is instantaneous power; average power is total energy transferred divided by total time.",
+          "likely_misconceptions": [
+            "Power and energy are the same thing. Refute: watts describe how fast joules move",
+            "A more powerful motor does more work on the same lift. Refute: same mgh, less time"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Which Tool: Forces or Energy?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Cue-based model selection",
+            "Chaining energy with a radial force equation"
+          ],
+          "target_mental_model": "Names the applicable principle and its conditions before calculating, for example when finding the minimum release height for a loop. Boundary: energy alone cannot give a force; force equations alone struggle when the force varies along a curved path.",
+          "likely_misconceptions": [
+            "Minimum speed at the top of a loop is zero. Refute: set N = 0 in the radial equation to get v² = gr",
+            "Any equation with the right letters applies. Refute: state each equation's conditions first"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Linear Momentum, Collisions and Centre of Mass",
+      "summary": "Internal forces cancel in pairs, so a system's total momentum changes only through external impulse.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Momentum and Impulse",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Momentum mv as a vector",
+            "Impulse as F–t area",
+            "Impulse equals Δp"
+          ],
+          "target_mental_model": "Explains why a longer contact time (an airbag) lowers the average force for the same Δp, and computes signed Δp for a bounce. Boundary: Δp and contact time give only the average force, not the peak.",
+          "likely_misconceptions": [
+            "Sticking and bouncing balls receive equal impulse. Refute: compute the signed Δp for each",
+            "Momentum is kinetic energy by another name. Refute: equal p with unequal masses gives unequal K"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Momentum Conservation from the Third Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Internal versus external forces",
+            "Cancellation of internal impulses",
+            "Axis-by-axis conservation condition"
+          ],
+          "target_mental_model": "Derives conservation for two skaters pushing apart and states, for a chosen system and axis, whether momentum is conserved and why. Boundary: needs zero external impulse along that axis, or a negligible one during a brief collision.",
+          "likely_misconceptions": [
+            "Each body's momentum is conserved separately. Refute: both skaters start at rest and end up moving",
+            "Momentum is conserved for any chosen system. Refute: a falling ball's momentum grows unless Earth is included"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Collisions and Explosions in One Dimension",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Perfectly inelastic and explosive events",
+            "Elastic collisions also conserve K",
+            "Relative-velocity reversal"
+          ],
+          "target_mental_model": "Builds before-and-after tables, writes momentum conservation, adds an energy condition only for elastic cases, and derives the relative-velocity rule once to avoid quadratics. Boundary: most real collisions fall between the elastic and perfectly inelastic ideals.",
+          "likely_misconceptions": [
+            "Momentum is lost in inelastic collisions. Refute: total p balances while K drops",
+            "Every collision conserves kinetic energy. Refute: two clay lumps that stick"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch04.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Momentum in Two Dimensions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Component-wise conservation",
+            "Momentum arrow diagram",
+            "Speed and direction from components"
+          ],
+          "target_mental_model": "Closes the momentum arrow diagram for a glancing or intersection collision and solves both components. Boundary: two equations fix only two unknowns; anything more needs extra information such as sticking, elasticity or an angle.",
+          "likely_misconceptions": [
+            "Momentum magnitudes add regardless of direction. Refute: identical cars meeting head-on at equal speed total zero"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Centre of Mass",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Mass-weighted average position",
+            "Total momentum = M v_cm",
+            "Only external force accelerates the centre"
+          ],
+          "target_mental_model": "Locates the balance point of discrete masses and predicts that an exploding projectile's centre of mass stays on the original parabola. Boundary: that prediction ends once any fragment touches something external, or if drag matters.",
+          "likely_misconceptions": [
+            "The centre of mass must lie within the material. Refute: a ring or a boomerang",
+            "Internal forces can shift an isolated system's centre. Refute: walking along a raft sends the raft backwards"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Chaining Momentum and Energy",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it07",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Splitting a process into stages",
+            "One justified conservation law per stage"
+          ],
+          "target_mental_model": "Solves a ballistic-pendulum-style problem cold, conserving momentum through the impact and energy through the swing, and justifies the switch. Boundary: one law stretched across both stages fails, because the impact dissipates mechanical energy and external forces change momentum during the swing.",
+          "likely_misconceptions": [
+            "The bullet's initial kinetic energy becomes the swing's final potential energy. Refute: compute the K lost in the embedding collision"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Rotation: Torque and Moment of Inertia",
+      "summary": "Rotation mirrors translation once position becomes angle, force becomes torque, and mass becomes moment of inertia.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Angular Kinematics and Radians",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Radian as arc ÷ radius",
+            "Angular velocity and acceleration",
+            "Rim relations v = rω and a_t = rα"
+          ],
+          "target_mental_model": "Transfers the constant-acceleration graph argument to angles and predicts speeds at different radii on one spinning disc. Boundary: s = rθ needs radians, and one shared ω needs a rigid body.",
+          "likely_misconceptions": [
+            "All points on a disc share one linear speed. Refute: compare the arc lengths at two radii in one turn",
+            "Degrees work in s = rθ. Refute: a full turn would give 360r instead of 2πr"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Torque and the Lever Arm",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Torque = force × perpendicular lever arm",
+            "Sign by rotation sense",
+            "2D cross product as signed area (determinant)"
+          ],
+          "target_mental_model": "Draws lines of action to predict which wrench pull turns hardest, and gets the same torque by lever arm, perpendicular component and r_x F_y − r_y F_x. Boundary: a torque is meaningful only about a stated axis.",
+          "likely_misconceptions": [
+            "A bigger force always gives a bigger torque. Refute: push hard at a door's hinge",
+            "Torque is work because both are N·m. Refute: work uses the parallel part of the force, torque the perpendicular part"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Static Equilibrium",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it05",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "ΣF = 0 together with Στ = 0",
+            "Pivot choice to eliminate unknowns",
+            "Weight acting at the centre of mass"
+          ],
+          "target_mental_model": "Draws an extended free-body diagram for a beam or ladder, picks the pivot that removes the most unknowns, and solves for support forces or the tipping point. Boundary: a rigid body in a plane gives three independent equations; more unknown support forces than that need deformation models.",
+          "likely_misconceptions": [
+            "The pivot must be a physical hinge. Refute: solve one beam about two points and get the same forces",
+            "Zero net force guarantees no rotation. Refute: equal and opposite pushes on a steering wheel"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Moment of Inertia: Where the Mass Sits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "τ = mr²α for one point mass",
+            "I = Σmr² about a stated axis",
+            "Ranking shapes by mass distribution"
+          ],
+          "target_mental_model": "Derives τ = mr²α from the second law, sums over masses, and ranks hoop, disc and sphere by how far their mass sits from the axis. Boundary: I changes with the axis; coefficients for continuous shapes are supplied data, not memory items.",
+          "likely_misconceptions": [
+            "Moment of inertia depends only on mass. Refute: twirl a rod with weights near the middle, then at the ends",
+            "A body has a single moment of inertia. Refute: the same rod about its centre and about its end"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Rotational Dynamics and Massive Pulleys",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Στ = Iα on a fixed axis",
+            "Unequal tensions across a massive pulley",
+            "Linking equations by a = Rα"
+          ],
+          "target_mental_model": "Writes a force equation for each hanging mass and a torque equation for the pulley, then links them with a = Rα. Boundary: needs a fixed axis, a rigid body and a rope that does not slip.",
+          "likely_misconceptions": [
+            "Tension is equal on both sides of any pulley. Refute: net torque would be zero and a massive pulley could not speed up"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Rolling and Angular Momentum",
+      "summary": "Add spin to the energy ledger and gain a third conserved quantity, governed by external torque.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Spin Energy and Rolling",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch04.it04",
+            "ch05.it05",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Rotational kinetic energy ½Iω²",
+            "No-slip constraint v = Rω",
+            "K split into translation plus spin"
+          ],
+          "target_mental_model": "Predicts the winner of a hoop-disc-sphere race before calculating, then confirms with an energy chart that mass and radius cancel for uniform shapes. Boundary: static friction does no work only while rolling without slipping on a fixed surface; skidding dissipates energy and breaks v = Rω.",
+          "likely_misconceptions": [
+            "All shapes rolling down the same height arrive equally fast. Refute: race a hoop against a disc",
+            "Friction in pure rolling drains energy. Refute: the contact point is momentarily at rest"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it05",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Angular Momentum",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch06.it02",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Particle L = momentum × perpendicular distance",
+            "Rigid-body L = Iω",
+            "External torque = ΔL ÷ Δt"
+          ],
+          "target_mental_model": "Shows that a free particle keeps constant L about any fixed point and builds τ = ΔL/Δt from force as Δp/Δt. Boundary: Iω gives the component of L along a fixed axis; in general 3D motion L need not be parallel to ω.",
+          "likely_misconceptions": [
+            "Only rotating objects have angular momentum. Refute: a ball thrown at a door's edge sets it swinging",
+            "L needs no reference point. Refute: compute one particle's L about two origins"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Conservation of Angular Momentum",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it01",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Zero external torque about a chosen axis",
+            "Changing I changes ω",
+            "Rotational collisions about a pivot"
+          ],
+          "target_mental_model": "Picks an axis where the unknown pivot force has no torque, solves skater, turntable and clay-hits-rod cases, and accounts for the change in kinetic energy. Boundary: L is conserved only about axes with zero net external torque.",
+          "likely_misconceptions": [
+            "K is unchanged when a skater pulls their arms in. Refute: L²/2I rises by the work the arms do",
+            "If L is conserved, p must be too. Refute: the hinge pushes on a struck rod"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Three Ledgers: Energy, Momentum, Angular Momentum",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Admissibility test: work, external force, external torque",
+            "Stage-by-stage law selection with rotation"
+          ],
+          "target_mental_model": "For an unseen scene, states for each stage which of E, p and L are conserved, for which system and axis, before doing any algebra. Boundary: a law admissible for one system or axis can fail for another.",
+          "likely_misconceptions": [
+            "E, p and L are conserved together in any self-contained-looking event. Refute: clay hitting a pivoted rod generally keeps only L about the hinge"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Oscillations and Cold-Scenario Synthesis",
+      "summary": "A restoring force proportional to displacement produces motion like the shadow of a rotating arrow, and the course closes with unaided model selection.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Simple Harmonic Motion: The Restoring Pattern",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Equilibrium and restoring force",
+            "Amplitude, period and frequency",
+            "Amplitude-independent period"
+          ],
+          "target_mental_model": "Steps a mass on a spring (velocity updated first, then position), predicts where speed and acceleration peak, and tests that doubling amplitude leaves the period unchanged. Boundary: needs a linear restoring force and negligible damping; a vertical spring qualifies about its shifted equilibrium.",
+          "likely_misconceptions": [
+            "A larger amplitude means a proportionally longer period. Refute: time two amplitudes in the loop",
+            "Speed is greatest at the extremes. Refute: the mass must stop there to turn round"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Oscillation as the Shadow of Circular Motion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch06.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Cosine and sine of any angle as a rotating arrow's shadows",
+            "x = A cos(ωt + φ)",
+            "Phase relations of x, v and a"
+          ],
+          "target_mental_model": "Projects a rotating arrow to sketch x, v and a, and reads a = −ω²x straight from the geometry without calculus. Boundary: a single sinusoid describes only ideal simple harmonic motion; the circle is a construction, not the path of the mass.",
+          "likely_misconceptions": [
+            "Zero velocity means zero force. Refute: the spring force is largest at the turning point",
+            "The mass is really moving in a circle. Refute: it moves on a line; only the reference arrow turns"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Deriving the Oscillation Period",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Matching a = −(k/m)x with a = −ω²x",
+            "ω = √(k/m) and T = 2π/ω",
+            "Effective stiffness about equilibrium"
+          ],
+          "target_mental_model": "From the free-body diagram of any linear oscillator, extracts the coefficient of x, produces ω and T, and predicts the effect of changing mass or stiffness. Boundary: valid only when net force is linear in displacement from equilibrium.",
+          "likely_misconceptions": [
+            "A heavier mass oscillates faster. Refute: same spring force, more inertia",
+            "Hanging a spring vertically changes its period. Refute: gravity only shifts the equilibrium"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Energy in Oscillation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Exchange between K and spring U",
+            "Total energy ½kA²",
+            "Speed at any position"
+          ],
+          "target_mental_model": "Finds speed at any x from a bar chart, and uses constant total energy to show why updating both position and velocity from old values makes a simulated spring gain energy. Boundary: with damping, energy leaves the mechanical ledger and amplitude decays.",
+          "likely_misconceptions": [
+            "Doubling amplitude doubles the stored energy. Refute: the triangle under the force-stretch line quadruples"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Pendulums and the Small-Angle Boundary",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch06.it01",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Tangential restoring force mg sin θ",
+            "sin θ ≈ θ for small angles in radians",
+            "T ≈ 2π√(L/g)"
+          ],
+          "target_mental_model": "Derives the period from a free-body diagram and compares sin θ with θ at 5°, 30° and 90° to judge the approximation. Boundary: small swings, a point bob and a light, taut string or rod.",
+          "likely_misconceptions": [
+            "A heavier bob swings faster. Refute: mass cancels from the tangential equation",
+            "The period formula holds at any amplitude. Refute: a swing released at 90° takes about 18% longer"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Cold-Scenario Synthesis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it05",
+            "ch07.it04",
+            "ch08.it04",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Model-selection decision procedure",
+            "Rebuilding relations from definitions and laws",
+            "Self-audit: units, limits, signs and size"
+          ],
+          "target_mental_model": "Given an unfamiliar multi-part scene, chooses system and model, rebuilds each needed relation from a few core definitions and laws, solves, and audits the answer unaided. Boundary: recognises scenes outside these models, such as fluid flow, strong deformation, or relativistic and quantum regimes.",
+          "likely_misconceptions": [
+            "Surface features identify the model. Refute: two look-alike ramp problems, one needing energy and one needing forces"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch04.it07",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

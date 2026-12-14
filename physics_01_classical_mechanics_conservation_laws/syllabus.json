@@ -1,0 +1,268 @@
+{
+  "topic": "physics_01_classical_mechanics_conservation_laws",
+  "label": "Physics 01 — Classical Mechanics & Conservation Laws",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Units, Rates, Triangles, Arrows and Time Steps",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Quantities, Units, and the Dimension Check"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Algebra Moves: Squares, Scaling, and Two Linked Equations"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rate of Change as Slope"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Accumulation as Signed Area"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Triangles: Similarity, Pythagoras, Sine and Cosine"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Vectors as Arrows: Components, Sums, and Changes"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Time-Stepping: Trace It, Then Write It"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Kinematics: Describing Motion",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Frames, Position, and Displacement"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Velocity and Acceleration as Rates of Change"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Constant Acceleration, Rebuilt from One Graph"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Free Fall"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Projectiles: Two Motions, One Clock"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Circular Motion: Accelerating at Constant Speed"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Newton's Laws and the Free-Body Diagram",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Force as Interaction and the Law of Inertia"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Second Law: Net Force Changes Velocity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Third Law: Pairs Act on Different Bodies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Free-Body Diagrams from First Principles"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Weight, Normal Force, and Scale Readings"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Force Models: Slopes, Friction, Ropes, Curves, Springs and Drag",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Inclines and Tilted Axes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Static and Kinetic Friction"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tension and Connected Bodies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Circular-Motion Dynamics"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Ideal Springs and Hooke's Law"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Drag and Terminal Velocity"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Work and Energy Conservation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Work: Force Along a Displacement"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Kinetic Energy and the Work-Energy Theorem"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Potential Energy: Gravity and Springs"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Conserving Mechanical Energy with Bar Charts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Friction and the Full Energy Ledger"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Power and Efficiency"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Which Tool: Forces or Energy?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Linear Momentum, Collisions and Centre of Mass",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Momentum and Impulse"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Momentum Conservation from the Third Law"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Collisions and Explosions in One Dimension"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Momentum in Two Dimensions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Centre of Mass"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chaining Momentum and Energy"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Rotation: Torque and Moment of Inertia",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Angular Kinematics and Radians"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Torque and the Lever Arm"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Static Equilibrium"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Moment of Inertia: Where the Mass Sits"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Rotational Dynamics and Massive Pulleys"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Rolling and Angular Momentum",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Spin Energy and Rolling"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Angular Momentum"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Conservation of Angular Momentum"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Three Ledgers: Energy, Momentum, Angular Momentum"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Oscillations and Cold-Scenario Synthesis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Simple Harmonic Motion: The Restoring Pattern"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Oscillation as the Shadow of Circular Motion"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deriving the Oscillation Period"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Energy in Oscillation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pendulums and the Small-Angle Boundary"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cold-Scenario Synthesis"
+        }
+      ]
+    }
+  ]
+}
