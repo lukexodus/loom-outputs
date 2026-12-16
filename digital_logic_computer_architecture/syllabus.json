@@ -1,0 +1,280 @@
+{
+  "topic": "digital_logic_computer_architecture",
+  "label": "Digital Logic & Computer Architecture",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Bits, Addresses, Traces, and Time",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Counting with Switches: Binary Place Value"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Hexadecimal and Bytes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Powers of Two and Bit Fields"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Memory as Numbered Bytes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "State and Trace Tables"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Time, Clock Rates, and Weighted Averages"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Boolean Logic: From Switches to Designed Circuits",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Switches, Signals, and the First Three Gates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tracing Gate Networks: XOR, NAND, NOR"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Truth Table to Circuit: Sum of Products"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Simplifying with Boolean Laws and De Morgan"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Karnaugh Maps and Don't-Cares"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Combinational Building Blocks and the ALU",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Multiplexers and Decoders: Choosing with Bits"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Half Adders and Full Adders"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ripple-Carry Addition and Gate Delay"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Two's Complement: Negatives on the Same Wires"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Assembling an ALU"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Sequential Logic: Memory, Clocks, and State Machines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Feedback and the SR Latch"
+        },
+        {
+          "item_index": 2,
+          "item_title": "From Latches to the Clocked D Flip-Flop"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Registers and the Register File"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Setup, Hold, and the Fastest Safe Clock"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Finite State Machines: Specifying Behavior"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Synthesizing an FSM from Truth Tables"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Design Challenge: Specification to Verified Circuit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "The Single-Cycle Processor",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Tiny Instruction Set as the Hardware Contract"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Instructions Are Bits: Fields and Decoding"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Datapath I: Fetch and Register Arithmetic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Datapath II: Loads, Stores, and Branches"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Control Unit Is a Truth Table"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Clock Period, CPI, and the Cost of One Long Cycle"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Pipelining, Data Hazards, and Forwarding",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Five Stages and Pipeline Registers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Drawing Pipeline Diagrams"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Data Hazards: Reading Before the Write Lands"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Forwarding Around the Register File"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Load-Use Hazards, Interlocks, and Scheduling"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Control Hazards and Branch Prediction",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Control Hazards and Flushing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Static Prediction and Earlier Resolution"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dynamic Prediction with 1-Bit and 2-Bit Counters"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Branch Target Buffer and Effective CPI"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Integrated Trace: A Loop with Every Hazard"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Caches: Locality, Placement, and Misses",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Speed Gap and Locality"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Blocks and Address Fields"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tracing a Direct-Mapped Cache"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Set Associativity and Replacement"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Classifying Misses: Compulsory, Capacity, Conflict"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Writes: Write-Through, Write-Back, and Dirty Lines"
+        },
+        {
+          "item_index": 7,
+          "item_title": "From Loop to Miss Pattern: Strides and Thrashing"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Average Access Time and Multi-Level Caches"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Virtual Memory, Page Walks, and the TLB",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Virtual Addresses, Frames, and Offsets"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Page Tables and Protection"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Multi-Level Tables and the Hardware Page Walk"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Page Faults and Demand Paging"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The TLB: A Cache for Translations"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Context Switches and Stale Translations"
+        },
+        {
+          "item_index": 7,
+          "item_title": "One Load End to End: TLB, Walk, and Cache"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone: Diagnosing a Memory-Access Trace"
+        }
+      ]
+    }
+  ]
+}

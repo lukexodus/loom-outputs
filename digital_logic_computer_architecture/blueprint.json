@@ -1,0 +1,1446 @@
+{
+  "schema_version": 2,
+  "topic": "Digital Logic & Computer Architecture",
+  "expertise_level": "novice",
+  "learning_goal": "Design combinational and sequential logic circuits from truth tables, trace a pipelined processor datapath with hazards and forwarding, and diagnose cache-miss and virtual-memory TLB behavior from concrete memory-access traces — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic with whole numbers and decimals, including division with a remainder and percentages",
+    "Reading a table by rows and columns",
+    "Rearranging a single linear equation",
+    "Recognizing a loop over an array when reading short C-like or Python-like code (reading only, not writing)"
+  ],
+  "pretraining_gaps": [
+    "Binary place value and hexadecimal notation",
+    "Powers of two, bits needed to name N items, binary size units, and splitting numbers into bit fields",
+    "Byte-addressable memory, multi-byte words, alignment, and array element addresses",
+    "State and trace tables, including turning a loop into an ordered list of addresses",
+    "Time units, clock period versus frequency, and weighted averages from counted fractions (no probability formalism)"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Bits, Addresses, Traces, and Time",
+      "summary": "Everything later is a pattern of bits, a numbered location, a table of step-by-step changes, or a delay you can add up.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Counting with Switches: Binary Place Value",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers and decimals, including division with a remainder and percentages"
+          ],
+          "concepts_introduced": [
+            "bit",
+            "binary place value",
+            "n bits give 2^n patterns"
+          ],
+          "target_mental_model": "Converts both ways between decimal and unsigned binary using column weights, and predicts how many patterns and what largest value n bits allow. Anchor: four light switches weighted 8, 4, 2, 1. Boundary: a bit pattern has no meaning until an encoding is chosen.",
+          "likely_misconceptions": [
+            "n bits can count up to 2^n (the largest unsigned value is actually 2^n - 1)",
+            "The pattern 1010 inherently means ten"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Hexadecimal and Bytes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "hex digit as a 4-bit group",
+            "byte",
+            "most and least significant bit"
+          ],
+          "target_mental_model": "Translates between binary and hex four bits at a time without passing through decimal, and names bit positions in a byte or 32-bit value. Anchor: splitting 10111100 into 0xBC. Boundary: hex is human notation only; hardware stores bits.",
+          "likely_misconceptions": [
+            "0x10 means ten",
+            "Hex data is stored differently from binary data"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Powers of Two and Bit Fields",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "bits needed to name N items",
+            "KiB, MiB, GiB",
+            "high and low bit fields"
+          ],
+          "target_mental_model": "Finds by doubling how many bits pick one of 64 things, and slices a number into fields, seeing that the low k bits are the remainder and the rest the quotient when dividing by 2^k. Anchor: room numbers read as floor then room. Boundary: the slicing shortcut works only for power-of-two sizes.",
+          "likely_misconceptions": [
+            "Doubling the number of items doubles the number of bits needed",
+            "1 KiB is exactly 1000 bytes"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Memory as Numbered Bytes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "byte-addressable memory",
+            "multi-byte word and alignment",
+            "element address = base + index × size"
+          ],
+          "target_mental_model": "Pictures memory as one long row of numbered byte slots and computes exactly which addresses an array element occupies. Anchor: a 4-byte integer array drawn from 0x1000. Boundary: byte order inside a word and alignment rules depend on the machine.",
+          "likely_misconceptions": [
+            "Neighboring 4-byte integers sit at addresses 0x1000, 0x1001, 0x1002",
+            "An address and the value stored at it are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "State and Trace Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading a table by rows and columns",
+            "Recognizing a loop over an array when reading short C-like or Python-like code (reading only, not writing)",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "state",
+            "before-and-after trace table",
+            "address trace of a loop"
+          ],
+          "target_mental_model": "Records step by step which values change, and produces the ordered list of addresses a short array loop reads. Anchor: summing a 4-element array. Boundary: a source-level trace shows logical accesses; a compiler may keep a value inside the processor and never re-read memory.",
+          "likely_misconceptions": [
+            "Every variable named in source code causes a memory access each time it is used",
+            "Reading a value removes or changes it"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Time, Clock Rates, and Weighted Averages",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers and decimals, including division with a remainder and percentages",
+            "Rearranging a single linear equation"
+          ],
+          "concepts_introduced": [
+            "nanoseconds and picoseconds",
+            "clock period = 1 / frequency",
+            "weighted average from counted fractions"
+          ],
+          "target_mental_model": "Converts 2 GHz into a 0.5 ns cycle, turns a delay into a cycle count, and computes an average cost from how often each case happens. Anchor: a trip that takes 20 minutes nine days in ten and 70 minutes on the tenth. Boundary: an average hides the worst case and depends on the mix measured.",
+          "likely_misconceptions": [
+            "The average of a fast path and a slow path is their midpoint regardless of how often each occurs"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Boolean Logic: From Switches to Designed Circuits",
+      "summary": "Any rule over 0/1 inputs can be written as a truth table, and any truth table can be built from a few simple gates.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Switches, Signals, and the First Three Gates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading a table by rows and columns"
+          ],
+          "concepts_introduced": [
+            "voltage ranges as 0 and 1",
+            "AND, OR, NOT",
+            "truth table"
+          ],
+          "target_mental_model": "Predicts a lamp from switches in series and in parallel, and writes every row of the truth table for a one- or two-gate rule. Anchor: a two-switch bulb circuit. Boundary: a signal is a valid 0 or 1 only once its voltage has settled outside the undefined middle range.",
+          "likely_misconceptions": [
+            "OR means one or the other but not both",
+            "A 0 means no wire or no signal is present"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Tracing Gate Networks: XOR, NAND, NOR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "signal tracing through a network",
+            "XOR",
+            "NAND and NOR"
+          ],
+          "target_mental_model": "Labels every internal wire of a drawn network for each input row and produces its truth table. Anchor: a hallway light controlled by two switches as XOR. Boundary: this row-by-row method assumes no wire loops back to an earlier gate.",
+          "likely_misconceptions": [
+            "Gates take turns like program statements, so unused gates sit idle",
+            "NAND is the same as ANDing the two inverted inputs"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Truth Table to Circuit: Sum of Products",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Boolean expression notation",
+            "minterm",
+            "sum-of-products synthesis"
+          ],
+          "target_mental_model": "Turns any small truth table into an AND-OR-NOT circuit with one product term per output-1 row, then verifies it by tracing every row. Anchor: a three-voter majority circuit. Boundary: the method always works but is rarely smallest, and table size doubles with each added input.",
+          "likely_misconceptions": [
+            "Output-0 rows also need their own product terms",
+            "Each truth table has exactly one correct circuit"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Simplifying with Boolean Laws and De Morgan",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "combining and complement laws",
+            "De Morgan's laws",
+            "NAND universality"
+          ],
+          "target_mental_model": "Shrinks an expression one named law at a time, proves equivalence by truth table, and rebuilds AND, OR, NOT from NAND alone. Anchor: reducing the majority circuit. Boundary: the shortest expression is not automatically the fastest or cheapest circuit on a real chip.",
+          "likely_misconceptions": [
+            "NOT(A AND B) equals (NOT A) AND (NOT B)",
+            "Boolean plus behaves like integer addition, so 1 + 1 gives 2"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Karnaugh Maps and Don't-Cares",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Gray-code cell adjacency",
+            "power-of-two grouping",
+            "don't-care inputs"
+          ],
+          "target_mental_model": "Fills a 3- or 4-variable map, circles the largest legal groups including wraparound, and reads off a minimal sum of products. Anchor: detecting decimal digits 5 and above when codes 10-15 never occur. Boundary: practical only to about 4 or 5 variables.",
+          "likely_misconceptions": [
+            "Map columns follow ordinary binary counting order 00, 01, 10, 11",
+            "Groups may not overlap or wrap around edges"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Combinational Building Blocks and the ALU",
+      "summary": "Select, decode, and add blocks compose into the unit that does a processor's arithmetic.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Multiplexers and Decoders: Choosing with Bits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "multiplexer",
+            "decoder",
+            "select lines"
+          ],
+          "target_mental_model": "Predicts which input a mux passes and which single decoder output goes high, and designs each from its truth table. Anchor: a 4-to-1 mux picking one of four sensor bits. Boundary: a mux picks among values that already exist; it does not stop the unpicked logic from computing.",
+          "likely_misconceptions": [
+            "A mux behaves like an if statement that skips computing the unchosen input",
+            "A decoder can raise several outputs at once"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Half Adders and Full Adders",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "sum and carry bits",
+            "half adder",
+            "full adder"
+          ],
+          "target_mental_model": "Derives both outputs from the 8-row full-adder table and wires them from gates without a reference. Anchor: adding one column of two binary numbers by hand. Boundary: one full adder handles exactly one bit column.",
+          "likely_misconceptions": [
+            "A half adder is enough for every column because carries are handled automatically"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Ripple-Carry Addition and Gate Delay",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "ripple-carry adder",
+            "propagation delay",
+            "critical path"
+          ],
+          "target_mental_model": "Chains full adders into a 4-bit adder, traces the carry, and finds the slowest input-to-output path. Anchor: 0111 + 0001, where one carry crosses the whole word. Boundary: per-gate delays are idealized, and faster adder designs spend more gates to shorten the path.",
+          "likely_misconceptions": [
+            "All output bits become correct at the same instant",
+            "Circuit delay is the sum of every gate's delay"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Two's Complement: Negatives on the Same Wires",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "negative weight of the top bit",
+            "invert-and-add-one negation",
+            "signed overflow versus carry-out"
+          ],
+          "target_mental_model": "Reads a 4-bit pattern as signed or unsigned, negates it, and predicts from operand and result signs whether a signed sum overflowed. Anchor: a 16-position number wheel. Boundary: 4 bits cover -8 to +7, so -8 has no positive partner.",
+          "likely_misconceptions": [
+            "The top bit is a detachable minus sign on an ordinary magnitude",
+            "A carry out of the top bit always means the signed result is wrong"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Assembling an ALU",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "operation-select control",
+            "one adder for add and subtract",
+            "zero and overflow flags"
+          ],
+          "target_mental_model": "Designs a 4-bit AND, OR, ADD, SUB unit from muxes and one adder, and predicts result and flags for any control code. Anchor: 5 - 3 computed as 0101 + 1100 + 1. Boundary: multiply, divide, and floating point need separate, often multi-cycle, hardware.",
+          "likely_misconceptions": [
+            "Subtraction requires a completely separate subtractor",
+            "Flags are worked out by software after the result is produced"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Sequential Logic: Memory, Clocks, and State Machines",
+      "summary": "Feedback gives circuits memory, and a clock decides exactly when that memory may change.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Feedback and the SR Latch",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "feedback loop",
+            "set, reset, and hold",
+            "forbidden input combination"
+          ],
+          "target_mental_model": "Traces a cross-coupled NOR pair through a series of input pulses and predicts the stored bit. Anchor: an elevator call button that stays lit until the car arrives. Boundary: S = R = 1 forces both outputs to 0, and releasing both together gives an unpredictable result.",
+          "likely_misconceptions": [
+            "A gate circuit's output depends only on its current inputs",
+            "S = R = 0 clears the stored bit"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "From Latches to the Clocked D Flip-Flop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "clock signal",
+            "level-sensitive D latch",
+            "edge-triggered D flip-flop"
+          ],
+          "target_mental_model": "Given clock and data waveforms, draws the output of a latch and of a flip-flop, sampling the flip-flop only at rising edges. Anchor: an open window versus a camera shutter. Boundary: assumes the data input holds still around the sampling edge.",
+          "likely_misconceptions": [
+            "A flip-flop output follows D whenever the clock is high",
+            "One clock edge pushes a value through a whole chain of flip-flops"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Registers and the Register File",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "multi-bit register",
+            "write enable",
+            "register-file read and write ports"
+          ],
+          "target_mental_model": "Predicts what a small register file outputs and stores each cycle, and designs it from flip-flops, a decoder, and muxes. Anchor: four registers of four bits. Boundary: the result of reading and writing one register in the same cycle depends on the design and must be specified.",
+          "likely_misconceptions": [
+            "A register captures whatever is on its input even when write enable is off",
+            "Reading two registers always takes two clock cycles"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Setup, Hold, and the Fastest Safe Clock",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "setup and hold times",
+            "clock-to-output delay",
+            "minimum clock period"
+          ],
+          "target_mental_model": "Computes the minimum period as clock-to-output plus slowest logic plus setup, and from it the maximum frequency. Anchor: register to 4-bit adder to register with picosecond delays. Boundary: a slower clock cures setup violations but never hold violations; clock skew is ignored here.",
+          "likely_misconceptions": [
+            "Raising the clock frequency speeds up computation without limit",
+            "Slowing the clock fixes every timing violation"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Finite State Machines: Specifying Behavior",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "states and transitions",
+            "state table",
+            "Moore versus Mealy outputs"
+          ],
+          "target_mental_model": "Converts a plain-language behavior into a complete state diagram and table, and predicts outputs for any input sequence. Anchor: a turnstile, then a detector for the pattern 101. Boundary: fixed finite memory means an FSM cannot count without bound.",
+          "likely_misconceptions": [
+            "The state is the same thing as the current input",
+            "Input cases not drawn in the diagram can be ignored"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Synthesizing an FSM from Truth Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "state encoding",
+            "next-state and output logic",
+            "reset to a known state"
+          ],
+          "target_mental_model": "Encodes states, tabulates next state and output, minimizes with maps, wires flip-flops, and verifies cycle by cycle. Anchor: the 101 detector. Boundary: inputs that change at arbitrary times need extra synchronizing flip-flops before the logic can trust them.",
+          "likely_misconceptions": [
+            "The state changes as soon as next-state logic settles, without a clock edge",
+            "Unused state codes can never occur, so reset is unnecessary"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Design Challenge: Specification to Verified Circuit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch03.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "closing gaps in a specification",
+            "adversarial input-sequence testing"
+          ],
+          "target_mental_model": "Unaided, turns a controller description into a state table, minimized logic, and circuit, then hunts bugs with traces and checks the clock limit. Anchor: a worked traffic light, then a coin-operated vending controller built alone. Boundary: exhaustive hand checking scales only to small machines.",
+          "likely_misconceptions": [
+            "A design that works on the expected input sequence is correct",
+            "A plain-language description already says what happens for every input in every state"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "The Single-Cycle Processor",
+      "summary": "A processor is a large state machine that performs one instruction's state change per clock tick.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "A Tiny Instruction Set as the Hardware Contract",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "instruction as a state change",
+            "load/store register machine",
+            "program counter"
+          ],
+          "target_mental_model": "Hand-executes a short program in a six-instruction RISC-style set (add, sub, addi, lw, sw, bne), tracking PC, registers, and memory. Anchor: adding two values from memory and storing the sum. Boundary: this teaching set is not x86, which lets arithmetic touch memory and is split internally into simpler operations on modern chips.",
+          "likely_misconceptions": [
+            "Every processor can do arithmetic directly on memory operands",
+            "The PC holds the instruction itself rather than its address"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Instructions Are Bits: Fields and Decoding",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "opcode field",
+            "register-number fields",
+            "sign-extended immediate"
+          ],
+          "target_mental_model": "Slices a fixed 32-bit instruction into fields, names the registers and constant it selects, and correctly widens a negative offset. Anchor: one encoded load. Boundary: field layout is an ISA design choice, and x86 uses variable-length encodings.",
+          "likely_misconceptions": [
+            "The hardware reads mnemonic text",
+            "Widening a negative number means padding the new bits with zeros"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Datapath I: Fetch and Register Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch03.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "instruction fetch and PC + 4",
+            "register-ALU-write-back path",
+            "update only at the clock edge"
+          ],
+          "target_mental_model": "Draws the wires an add uses, labels the value on each in a concrete cycle, and says what changes at the edge. Anchor: add x3, x1, x2 with x1 = 5 and x2 = 7. Boundary: separate instruction and data memories are assumed.",
+          "likely_misconceptions": [
+            "The destination register changes the moment the ALU produces a result",
+            "One ALU computes both PC + 4 and the instruction's sum in the same cycle"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Datapath II: Loads, Stores, and Branches",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "effective address = base + offset",
+            "data-memory read and write",
+            "branch target and next-PC mux"
+          ],
+          "target_mental_model": "Traces lw, sw, and bne through the same hardware, naming every mux choice and the next PC. Anchor: lw x4, 8(x1) with x1 = 0x1000. Boundary: memory is idealized as answering within one cycle, an assumption later chapters remove.",
+          "likely_misconceptions": [
+            "A load writes memory and a store writes a register",
+            "The branch target is only computed when the branch is taken"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The Control Unit Is a Truth Table",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "control signals",
+            "opcode-to-control table",
+            "don't-care control values"
+          ],
+          "target_mental_model": "Fills the control row for every instruction by reasoning about the datapath, turns chosen columns into gates, and predicts the damage from one stuck signal. Anchor: register-write stuck on during a store. Boundary: hardwired control suits this tiny set; complex ISAs also use microcode.",
+          "likely_misconceptions": [
+            "A single-cycle control unit runs a step-by-step program for each instruction",
+            "A don't-care signal has no voltage"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Clock Period, CPI, and the Cost of One Long Cycle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "per-instruction critical path",
+            "cycles per instruction (CPI)",
+            "time = instructions × CPI × period"
+          ],
+          "target_mental_model": "Adds component delays along each instruction's path, finds that the load sets the clock for everyone, and computes run time. Anchor: a table of delays in picoseconds. Boundary: the numbers are illustrative, and a CPI of 1 alone does not mean fast.",
+          "likely_misconceptions": [
+            "A fast add finishes early, so the next instruction starts sooner",
+            "Higher frequency always means a faster program"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Pipelining, Data Hazards, and Forwarding",
+      "summary": "Overlapping instructions raises throughput, but dependencies force the hardware to forward values or wait.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Five Stages and Pipeline Registers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "IF, ID, EX, MEM, WB stages",
+            "pipeline registers",
+            "latency versus throughput"
+          ],
+          "target_mental_model": "States what each pipeline register must carry forward, and computes the new clock period and time for N instructions. Anchor: a laundry line, then the single-cycle delay table. Boundary: speedup falls short of the stage count because stages are unequal and registers add delay.",
+          "likely_misconceptions": [
+            "Pipelining makes a single instruction finish sooner",
+            "Five stages give exactly a 5x speedup"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Drawing Pipeline Diagrams",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "instruction-by-cycle chart",
+            "ideal CPI after filling",
+            "structural hazard"
+          ],
+          "target_mental_model": "Draws the chart for independent instructions, names the occupant of every stage in any cycle, and spots the conflict if fetch and data share one memory. Anchor: four instructions over eight cycles. Boundary: the ideal chart assumes no dependencies, no branches, and one-cycle memory.",
+          "likely_misconceptions": [
+            "Only one instruction is being worked on in any cycle",
+            "An add skips MEM and finishes a cycle before a load would"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Data Hazards: Reading Before the Write Lands",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "read-after-write dependence",
+            "dependence distance",
+            "stall and bubble"
+          ],
+          "target_mental_model": "Finds read-after-write dependences, decides from their distance which are hazards, and counts stalls without forwarding. Anchor: add x1, x2, x3 followed by sub x4, x1, x5. Boundary: counts assume the register file writes in the first half-cycle and reads in the second.",
+          "likely_misconceptions": [
+            "Every dependence causes a stall",
+            "Ignoring a hazard only costs time and cannot give a wrong answer"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Forwarding Around the Register File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "EX/MEM and MEM/WB bypass paths",
+            "register-number comparison",
+            "newest-value priority"
+          ],
+          "target_mental_model": "For each ALU input in each cycle, chooses register file, EX/MEM, or MEM/WB, derives the mux condition, and draws the arrow on the chart. Anchor: three back-to-back adds to one register. Boundary: forwarding moves only values that already exist, and a hardwired zero register must never be forwarded.",
+          "likely_misconceptions": [
+            "Forwarding sends a value backward in time",
+            "When both paths match, the older MEM/WB value should win"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Load-Use Hazards, Interlocks, and Scheduling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "load-use hazard",
+            "freeze and inject a bubble",
+            "safe instruction reordering"
+          ],
+          "target_mental_model": "Predicts the unavoidable stall when a loaded value is used at once, states what freezes, and reorders code to hide it without changing results. Anchor: lw x1 followed by add x2, x1, x3. Boundary: the one-cycle figure holds for this five-stage design with one-cycle memory.",
+          "likely_misconceptions": [
+            "Forwarding removes every data hazard, including load-use",
+            "Any two instructions may be swapped to fill a stall"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Control Hazards and Branch Prediction",
+      "summary": "A pipeline must fetch before it knows where to go, so it guesses and pays only when wrong.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Control Hazards and Flushing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "branch resolution stage",
+            "wrong-path flush",
+            "branch penalty"
+          ],
+          "target_mental_model": "Given where a branch is decided, marks which younger instructions are squashed and counts lost cycles. Anchor: a taken bne resolved in EX that kills the two instructions behind it. Boundary: squashing is safe here only because those instructions have not yet written registers or memory.",
+          "likely_misconceptions": [
+            "The outcome is known when the branch is fetched",
+            "A flush undoes memory writes made by wrong-path instructions"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Static Prediction and Earlier Resolution",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "predict not-taken",
+            "backward-taken, forward-not-taken",
+            "resolving in ID and its cost"
+          ],
+          "target_mental_model": "Compares cycles lost under stalling and each static policy on one loop, and explains the extra forwarding and stalls an ID-stage comparison needs. Anchor: a ten-iteration loop. Boundary: predicting taken helps only if the target is available early, and results depend on the branch mix.",
+          "likely_misconceptions": [
+            "A wrong prediction corrupts the program's result",
+            "Predict not-taken is free for a loop-closing branch"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Dynamic Prediction with 1-Bit and 2-Bit Counters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "branch history table",
+            "last-outcome predictor",
+            "2-bit saturating counter"
+          ],
+          "target_mental_model": "Steps both predictors through an outcome string such as TTTNTTTN and counts misses. Anchor: the 2-bit counter drawn as a four-state machine. Boundary: patterns such as strict alternation defeat these designs, and different branches can share an entry.",
+          "likely_misconceptions": [
+            "A 2-bit counter reverses its prediction after any single miss",
+            "The predictor knows the loop bound from the source code"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Branch Target Buffer and Effective CPI",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "branch target buffer",
+            "misprediction rate",
+            "CPI with stall sources"
+          ],
+          "target_mental_model": "Explains why fetch needs both a direction and a target, and computes CPI as 1 plus load-use and misprediction stall cycles per instruction. Anchor: 100 instructions with 20 branches and 4 misses. Boundary: processors that issue many or reorder instructions overlap stalls, so penalties do not simply add.",
+          "likely_misconceptions": [
+            "Predicting the direction is enough because the target is already known at fetch",
+            "95% accuracy makes branch cost negligible at any pipeline depth"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Integrated Trace: A Loop with Every Hazard",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "combined hazard-tracing procedure",
+            "steady-state loop CPI"
+          ],
+          "target_mental_model": "Unaided, charts two iterations of an array-sum loop with every forward, stall, and flush labeled, then derives steady-state CPI and checks it against the chart. Anchor: the earlier array sum, given in teaching instructions. Boundary: assumes every memory access takes one cycle.",
+          "likely_misconceptions": [
+            "Stall counts are unaffected by instruction order",
+            "The first iteration's cost equals every iteration's cost"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Caches: Locality, Placement, and Misses",
+      "summary": "A small fast memory bets on reuse and nearness, and address bits say exactly where to look.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Speed Gap and Locality",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "memory hierarchy",
+            "temporal locality",
+            "spatial locality"
+          ],
+          "target_mental_model": "Marks in an address trace which accesses reuse a location and which touch a neighbor, and predicts whether caching helps. Anchor: an array sum versus following a chain of scattered addresses. Boundary: with neither reuse nor adjacency, a cache gains almost nothing.",
+          "likely_misconceptions": [
+            "A cache stores whole variables or files by name",
+            "Programs must explicitly load data into the CPU cache"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Blocks and Address Fields",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "cache block and offset",
+            "index",
+            "tag"
+          ],
+          "target_mental_model": "For a direct-mapped cache, computes offset, index, and tag widths and splits any address. Anchor: 8-bit addresses into a 64-byte cache with 16-byte blocks. Boundary: assumes power-of-two sizes and ignores virtual versus physical addresses for now.",
+          "likely_misconceptions": [
+            "A miss fetches only the requested byte",
+            "The index is taken from the top bits of the address"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Tracing a Direct-Mapped Cache",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch02.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "valid bit",
+            "tag match for hit or miss",
+            "eviction on collision"
+          ],
+          "target_mental_model": "Maintains the cache table across a trace, marking hits, misses, and evictions, and designs the lookup from a decoder, XOR-based comparator, and mux. Anchor: two addresses fighting over one line. Boundary: fixed placement means empty lines elsewhere cannot absorb a collision.",
+          "likely_misconceptions": [
+            "A new block can go into any empty line",
+            "A matching index alone means a hit"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Set Associativity and Replacement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "sets and ways",
+            "fully associative extreme",
+            "least-recently-used replacement"
+          ],
+          "target_mental_model": "Recomputes address fields when associativity changes at fixed capacity and traces the same addresses with LRU. Anchor: the colliding pair now sharing a two-way set. Boundary: more ways cost comparators and hit time, and LRU misses every time when cycling through one more block than a set holds.",
+          "likely_misconceptions": [
+            "Adding ways at fixed capacity leaves the index width unchanged",
+            "A two-way cache holds twice the data of a direct-mapped cache of the same stated size"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Classifying Misses: Compulsory, Capacity, Conflict",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "compulsory miss",
+            "capacity miss",
+            "conflict miss"
+          ],
+          "target_mental_model": "Names each miss's cause by comparing with a fully associative LRU cache of equal size, and predicts which design change removes it. Anchor: one trace on two cache shapes. Boundary: this is a diagnostic convention that can behave oddly under LRU, and multiple cores add sharing-induced misses.",
+          "likely_misconceptions": [
+            "Any miss on a previously cached block is a conflict miss",
+            "A bigger cache with the same block size removes compulsory misses"
+          ],
+          "spiral_links": [
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Writes: Write-Through, Write-Back, and Dirty Lines",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "write-through",
+            "write-back and dirty bit",
+            "write-allocate choice"
+          ],
+          "target_mental_model": "Traces mixed loads and stores and counts the memory writes each policy causes, including at eviction. Anchor: storing to one address ten times. Boundary: write-back leaves memory temporarily stale, which matters to devices and other cores.",
+          "likely_misconceptions": [
+            "A write hit in a write-back cache updates main memory immediately",
+            "Every evicted line must be written to memory"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "From Loop to Miss Pattern: Strides and Thrashing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "stride",
+            "row-major layout",
+            "working set and thrashing"
+          ],
+          "target_mental_model": "Turns a nested loop into addresses, predicts miss rate from stride, block size, and working set, and repairs it by reordering loops. Anchor: row-wise versus column-wise traversal of one matrix. Boundary: hand predictions ignore hardware prefetching and compiler transformations, so real machines must be measured.",
+          "likely_misconceptions": [
+            "Loops doing identical arithmetic run at the same speed",
+            "Miss rate depends on how much data is touched, not on the order"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Average Access Time and Multi-Level Caches",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch07.it06",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "average memory access time",
+            "miss penalty",
+            "local versus global miss rate"
+          ],
+          "target_mental_model": "Computes average access time for one and two levels, converts memory stalls into added CPI, and picks between designs. Anchor: 1-cycle hit, 5% miss rate, 100-cycle penalty. Boundary: the simple formula assumes the processor waits on every miss, which out-of-order cores partly avoid.",
+          "likely_misconceptions": [
+            "A 95% hit rate costs only about 5% more than a perfect cache",
+            "An L2 with a 50% local miss rate is useless"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Virtual Memory, Page Walks, and the TLB",
+      "summary": "Every program address is translated through OS-managed tables, and the TLB caches those translations.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Virtual Addresses, Frames, and Offsets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "virtual versus physical address",
+            "page and frame",
+            "page number and offset"
+          ],
+          "target_mental_model": "Splits a virtual address into page number and offset and forms the physical address from a frame number. Anchor: two programs using 0x4000 that land in different frames. Boundary: the split assumes one page size (4 KiB here); larger pages move it.",
+          "likely_misconceptions": [
+            "A pointer value printed by a program is its physical RAM location",
+            "Translation changes the whole address, including the offset"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Page Tables and Protection",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "page-table lookup",
+            "present bit",
+            "permission bits"
+          ],
+          "target_mental_model": "Translates a list of accesses through a single-level table, saying which succeed, which fault, and why. Anchor: a 16-entry toy table. Boundary: a flat table becomes impractically large for big address spaces.",
+          "likely_misconceptions": [
+            "The page table holds the program's data",
+            "A not-present entry means the RAM is damaged"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Multi-Level Tables and the Hardware Page Walk",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "per-level index fields",
+            "page-table root register",
+            "page-walk memory reads"
+          ],
+          "target_mental_model": "Walks a two-level table listing every physical read, extends the count to four levels, and shows why sparse address spaces need little table memory. Anchor: a toy walk, then the common x86-64 9-9-9-9-12 split. Boundary: x86 walks in hardware; some architectures refill translations in software.",
+          "likely_misconceptions": [
+            "A four-level walk costs one memory read",
+            "Every lower-level table must exist for the whole address space"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Page Faults and Demand Paging",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "page-fault exception and restart",
+            "demand paging",
+            "page eviction to storage"
+          ],
+          "target_mental_model": "Separates hardware from OS duties from a missing page to the re-executed load, and tells recoverable faults from illegal accesses. Anchor: first touch of a newly allocated array. Boundary: faults served from storage cost vastly more than cache misses, while a zero-filled page needs no storage read.",
+          "likely_misconceptions": [
+            "Every page fault means the program crashed",
+            "Allocation immediately reserves physical frames for all requested memory"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "The TLB: A Cache for Translations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "TLB entry",
+            "TLB miss and refill",
+            "TLB reach"
+          ],
+          "target_mental_model": "Traces accesses through a tiny LRU TLB, counting hits, misses, and walk reads, and computes reach as entries × page size. Anchor: a 4-entry TLB scanning six pages repeatedly. Boundary: a TLB miss on a present, permitted page is not a page fault.",
+          "likely_misconceptions": [
+            "A TLB miss and a page fault are the same event",
+            "The TLB caches program data"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Context Switches and Stale Translations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "TLB flush",
+            "address-space identifier",
+            "entry invalidation"
+          ],
+          "target_mental_model": "Predicts which cached translations stay usable after a process switch or mapping change, with and without identifiers. Anchor: two processes using the same virtual page number. Boundary: on multicore machines the OS must also invalidate entries held by other cores.",
+          "likely_misconceptions": [
+            "Editing a page-table entry in memory automatically updates the TLB"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "One Load End to End: TLB, Walk, and Cache",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "translate-then-compare ordering",
+            "virtually indexed, physically tagged lookup",
+            "access time including translation"
+          ],
+          "target_mental_model": "Follows a load through TLB, any page walk, and cache, listing each memory reference and total cycles. Anchor: one address traced under all four TLB and cache hit-miss combinations. Boundary: simple parallel indexing is safe when index plus block-offset bits fit within the page offset.",
+          "likely_misconceptions": [
+            "A TLB hit guarantees a cache hit",
+            "A cache hit means no translation was needed"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone: Diagnosing a Memory-Access Trace",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch08.it06",
+            "ch08.it07",
+            "ch07.it07",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "cause-by-cause miss diagnosis",
+            "predict-then-verify fix"
+          ],
+          "target_mental_model": "Unaided, takes code and machine parameters, builds the trace, tallies cache misses by type, TLB misses, page faults, and stall cycles, then proposes a fix and predicts its effect. Anchor: column-wise traversal of a large matrix. Boundary: the paper model is a hypothesis to confirm with hardware performance counters.",
+          "likely_misconceptions": [
+            "A single miss-rate number identifies the cause of a slowdown",
+            "Any change that cuts cache misses also cuts TLB misses"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch07.it05",
+            "ch07.it07",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
