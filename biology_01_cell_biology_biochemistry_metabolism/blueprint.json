@@ -1,0 +1,1429 @@
+{
+  "schema_version": 2,
+  "topic": "Biology 01 — Cell Biology, Biochemistry & Metabolism",
+  "expertise_level": "novice",
+  "learning_goal": "Explain membrane transport, enzyme kinetics, and cellular energy pathways (glycolysis, citric acid cycle, oxidative phosphorylation, photosynthesis) as physical-chemical mechanisms and predict the system effect of an inhibitor or perturbation — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Chemistry | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Biology | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Atomic structure and valence electrons (Chemistry 01)",
+    "Covalent and ionic bonding, Lewis structures, and molecular geometry (Chemistry 01)",
+    "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)",
+    "Intermolecular forces: hydrogen bonding, dipole-dipole, ion-dipole, and London dispersion (Chemistry 01)",
+    "Moles, molar mass, and balanced chemical equations (Chemistry 01)",
+    "Arithmetic, ratios, percentages, scientific notation, and rearranging a single algebraic equation",
+    "Audit-level reading of short code: tracing loops, conditionals, and state updates (not unaided writing)"
+  ],
+  "pretraining_gaps": [
+    "Logarithms, orders of magnitude, SI prefixes, and concentration scales from M to nM",
+    "Rates as slopes and saturating (hyperbolic) curves, read without calculus",
+    "Thermal motion, activation-energy barriers, and what sets a reaction rate",
+    "Entropy as counting arrangements and Gibbs free energy (ΔG = ΔH - TΔS) as the spontaneity ledger",
+    "Chemical equilibrium, K versus Q, and ΔG under non-standard (cellular) conditions",
+    "Steady state versus equilibrium, flux versus concentration, and bottlenecks in open systems",
+    "Acids, bases, pH, pKa, ionization states, and buffering",
+    "Reading skeletal structures and functional groups, plus condensation and hydrolysis",
+    "Electric charge, voltage as energy per charge, and ion movement across a potential",
+    "Oxidation-reduction as electron transfer and reduction potential as electron pressure"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: The Quantitative and Physical-Chemical Toolkit",
+      "summary": "Ten tools that every later mechanism consumes, each built from a concrete worked instance before any biology appears.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Orders of Magnitude, Logarithms, and Concentration Scales",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic, ratios, percentages, scientific notation, and rearranging a single algebraic equation"
+          ],
+          "concepts_introduced": [
+            "Logarithm as the exponent answering how many tens (or halvings, as in binary search) separate two numbers; ln and log10 differ only by base",
+            "Equal steps on a log scale mean equal ratios (10x per unit), including semi-log axes",
+            "SI prefixes and concentration scales from M down to nM"
+          ],
+          "target_mental_model": "Can convert between a concentration and its log10 (1 µM is -6), estimate logs to within half a unit without a calculator, and read fold-change off a semi-log axis by counting log units. Boundary: log scales hide absolute differences and cannot show zero.",
+          "likely_misconceptions": [
+            "Equal distances on a log axis mean equal differences (they mean equal ratios)",
+            "log(a + b) equals log a + log b (only products turn into sums)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Rates, Slopes, and Saturating Curves (No Calculus)",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic, ratios, percentages, scientific notation, and rearranging a single algebraic equation"
+          ],
+          "concepts_introduced": [
+            "Rate as change per unit time, read as rise over run from a table or graph",
+            "Proportional versus linear versus saturating response curves",
+            "Half-maximal point and plateau of y = ymax·x/(K + x), evaluated by plugging in numbers"
+          ],
+          "target_mental_model": "Can compute a rate from a concentration-versus-time table, classify a curve as proportional or saturating, and evaluate y = ymax·x/(K + x) at x = 0.1K, K, and 10K (about 9%, 50%, 91% of ymax). Boundary: the hyperbola is one saturating form; sigmoidal curves rise more steeply.",
+          "likely_misconceptions": [
+            "A plateau means the process has stopped (the response has hit capacity while input continues)",
+            "Doubling the input doubles the output at every level (true only in the near-linear region)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Thermal Motion, Activation Barriers, and Reaction Rate",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "Covalent and ionic bonding, Lewis structures, and molecular geometry (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Temperature as average molecular kinetic energy with a spread: a few molecules carry far more than average",
+            "Activation energy as a barrier height on an energy-versus-progress diagram, separate from the net energy change",
+            "Rate depends exponentially on barrier height and linearly on collision frequency (concentration)"
+          ],
+          "target_mental_model": "Can sketch an energy-versus-progress diagram with barrier and net change labeled separately and predict how rate responds to temperature, concentration, or a lowered barrier, using about 5.7 kJ/mol per tenfold change at 25 °C (a 40 kJ/mol drop gives about 10^7). Boundary: describes one elementary step; real reactions chain several barriers.",
+          "likely_misconceptions": [
+            "Downhill (energy-releasing) reactions are fast (barrier height, not net energy change, sets speed)",
+            "Warming speeds reactions only because molecules move faster on average (the high-energy tail that clears the barrier grows most)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Entropy and Free Energy: The ΔG Ledger",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "Covalent and ionic bonding, Lewis structures, and molecular geometry (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Entropy as the count of ways to arrange matter and energy (microstates), shown by counting coin-flip or bit-string outcomes",
+            "Enthalpy as net bond-energy change, combined as ΔG = ΔH - TΔS in one spontaneity ledger that includes the surroundings",
+            "The sign of ΔG sets direction, never speed"
+          ],
+          "target_mental_model": "Can count microstates for a toy system to show why spreading is overwhelmingly likelier, and given ΔH, ΔS, and T can compute the sign of ΔG and say how it flips with temperature. Boundary: ΔG applies at constant temperature and pressure and says nothing about rate.",
+          "likely_misconceptions": [
+            "Entropy means messiness (it counts accessible arrangements of matter and energy, surroundings included)",
+            "Spontaneous means fast (negative ΔG permits a reaction; the barrier decides whether it happens in useful time)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Equilibrium, K versus Q, and ΔG Under Cell Conditions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it04",
+            "Moles, molar mass, and balanced chemical equations (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Dynamic equilibrium as equal forward and reverse rates, with K as the ratio of rate constants",
+            "Reaction quotient Q compared with K predicts the direction of net change",
+            "ΔG = ΔG°' + RT ln Q as a plug-in rule, where ΔG°' is the biochemical standard state (1 M, pH 7), not the cell"
+          ],
+          "target_mental_model": "Can compute Q from concentrations, compare it with K to call direction, and plug numbers into ΔG = ΔG°' + RT ln Q to show a positive-ΔG°' reaction running forward when product is kept low. Boundary: concentrations stand in for activities, which fails in crowded or concentrated solutions.",
+          "likely_misconceptions": [
+            "At equilibrium nothing happens or concentrations are equal (both directions continue and K fixes the ratio)",
+            "A positive ΔG°' means the reaction can never go forward (a low Q can make the actual ΔG negative)"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Open Systems: Steady State, Flux, and Bottlenecks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Steady state as constant level with inflow equal to outflow (a leaky bucket), distinct from equilibrium",
+            "Flux (amount per time) versus concentration (amount per volume)",
+            "Bottleneck: in a one-way chain the slowest stage sets throughput and the stage before it piles up"
+          ],
+          "target_mental_model": "Can hand-simulate a three-stage tank pipeline with a state table, find the steady-state levels where inflow equals outflow, and predict which stage accumulates and how throughput changes when one stage's capacity is cut. Boundary: the slowest-step rule needs one-way stages; near-equilibrium reversible steps adjust levels instead of limiting flow.",
+          "likely_misconceptions": [
+            "A constant concentration means equilibrium (steady state is actively maintained and far from equilibrium)",
+            "Speeding up any stage speeds up the whole chain (only the bottleneck matters)"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Acids, Bases, pH, and pKa",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05",
+            "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Acid as proton donor and base as proton acceptor; water self-ionization sets neutral at [H+] = 10^-7 M (25 °C)",
+            "pH = -log10[H+], so each unit is a tenfold change",
+            "pKa as the pH at half protonation; charge state flips around it (Henderson–Hasselbalch as a plug-in)",
+            "Buffering: resistance to pH change within about one unit of a pKa"
+          ],
+          "target_mental_model": "Can convert between pH and [H+], decide a group's dominant protonation state and charge from its pKa and the pH (beyond 10:1 on either side), and say that a 2-unit pH difference across a membrane is a 100-fold [H+] ratio. Boundary: pKa values shift with the local environment inside proteins.",
+          "likely_misconceptions": [
+            "pH 6 is only slightly more acidic than pH 7 (it has ten times the H+)",
+            "A weak acid is mostly undissociated at every pH (it is half dissociated at its pKa and mostly dissociated above it)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Reading Biochemical Structures: Functional Groups and Skeletal Formulas",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Covalent and ionic bonding, Lewis structures, and molecular geometry (Chemistry 01)",
+            "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Skeletal (line-angle) formulas: each vertex is a carbon with implied hydrogens",
+            "Functional groups as the reactive vocabulary: hydroxyl, carbonyl, carboxyl, amino, phosphate, thioester, with polarity and charge at pH 7",
+            "Condensation (join, remove water) and hydrolysis (split, add water) as the two generic reactions for building and breaking polymers"
+          ],
+          "target_mental_model": "Can read a skeletal formula to count carbons and hydrogens, circle and name each functional group, state whether each is polar and charged at pH 7, and draw the products of condensing two molecules (two amino acids, or glucose and phosphate) and hydrolyzing the product. Boundary: this is a reading vocabulary for biomolecules, not a full organic chemistry course.",
+          "likely_misconceptions": [
+            "An unlabeled vertex in a skeletal formula is empty (it is carbon with enough hydrogens to make four bonds)",
+            "Condensation and hydrolysis are equally easy in water (hydrolysis is favored in water and condensation needs coupling)"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Charge, Voltage, and Moving Ions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Atomic structure and valence electrons (Chemistry 01)",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Coulomb's law: like charges repel and opposites attract; ions are charged atoms or molecules",
+            "Voltage as energy per unit charge, so moving charge q across ΔV costs qΔV",
+            "Molar form ΔG = zFΔψ (F is about 96.5 kJ per volt per mole of charge) for ions crossing a voltage"
+          ],
+          "target_mental_model": "Can predict which way a cation or anion is pushed by a given voltage and compute the free energy to move one mole of an ion of charge z across 0.1 V (about 9.65 kJ/mol per unit charge). Boundary: ignores screening by surrounding ions, which shortens the reach of fields in salty solution.",
+          "likely_misconceptions": [
+            "Voltage is something that flows (it is a difference in energy per charge; current is the flow)",
+            "0.1 V is negligible (across a 5 nm membrane it is a field near 2×10^7 V/m, worth about 10 kJ/mol per unit charge)"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Oxidation-Reduction: Electron Transfer and Reduction Potential",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it08",
+            "ch00.it09",
+            "Atomic structure and valence electrons (Chemistry 01)",
+            "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Oxidation and reduction as paired electron-transfer half-reactions, with oxidation-state bookkeeping by electronegativity (C-H is more reduced than C-O)",
+            "Reduction potential E°' as electron pressure: electrons flow toward the more positive E°'",
+            "ΔG°' = -nFΔE°' converts a voltage gap into free energy per electron pair"
+          ],
+          "target_mental_model": "Given two half-reactions with E°' values, can name what is oxidized and reduced, give the electron-flow direction, and compute ΔG°' (NADH to O2 has ΔE = 1.14 V, about -220 kJ/mol per 2 electrons), and can rank carbon compounds by how reduced they are. Boundary: E°' is a standard-state value; real potentials shift with concentration ratios.",
+          "likely_misconceptions": [
+            "Oxidation always involves oxygen (it is loss of electrons; oxygen is just a common electron taker)",
+            "Electrons flow toward more negative potentials (they flow toward the more positive E°', where they are held more tightly)"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Membranes: Self-Assembled Barriers",
+      "summary": "Hydrophobic-effect thermodynamics makes amphiphiles assemble into sealed bilayers, and the chemistry of the bilayer decides what crosses unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Amphiphiles and the Hydrophobic Effect",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it08",
+            "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)",
+            "Intermolecular forces: hydrogen bonding, dipole-dipole, ion-dipole, and London dispersion (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Amphiphile: a molecule with a polar or charged head and a nonpolar hydrocarbon tail",
+            "Hydrophobic effect: nonpolar surfaces force nearby water into ordered cages, so clustering them frees water and raises total entropy",
+            "Self-assembly as free-energy minimization: micelles, droplets, and bilayers form spontaneously"
+          ],
+          "target_mental_model": "Can use the ΔG = ΔH - TΔS ledger to explain why oil separates from water and why amphiphile tails cluster with heads facing water, and can classify a structure as hydrophilic, hydrophobic, or amphiphilic. Boundary: explains clustering in water, not attraction between nonpolar groups in vacuum or oil.",
+          "likely_misconceptions": [
+            "Oil and water repel each other (water's hydrogen-bond network and entropy drive the separation; no special repulsion exists)",
+            "Self-assembly needs a template or energy input (it is spontaneous, driven by the entropy gain of released water)"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Phospholipid Bilayer: A Self-Sealing Fluid Sheet",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Packing geometry: two-tailed phospholipids favor flat bilayers over micelles",
+            "Self-sealing: an open edge exposes tails to water, so sheets curve closed into vesicles",
+            "Fluidity: lipids diffuse sideways quickly but flip between leaflets rarely; tail saturation, chain length, and temperature tune it"
+          ],
+          "target_mental_model": "Can sketch a bilayer cross-section with correct head and tail orientation, explain why a flat sheet with free edges is unstable, and predict how unsaturated tails, shorter chains, or warming change fluidity. Boundary: real membranes are mixtures with cholesterol, proteins, and domains, so the pure-lipid sheet is a first approximation.",
+          "likely_misconceptions": [
+            "The membrane is a rigid wall with holes (it is a two-dimensional fluid whose lipids move sideways)",
+            "Lipids swap leaflets as easily as they move sideways (flip-flop is rare without enzymes)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Selective Permeability: What Crosses a Bilayer Unaided",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it01",
+            "Intermolecular forces: hydrogen bonding, dipole-dipole, ion-dipole, and London dispersion (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Solubility-diffusion picture: a solute leaves water, dissolves in the hydrocarbon core, crosses it, and re-enters water",
+            "Permeability ranking by polarity, charge, and size: nonpolar gases, then small uncharged polar molecules, then large polar molecules, then ions",
+            "Permeabilities span many orders of magnitude, so barely permeable is not impermeable"
+          ],
+          "target_mental_model": "Can rank O2, CO2, ethanol, water, glucose, and Na+ by expected unaided permeability from polarity, charge, and size, and justify each by what the solute loses on leaving water. Boundary: explains unaided crossing only; transport proteins add pathways that bypass the ranking.",
+          "likely_misconceptions": [
+            "Smaller always means more permeable (small ions are blocked because they must shed their water shell)",
+            "A bilayer is a sieve with fixed-size pores (it is a continuous oily barrier that solutes must dissolve into)"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Cells as Compartments: Sealed Spaces With Their Own State Variables",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Compartment as a sealed volume whose concentrations, pH, and voltage can differ from its neighbors",
+            "Prokaryote versus eukaryote layout: plasma membrane, cytosol, and membrane-bound organelles",
+            "Mitochondrion and chloroplast topology: matrix, intermembrane space, stroma, thylakoid lumen, and the endosymbiotic reason for two membranes"
+          ],
+          "target_mental_model": "Can draw a cell map showing, for the mitochondrion and chloroplast, which spaces are separated by which membranes, and state which state variables each seal lets the cell hold different (a map of state variables, not an organelle checklist). Boundary: maps only the compartments the energy pathways use.",
+          "likely_misconceptions": [
+            "Organelles are labeled parts to memorize (they are membrane-bounded chemical environments whose differences transport maintains)",
+            "Only eukaryotes use membranes for energy conversion (bacteria run the same electron-transport chemistry in their plasma membrane)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Proteins: Machines Built From Sequence",
+      "summary": "A linear chemical sequence folds under free-energy minimization into a flexible machine whose binding sites and conformational states do the work.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Amino Acids and the Polypeptide Chain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "Electronegativity, bond polarity, and molecular polarity (Chemistry 01)"
+          ],
+          "concepts_introduced": [
+            "Amino acid as a shared backbone plus a variable side chain (R group)",
+            "Side chains sorted into four chemical behaviors: nonpolar, polar uncharged, positive, and negative (classify rather than memorize 20 structures)",
+            "Peptide bond formed by condensation and split by hydrolysis; the chain has direction (N to C) and the sequence is a string over a 20-letter alphabet"
+          ],
+          "target_mental_model": "Given a side chain, can classify it by polarity and charge at pH 7 using pKa reasoning, and can draw a dipeptide, mark the peptide bond, and show its formation and hydrolysis as water-balanced reactions. Boundary: four classes are a first approximation; histidine, cysteine, and tyrosine shift with environment.",
+          "likely_misconceptions": [
+            "Learning proteins means memorizing 20 structures (four chemical classes plus derivation cover most reasoning)",
+            "Peptide bonds form spontaneously when amino acids meet in water (condensation is uphill in water and needs coupling; hydrolysis is favored but slow)"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Folding: Sequence to Structure by Free-Energy Minimization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Hydrophobic collapse: nonpolar side chains cluster inward while polar and charged ones face water",
+            "Secondary structure (α-helix, β-sheet) as repeating backbone hydrogen-bond patterns packed into a tertiary fold",
+            "Native state as a marginally stable ensemble (tens of kJ/mol), so heat or extreme pH unfolds it without breaking covalent bonds"
+          ],
+          "target_mental_model": "Given a short sequence pattern, can predict which residues are buried or exposed and which secondary structure is plausible, predict the effect of swapping a buried nonpolar residue for a charged one, and explain denaturation as loss of non-covalent interactions. Boundary: burial rules invert for membrane proteins, whose outer face meets lipid, not water.",
+          "likely_misconceptions": [
+            "Heat breaks the peptide backbone when proteins denature (it disrupts weak non-covalent interactions and the sequence stays intact)",
+            "A template or chaperone dictates the fold (the sequence encodes it; chaperones mainly prevent aggregation)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Binding Sites and Molecular Recognition: Kd and Occupancy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Binding-site complementarity of shape, charge, hydrogen-bond pattern, and hydrophobic contact, where many weak contacts sum to specific binding",
+            "Reversible binding P + L ⇌ PL with dissociation constant Kd, the ligand concentration giving half occupancy (smaller Kd means tighter binding)",
+            "Occupancy curve: fraction bound = [L]/([L] + Kd), the same hyperbola as ch00.it02"
+          ],
+          "target_mental_model": "Can compute occupancy at [L] = 0.1, 1, 10, and 100 × Kd (about 9%, 50%, 91%, 99%), explain tight versus weak binding through Kd, and explain why specificity comes from many weak contacts fitting together. Boundary: the hyperbola assumes one independent site; cooperative proteins deviate.",
+          "likely_misconceptions": [
+            "Binding is permanent once a ligand locks in (it is a rapid on-off equilibrium with Kd = koff/kon)",
+            "A larger Kd means tighter binding (it means weaker binding)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Conformational Switching and Allostery",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Protein as a state machine: a few conformations in rapid exchange, each with its own binding properties and population",
+            "Ligand binding shifts the population toward the state it binds best (conformational selection and induced fit)",
+            "Allostery: binding at one site shifts state populations and so activity at a distant site; cooperativity makes the response sigmoidal"
+          ],
+          "target_mental_model": "Given a two-state (tense or relaxed) protein with different affinities per state, can predict how adding ligand, an activator, or an inhibitor shifts the populations and the output, and sketch why cooperativity gives a steeper-than-hyperbolic curve. Boundary: two-state models simplify proteins that sample a continuum.",
+          "likely_misconceptions": [
+            "A protein has one fixed shape that a ligand fits like a rigid lock (it samples several states and the ligand stabilizes one)",
+            "Allosteric regulators bind the active site (they bind elsewhere and change conformational populations)"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Passive Transport: Diffusion, Osmosis, and Facilitated Movement",
+      "summary": "Random thermal motion plus a gradient yields net flux with no pushing, and transport proteins only open the door and set the rate.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Random Walks and Diffusion: Net Flux Without a Force",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch00.it05",
+            "Audit-level reading of short code: tracing loops, conditionals, and state updates (not unaided writing)"
+          ],
+          "concepts_introduced": [
+            "Diffusion as the net result of unbiased random thermal steps (a random walk)",
+            "Fick's first law as a plug-in rule: flux is proportional to the concentration gradient, read as a slope",
+            "Diffusion time grows with the square of distance (t scales as L²/D)"
+          ],
+          "target_mental_model": "Can hand-trace a 1D random walk of many particles from a coin-flip table, show a net flux emerging from a gradient though each particle is unbiased, apply flux = -D × slope to a given profile, estimate that crossing 1 mm takes 10^6 times longer than 1 µm, and write the five-line update loop unaided. Boundary: Fick's law assumes dilute, uncharged solutes in an unobstructed medium.",
+          "likely_misconceptions": [
+            "Molecules move downhill because something pulls them or wants equal concentrations (each step is unbiased; net flux is statistics)",
+            "At equilibrium particles stop moving (motion continues; only net flux is zero)"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Osmosis and Tonicity: Water Across a Selective Membrane",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Osmosis as net water diffusion toward the side with more dissolved particles (lower water availability)",
+            "Osmolarity counts particles, so a dissociating salt counts once per ion",
+            "Tonicity depends only on solutes the membrane cannot cross: isotonic, hypotonic, and hypertonic predict swelling or shrinking"
+          ],
+          "target_mental_model": "Given solute concentrations (including dissociating salts and permeant versus impermeant solutes), can compute osmolarity on each side, predict net water direction and cell volume change, and explain why a permeant solute such as urea does not set tonicity at steady state. Boundary: ideal-solution counting fails at high concentration and for charged macromolecules.",
+          "likely_misconceptions": [
+            "Osmosis needs energy or a pump (it is passive, driven by water's own gradient)",
+            "Tonicity is just total solute concentration (only impermeant solutes set it; permeant ones equilibrate)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Channels and Carriers: Facilitated Diffusion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Channel as a gated pore with a selectivity filter (size plus charge and dehydration matching, as in K+ channels)",
+            "Carrier (uniporter) as an alternating-access state machine: binding site open to one side, then the other",
+            "Both only lower the barrier; direction follows the gradient and never runs uphill without coupling"
+          ],
+          "target_mental_model": "Given a channel or carrier description, can predict net-flux direction from the gradient, explain selectivity as matching the dehydrated ion or ligand, and draw the carrier's four-state cycle (open-out, bound-out, bound-in, open-in) with net flux from high to low concentration. Boundary: holds for one uncharged solute; charged solutes also respond to voltage, which a later chapter adds.",
+          "likely_misconceptions": [
+            "Channels pump ions (they only provide a pathway; flux follows the gradient)",
+            "A facilitated-diffusion transporter can build a gradient (it can only speed equilibration; building one requires energy coupling)"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Transport Kinetics: Linear Diffusion, Saturable Carriers, and Competition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Simple diffusion and channel flux rise linearly with the concentration difference, while carrier-mediated flux saturates at Jmax when every carrier is busy",
+            "Half-saturation constant Kt as the carrier's analog of Kd, read from a flux-versus-concentration curve",
+            "Competition: a similar molecule using the same binding site raises apparent Kt without changing Jmax"
+          ],
+          "target_mental_model": "Given a flux-versus-concentration table, can classify transport as linear or saturable, estimate Jmax and Kt, and predict what a competing analog (Kt up, Jmax unchanged) or a 50% loss of carriers (Jmax halved) does to the curve. Boundary: true for one-site carriers at steady state; cooperative or multi-site transporters need extra terms.",
+          "likely_misconceptions": [
+            "Raising concentration always raises transport proportionally (saturable carriers plateau when all are busy)",
+            "Saturation means the gradient has been used up (the carriers are at capacity while the gradient remains)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Enzymes: Catalysis, Kinetics, and Inhibition",
+      "summary": "An enzyme is a binding-site state machine that lowers a barrier without moving equilibrium, and its rate law and inhibitor patterns follow from which states exist.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "How Enzymes Catalyze: Transition-State Stabilization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch00.it07",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "A catalyst lowers activation energy by stabilizing the transition state, leaving ΔG and K unchanged and speeding forward and reverse equally",
+            "Active-site mechanisms: proximity and orientation, strain, and acid-base or covalent catalysis using side-chain chemistry",
+            "Specificity from binding-site complementarity, extended by cofactors and coenzymes (metal ions, NAD+, vitamin-derived groups)"
+          ],
+          "target_mental_model": "Can redraw an uncatalyzed energy diagram with a lower catalyzed barrier, label what changes (barrier, rate) and what does not (ΔG, K, direction), convert a 40 kJ/mol barrier drop to a speedup of about 10^7, and name which active-site mechanism helps in a given sketch. Boundary: speeds approach to equilibrium, never moves where equilibrium sits.",
+          "likely_misconceptions": [
+            "Enzymes make unfavorable reactions go (they change only speed, never K)",
+            "Enzymes supply energy or are used up (they are regenerated unchanged each cycle)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "The Michaelis–Menten State Machine: E + S ⇌ ES → E + P",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it03",
+            "ch00.it02",
+            "ch00.it06",
+            "Audit-level reading of short code: tracing loops, conditionals, and state updates (not unaided writing)"
+          ],
+          "concepts_introduced": [
+            "Three-state cycle: free enzyme E, enzyme-substrate complex ES, and product release regenerating E",
+            "Steady-state ES: formation rate equals breakdown rate, so the ES level stays constant while substrate is plentiful",
+            "Rate law v = Vmax[S]/(Km + [S]): linear when [S] is much less than Km, half-maximal at [S] = Km, plateau when all enzyme is in ES"
+          ],
+          "target_mental_model": "Can step the E/ES/P state machine by hand over several time steps, explain why the rate plateaus (all enzyme tied up as ES), compute rates at [S] = 0.1, 1, and 10 × Km, follow a scaffolded single-substitution derivation from the ES balance, and write the update loop unaided. Boundary: assumes one substrate, [S] far above [E], steady state, and no cooperativity.",
+          "likely_misconceptions": [
+            "The plateau means substrate is exhausted (the enzyme is saturated while substrate remains)",
+            "Km is simply the binding Kd (it equals Kd only when catalysis is much slower than unbinding)"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Reading Kinetic Parameters: Vmax, Km, kcat, and Specificity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Vmax = kcat × [E]total, so kcat is per-enzyme turnover and Vmax scales with enzyme amount",
+            "Km as the substrate level for half-maximal rate, a rough inverse measure of apparent affinity",
+            "Specificity constant kcat/Km compares substrates and has a diffusion ceiling near 10^8 to 10^9 per molar per second"
+          ],
+          "target_mental_model": "Given a v-versus-[S] table or curve, can estimate Vmax and Km, convert Vmax to kcat from enzyme concentration, rank two substrates by kcat/Km, and predict how doubling enzyme, halving enzyme, or switching to a poorer substrate reshapes the curve. Boundary: kcat/Km comparisons need the same enzyme under the same conditions.",
+          "likely_misconceptions": [
+            "A lower Km always means a faster enzyme (Km marks half-saturation; top speed is kcat)",
+            "Doubling substrate always doubles rate (only when [S] is much less than Km)"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Competitive Inhibition: Blocking the Active Site",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Inhibitor I binds free enzyme at the active site (EI state), competing with substrate",
+            "Raising [S] outcompetes I, so Vmax is unchanged while apparent Km rises by the factor (1 + [I]/Ki)",
+            "Ki as the inhibitor's dissociation constant; the effect depends on [I]/Ki and fades at high [S]"
+          ],
+          "target_mental_model": "Given Ki and [I], can compute apparent Km and the rate at a stated [S] (with [I] = Ki, apparent Km doubles), explain why extra substrate rescues activity, and predict the effect of a structural analog competing with the natural substrate (for example malonate versus succinate). Boundary: assumes rapid reversible binding to one site on free enzyme only.",
+          "likely_misconceptions": [
+            "A competitive inhibitor lowers Vmax (it raises apparent Km; Vmax returns at high [S])",
+            "Inhibitor binding is permanent (competitive inhibition is reversible and concentration-dependent)"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Noncompetitive, Uncompetitive, and Irreversible Inhibition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Noncompetitive inhibitors bind a different site on E and ES, removing active enzyme: Vmax falls and Km stays (pure case)",
+            "Uncompetitive inhibitors bind only ES, so Vmax and apparent Km both fall and more substrate deepens inhibition",
+            "Irreversible inhibitors (covalent or suicide) permanently remove enzyme, acting like less [E]total, with effects that grow with time"
+          ],
+          "target_mental_model": "Given which state an inhibitor binds (E, ES, both, or covalent kill), can predict the shift in Vmax and Km, name the pattern from a pair of v-versus-[S] curves, and say whether raising substrate rescues activity. Boundary: real inhibitors are often mixed, shifting Km modestly in either direction.",
+          "likely_misconceptions": [
+            "More substrate always overcomes an inhibitor (true only for competitive inhibition)",
+            "Irreversible inhibitors are just very tight reversible ones (covalent bonds make the loss permanent and time-dependent, not rescued by substrate or dilution)"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Regulating Activity: Allostery, Feedback Inhibition, and Environment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch02.it04",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Allosteric enzymes give sigmoidal v versus [S], shifted by activators and inhibitors that change T and R state populations",
+            "Feedback inhibition: an end product inhibits an early committed step, matching supply to demand through negative feedback",
+            "pH and temperature as global modulators: bell-shaped pH curves from catalytic-group ionization, and activity rising then collapsing with temperature as denaturation removes enzyme"
+          ],
+          "target_mental_model": "Given a linear pathway with end-product feedback on step 1, can predict how flux and intermediates respond when demand for the end product rises or falls, explain a pH optimum from two ionizable catalytic groups, and explain why activity peaks and then falls with temperature. Boundary: graded feedback tracks demand only within enzyme capacity, and real optima shift with conditions.",
+          "likely_misconceptions": [
+            "Feedback inhibition shuts a pathway off completely (it throttles flux in a graded way to match demand)",
+            "Higher temperature always means a faster enzyme (rate rises until denaturation removes active enzyme)"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Free-Energy Coupling: ATP, Gradients, and Driven Transport",
+      "summary": "Cells run uphill processes by coupling them to a far-from-equilibrium ATP pool or ion gradient through machines with defined state cycles.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "ATP: A Reservoir Held Far From Equilibrium",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch00.it08",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "ATP hydrolysis is strongly favorable in cells because [ADP][Pi]/[ATP] is held about 10^9-fold below its equilibrium value, not because one P-O bond is special",
+            "ΔG°' (about -30 kJ/mol) versus actual cell ΔG (about -50 to -60 kJ/mol), computed with ΔG = ΔG°' + RT ln Q",
+            "ATP is thermodynamically unstable but kinetically stable, and its pool turns over in seconds to minutes, so it is a flux currency, not a store"
+          ],
+          "target_mental_model": "Can recompute the cell's ΔG of ATP hydrolysis from given [ATP], [ADP], and [Pi], explain why the pool must be regenerated continuously (steady state far from equilibrium), and predict that halting regeneration drives ΔG toward zero. Boundary: Mg2+ binding, pH, and ionic strength shift ΔG°', so quoted values are conventions.",
+          "likely_misconceptions": [
+            "Energy is stored in the high-energy phosphate bond and released when it breaks (breaking bonds costs energy; the favorability comes from product stabilization and the maintained disequilibrium)",
+            "ATP is a long-term energy store (it turns over in minutes; fat and glycogen store energy)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Energy Coupling: Shared Intermediates and Summed ΔG",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Coupled reactions add: an uphill step (positive ΔG) proceeds when paired with ATP hydrolysis so the summed ΔG is negative",
+            "Mechanism: coupling needs a shared intermediate (phosphoryl transfer to substrate or enzyme), not a free-floating release of energy",
+            "Stoichiometry and ceiling: n ATP can drive a reaction only up to about n × |ΔG of ATP|, shown with glucose + ATP → glucose-6-phosphate"
+          ],
+          "target_mental_model": "Given ΔG values for two reactions, can decide whether coupling makes the pair favorable, sketch the phosphorylated intermediate that makes coupling mechanistic, and explain why ATP hydrolysis merely sitting beside an uphill reaction wastes the energy as heat. Boundary: summed ΔG shows coupling is possible, not that an enzyme exists to do it.",
+          "likely_misconceptions": [
+            "Hydrolyzing ATP near an uphill reaction drives it automatically (without a shared intermediate the free energy dissipates as heat)",
+            "Coupling transfers energy as a discrete packet (only the summed ΔG of the overall process matters)"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Electrochemical Gradients: Concentration Plus Voltage",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Electrochemical potential has a chemical term (RT ln of the concentration ratio) and an electrical term (zFΔψ)",
+            "Nernst equilibrium potential: the voltage at which the two terms cancel and net flux of that ion is zero (about 60 mV per tenfold ratio for a monovalent ion at body temperature)",
+            "Driving force on an ion is the membrane voltage minus its Nernst potential; the sign gives the direction"
+          ],
+          "target_mental_model": "Given inside and outside concentrations of K+ or Na+ and a membrane voltage, can compute the Nernst potential, the driving force, and the free energy (kJ/mol) to move the ion in or out, and predict which way an open channel moves it. Boundary: the Nernst equation describes one ion at equilibrium and uses concentrations for activities.",
+          "likely_misconceptions": [
+            "An open channel moves ions until concentrations are equal (it moves them until chemical and electrical terms balance, leaving unequal concentrations)",
+            "At the Nernst potential ions stop crossing (individual ions still cross; only net flux is zero)"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Primary Active Transport: The Na+/K+-ATPase Cycle",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "P-type pump as an alternating-access cycle: phosphorylation by ATP switches site orientation and affinity (E1 binds Na+ inside; E2-P releases Na+ outside and binds K+)",
+            "Stoichiometry of 3 Na+ out, 2 K+ in, 1 ATP per cycle, making the pump electrogenic",
+            "Thermodynamic ceiling and reversibility: the pump stalls when the gradients' ΔG equals ATP's ΔG, and can run backward if the gradient is large enough"
+          ],
+          "target_mental_model": "Can trace the pump's state cycle (which ion binds, which side the site faces, when phosphate is added and released), compute whether a given ATP ΔG can support given gradients per cycle, and explain the pump as the shared-intermediate coupling idea built into a conformational cycle. Boundary: stoichiometry sets the energy budget but varies among pump types.",
+          "likely_misconceptions": [
+            "Pumps defy thermodynamics by moving ions uphill for free (a larger downhill ATP hydrolysis pays, so the summed ΔG is negative)",
+            "ATP hydrolysis just heats the pump (its energy is captured as a phosphorylated intermediate that changes affinity and orientation)"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Pump–Leak Steady State and Membrane Potential",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Steady state versus equilibrium for a cell: leaks down gradients balanced by pump work",
+            "Membrane voltage as a permeability-weighted compromise among Nernst potentials (the most permeable ion dominates; resting K+ permeability pulls toward E_K)",
+            "Perturbations: pump block runs gradients down slowly, depolarizes the cell, and lets it swell; opening a Na+ channel moves voltage toward E_Na"
+          ],
+          "target_mental_model": "Can predict the direction and order of consequences (voltage, Na+ and K+ gradients, cell volume) of blocking the pump, opening a specific channel, or raising extracellular K+, and can explain why a pump block acts gradually. Boundary: the weighted-compromise picture ignores ion-ion interactions and non-ideal fields.",
+          "likely_misconceptions": [
+            "The resting potential is the equilibrium potential of one ion (it is a steady state with continuing fluxes balanced by the pump)",
+            "Blocking the pump instantly collapses the voltage (large gradients run down over minutes or longer through leaks)"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Secondary Active Transport and the Proton-Motive Force",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Cotransporters (symport and antiport) use the downhill flow of one ion to drive another solute uphill, as in Na+-glucose SGLT",
+            "Energy accounting: the summed ΔG of the downhill ion and uphill solute must be negative, which caps the achievable concentration ratio and grows exponentially with coupling stoichiometry",
+            "Proton-motive force Δp combines a voltage term and a pH term (about 60 mV per pH unit at 25 °C) into one currency that can power ATP synthase, flagella, and transporters"
+          ],
+          "target_mental_model": "Can compute the maximum accumulation ratio a one-Na+ symporter can build from a given Na+ gradient and voltage, show why two Na+ per solute squares the ratio, and compute Δp from a given Δψ and ΔpH as one free-energy budget. Boundary: assumes tight coupling; leaky or slipping transporters build less.",
+          "likely_misconceptions": [
+            "Secondary active transport uses no energy (it spends the stored gradient that a primary pump built with ATP)",
+            "Δp is only a voltage or only a pH difference (it is the sum of both free-energy terms)"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Glycolysis and Fermentation: A Pathway as a Causal State Machine",
+      "summary": "Glucose breakdown is a chain of enzyme-catalyzed state changes that invests ATP, harvests ATP and electrons, and is throttled by feedback, so perturbations propagate predictably up and down the chain.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Pathways and Electron Carriers: NAD+/NADH and FAD/FADH2",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it10",
+            "ch04.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "A pathway is a chain in which most steps sit near equilibrium (reversible) and a few strongly downhill steps fix direction and serve as control points",
+            "NAD+/NADH and FAD/FADH2 as reusable electron shuttles (hydride or electron-pair transfer) whose oxidized-to-reduced ratio is a measurable state variable",
+            "Carbon oxidation bookkeeping: tracking C-H versus C-O shows where electrons leave a fuel"
+          ],
+          "target_mental_model": "Can read a reaction as a state change: identify what was oxidized, which carrier was reduced, and whether the step is near equilibrium or irreversible, and can predict how a high NADH/NAD+ ratio pushes dehydrogenase reactions in the reducing direction through Q versus K. Boundary: near-equilibrium versus irreversible is a ΔG judgment under cell conditions, not a property of the reaction type.",
+          "likely_misconceptions": [
+            "NADH is a fuel that gets burned (it is a reusable shuttle, and dehydrogenase steps stall if NAD+ is not regenerated)",
+            "Every pathway step is irreversible (most are near equilibrium; a few far-from-equilibrium steps set direction)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Glycolysis I: The Investment Phase",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Hexokinase phosphorylation traps glucose inside (charged phosphate sugars cannot leak out) and keeps the inward GLUT gradient favorable",
+            "Phosphofructokinase-1 as the committed, strongly downhill, regulated step (second ATP investment)",
+            "Aldolase splits the six-carbon bisphosphate into two three-carbon phosphates, and triose phosphate isomerase interconverts them so both continue"
+          ],
+          "target_mental_model": "Can narrate each investment-phase step as a state change with a purpose (trap, rearrange, commit, split), count ATP spent and carbons conserved, rebuild the order from that logic rather than a memorized list, and predict what accumulates if a named enzyme such as aldolase is blocked. Boundary: the order reflects chemistry (isomerize before cleaving); other sugars enter by routes that converge on the same intermediates.",
+          "likely_misconceptions": [
+            "Glucose uptake is ATP-driven transport (GLUT is passive; hexokinase phosphorylation keeps free intracellular glucose low)",
+            "Early ATP spending is wasted (the phosphates trap intermediates and set up the energy-capturing steps)"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Glycolysis II: The Payoff Phase and Substrate-Level Phosphorylation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "The GAPDH step: aldehyde oxidation coupled to NAD+ reduction and to phosphate capture in an acyl-phosphate intermediate",
+            "Substrate-level phosphorylation: transfer of phosphate from 1,3-bisphosphoglycerate and phosphoenolpyruvate to ADP",
+            "Net ledger per glucose: 2 ATP spent, 4 made (net 2), 2 NADH, and 2 pyruvate"
+          ],
+          "target_mental_model": "Can compute net ATP, NADH, and pyruvate per glucose, explain why the oxidation must be coupled to phosphorylation rather than losing energy as heat, and trace carbon, phosphate, and electron bookkeeping from glyceraldehyde-3-phosphate to pyruvate. Boundary: the ledger assumes ideal flux; intermediates diverted to biosynthesis change real yields.",
+          "likely_misconceptions": [
+            "Glycolysis needs oxygen (it runs anaerobically; oxygen matters downstream for regenerating NAD+)",
+            "Glycolysis yields four ATP per glucose (it spends two and makes four, netting two)"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Keeping Glycolysis Running: NAD+ Regeneration and Fermentation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "NAD+ is the limiting carrier: without regeneration the GAPDH step stalls and glycolysis stops once the NAD+ pool is reduced",
+            "Fermentation (lactate, ethanol) regenerates NAD+ by dumping electrons onto pyruvate or acetaldehyde, making no extra ATP",
+            "Aerobic alternative: hand NADH electrons to the respiratory chain so pyruvate can be oxidized further"
+          ],
+          "target_mental_model": "Given a perturbation (no oxygen, lactate dehydrogenase blocked, a mitochondrial inhibitor, or a high NADH/NAD+ ratio), can predict the changes in NADH/NAD+, lactate, pyruvate, glycolytic flux, and net ATP, and explain why fermentation is needed though it makes no ATP itself. Boundary: assumes glycolysis is the main ATP source; cells with strong mitochondrial supply respond differently.",
+          "likely_misconceptions": [
+            "Fermentation itself produces ATP (all net ATP comes from glycolysis; fermentation only regenerates NAD+)",
+            "Lactate is a useless dead-end waste (it is a redox-balancing product that can be reoxidized to pyruvate and used as fuel)"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Controlling Flux and Predicting Perturbations in a Pathway",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Allosteric control of PFK-1 by energy state (inhibited by ATP and citrate; activated by AMP, ADP, and fructose-2,6-bisphosphate) matches flux to demand",
+            "Crossover rule: block step k and the metabolites before it accumulate, those after it fall, and flux drops to the new bottleneck",
+            "Control is shared among steps and by ATP demand, not owned by one rate-limiting enzyme"
+          ],
+          "target_mental_model": "Given an inhibitor of a named glycolytic enzyme (for example iodoacetate on GAPDH, or a PFK-1 block) or a change in energy demand, can predict the direction of change of each intermediate, NADH/NAD+, net ATP, and flux, and can state when the single rate-limiting-step shortcut fails. Boundary: crossover logic holds before feedback and compensation blunt it.",
+          "likely_misconceptions": [
+            "One rate-limiting enzyme controls a pathway (control is shared and depends on distance from equilibrium and on demand)",
+            "Inhibiting an enzyme depletes every metabolite (upstream substrates pile up while downstream products fall)"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Citric Acid Cycle and Oxidative Phosphorylation",
+      "summary": "Fuel carbons are fully oxidized to CO2 in a regenerating cycle that loads electron carriers, and those electrons fall down a membrane redox ladder whose proton pumping drives ATP synthase.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Pyruvate to Acetyl-CoA: Entering the Mitochondrion",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it06",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Pyruvate crosses the inner membrane on a proton-coupled carrier (secondary active transport)",
+            "Pyruvate dehydrogenase complex: oxidative decarboxylation releases CO2, makes NADH, and attaches the acetyl group to coenzyme A, committing carbon irreversibly",
+            "Coenzyme A as an activated-group carrier whose thioester bond carries high group-transfer potential"
+          ],
+          "target_mental_model": "Can trace a pyruvate molecule from cytosol to acetyl-CoA, counting carbons, CO2 lost, NADH made, and which membrane and carrier it crosses, and can predict what accumulates (pyruvate, lactate) when PDH is blocked or NAD+ is scarce. Boundary: PDH is regulated by phosphorylation and product inhibition, so flux is not constant.",
+          "likely_misconceptions": [
+            "Pyruvate simply diffuses into the matrix (a charged molecule needs a dedicated carrier)",
+            "Acetyl-CoA can be converted back to pyruvate in animals (the PDH step is irreversible, so animals cannot make net glucose from acetyl-CoA)"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Citric Acid Cycle: A Regenerating Carbon-Oxidation Machine",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it01",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Cycle logic: acetyl-CoA (2 C) joins oxaloacetate (4 C) to form citrate (6 C), two decarboxylations release 2 CO2, and oxaloacetate regenerates",
+            "Per turn: 3 NADH, 1 FADH2 (from succinate dehydrogenase), 1 GTP or ATP by substrate-level phosphorylation, and 2 CO2",
+            "Oxidation bookkeeping: the cycle's real output is electrons on carriers, so its throughput depends on NAD+ and FAD being regenerated"
+          ],
+          "target_mental_model": "Can trace carbon counts (2 + 4 → 6 → 5 → 4), mark each oxidation, decarboxylation, and substrate-level phosphorylation, tally per-turn products, and explain why the cycle stalls without NAD+ regeneration although no cycle step uses oxygen. Boundary: intermediates are shared with biosynthesis, so net flux can differ from the textbook loop.",
+          "likely_misconceptions": [
+            "The cycle uses oxygen directly (no step consumes O2; oxygen matters because the chain regenerates NAD+ and FAD)",
+            "The cycle makes most of the ATP directly (it makes about one ATP-equivalent per turn; most energy leaves as NADH and FADH2)"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Regulating the Cycle and Linking It to the Rest of Metabolism",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch06.it05",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Energy-state feedback: NADH and ATP inhibit key dehydrogenases (PDH, isocitrate dehydrogenase, α-ketoglutarate dehydrogenase) while ADP and Ca2+ activate them",
+            "Intermediates are shared: withdrawal for biosynthesis (cataplerosis) is balanced by replenishment (anaplerosis, such as pyruvate to oxaloacetate), so the cycle is a hub, not an isolated loop",
+            "Inhibitor patterns: malonate competes with succinate at succinate dehydrogenase (succinate piles up); fluoroacetate becomes fluorocitrate and blocks aconitase (citrate piles up)"
+          ],
+          "target_mental_model": "Can predict how cycle flux responds to high ATP and NADH (slows), high ADP (speeds), and a named inhibitor (malonate, fluoroacetate, arsenite) by locating the block, listing which intermediates accumulate, and stating what happens to NADH production and oxygen use downstream. Boundary: crossover patterns hold on short time scales before anaplerotic compensation.",
+          "likely_misconceptions": [
+            "The cycle runs at a fixed speed once started (energy-state feedback throttles it to demand)",
+            "Draining an intermediate for biosynthesis simply stops the cycle (anaplerosis replenishes the carrier pool)"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Electron Transport Chain: A Redox Ladder in the Inner Membrane",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it10",
+            "ch05.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Complexes I to IV and mobile carriers (ubiquinone, cytochrome c) ordered by rising reduction potential, so electrons fall from NADH (-0.32 V) to O2 (+0.82 V)",
+            "Redox-driven proton pumping: complexes I, III, and IV use part of each step's ΔG to move H+ from matrix to intermembrane space (about 10 H+ per NADH, 6 per FADH2; Complex II pumps none)",
+            "Oxygen as terminal acceptor: O2 + 4e- + 4H+ → 2H2O, and if electrons cannot leave the chain it backs up and the carriers become fully reduced"
+          ],
+          "target_mental_model": "Can order the carriers by E°', compute ΔG°' for a step with ΔG°' = -nFΔE°' (NADH to O2 is about -220 kJ/mol), say where protons are pumped, and predict how each carrier's redox state (more reduced upstream, more oxidized downstream) shifts when a site is blocked. Boundary: complex stoichiometries and the Q cycle are simplified here and refined by experiment.",
+          "likely_misconceptions": [
+            "The chain makes ATP directly at the complexes (it pumps protons; ATP synthase makes ATP)",
+            "The O2 we breathe becomes the CO2 we exhale (CO2 comes from carbon oxidation in PDH and the cycle; O2 ends up in water at Complex IV)"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Proton-Motive Force and ATP Synthase: Chemiosmotic Coupling",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch05.it06",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Chemiosmotic coupling: the chain converts redox free energy into Δp across a sealed inner membrane and ATP synthase converts Δp into ATP, with the two machines linked only by the gradient",
+            "ATP synthase as a rotary state machine: H+ flow through the F0 c-ring turns a shaft that forces conformational changes in F1 (binding-change mechanism), with about 8 H+ per 3 ATP in mammalian mitochondria",
+            "Reversibility and ceiling: synthesis needs Δp × (H+ per ATP) to exceed the cell's ATP ΔG, the synthase runs backward as an ATPase if Δp collapses, and membrane area (cristae folds) limits capacity"
+          ],
+          "target_mental_model": "Given Δψ and ΔpH, can compute Δp and the free energy per proton, test whether the H+-per-ATP ratio permits synthesis at a stated cellular ATP ΔG, and explain why a sealed inner membrane is essential and what the synthase does when Δp collapses. Boundary: real H+/ATP ratios are fractional and include transport costs, so the check gives a margin, not an exact yield.",
+          "likely_misconceptions": [
+            "ATP synthase is an ordinary enzyme fed by energy released from the chain (it is a rotary motor driven by proton flow, linked to the chain only through Δp)",
+            "More protons pumped always means proportionally more ATP (yield depends on H+-per-ATP stoichiometry and on leaks)"
+          ],
+          "spiral_links": [
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Predicting Inhibitors and Uncouplers: Respiratory Control",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch06.it05",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Respiratory control: ADP availability sets ATP synthase flux, which sets proton return, which sets Δp, which sets electron flow and O2 use (tight coupling)",
+            "Site-specific inhibitors (rotenone: Complex I; antimycin A: Complex III; cyanide and CO: Complex IV; oligomycin: ATP synthase) with predictable shifts in O2 use, NADH/NAD+, Δp, and ATP",
+            "Uncouplers (2,4-dinitrophenol, UCP1) carry protons across the membrane, collapsing Δp so respiration speeds up while ATP synthesis falls and heat rises"
+          ],
+          "target_mental_model": "Given any named agent or a change in ATP demand, can predict (with sign) changes in O2 consumption, Δp, NADH/NAD+, upstream versus downstream carrier redox states, ATP production, and heat, and can interpret an oxygen-consumption trace through the sequence ADP, oligomycin, uncoupler, then rotenone with antimycin A. Boundary: isolated-mitochondria traces simplify cells, where glycolysis and shuttles buffer the effects.",
+          "likely_misconceptions": [
+            "Every respiratory poison simply stops oxygen use (oligomycin slows it by blocking proton return, and uncouplers speed it up)",
+            "Uncouplers break the electron transport chain (the chain runs faster; the link to ATP synthesis is lost and energy leaves as heat)"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Energy Accounting: ATP per Glucose and Where Estimates Come From",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch06.it03",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Electrons to protons to ATP: about 10 H+ per NADH and 6 per FADH2, then about 2.7 H+ per ATP at the synthase plus about 1 for transport",
+            "Fractional yields: P/O ratios, cytosolic NADH shuttle choice (malate-aspartate or glycerol phosphate), and proton leak make about 30 to 32 ATP per glucose an estimate, not a constant",
+            "Overall balance C6H12O6 + 6O2 → 6CO2 + 6H2O, with capture efficiency depending on whether ΔG°' or cell ΔG is used for ATP"
+          ],
+          "target_mental_model": "Can build the aerobic-glucose ATP ledger from first principles (glycolysis, PDH, cycle, chain), state the assumptions behind a final estimate, and recompute the total when one assumption changes (shuttle type, uncoupling, loss of Complex I). Boundary: yields are tissue and condition dependent, and the old figure of 36 to 38 ATP assumed whole-number stoichiometries.",
+          "likely_misconceptions": [
+            "Glucose oxidation yields exactly 36 or 38 ATP (current estimates are about 30 to 32 because stoichiometries are fractional and leaks occur)",
+            "All the energy in glucose becomes ATP (a large share is released as heat and part of Δp is spent on transport)"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Photosynthesis and Integrated Perturbation Analysis",
+      "summary": "Light drives electrons uphill to charge the same carriers and proton-motive force that respiration drains, and one perturbation-prediction method then unifies every pathway in the course.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Photosynthesis as Reversed Redox: Energy Overview and Light Capture",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch00.it10",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Overall logic: photosynthesis runs respiration's redox in reverse (H2O oxidized to O2, CO2 reduced to sugar), an uphill process paid for by light",
+            "Light capture: a photon lifts a chlorophyll electron to a high-energy state (photon energy set by wavelength), and antenna pigments funnel the excitation to a reaction center",
+            "Two stages and two places: light reactions in the thylakoid membrane (ATP, NADPH, O2) and carbon reactions in the stroma (sugar from CO2)"
+          ],
+          "target_mental_model": "Can state the overall redox direction and the uphill ΔG that light must pay (NADP+ at -0.32 V versus O2/H2O at +0.82 V gives about +220 kJ per 2 electrons), relate photon energy to wavelength, and map each stage to its compartment on a chloroplast diagram. Boundary: this overview ignores regulation and pigment details.",
+          "likely_misconceptions": [
+            "The released O2 comes from CO2 (it comes from water; CO2 carbon ends up in sugar)",
+            "Plants only photosynthesize and do not respire (plant cells run mitochondria too, and both processes operate together)"
+          ],
+          "spiral_links": [
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The Light Reactions: Photosystems and the Z-Scheme",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Photosystem II: excited P680 passes electrons to plastoquinone and is refilled by splitting water in the oxygen-evolving complex, releasing O2 and H+ into the lumen",
+            "Cytochrome b6f and plastocyanin carry electrons downhill (like Complex III and cytochrome c) while pumping protons into the lumen",
+            "Photosystem I re-excites the electron to reduce ferredoxin and then NADP+ to NADPH (Z-scheme: two photon boosts with one downhill chain between)"
+          ],
+          "target_mental_model": "Can draw the Z-scheme as an energy-versus-carrier diagram, mark the two uphill photon steps and the downhill chain between them, track where water splits, protons accumulate, and NADPH forms, and predict how DCMU (blocking plastoquinone reduction) or blocking b6f changes electron flow, O2, and NADPH. Boundary: linear flow is the baseline; cyclic flow bypasses PSII.",
+          "likely_misconceptions": [
+            "Light directly makes ATP (light makes a high-energy electron, and ATP forms later from the proton gradient)",
+            "Photosystems I and II are parallel independent chains (they work in series, linked by a shared electron path)"
+          ],
+          "spiral_links": [
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Thylakoid Proton Gradient and Photophosphorylation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it05",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Thylakoid Δp is mostly ΔpH (acidic lumen) because counter-ion movement dissipates Δψ, unlike the mitochondrial inner membrane where Δψ dominates",
+            "Chloroplast ATP synthase faces the stroma, so H+ flow from lumen to stroma makes ATP where the carbon reactions use it",
+            "Linear versus cyclic electron flow tunes the ATP:NADPH ratio, since cyclic flow around PSI makes ATP only"
+          ],
+          "target_mental_model": "Can compute Δp from a thylakoid ΔpH (up to about 3 units) and contrast it with the mitochondrial Δψ-dominated case, show on a spatial diagram which side each reaction consumes or releases protons, and predict the effect of an uncoupler or a PSII inhibitor on ATP, NADPH, and lumen pH. Boundary: ratios assume steady light; fluctuating light shifts the balance.",
+          "likely_misconceptions": [
+            "ATP formation needs light itself (it needs Δp, and an artificial pH jump makes ATP in the dark in thylakoids)",
+            "Chloroplast and mitochondrial ATP synthases work differently (the rotary mechanism is the same; the dominant Δp term and orientation differ)"
+          ],
+          "spiral_links": [
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Calvin–Benson Cycle: Fixing, Reducing, Regenerating",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Fixation: Rubisco attaches CO2 to the five-carbon acceptor RuBP, giving two three-carbon 3-phosphoglycerate molecules",
+            "Reduction: ATP and NADPH convert 3-phosphoglycerate to glyceraldehyde-3-phosphate (G3P), reversing the glycolytic payoff logic",
+            "Regeneration and ledger: 5 of every 6 G3P rebuild RuBP, so 3 CO2 yield 1 net G3P at a cost of 9 ATP and 6 NADPH"
+          ],
+          "target_mental_model": "Can track carbon through three turns (3 C1 + 3 C5 → 6 C3 → 1 net C3 + 3 C5), compute the ATP and NADPH bill, and predict which of RuBP and 3-phosphoglycerate accumulates when Rubisco is blocked versus when ATP and NADPH run short. Boundary: the ledger excludes the extra cost of photorespiration and sugar export.",
+          "likely_misconceptions": [
+            "The dark reactions work at night (they depend on ATP, NADPH, and light-activated enzymes, so they stall without light)",
+            "Light reduces CO2 directly (light first makes ATP and NADPH, which then reduce 3-phosphoglycerate)"
+          ],
+          "spiral_links": [
+            "ch06.it03",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Rubisco's Weak Spot: Photorespiration and Environmental Perturbations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "O2 competes with CO2 at Rubisco's active site (competitive-substrate logic), so a high O2:CO2 ratio diverts carbon into photorespiration, which wastes fixed carbon and energy",
+            "Heat and stomatal closure raise the effective O2:CO2 ratio at Rubisco, increasing photorespiration",
+            "C4 and CAM as mechanisms that concentrate CO2 near Rubisco in space or time rather than changing Rubisco's chemistry"
+          ],
+          "target_mental_model": "Can explain photorespiration as competition between two substrates, predict how changes in [CO2], [O2], or temperature shift fixation versus photorespiration, and explain why C4 and CAM raise local CO2 instead of making Rubisco more selective. Boundary: the competition picture is quantitative only with measured Rubisco specificity values, which vary by species.",
+          "likely_misconceptions": [
+            "Photorespiration is an unrelated side process (it is Rubisco's oxygenase reaction, a direct result of two substrates sharing one active site)",
+            "Closing stomata helps photosynthesis (it saves water but lowers internal CO2, raising the O2:CO2 ratio and photorespiration)"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Shared Pools and Supply–Demand Coupling Across Pathways",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it05",
+            "ch07.it06",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Shared state pools (ATP/ADP, NADH/NAD+, NADPH/NADP+, Δp) couple pathways that never touch chemically",
+            "Demand-driven control cascade: ATP use raises ADP, which speeds the chain, which oxidizes NADH, which speeds the cycle and glycolysis",
+            "Source and sink roles shift: in a photosynthetic cell, light supplies electrons and Δp by day while respiration supplies them at night"
+          ],
+          "target_mental_model": "Can trace how a change in ATP demand, a mitochondrial uncoupler, or a change in light intensity propagates through shared pools to each pathway's flux, in the right order and direction, and can say which pool each pathway reads as its signal. Boundary: pool-level reasoning assumes well-mixed compartments and omits hormonal and gene-expression control.",
+          "likely_misconceptions": [
+            "Pathway flux is set by supply alone (demand sets flux through ADP and carrier ratios as much as supply does)",
+            "Glycolysis, the cycle, and the chain are independent machines (they are coupled through shared pools, so a block anywhere shifts flux everywhere)"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: A Unified Perturbation-Prediction Method, Applied Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it06",
+            "ch07.it06",
+            "ch05.it05",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "State-variable inventory and local rule: list the pools, gradients, and states, then ask which state the perturbation touches and apply that pattern (inhibition type, pump block, uncoupling, light change)",
+            "Propagation rules: crossover accumulation and depletion, carrier redox shifts, gradient run-down, and feedback, ordered by time scale",
+            "Validation: conservation checks (carbon, electrons, charge), thermodynamic ceilings, and a statement of the model's boundary conditions"
+          ],
+          "target_mental_model": "Given an unseen perturbation (inhibitor, uncoupler, channel opener, nutrient shift, light change), can write a labeled causal chain of predicted changes with signs and rough time scales and validate it with at least one conservation or thermodynamic check, unaided. Boundary: the method covers metabolism and transport at the cell scale, not gene regulation, signaling, or whole-organism effects.",
+          "likely_misconceptions": [
+            "Predicting means recalling a textbook list of effects (effects follow from state variables and rules, so unseen cases are predictable)",
+            "Perturbation effects stay local to the blocked step (they spread through shared carriers, gradients, and feedback)"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch06.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

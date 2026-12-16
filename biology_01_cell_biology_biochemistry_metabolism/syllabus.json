@@ -1,0 +1,272 @@
+{
+  "topic": "biology_01_cell_biology_biochemistry_metabolism",
+  "label": "Biology 01 — Cell Biology, Biochemistry & Metabolism",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: The Quantitative and Physical-Chemical Toolkit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Orders of Magnitude, Logarithms, and Concentration Scales"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rates, Slopes, and Saturating Curves (No Calculus)"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Thermal Motion, Activation Barriers, and Reaction Rate"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Entropy and Free Energy: The ΔG Ledger"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Equilibrium, K versus Q, and ΔG Under Cell Conditions"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Open Systems: Steady State, Flux, and Bottlenecks"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Acids, Bases, pH, and pKa"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Reading Biochemical Structures: Functional Groups and Skeletal Formulas"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Charge, Voltage, and Moving Ions"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Oxidation-Reduction: Electron Transfer and Reduction Potential"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Membranes: Self-Assembled Barriers",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Amphiphiles and the Hydrophobic Effect"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Phospholipid Bilayer: A Self-Sealing Fluid Sheet"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Selective Permeability: What Crosses a Bilayer Unaided"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cells as Compartments: Sealed Spaces With Their Own State Variables"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Proteins: Machines Built From Sequence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Amino Acids and the Polypeptide Chain"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Folding: Sequence to Structure by Free-Energy Minimization"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Binding Sites and Molecular Recognition: Kd and Occupancy"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Conformational Switching and Allostery"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Passive Transport: Diffusion, Osmosis, and Facilitated Movement",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Random Walks and Diffusion: Net Flux Without a Force"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Osmosis and Tonicity: Water Across a Selective Membrane"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Channels and Carriers: Facilitated Diffusion"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Transport Kinetics: Linear Diffusion, Saturable Carriers, and Competition"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Enzymes: Catalysis, Kinetics, and Inhibition",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How Enzymes Catalyze: Transition-State Stabilization"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Michaelis–Menten State Machine: E + S ⇌ ES → E + P"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading Kinetic Parameters: Vmax, Km, kcat, and Specificity"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Competitive Inhibition: Blocking the Active Site"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Noncompetitive, Uncompetitive, and Irreversible Inhibition"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Regulating Activity: Allostery, Feedback Inhibition, and Environment"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Free-Energy Coupling: ATP, Gradients, and Driven Transport",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "ATP: A Reservoir Held Far From Equilibrium"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Energy Coupling: Shared Intermediates and Summed ΔG"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Electrochemical Gradients: Concentration Plus Voltage"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Primary Active Transport: The Na+/K+-ATPase Cycle"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pump–Leak Steady State and Membrane Potential"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Secondary Active Transport and the Proton-Motive Force"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Glycolysis and Fermentation: A Pathway as a Causal State Machine",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Pathways and Electron Carriers: NAD+/NADH and FAD/FADH2"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Glycolysis I: The Investment Phase"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Glycolysis II: The Payoff Phase and Substrate-Level Phosphorylation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Keeping Glycolysis Running: NAD+ Regeneration and Fermentation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Controlling Flux and Predicting Perturbations in a Pathway"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Citric Acid Cycle and Oxidative Phosphorylation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Pyruvate to Acetyl-CoA: Entering the Mitochondrion"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Citric Acid Cycle: A Regenerating Carbon-Oxidation Machine"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Regulating the Cycle and Linking It to the Rest of Metabolism"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Electron Transport Chain: A Redox Ladder in the Inner Membrane"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Proton-Motive Force and ATP Synthase: Chemiosmotic Coupling"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Predicting Inhibitors and Uncouplers: Respiratory Control"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Energy Accounting: ATP per Glucose and Where Estimates Come From"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Photosynthesis and Integrated Perturbation Analysis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Photosynthesis as Reversed Redox: Energy Overview and Light Capture"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Light Reactions: Photosystems and the Z-Scheme"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Thylakoid Proton Gradient and Photophosphorylation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Calvin–Benson Cycle: Fixing, Reducing, Regenerating"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Rubisco's Weak Spot: Photorespiration and Environmental Perturbations"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Shared Pools and Supply–Demand Coupling Across Pathways"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: A Unified Perturbation-Prediction Method, Applied Unaided"
+        }
+      ]
+    }
+  ]
+}
