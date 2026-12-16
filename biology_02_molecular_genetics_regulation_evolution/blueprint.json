@@ -1,0 +1,1326 @@
+{
+  "schema_version": 2,
+  "topic": "Biology 02 — Molecular Genetics, Regulation & Evolution",
+  "expertise_level": "novice",
+  "learning_goal": "Trace DNA replication, transcription, translation, gene regulation, and population-genetic change from first principles, and predict the phenotypic or evolutionary consequence of a concrete mutation or environmental perturbation — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Biology | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Reading English technical prose and simple labeled diagrams",
+    "Basic arithmetic with fractions, decimals, and percentages",
+    "Rearranging a single equation to solve for one unknown",
+    "Treating text as an ordered sequence of symbols and looking up an entry in a table"
+  ],
+  "pretraining_gaps": [
+    "Strong covalent bonds versus weak, reversible interactions and specific binding",
+    "Monomers, polymers, reactive groups, and chain directionality",
+    "Protein shape–function relationship and enzyme catalysis",
+    "Cell organization, the cell cycle, and mitosis",
+    "Probability as proportion and the AND/OR rules",
+    "Powers of ten, square roots, expected counts, and sampling variation",
+    "Using controlled experiments to separate competing hypotheses"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Molecules, Cells, Chance, and Evidence",
+      "summary": "Rebuild the Biology 01 essentials, plus the counting and experimental tools that every later molecular and population argument reuses.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Strong Bonds Hold, Weak Bonds Recognize",
+          "knowledge_type": "conceptual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Covalent bonds",
+            "Weak interactions (hydrogen bonds, hydrophobic effect)",
+            "Specific binding by complementary shape and charge"
+          ],
+          "target_mental_model": "Anchor: a welded seam versus a zipper with many small teeth. Unaided: predict which links break on gentle heating, and why a well-fitting partner stays bound while a mismatched one drifts off. Boundary: one weak bond is fleeting; stability comes from many acting together.",
+          "likely_misconceptions": [
+            "Hydrogen bonds are as strong as covalent bonds",
+            "Molecules seek out partners on purpose instead of colliding at random and sticking when they fit"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Chains from Parts: Monomers, Polymers, and Direction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Monomer and polymer",
+            "Reactive groups (hydroxyl, phosphate, amino, carboxyl)",
+            "Condensation and hydrolysis",
+            "Chain directionality"
+          ],
+          "target_mental_model": "Anchor: beads with distinct head and tail connectors. Unaided: count the water molecules released or consumed when building or breaking a chain, and explain why ABC differs from CBA. Boundary: applies to proteins and nucleic acids; fats are not chains of repeating units.",
+          "likely_misconceptions": [
+            "A chain is the same molecule whichever end you read from",
+            "Breaking a polymer releases water, just as building it does"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Proteins and Enzymes: Shape Does the Work",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Amino-acid side-chain classes",
+            "Folding and shape–function",
+            "Enzyme active site and catalysis"
+          ],
+          "target_mental_model": "Anchor: an 8-residue toy chain folding so that oily side chains hide from water. Unaided: predict what heat or an active-site amino-acid swap does to enzyme activity, and why. Boundary: some proteins need folding helpers (chaperones), and some regions never adopt one fixed shape.",
+          "likely_misconceptions": [
+            "Enzymes are used up by the reactions they speed up",
+            "Denaturation chops a protein into separate amino acids"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Cells and the Copy-then-Split Cycle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Prokaryotic versus eukaryotic organization",
+            "Nucleus, cytoplasm, and ribosomes",
+            "Cell cycle and mitosis"
+          ],
+          "target_mental_model": "Anchor: side-by-side maps of an E. coli cell and a human cell. Unaided: locate where DNA sits and where proteins are made, and explain why DNA must be copied before division. Boundary: bacteria divide by binary fission, not mitosis; mature human red blood cells lack a nucleus; mitochondria carry their own DNA.",
+          "likely_misconceptions": [
+            "Bacteria have no DNA because they have no nucleus",
+            "Mitosis gives each daughter cell only half the genetic information"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Chance as Proportion",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Probability as long-run proportion",
+            "AND rule for independent events",
+            "OR rule for mutually exclusive events"
+          ],
+          "target_mental_model": "Anchor: two coin flips drawn as a 2×2 grid. Unaided: find combined probabilities by counting cells and then by rule, justifying which rule applies. Boundary: multiply only if one outcome does not affect the other; add only if both cannot happen together.",
+          "likely_misconceptions": [
+            "After several heads, tails is due",
+            "A 1-in-4 chance means exactly one success in every four trials"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Big Numbers, Rates, and Small-Sample Luck",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Powers of ten, squares, and square roots",
+            "Expected count = opportunities × rate",
+            "Sampling variation"
+          ],
+          "target_mental_model": "Anchor: 10 versus 1,000 draws from a half-red bead jar. Unaided: estimate expected events from a tiny rate and a huge number of opportunities, and say which sample size tends to stray further from one half. Boundary: an expected count is a long-run average, not a promise for one trial.",
+          "likely_misconceptions": [
+            "A tiny rate means the event essentially never happens, however many opportunities there are",
+            "Small samples mirror the source as faithfully as large ones"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Testing Models: Predictions and Controls",
+          "knowledge_type": "conceptual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Competing hypotheses make different predictions",
+            "Controls and manipulated variables"
+          ],
+          "target_mental_model": "Anchor: debugging a failing program by changing one thing at a time, then bacteria that grow only when one nutrient is added. Unaided: design a control and state in advance which result would rule out each hypothesis. Boundary: surviving a test supports a model but does not prove it.",
+          "likely_misconceptions": [
+            "One result that fits a hypothesis proves it",
+            "A control is just a repeat of the experiment"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "DNA: The Physical Carrier of Heredity",
+      "summary": "A paired, directional polymer stores information in its sequence, which is why it can be copied and read.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "How We Know DNA Carries Heredity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch00.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Genotype versus phenotype",
+            "Bacterial transformation",
+            "Identifying genetic material by selective destruction or labeling"
+          ],
+          "target_mental_model": "Anchor: Griffith's mice, then Avery's enzyme knock-outs, then Hershey–Chase labels. Unaided: predict each tube's outcome and state which candidate molecule it rules out. Boundary: some viruses use RNA rather than DNA as their genome.",
+          "likely_misconceptions": [
+            "Protein must carry genes because it is more chemically varied than DNA",
+            "In Griffith's experiment the heat-killed bacteria came back to life"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Nucleotides and the Directional Backbone",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Nucleotide (phosphate, sugar, base)",
+            "Sugar–phosphate backbone",
+            "5' and 3' ends"
+          ],
+          "target_mental_model": "Anchor: a three-nucleotide chain with numbered sugar carbons. Unaided: draw a short strand, mark its 5' phosphate and 3' hydroxyl, and say which links are covalent. Boundary: circular DNA has strand direction but no free ends.",
+          "likely_misconceptions": [
+            "5' and 3' are arbitrary labels like left and right",
+            "The bases form the backbone that holds a strand together"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The Double Helix: Pairing and Antiparallel Strands",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Complementary base pairing",
+            "Antiparallel strands",
+            "Melting and re-annealing"
+          ],
+          "target_mental_model": "Anchor: pair 5'-ATGCCTAG-3' base by base to obtain its partner, 5'-CTAGGCAT-3'. Unaided: write any strand's partner in 5'→3' form and predict which of two equal-length duplexes melts at the higher temperature. Boundary: equal amounts of A and T, and of G and C, are expected in double-stranded DNA, not in single-stranded genomes.",
+          "likely_misconceptions": [
+            "The base-by-base complement can be read 5'→3' in the same direction as the original",
+            "Hydrogen bonds alone hold the helix together, so base stacking does not matter"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Genes, Chromosomes, and the Information Map",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Gene as a DNA region yielding a functional RNA or protein",
+            "Genome, chromosomes, and homologous pairs",
+            "Information flow DNA → RNA → protein"
+          ],
+          "target_mental_model": "Anchor: zoom from a human cell to a chromosome to one gene. Unaided: sketch where information is stored, copied, and read, naming each arrow. Boundary: reverse transcription runs RNA → DNA and many genes end at RNA, but sequence is not copied from protein back into nucleic acid.",
+          "likely_misconceptions": [
+            "Nearly all human DNA codes for protein",
+            "DNA is used up or converted into RNA when a gene is read"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "DNA Replication: Copying by Complementarity",
+      "summary": "Each old strand templates a new one, and polymerase chemistry dictates the fork's choreography, the fate of chromosome ends, and the error rate.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Semiconservative Replication: The Meselson–Stahl Test",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Template-directed copying",
+            "Conservative, semiconservative, and dispersive models",
+            "Density labeling to track strands"
+          ],
+          "target_mental_model": "Anchor: color old and new strands through two rounds, then compare with 15N-to-14N bands. Unaided: predict band patterns for generations 0–3 under each model and eliminate models using the data. Boundary: shows how strands are shared out, not which enzymes do the work.",
+          "likely_misconceptions": [
+            "Each daughter cell receives either an entirely old or an entirely new double helix",
+            "After two rounds the original parental strands have disappeared"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Polymerase Rulebook: Primers and 5'→3' Growth",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Extension only from a free 3' hydroxyl",
+            "RNA primer made by primase",
+            "Triphosphate nucleotides supply monomer and energy"
+          ],
+          "target_mental_model": "Anchor: extend a short primer on a 12-nucleotide template one base at a time. Unaided: write the new strand and explain its growth direction and why DNA polymerase cannot start alone. Boundary: telomerase and reverse transcriptase use unusual templates but still add to a 3' end.",
+          "likely_misconceptions": [
+            "DNA polymerase can start a new strand from nothing",
+            "Polymerase can add nucleotides to either end of a strand"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Replication Fork: Leading and Lagging Strands",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Leading versus lagging strand",
+            "Okazaki fragments and ligation",
+            "Helicase and fork-support proteins"
+          ],
+          "target_mental_model": "Anchor: two snapshots of a polarity-labeled fork. Unaided: draw both new strands, justify which is discontinuous, and predict what goes wrong or accumulates if ligase or helicase fails. Boundary: the E. coli parts list differs from the eukaryotic one, but the 5'→3' constraint is shared.",
+          "likely_misconceptions": [
+            "The lagging strand is built 3'→5' to keep up with the fork",
+            "One parental strand templates leading-strand synthesis along the whole chromosome"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Origins, Chromosome Ends, and Telomeres",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Replication origins and bidirectional forks",
+            "End-replication problem",
+            "Telomeres and telomerase"
+          ],
+          "target_mental_model": "Anchor: follow the last primer at one chromosome end across three divisions. Unaided: predict which new strand ends up short and why a circular bacterial chromosome escapes the problem. Boundary: telomerase is active in egg- and sperm-producing cells, many stem cells, and most cancer cells, but low or absent in most other human cells.",
+          "likely_misconceptions": [
+            "Telomerase is equally active in every body cell",
+            "Telomeres are ordinary genes whose shortening immediately removes a protein"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Fidelity: Proofreading, Repair, and Error Arithmetic",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Proofreading",
+            "Mismatch repair",
+            "Per-base error rate at genome scale"
+          ],
+          "target_mental_model": "Anchor: one mispair meeting successive filters; a 4.6-million-bp bacterium versus a 6-billion-bp human cell at 10^-10 errors per bp. Unaided: compute expected new errors per division and predict the fold change when a filter is lost. Boundary: rates are order-of-magnitude values that vary by organism and genome region.",
+          "likely_misconceptions": [
+            "Replication is error-free, so mutation requires outside damage",
+            "Proofreading happens only after the whole chromosome has been copied"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Transcription and RNA Processing",
+      "summary": "Selected genes are copied from one DNA strand into RNA working copies, which eukaryotes often edit before use.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "RNA and the Template Strand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "RNA versus DNA",
+            "Template versus coding strand",
+            "Antiparallel 5'→3' transcript"
+          ],
+          "target_mental_model": "Anchor: template 3'-TACGGATTC-5' yields mRNA 5'-AUGCCUAAG-3'. Unaided: write the mRNA 5'→3' from either strand, given the gene's direction. Boundary: the template strand is set gene by gene, not for a whole chromosome.",
+          "likely_misconceptions": [
+            "One strand of a chromosome is the template for every gene",
+            "The mRNA is complementary to the coding strand"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Reading a Gene: Promoter to Terminator",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Promoter sets start site and direction",
+            "Primer-free RNA polymerase initiation and elongation",
+            "Terminator"
+          ],
+          "target_mental_model": "Anchor: an annotated bacterial gene from promoter to terminator. Unaided: mark where the transcript starts and stops and predict the effect of deleting or flipping the promoter. Boundary: bacteria use one core polymerase with sigma factors; eukaryotes use several polymerases plus general transcription factors.",
+          "likely_misconceptions": [
+            "Transcription begins at the AUG start codon",
+            "The promoter is part of the protein-coding message"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Eukaryotic RNA Processing: Cap, Tail, and Splicing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "5' cap and poly-A tail",
+            "Exons, introns, and splice sites",
+            "Alternative splicing"
+          ],
+          "target_mental_model": "Anchor: a three-exon pre-mRNA with GU…AG intron borders. Unaided: produce the mature mRNA variants and list the possible results of destroying a splice site. Boundary: most bacterial genes lack this processing; which splicing outcome actually occurs must be confirmed experimentally.",
+          "likely_misconceptions": [
+            "Every base of every exon is translated into protein",
+            "Introns are cut out of the DNA itself"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Translation and the Genetic Code",
+      "summary": "Adapter molecules and ribosomes convert an mRNA reading frame into a chain whose fold determines what it can do.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Codons and Reading Frames",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01",
+            "ch03.it03",
+            "Treating text as an ordered sequence of symbols and looking up an entry in a table"
+          ],
+          "concepts_introduced": [
+            "Triplet codons and redundancy",
+            "Start codon sets the reading frame",
+            "Stop codons"
+          ],
+          "target_mental_model": "Anchor: 4 or 16 combinations are too few for 20 amino acids but 64 is enough; translate 5'-GGAUGUUUGGAUAAC-3' to Met–Phe–Gly. Unaided: translate a new mRNA with untranslated flanks using a codon table and show how a one-base offset changes the result. Boundary: the code is nearly, not perfectly, universal (mitochondria differ).",
+          "likely_misconceptions": [
+            "Codons overlap, or the ribosome advances one base at a time",
+            "Translation starts at the first base of the mRNA"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "tRNA Adapters and Charging",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "tRNA anticodon pairing",
+            "Aminoacyl-tRNA synthetase charging",
+            "Wobble pairing"
+          ],
+          "target_mental_model": "Anchor: one tRNA docking antiparallel on its codon. Unaided: name the codon an anticodon reads and predict the protein when a synthetase loads the wrong amino acid. Boundary: wobble relaxes pairing at the third codon position, and only for certain base combinations.",
+          "likely_misconceptions": [
+            "The ribosome checks that each amino acid matches its codon",
+            "There is exactly one tRNA for each of the 64 codons"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Ribosome Cycle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Initiation",
+            "Elongation through A, P, and E sites",
+            "Termination by release factors"
+          ],
+          "target_mental_model": "Anchor: step a four-codon mRNA through the ribosome frame by frame. Unaided: give the chain and tRNA positions after any step and predict what stalls when a drug blocks one stage. Boundary: bacteria use ribosome-binding sites and can translate while still transcribing; eukaryotes usually scan from the 5' cap.",
+          "likely_misconceptions": [
+            "A tRNA carries a special amino acid to the stop codon",
+            "Only one ribosome can translate an mRNA at a time"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "From Chain to Function: Folding, Conditions, and Destination",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Folding with chaperone help",
+            "Condition-dependent stability",
+            "Protein modification and targeting"
+          ],
+          "target_mental_model": "Anchor: a temperature-sensitive pigment enzyme that darkens only a Siamese cat's cooler extremities. Unaided: predict how a buried-core change versus a surface change behaves at two temperatures. Boundary: severity judged by hand from sequence is a hypothesis, not a fact.",
+          "likely_misconceptions": [
+            "A given sequence works identically under all conditions",
+            "Any single amino-acid change destroys function"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Mutation: From Sequence Change to Phenotype",
+      "summary": "Trace any edit through the expression pipeline to decide whether protein sequence, amount, behavior, or nothing changes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Where Mutations Come From: Errors, Damage, and Repair",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Spontaneous damage and mutagens",
+            "Repair versus fixation as a mutation",
+            "Allele as a variant version of a gene",
+            "Germline versus somatic mutation"
+          ],
+          "target_mental_model": "Anchor: a deaminated cytosine repaired in one cell but copied uncorrected in another. Unaided: decide whether a lesion becomes a permanent change and whether offspring can inherit it. Boundary: rates vary by site and rise with mutagens or stress, but changes are not aimed at what would help; in many plants, body-cell lineages can later make gametes.",
+          "likely_misconceptions": [
+            "Mutations arise because an organism needs a particular trait",
+            "A new mutation in a human skin cell can be passed to children"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Substitutions: Silent, Missense, Nonsense",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it01",
+            "ch04.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Synonymous (silent) substitution",
+            "Missense substitution",
+            "Nonsense substitution"
+          ],
+          "target_mental_model": "Anchor: three single-base edits to one short gene, traced DNA → mRNA → peptide. Unaided: classify a new edit and rank its likely severity with a reason. Boundary: silent describes the amino-acid sequence only; splicing or expression can still change.",
+          "likely_misconceptions": [
+            "Every mutation is harmful",
+            "A synonymous change can never affect phenotype"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Insertions, Deletions, and Frameshifts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Frameshift",
+            "In-frame insertion or deletion",
+            "Downstream premature stop"
+          ],
+          "target_mental_model": "Anchor: delete one base, then three, from the same message; then examine the CFTR three-base deletion. Unaided: translate any small insertion or deletion and state how far the damage extends. Boundary: an indel outside the coding sequence need not shift any protein's frame.",
+          "likely_misconceptions": [
+            "Every insertion or deletion causes a frameshift",
+            "A frameshift changes only the amino acid at the edited site"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Changes Outside the Code: Splice and Regulatory Sites",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Splice-site mutation",
+            "Regulatory mutation alters amount rather than amino-acid sequence",
+            "Gene-map consequence checklist"
+          ],
+          "target_mental_model": "Anchor: one gene map edited at the promoter, a splice border, and an exon. Unaided: predict whether each edit changes protein sequence, amount, both, or neither. Boundary: many noncoding changes have no detectable effect; position alone does not prove function.",
+          "likely_misconceptions": [
+            "Only changes inside protein-coding sequence can affect phenotype",
+            "A promoter mutation changes the protein's amino-acid sequence"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Loss or Gain of Function: The Sickle-Cell Chain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Loss versus gain of function",
+            "Molecule → cell → organism causal chain",
+            "Environment-dependent phenotype"
+          ],
+          "target_mental_model": "Anchor: HBB GAG→GTG (Glu→Val) traced to hemoglobin fibers in low oxygen. Unaided: write every link from base to symptom, identify the new harmful property, and predict the effect of oxygen level. Boundary: sickle hemoglobin still binds oxygen; this chain does not generalize to every missense change.",
+          "likely_misconceptions": [
+            "A mutant protein is always simply non-functional",
+            "A mutation has the same effect in every environment"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Gene Regulation: One Genome, Many Behaviors",
+      "summary": "Signals act through molecules that bind DNA and RNA to set which genes are expressed, where, when, and how much.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Expression Is a Controllable Level",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Expression level as a production–removal balance",
+            "Control points from gene to protein",
+            "Signal-responsive expression"
+          ],
+          "target_mental_model": "Anchor: a leaky bucket where the tap is synthesis and the leak is degradation. Unaided: predict which way an mRNA or protein level moves after either changes, and list where control can act. Boundary: the bucket gives the direction of change, not exact timing or amounts.",
+          "likely_misconceptions": [
+            "All of a cell's genes are expressed all the time",
+            "A gene is only ever fully on or fully off"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The lac Operon I: A Repressor and Its Inducer",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Operon",
+            "Repressor–operator binding",
+            "Inducer changes repressor shape (allostery)"
+          ],
+          "target_mental_model": "Anchor: lacI, the operator, and lacZYA drawn with and without lactose. Unaided: narrate each molecule's state and predict expression. Boundary: repression is leaky, and the natural inducer is allolactose, made from lactose.",
+          "likely_misconceptions": [
+            "Lactose binds the operator to switch the genes on",
+            "The repressor is made only when lactose is absent"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The lac Operon II: Two Signals, One Output",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Activator (CAP–cAMP)",
+            "Glucose status read through cAMP",
+            "Two-signal combinatorial logic"
+          ],
+          "target_mental_model": "Anchor: the four glucose/lactose conditions laid out like a truth table. Unaided: fill in and justify the expression level for each. Boundary: outputs are graded rather than Boolean, and glucose also restricts lactose entry (inducer exclusion).",
+          "likely_misconceptions": [
+            "Glucose represses the operon by binding the lac repressor",
+            "Without lactose there is exactly zero expression"
+          ],
+          "spiral_links": [
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Breaking the Switch: cis and trans Mutations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it04",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "cis-acting DNA site",
+            "trans-acting diffusible product",
+            "Partial-diploid test"
+          ],
+          "target_mental_model": "Anchor: Jacob–Monod partial diploids pairing a broken part with a working one. Unaided: predict expression for lacI-minus, operator-constitutive, and lacZ-minus combinations. Boundary: super-repressor and dominant-negative lacI alleles break the rule that a working copy wins.",
+          "likely_misconceptions": [
+            "A working operator on one DNA molecule can rescue a broken operator on another",
+            "Every regulatory mutation turns genes off"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Eukaryotic Switchboards: Enhancers and Combinatorial Control",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it02",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Eukaryotic transcription factors",
+            "Enhancers acting at a distance",
+            "Combinatorial cell-type control"
+          ],
+          "target_mental_model": "Anchor: one gene with two enhancers read by different factor sets in two tissues. Unaided: predict expression in each cell type and the effect of deleting one enhancer. Boundary: enhancers can be redundant, so real deletions may have weaker effects than the diagram suggests.",
+          "likely_misconceptions": [
+            "A regulatory sequence must sit immediately beside its gene",
+            "Each gene has one dedicated switch used identically by all cells"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Chromatin, Epigenetic Marks, and Cell Identity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Chromatin accessibility",
+            "DNA methylation and histone marks",
+            "Expression states remembered through cell division"
+          ],
+          "target_mental_model": "Anchor: nuclear transfer produces a whole animal from a body-cell nucleus. Unaided: explain how one genome yields different cell types and predict what erasing marks could do. Boundary: immune B and T cells do rearrange DNA; most mammalian epigenetic marks are reset between generations.",
+          "likely_misconceptions": [
+            "Different cell types in one body carry different sets of genes",
+            "Epigenetic marks change the DNA base sequence"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Signals, Stress, and Control After Transcription",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Signal relay to transcription factors",
+            "microRNA silencing",
+            "Regulated mRNA and protein turnover"
+          ],
+          "target_mental_model": "Anchor: heat shock activates a factor that boosts chaperone genes. Unaided: predict the response to a new perturbation, name the control layer, and judge its speed and reversibility. Boundary: this is a physiological response that leaves the DNA sequence unchanged.",
+          "likely_misconceptions": [
+            "The environment rewrites genes so that an organism can adapt",
+            "If an mRNA is present, its protein must be abundant and active"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Heredity: From Gametes to Gene Pools",
+      "summary": "Meiosis deals alleles by chance, genotype maps to phenotype conditionally, and counting alleles gives a baseline for detecting change.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Meiosis: Halving and Reshuffling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch01.it04",
+            "ch02.it01",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Meiosis yields haploid gametes",
+            "Independent assortment",
+            "Crossing over"
+          ],
+          "target_mental_model": "Anchor: a 2n = 4 cell drawn through both divisions with colored homologs. Unaided: list gamete types with probabilities and show how crossing over adds combinations. Boundary: genes close together on one chromosome tend to travel together (linkage).",
+          "likely_misconceptions": [
+            "A gamete carries both alleles of every gene",
+            "Meiotic reshuffling is the same thing as mutation"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Segregation, Crosses, and Dominance",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it05",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Homozygous versus heterozygous",
+            "Segregation in a Punnett square",
+            "Dominance as a gene-dose effect"
+          ],
+          "target_mental_model": "Anchor: a carrier × carrier cross involving a loss-of-function enzyme allele. Unaided: compute genotype and phenotype probabilities and explain why one working copy often suffices. Boundary: incomplete dominance, codominance, and dominant-negative alleles break the simple picture.",
+          "likely_misconceptions": [
+            "Dominant alleles are stronger, better, or more common",
+            "A 3:1 ratio guarantees that three of every four children show the trait"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Beyond One Gene, One Trait",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Polygenic traits and pleiotropy",
+            "Penetrance and expressivity",
+            "Norm of reaction (gene × environment)"
+          ],
+          "target_mental_model": "Anchor: phenylketonuria with and without a low-phenylalanine diet, sketched as environment versus outcome. Unaided: predict one genotype across environments and explain why identical genotypes can differ. Boundary: single-gene prediction works well only when one variant dominates the outcome in the relevant environments.",
+          "likely_misconceptions": [
+            "Genes fix traits deterministically",
+            "If a trait is genetic, changing the environment cannot change it"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Counting Alleles in a Population",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "Basic arithmetic with fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Population gene pool",
+            "Allele frequency",
+            "Genotype frequency"
+          ],
+          "target_mental_model": "Anchor: count alleles across 10 individuals labeled AA, Aa, or aa. Unaided: convert genotype counts into frequencies and define evolution as allele-frequency change across generations. Boundary: this two-allele diploid count must be adjusted for X-linked genes and haploid organisms.",
+          "likely_misconceptions": [
+            "The frequency of the dominant phenotype equals the frequency of the dominant allele",
+            "Evolution is change within one individual's lifetime"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Hardy–Weinberg: The No-Change Baseline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch07.it04",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Random gamete union gives p², 2pq, q²",
+            "Equilibrium assumptions",
+            "Observed-versus-expected comparison"
+          ],
+          "target_mental_model": "Anchor: a gene-pool Punnett square with p = 0.7 and q = 0.3; a recessive condition at 1 in 2,500 implies carriers near 1 in 25. Unaided: rebuild expected proportions from the square, estimate carriers from incidence, and name assumptions a mismatch could implicate. Boundary: carrier estimates are only as good as the model's assumptions for that population.",
+          "likely_misconceptions": [
+            "Dominant alleles automatically increase in frequency over generations",
+            "Matching Hardy–Weinberg proportions proves that no evolutionary force is acting"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Evolution and Integrated Prediction",
+      "summary": "Variation, selection, drift, and gene flow reshape gene pools, and one causal-tracing method predicts outcomes from a nucleotide or an environment.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Variation First, Selection Second",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it01",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Mutation is not directed by need",
+            "Lamarckian versus Darwinian predictions",
+            "Replica-plating evidence"
+          ],
+          "target_mental_model": "Anchor: Lederberg replica plates reveal resistant colonies that existed before any exposure to the antibiotic. Unaided: predict plate patterns under induced-by-need and pre-existing hypotheses, then choose between them. Boundary: a few systems, such as bacterial CRISPR immunity, do write acquired information into heritable DNA; these are specific mechanisms, not the general rule.",
+          "likely_misconceptions": [
+            "Bacteria mutate in response to an antibiotic in order to resist it",
+            "Traits acquired by use during life, such as built muscle, are inherited"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Natural Selection and Relative Fitness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Heritable variation",
+            "Relative fitness as reproductive success",
+            "One-generation frequency update"
+          ],
+          "target_mental_model": "Anchor: with q = 0.5 and aa at half fitness, a table shows q falling to about 0.43. Unaided: compute next-generation allele frequency from any given fitnesses and state the direction of change. Boundary: assumes constant fitness in a large population; fitness belongs to a genotype in a particular environment.",
+          "likely_misconceptions": [
+            "Individuals evolve during their lifetimes",
+            "Fittest means strongest or longest-lived"
+          ],
+          "spiral_links": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Shapes of Selection and Balancing Forces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Directional, stabilizing, and disruptive selection",
+            "Heterozygote advantage",
+            "Recessive alleles hidden in carriers"
+          ],
+          "target_mental_model": "Anchor: the sickle allele with and without malaria; at q = 0.01, about 99% of recessive copies sit in carriers under Hardy–Weinberg proportions. Unaided: predict the trajectory after malaria is eliminated and explain why rare harmful recessives decline slowly. Boundary: equilibrium frequencies depend on local fitnesses, not on the allele alone.",
+          "likely_misconceptions": [
+            "Selection quickly removes every harmful allele",
+            "Natural selection produces perfectly designed organisms"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Genetic Drift: Luck in Finite Populations",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Random sampling of gametes",
+            "Fixation and loss",
+            "Bottleneck and founder effects"
+          ],
+          "target_mental_model": "Anchor: repeated bead draws for populations of 10 versus 1,000 gene copies. Unaided: predict which wanders faster and give a neutral allele's chance of eventual fixation from its current frequency. Boundary: drift acts in every finite population and can overpower weak selection, especially in small ones.",
+          "likely_misconceptions": [
+            "Drift pushes populations toward better-adapted traits",
+            "Drift happens only in small populations or after disasters"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Gene Flow, Mating Patterns, and Mutation Pressure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch08.it02",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Gene flow",
+            "Non-random mating",
+            "Mutation pressure"
+          ],
+          "target_mental_model": "Anchor: two islands with different allele frequencies exchanging migrants. Unaided: match a scenario to the violated assumption and predict whether allele frequencies, genotype proportions, or both shift. Boundary: inbreeding alone leaves allele frequencies unchanged, whereas unequal mating success (sexual selection) can change them.",
+          "likely_misconceptions": [
+            "Inbreeding creates harmful alleles",
+            "Any departure from Hardy–Weinberg proportions proves natural selection"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Speciation: When Gene Pools Separate",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch08.it03",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Reproductive isolation",
+            "Divergence after gene flow stops",
+            "Biological species concept"
+          ],
+          "target_mental_model": "Anchor: one population split by a barrier, tracked as differences accumulate. Unaided: predict whether renewed contact merges the groups or keeps them distinct, with reasons. Boundary: the species concept fails for asexual organisms and fossils, hybridization occurs, and plant polyploidy can isolate a lineage in one generation.",
+          "likely_misconceptions": [
+            "An individual organism transforms into a new species",
+            "Geographic separation instantly produces two species"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Reading Common Descent from Sequences",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Sequence homology and shared derived changes",
+            "Evolutionary tree as branching ancestry",
+            "Selective constraint from synonymous versus nonsynonymous differences"
+          ],
+          "target_mental_model": "Anchor: four short aligned coding sequences, including an outgroup. Unaided: build the tree needing the fewest changes and infer which sites selection has likely constrained. Boundary: short sequences, repeated mutation, and horizontal gene transfer can mislead a single-gene tree.",
+          "likely_misconceptions": [
+            "Humans evolved from chimpanzees",
+            "Some living species are more evolved than others"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone I: From One Mutation to Population Outcome",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch06.it05",
+            "ch07.it03",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Nucleotide-to-population causal chain",
+            "Conditional prediction with falsifying evidence"
+          ],
+          "target_mental_model": "Anchor: a lactase-persistence enhancer variant keeps LCT expressed in adults, permits lactose digestion, and rose in frequency in several dairying populations. Unaided: for an unfamiliar variant, write every link from sequence to allele-frequency forecast and name evidence that would overturn it. Boundary: forecasts depend on environment, population size, and fitness effects; the pressure behind lactase persistence is itself still debated.",
+          "likely_misconceptions": [
+            "The DNA change alone is enough to predict the evolutionary outcome",
+            "A beneficial new allele is guaranteed to spread"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch06.it05",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Capstone II: From Environmental Perturbation to Response",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it07",
+            "ch08.it01",
+            "ch08.it02",
+            "ch08.it04",
+            "ch08.it05",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Physiological response versus evolutionary change",
+            "Perturbation-to-prediction protocol"
+          ],
+          "target_mental_model": "Anchor: an antibiotic course followed over hours and over many bacterial generations. Unaided: for a new perturbation, predict within-lifetime regulatory responses and across-generation frequency changes separately, including what may happen when the pressure lifts. Boundary: reversal is not automatic; it depends on trait cost, remaining variation, and compensatory mutations, and bacteria can also acquire resistance genes from other cells.",
+          "likely_misconceptions": [
+            "Acclimation within a lifetime is the same as adaptation",
+            "Removing a selective pressure automatically restores the original population"
+          ],
+          "spiral_links": [
+            "ch06.it07",
+            "ch08.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

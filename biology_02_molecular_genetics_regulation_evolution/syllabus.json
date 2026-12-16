@@ -1,0 +1,256 @@
+{
+  "topic": "biology_02_molecular_genetics_regulation_evolution",
+  "label": "Biology 02 — Molecular Genetics, Regulation & Evolution",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Molecules, Cells, Chance, and Evidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Strong Bonds Hold, Weak Bonds Recognize"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Chains from Parts: Monomers, Polymers, and Direction"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Proteins and Enzymes: Shape Does the Work"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cells and the Copy-then-Split Cycle"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Chance as Proportion"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Big Numbers, Rates, and Small-Sample Luck"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Testing Models: Predictions and Controls"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "DNA: The Physical Carrier of Heredity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How We Know DNA Carries Heredity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Nucleotides and the Directional Backbone"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Double Helix: Pairing and Antiparallel Strands"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Genes, Chromosomes, and the Information Map"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "DNA Replication: Copying by Complementarity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Semiconservative Replication: The Meselson–Stahl Test"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Polymerase Rulebook: Primers and 5'→3' Growth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Replication Fork: Leading and Lagging Strands"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Origins, Chromosome Ends, and Telomeres"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fidelity: Proofreading, Repair, and Error Arithmetic"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Transcription and RNA Processing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "RNA and the Template Strand"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading a Gene: Promoter to Terminator"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Eukaryotic RNA Processing: Cap, Tail, and Splicing"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Translation and the Genetic Code",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Codons and Reading Frames"
+        },
+        {
+          "item_index": 2,
+          "item_title": "tRNA Adapters and Charging"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Ribosome Cycle"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Chain to Function: Folding, Conditions, and Destination"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Mutation: From Sequence Change to Phenotype",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Where Mutations Come From: Errors, Damage, and Repair"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Substitutions: Silent, Missense, Nonsense"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Insertions, Deletions, and Frameshifts"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Changes Outside the Code: Splice and Regulatory Sites"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Loss or Gain of Function: The Sickle-Cell Chain"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Gene Regulation: One Genome, Many Behaviors",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Expression Is a Controllable Level"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The lac Operon I: A Repressor and Its Inducer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The lac Operon II: Two Signals, One Output"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Breaking the Switch: cis and trans Mutations"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Eukaryotic Switchboards: Enhancers and Combinatorial Control"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chromatin, Epigenetic Marks, and Cell Identity"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Signals, Stress, and Control After Transcription"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Heredity: From Gametes to Gene Pools",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Meiosis: Halving and Reshuffling"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Segregation, Crosses, and Dominance"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Beyond One Gene, One Trait"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Counting Alleles in a Population"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Hardy–Weinberg: The No-Change Baseline"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Evolution and Integrated Prediction",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Variation First, Selection Second"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Natural Selection and Relative Fitness"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Shapes of Selection and Balancing Forces"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Genetic Drift: Luck in Finite Populations"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Gene Flow, Mating Patterns, and Mutation Pressure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Speciation: When Gene Pools Separate"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Reading Common Descent from Sequences"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone I: From One Mutation to Population Outcome"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone II: From Environmental Perturbation to Response"
+        }
+      ]
+    }
+  ]
+}
