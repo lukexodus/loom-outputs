@@ -1,0 +1,1209 @@
+{
+  "schema_version": 2,
+  "topic": "C & POSIX Systems Programming",
+  "expertise_level": "novice",
+  "learning_goal": "Write leak-free, undefined-behavior-free C programs using manual heap allocation, pointers, and structs; implement POSIX process/file/pipe/socket/epoll and pthread synchronization primitives; and audit compiled binaries with GDB and Valgrind/ASan — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Systems Thinking | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Basic arithmetic and rearranging a single equation",
+    "Ability to type and save a plain-text file in an editor",
+    "Access to a Linux (native, WSL, VM, or container) environment with gcc, make, gdb, and valgrind installed",
+    "Reading-level familiarity with the idea that programs contain variables, functions, and loops"
+  ],
+  "pretraining_gaps": [
+    "Binary/hexadecimal positional notation and two's complement integer encoding",
+    "Memory as a flat byte-addressed array; alignment and endianness",
+    "Shell navigation, exit statuses, and the compile/assemble/link pipeline with an edit-compile-run loop",
+    "CPU fetch-decode-execute cycle, registers, program counter, and status flags",
+    "Reading x86-64 assembly and the call stack (bridge from architecture to C)",
+    "Writing C syntax from a blank file (learner can audit code but cannot yet produce it unaided)"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Machine Foundations",
+      "summary": "Everything C will later abstract (bits, bytes, addresses, registers, toolchain) is first made concrete and hand-traceable.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Bits, Hex, and Two's Complement",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Positional binary and hexadecimal notation",
+            "Two's complement signed encoding",
+            "Fixed-width wraparound"
+          ],
+          "target_mental_model": "Worked: trace 0xFF as uint8 (255) vs int8 (-1), then 127+1 in 8 bits. Faded: learner completes conversions with half the steps given. Unaided gate: on paper, convert among binary/hex/unsigned/signed for 8- and 32-bit values and predict wraparound results. Boundary: hardware fixed-width arithmetic wraps; C's signed-overflow rules differ (ch02.it02).",
+          "likely_misconceptions": [
+            "A byte pattern has one inherent numeric value regardless of declared width and signedness",
+            "Overflow is an error the hardware reports"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Memory as a Byte-Addressed Array",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Byte addresses and address ranges",
+            "Word size and alignment",
+            "Little-endian byte order"
+          ],
+          "target_mental_model": "Worked: draw 16 bytes of memory, store 0x12345678 at address 0x1000 little-endian, and read it back as bytes. Faded: learner places a 4-byte and an 8-byte value with alignment. Unaided gate: given a hex dump, reconstruct multi-byte values and identify misaligned addresses. Boundary: this flat model ignores virtual memory and caches, which only matter for performance and protection later.",
+          "likely_misconceptions": [
+            "Memory is organized as variables with names rather than anonymous bytes with addresses",
+            "The most significant byte is always stored at the lowest address"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "The Shell, the Compile Pipeline, and the Build Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Access to a Linux (native, WSL, VM, or container) environment with gcc, make, gdb, and valgrind installed",
+            "Ability to type and save a plain-text file in an editor"
+          ],
+          "concepts_introduced": [
+            "Shell navigation, files, and exit status ($?)",
+            "Four compile stages: preprocess, compile, assemble, link",
+            "Edit-compile-run loop with a minimal Makefile"
+          ],
+          "target_mental_model": "Worked: run gcc -E, -S, -c, then link on a tiny file and inspect each artifact. Faded: learner runs the stages with prompts only. Unaided gate: from an empty directory, create source and Makefile, build, run, and read the exit status. Boundary: a successful compile only means syntax and types passed; it says nothing about runtime correctness.",
+          "likely_misconceptions": [
+            "gcc turns source into an executable in one opaque step",
+            "A program that compiles without errors is correct"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "CPU Fetch-Decode-Execute, Registers, and Flags",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Registers and the program counter",
+            "Fetch-decode-execute cycle",
+            "Status flags (zero, sign, carry, overflow)"
+          ],
+          "target_mental_model": "Worked: single-step a 4-instruction toy program on a register/memory table, updating the PC and flags each step. Faded: learner finishes the table for a second program. Unaided gate: trace an unseen 6-instruction toy program on a blank table. Boundary: this sequential model omits pipelining and out-of-order execution, which preserve the same visible results.",
+          "likely_misconceptions": [
+            "The CPU runs whole programs or lines of source, not one machine instruction at a time",
+            "Variables live in the CPU rather than being loaded from and stored to memory"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "From Assembly to C: The x86-64 Bridge",
+      "summary": "C is understood as a thin, predictable layer over x86-64 instructions, registers, and the call stack.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Reading x86-64: Registers, mov, lea, and Addressing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "x86-64 general-purpose registers (Intel syntax)",
+            "mov versus lea",
+            "Memory operand [base + index*scale + disp]"
+          ],
+          "target_mental_model": "Worked: trace mov/lea/add sequences on a register and memory table, including an array-element address calculation. Faded: learner computes effective addresses for new operands. Unaided gate: predict final register and memory state for an unseen 8-instruction snippet. Boundary: only the integer subset is covered; SIMD and floating point are out of scope.",
+          "likely_misconceptions": [
+            "lea reads memory the way mov does",
+            "Brackets mean the same as parentheses in math; they actually denote a memory access"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Control Flow in Assembly: Flags, Jumps, and Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "cmp/test setting RFLAGS",
+            "Conditional jumps and labels",
+            "if/while lowered to compare-and-jump"
+          ],
+          "target_mental_model": "Worked: map a C while loop to its cmp/jle/jmp skeleton and trace three iterations. Faded: learner fills in the missing jump conditions. Unaided gate: write a pseudo-C equivalent for an unseen assembly loop and trace its output. Boundary: signed jumps (jl/jg) and unsigned jumps (jb/ja) test different flags, so the choice depends on type.",
+          "likely_misconceptions": [
+            "cmp stores a boolean result in a register",
+            "Jumps are relative to source lines rather than to instruction addresses"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The Call Stack: push, pop, call, ret, and Frames",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "rsp and push/pop semantics",
+            "call/ret and the return address",
+            "Stack frame layout for locals"
+          ],
+          "target_mental_model": "Worked: draw the stack for main calling f calling g, showing the return addresses and local slots at every instruction. Faded: learner draws the frame for a third call. Unaided gate: draw stack contents at a given breakpoint for an unseen call chain. Boundary: this frame model assumes the standard ABI and no -O2 inlining or frame-pointer omission.",
+          "likely_misconceptions": [
+            "Local variables persist in memory with valid contents after the function returns",
+            "The stack is a separate machine from the rest of memory"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "First C From a Blank File: Types, Calls, and the ABI",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "C integer types and sizeof",
+            "System V argument and return registers",
+            "Mapping C statements to instructions with gcc -S"
+          ],
+          "target_mental_model": "Worked: write add_and_scale in C, compile with -S, and match each C line to its instructions and argument registers. Faded: learner completes a half-written function and predicts its assembly. Unaided gate: write from a blank file a 15-line C program with a loop and a helper function, build it, and justify its assembly. Boundary: sizeof(int) and sizeof(long) are platform facts, not language guarantees.",
+          "likely_misconceptions": [
+            "Every C int is 32 bits on every platform",
+            "C source lines map one-to-one onto machine instructions"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "C Semantics, Integer Rules, and Undefined Behavior",
+      "summary": "C is a contract in which the programmer promises to avoid undefined behavior and the optimizer assumes that promise.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Scope, Storage Duration, and Pass-by-Value",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Block scope versus storage duration (automatic and static)",
+            "Pass-by-value argument copying",
+            "Prototypes, headers, and translation units"
+          ],
+          "target_mental_model": "Worked: trace a swap(int a, int b) that fails, showing the copies on the stack, and a static counter that persists across calls. Faded: learner predicts outputs for variants. Unaided gate: write from blank a multi-file program (header, two .c files) whose functions demonstrate each storage class. Boundary: pass-by-value also applies to pointers, since the address is copied (preview of ch03).",
+          "likely_misconceptions": [
+            "C passes arguments by reference",
+            "A variable's scope and its lifetime are the same thing"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Integer Promotion, Conversion, and Overflow Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Integer promotions and usual arithmetic conversions",
+            "Signed overflow (UB) versus unsigned wraparound (defined)",
+            "Shift and division edge cases"
+          ],
+          "target_mental_model": "Worked: trace -1 < 1u evaluating to false by showing both operands converted to unsigned, and INT_MAX + 1 compiled at -O0 and -O2. Faded: learner predicts results for new mixed expressions. Unaided gate: predict and then verify outputs of 6 mixed-type expressions, and write a safe overflow-checked add from blank. Boundary: the hardware wrap seen in ch00 does not license relying on it in C for signed types.",
+          "likely_misconceptions": [
+            "Signed overflow in C simply wraps like the hardware",
+            "Comparing signed and unsigned values compares them as mathematical numbers"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Undefined Behavior as a Contract With the Optimizer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Undefined versus unspecified versus implementation-defined behavior",
+            "Uninitialized reads",
+            "Optimizer assumes UB never happens"
+          ],
+          "target_mental_model": "Worked: show a program whose overflow check is removed by -O2 and compare the assembly at -O0 and -O2. Faded: learner classifies 8 snippets into the three categories. Unaided gate: for 5 unseen snippets, state the behavior class and write a defined-behavior rewrite. Boundary: a UB-free program is only guaranteed on a conforming compiler; defined behavior does not mean the program is bug-free.",
+          "likely_misconceptions": [
+            "If a program ran correctly once, it has no UB",
+            "UB means the program will crash"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Safety Nets: Warnings, UBSan, and a First ASan Run",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "-Wall -Wextra and reading diagnostics",
+            "UndefinedBehaviorSanitizer (UBSan)",
+            "First AddressSanitizer (ASan) run"
+          ],
+          "target_mental_model": "Worked: compile a buggy file with -Wall -Wextra -fsanitize=address,undefined -g and read the first report line by line. Faded: learner locates the fault in a second report with prompts. Unaided gate: write from blank a Makefile with a debug/sanitize target, then find and fix 3 seeded bugs. Boundary: sanitizers detect only the paths that actually executed, so clean runs are evidence, not proof.",
+          "likely_misconceptions": [
+            "No warnings means no bugs",
+            "A clean sanitizer run proves the absence of UB"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Pointers, Arrays, and Strings",
+      "summary": "A pointer is a typed address stored in ordinary memory, and arrays and strings are just disciplined use of that idea.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Pointers as Typed Addresses",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Pointer as typed address",
+            "Address-of (&) and dereference (*)",
+            "A pointer variable itself occupies memory"
+          ],
+          "target_mental_model": "Worked: draw a memory table for int x = 7; int *p = &x; *p = 9; and match each line to its mov/lea instruction. Faded: learner draws memory for a pointer-to-pointer-free variant. Unaided gate: write from blank a program that modifies a variable through a pointer and prints addresses, then explain it with a memory diagram. Boundary: a pointer's type controls how the pointee is read, not where it points.",
+          "likely_misconceptions": [
+            "A pointer contains the value it points to",
+            "int *p, q; declares two pointers"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Pointer Arithmetic, Arrays, and Bounds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Pointer arithmetic scaled by sizeof",
+            "Array-to-pointer decay",
+            "One-past-the-end and bounds"
+          ],
+          "target_mental_model": "Worked: trace a[i] as *(a + i) with address arithmetic in memory and in the lea/mov sequence. Faded: learner computes addresses for an int and a struct-free double array. Unaided gate: write from blank a function that sums and reverses an array in place given pointer and length. Boundary: sizeof(arr) works only where the array has not decayed (not inside a callee); forming a pointer beyond one-past-the-end is already UB.",
+          "likely_misconceptions": [
+            "p + 1 adds one byte to the address",
+            "Arrays and pointers are the same thing"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Out-Parameters, const, and NULL",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Out-parameters via pointers",
+            "const correctness",
+            "NULL and invalid-pointer checks"
+          ],
+          "target_mental_model": "Worked: fix the failed swap from ch02.it01 using pointers and trace both stack frames. Faded: learner writes a divmod(int, int, int*, int*) with prompts. Unaided gate: write from blank a function returning an error code plus a result via out-parameter, with every pointer validated. Boundary: a NULL check catches only NULL, not dangling or garbage pointers.",
+          "likely_misconceptions": [
+            "Checking a pointer against NULL guarantees it is safe to dereference",
+            "const makes the pointed-to data immutable in memory"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "C Strings and Buffer Discipline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "NUL-terminated char arrays",
+            "Buffer sizing including the terminator",
+            "Bounded copy idioms (snprintf, memcpy with explicit length)"
+          ],
+          "target_mental_model": "Worked: trace strcpy overflowing a 4-byte buffer into an adjacent variable and catch it with ASan. Faded: learner fixes the same bug three ways. Unaided gate: write from blank my_strlen, my_strdup-free tokenizer, and a safe concat, each clean under ASan. Boundary: strncpy does not guarantee NUL termination, so 'bounded' does not imply 'safe'.",
+          "likely_misconceptions": [
+            "C has a string type that tracks its own length",
+            "strncpy is the safe version of strcpy"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Pointer Arrays, Pointer-to-Pointer, and Function Pointers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Function pointers and their declaration syntax",
+            "Arrays of pointers and pointer-to-pointer (argv)",
+            "Callbacks (qsort comparator)"
+          ],
+          "target_mental_model": "Worked: trace argv as an array of char* with the memory diagram, and trace qsort calling a comparator through a function pointer. Faded: learner completes a comparator and a dispatch table. Unaided gate: write from blank a sort of strings with qsort and a function-pointer table of three operations. Boundary: a function pointer's signature must match exactly; calling through a mismatched type is UB.",
+          "likely_misconceptions": [
+            "Function pointer declarations can be read left to right like ordinary types",
+            "A pointer-to-pointer must point at a heap object"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Structs, Memory Layout, and Heap Lifetime",
+      "summary": "Every object has a layout and a lifetime, and manual heap management means you own both.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Struct Layout, Padding, and Alignment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Struct member offsets",
+            "Padding and alignment",
+            "Passing structs by value versus by pointer"
+          ],
+          "target_mental_model": "Worked: lay out struct {char a; int b; char c;} byte by byte with offsetof and sizeof, then reorder members to shrink it. Faded: learner computes layout for a second struct. Unaided gate: predict sizeof and each offset for 3 unseen structs, then verify. Boundary: layout is implementation-defined, so never assume padding or write structs raw to disk or network.",
+          "likely_misconceptions": [
+            "sizeof(struct) equals the sum of member sizes",
+            "Member order does not affect size"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "malloc, calloc, free, and the Heap Contract",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Heap versus stack lifetime",
+            "malloc/calloc/free contract",
+            "Sizing with sizeof *p and checking for failure"
+          ],
+          "target_mental_model": "Worked: allocate a struct on the heap, trace the pointer on the stack versus the object on the heap, and free it. Faded: learner completes create/destroy functions for a struct. Unaided gate: write from blank a program that allocates, initializes, uses, and frees a struct array with zero Valgrind errors. Boundary: malloc'd memory is uninitialized, and free does not null the pointer.",
+          "likely_misconceptions": [
+            "malloc zeroes the memory it returns",
+            "free(p) makes p NULL or otherwise safe to use"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Lifetime Bugs: Use-After-Free, Double Free, Dangling, and Leaks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Use-after-free and double free",
+            "Dangling pointers to stack objects",
+            "Leaks and lost ownership"
+          ],
+          "target_mental_model": "Worked: trace a function returning &local and a use-after-free, marking object lifetimes on a timeline against pointer lifetimes. Faded: learner annotates a third buggy program. Unaided gate: given 5 snippets, classify each bug, draw its lifetime timeline, and write the fix. Boundary: a use-after-free may appear to work until the allocator reuses the memory, so absence of a crash proves nothing.",
+          "likely_misconceptions": [
+            "Freed memory is immediately zeroed or unmapped so misuse always crashes",
+            "A leak is a bug only if the program runs for a long time"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it03",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Ownership, realloc, and Error-Path Cleanup",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Ownership and create/destroy pairing",
+            "realloc and pointer invalidation",
+            "Single-exit cleanup with goto"
+          ],
+          "target_mental_model": "Worked: trace a function with two allocations failing midway, showing leaked state without cleanup and the goto-cleanup version. Faded: learner finishes the cleanup labels in reverse order. Unaided gate: write from blank a function with three acquisitions that frees exactly what it acquired on every error path. Boundary: realloc may move the block, so assign to a temporary before overwriting the original pointer.",
+          "likely_misconceptions": [
+            "p = realloc(p, n) is always safe",
+            "Early return on error is harmless once the main work has not started"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Audit Toolchain and Leak-Free Data Structures",
+      "summary": "GDB, Valgrind, and ASan turn invisible memory behavior into evidence, which is then used to build verified containers.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "GDB Essentials: Break, Step, Print, Backtrace",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Breakpoints and stepping (break/run/next/step/continue)",
+            "print and display of variables",
+            "backtrace and frame navigation"
+          ],
+          "target_mental_model": "Worked: debug a crashing program from a segfault to the faulting line and read each frame of the backtrace against the ch01 stack diagram. Faded: learner drives GDB with a command cheat-sheet collapsed. Unaided gate: with no cheat-sheet, locate the faulting frame and bad value in an unseen crash. Boundary: -O2 builds make variables 'optimized out'; debug with -g -O0.",
+          "likely_misconceptions": [
+            "The line GDB reports at a crash is always where the bug was introduced",
+            "Debugging requires editing source with printf"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "GDB Memory Inspection: x, Registers, Watchpoints, Core Dumps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "x command and info registers",
+            "Watchpoints",
+            "Post-mortem analysis with core dumps"
+          ],
+          "target_mental_model": "Worked: set a watchpoint on a corrupted struct member to catch the overwriting store, and inspect raw bytes with x/16xb. Faded: learner finds a second corruption with fewer hints. Unaided gate: find who overwrote a value in an unseen program using a watchpoint and name the root cause. Boundary: hardware watchpoints are limited in number and size, and software watchpoints are very slow.",
+          "likely_misconceptions": [
+            "print shows what is in memory regardless of type; it interprets bytes by the declared type",
+            "Core dumps require the program to still be running"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Valgrind Memcheck: Invalid Accesses and Leak Categories",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Invalid read/write and uninitialized-value reports",
+            "Definitely/indirectly/possibly lost versus still reachable",
+            "Allocation and free stack traces"
+          ],
+          "target_mental_model": "Worked: read a Valgrind report showing a heap overflow plus a leak and tie each stack trace to the source lines. Faded: learner interprets a second report. Unaided gate: given 3 unseen reports, state each root cause and the fix without rerunning. Boundary: Valgrind runs the program as is (no recompile needed) but slows it 10-50x and cannot see stack-array overflows.",
+          "likely_misconceptions": [
+            "Still reachable memory is always a leak bug",
+            "Valgrind reports only crashes"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "ASan and UBSan Triage",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Reading ASan reports (access type, shadow bytes, allocation site)",
+            "Redzones and quarantine as detection mechanism",
+            "Choosing among ASan, UBSan, and Valgrind"
+          ],
+          "target_mental_model": "Worked: compare ASan and Valgrind on the same stack-buffer overflow and a use-after-free, noting what each detects. Faded: learner picks the tool and explains the output for a new bug. Unaided gate: triage 4 unseen failures by picking a tool, reading the report, and fixing the bug. Boundary: ASan misses uninitialized reads (needs MSan or Valgrind) and cannot be combined with Valgrind in the same run.",
+          "likely_misconceptions": [
+            "ASan and Valgrind detect exactly the same bugs",
+            "A sanitizer report line number always marks the root cause"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Capstone: Dynamic Array and Linked List From a Blank File",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Container invariants (size, capacity, head/next)",
+            "Test-driven leak audit workflow"
+          ],
+          "target_mental_model": "Worked: build a growable int vector with push/pop/destroy and audit it under Valgrind and ASan. Faded: learner completes a linked list's insert and remove with invariants stated. Unaided gate: write from a blank file a string-keyed linked list or vector with tests that run with zero Valgrind and ASan errors, then break and fix it deliberately in 3 ways. Boundary: single-threaded invariants only; concurrency breaks them (ch09).",
+          "likely_misconceptions": [
+            "Freeing the head node frees the whole list",
+            "A container that passes its tests is leak-free without an audit run"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "System Calls, File Descriptors, and Processes",
+      "summary": "A process is an address space plus a table of file descriptors that cross into the kernel only through system calls.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "System Calls and File Descriptors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "User/kernel boundary and system calls",
+            "File descriptor table",
+            "open/read/write/close with errno"
+          ],
+          "target_mental_model": "Worked: strace a tiny cat clone and map each syscall to the fd table state (0, 1, 2, 3). Faded: learner predicts the fd numbers for a new open/close sequence. Unaided gate: write from blank a file copy program using only open/read/write/close with every return value checked. Boundary: errno is meaningful only immediately after a failing call; its value after success is undefined.",
+          "likely_misconceptions": [
+            "A file descriptor is the file itself rather than an index into a per-process table",
+            "errno is reset to 0 on each success"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Robust I/O: Short Reads, Short Writes, and EINTR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Short reads and short writes",
+            "EINTR and retry loops",
+            "Error reporting with perror/strerror"
+          ],
+          "target_mental_model": "Worked: trace a write() returning fewer bytes than requested and the loop that resumes from the correct offset. Faded: learner writes the read-all loop with prompts. Unaided gate: write from blank read_full and write_full helpers and use them in a copy program, tested with a pipe input. Boundary: regular files rarely return short counts, but pipes and sockets routinely do.",
+          "likely_misconceptions": [
+            "write() writes everything it is given or fails",
+            "read() returning 0 means an error"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch06.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "fork, wait, and Process Lifecycles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "fork and the duplicated address space",
+            "Return-value branching (parent versus child)",
+            "wait/waitpid, exit status, and zombies"
+          ],
+          "target_mental_model": "Worked: trace a fork with a shared open fd and a modified variable, drawing both address spaces after the call. Faded: learner predicts output ordering constraints for a 2-fork program. Unaided gate: write from blank a parent that forks N children, collects each exit status, and leaves no zombies. Boundary: output order between parent and child is not deterministic without synchronization.",
+          "likely_misconceptions": [
+            "fork returns twice in the same process",
+            "Parent and child share variables after fork"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "exec, argv/envp, and File Descriptor Inheritance",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "execve and argv/envp",
+            "fork-exec pattern",
+            "fd inheritance and FD_CLOEXEC"
+          ],
+          "target_mental_model": "Worked: trace fork then execvp of ls, showing the process image replaced while the pid and open fds survive. Faded: learner completes a run_command helper. Unaided gate: write from blank run_command(argv) that forks, execs, waits, and reports exit status, including exec failure handling. Boundary: exec returns only on failure, and unclosed inherited fds leak into the new program.",
+          "likely_misconceptions": [
+            "exec creates a new process",
+            "Code after a successful exec runs when the new program exits"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Pipes, Redirection, and Signals",
+      "summary": "Processes communicate through kernel-managed byte channels whose open and closed ends define their behavior.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "pipe(): Byte Channels, Blocking, and EOF",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "pipe() returning two descriptors",
+            "Blocking and EOF semantics",
+            "Close-every-unused-end rule"
+          ],
+          "target_mental_model": "Worked: trace a parent writing and a child reading, showing the fd tables and which ends are open at each step, and a hang caused by an unclosed write end. Faded: learner finds the missing close in a second program. Unaided gate: write from blank a parent-child pipe exchange that terminates cleanly, then explain why each close is needed. Boundary: writes of at most PIPE_BUF bytes are atomic; larger writes may interleave.",
+          "likely_misconceptions": [
+            "EOF arrives when the writer finishes writing, regardless of open descriptors",
+            "A pipe preserves message boundaries"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "dup2 Redirection and a Two-Stage Pipeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "dup2 and fd table rewiring",
+            "Building a | b pipelines",
+            "Exit-status propagation"
+          ],
+          "target_mental_model": "Worked: trace fd tables for ls | wc -l, from pipe through fork, dup2, close, and exec in each child. Faded: learner completes a third stage plan on paper. Unaided gate: write from blank a mini program running two commands joined by a pipe, with all fds closed and both children reaped, clean under Valgrind. Boundary: forgetting to close the parent's copies of the pipe ends causes hangs, and redirection happens before exec, never after.",
+          "likely_misconceptions": [
+            "dup2 copies the file contents",
+            "The shell itself implements the pipe data transfer"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Signals, sigaction, and Async-Signal Safety",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Signals and sigaction handlers",
+            "Async-signal-safe functions",
+            "Flag-and-handle pattern with volatile sig_atomic_t"
+          ],
+          "target_mental_model": "Worked: trace SIGINT interrupting main mid-loop, with the handler setting a flag and main checking it. Faded: learner finishes a SIGCHLD reaper. Unaided gate: write from blank a program that exits cleanly (freeing resources) on SIGINT and reaps children on SIGCHLD, calling only async-signal-safe functions in handlers. Boundary: printf and malloc inside a handler are UB-prone because the interrupted code may hold their internal locks.",
+          "likely_misconceptions": [
+            "A signal handler runs in a separate thread",
+            "It is safe to call printf or free inside a handler"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Sockets and epoll Event Loops",
+      "summary": "A network server is a file-descriptor state machine that must handle partial I/O and never block on one client.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "TCP Sockets: Client and Server Lifecycle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Socket as a file descriptor",
+            "Server lifecycle: socket, bind, listen, accept",
+            "Client connect",
+            "Network byte order (htons/htonl)"
+          ],
+          "target_mental_model": "Worked: trace a client connecting to a server, showing the listening fd versus the per-connection fd returned by accept. Faded: learner completes the bind/listen sequence. Unaided gate: write from blank an iterative echo server and a client, with error checks and fds closed. Boundary: the listening socket and accepted sockets are distinct descriptors, and ports below 1024 need privileges.",
+          "likely_misconceptions": [
+            "accept returns the listening socket again",
+            "Host byte order is correct for port numbers on the wire"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch06.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Byte Streams, Message Framing, and Partial Reads",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "TCP stream versus message boundaries",
+            "Length-prefix framing",
+            "Accumulation buffer for partial reads"
+          ],
+          "target_mental_model": "Worked: trace two send() calls arriving as one recv() and one message split across two recv() calls, then a length-prefixed parser reassembling them. Faded: learner completes the buffer-advance logic. Unaided gate: write from blank a frame reader that correctly parses messages from input delivered one byte at a time. Boundary: framing is the application's job, and a trusted length field must still be bounds-checked against a maximum.",
+          "likely_misconceptions": [
+            "One send() corresponds to exactly one recv()",
+            "A length field from the network can be trusted for allocation"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch04.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Why Blocking Fails: O_NONBLOCK and Readiness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "One blocked client stalls an iterative server",
+            "O_NONBLOCK and EAGAIN",
+            "Readiness versus completion"
+          ],
+          "target_mental_model": "Worked: demonstrate a silent client blocking a second client's service, then show the nonblocking read returning EAGAIN. Faded: learner reasons through the failure for a write path. Unaided gate: write from blank a helper that sets O_NONBLOCK via fcntl and a read loop that stops at EAGAIN, then explain what the fd's readiness means. Boundary: readiness means a call will not block, not that the whole message has arrived.",
+          "likely_misconceptions": [
+            "Nonblocking I/O means the data is delivered faster",
+            "EAGAIN is a fatal error"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "epoll: Level-Triggered Event Loop With Per-Connection State",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "epoll_create1, epoll_ctl, epoll_wait",
+            "Level-triggered event loop",
+            "Per-connection state struct"
+          ],
+          "target_mental_model": "Worked: trace an epoll loop serving two clients, showing the interest list, the ready list, and each connection's buffer state. Faded: learner completes the event dispatch and removal. Unaided gate: write from blank a single-threaded epoll echo server handling 100 concurrent clients, with per-connection structs created and freed correctly. Boundary: epoll is Linux-specific, and the same loop shape ports to kqueue and poll with different APIs.",
+          "likely_misconceptions": [
+            "epoll_wait returns the data itself",
+            "A per-connection struct can live on the loop's stack"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch08.it01",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Edge-Triggered Mode, Connection Cleanup, and Event-Loop Audit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Edge-triggered drain-until-EAGAIN",
+            "Connection teardown (EPOLLRDHUP, close removes from epoll)",
+            "Leak and fd-leak audit of a running server"
+          ],
+          "target_mental_model": "Worked: show an edge-triggered handler that stops after one read and hangs, then the drain loop fix. Faded: learner finds a leaked connection struct using ASan on a seeded server. Unaided gate: convert the echo server to edge-triggered mode and stress it, ending with zero leaked fds and zero ASan/Valgrind errors after clients disconnect. Boundary: edge-triggered mode requires nonblocking fds and complete draining, and closing an fd that is shared (dup'd) does not remove it from epoll.",
+          "likely_misconceptions": [
+            "Edge-triggered mode redelivers the event until data is read",
+            "Closing the socket is enough to free the connection's heap state"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it04",
+            "ch08.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Threads, Synchronization, and Concurrent Auditing",
+      "summary": "Threads share memory, so every shared mutable object needs an explicit synchronization contract that tools can check.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "pthreads: Shared Memory, Private Stacks, create and join",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Threads share heap and globals but have private stacks",
+            "pthread_create and pthread_join",
+            "Passing thread arguments safely (stack versus heap lifetime)"
+          ],
+          "target_mental_model": "Worked: trace two threads with separate stacks and a shared global, and a loop passing &i to threads that all read a changed value. Faded: learner fixes it with a heap-allocated argument. Unaided gate: write from blank a program that spawns N workers with per-thread arguments, joins them all, and frees everything, clean under ASan. Boundary: threads in a process share fds and the heap, unlike fork's copies.",
+          "likely_misconceptions": [
+            "Each thread gets its own copy of global variables",
+            "Passing the address of a loop variable to a thread is safe"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch06.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Data Races: Non-Atomic Read-Modify-Write and UB",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Data race definition",
+            "counter++ as load/add/store interleaving",
+            "Data race is UB in C11"
+          ],
+          "target_mental_model": "Worked: interleave two threads' load/add/store instructions to produce a lost update, using the assembly from ch01. Faded: learner finds another interleaving that loses updates. Unaided gate: write from blank a racy counter, show nondeterministic totals, and explain the interleaving at the instruction level. Boundary: a race-free-looking output on one run proves nothing, and data races are UB, not merely stale values.",
+          "likely_misconceptions": [
+            "counter++ is a single indivisible operation",
+            "A data race just yields an old value, not undefined behavior"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it03",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Mutexes, Critical Sections, and Invariants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it02"
+          ],
+          "concepts_introduced": [
+            "pthread_mutex lock/unlock and critical sections",
+            "Invariants protected by a lock",
+            "Lock scope and granularity"
+          ],
+          "target_mental_model": "Worked: protect the counter and a shared linked-list insert, showing the invariant true on lock release and temporarily false inside. Faded: learner identifies the critical section in a second structure. Unaided gate: write from blank a thread-safe stack, naming the invariant each lock protects and returning all locks on every path. Boundary: a lock protects data only if every access takes it, and holding a lock across blocking I/O harms concurrency.",
+          "likely_misconceptions": [
+            "A mutex protects variables automatically",
+            "Locking only the writers is enough"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch09.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Condition Variables and the Bounded Queue",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03"
+          ],
+          "concepts_introduced": [
+            "pthread_cond_wait/signal/broadcast",
+            "Predicate loop and spurious wakeups",
+            "Producer/consumer bounded queue"
+          ],
+          "target_mental_model": "Worked: trace a consumer waiting on an empty queue, atomically releasing the mutex, being signaled, and rechecking the predicate. Faded: learner completes the producer's full-queue wait. Unaided gate: write from blank a bounded queue with multiple producers and consumers plus a shutdown mechanism, with no lost wakeups or hangs. Boundary: a condition variable has no memory, so a signal sent when no one waits is lost and the predicate must live in shared state.",
+          "likely_misconceptions": [
+            "pthread_cond_wait can use if instead of while",
+            "A signal is remembered until a thread waits"
+          ],
+          "spiral_links": [
+            "ch09.it03",
+            "ch05.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Deadlock, Lock Ordering, and Concurrency Audit Tools",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Deadlock conditions and lock ordering",
+            "ThreadSanitizer and Helgrind race reports",
+            "GDB thread inspection (info threads, thread apply all bt)"
+          ],
+          "target_mental_model": "Worked: reproduce an A/B versus B/A deadlock, find it with GDB's thread backtraces, and fix it with a global lock order. Faded: learner reads a TSan report and locates the unsynchronized access. Unaided gate: given 3 unseen hangs and races, choose a tool, diagnose, and fix each. Boundary: TSan and Helgrind find races only on executed paths, and TSan cannot be combined with ASan in the same build.",
+          "likely_misconceptions": [
+            "Deadlock needs more than two threads",
+            "A clean TSan run proves there are no races"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it04",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Capstone: Write and Audit a Concurrent Server Unaided",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it05",
+            "ch08.it05",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Integrated design under constraints",
+            "Audit workflow checklist (static, sanitizer, Valgrind, GDB)"
+          ],
+          "target_mental_model": "Worked: a short annotated design of an epoll acceptor handing connections to a worker thread pool via a bounded queue, with ownership and lock invariants stated. Faded: learner fills in one subsystem. Unaided gate: from a blank file, implement a small request/response server (epoll plus a worker pool), then run the audit checklist and produce a report showing zero leaks, zero UB, zero races, with one deliberately injected bug of each kind found by the right tool. Boundary: this design suits modest connection counts; scaling concerns such as backpressure and fairness are out of scope.",
+          "likely_misconceptions": [
+            "Auditing is a one-time step done after the code is finished",
+            "Passing all tests means ownership and locking are correct"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it03",
+            "ch08.it05",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

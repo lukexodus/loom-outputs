@@ -1,0 +1,242 @@
+{
+  "topic": "c_posix_systems_programming",
+  "label": "C & POSIX Systems Programming",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Machine Foundations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bits, Hex, and Two's Complement"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Memory as a Byte-Addressed Array"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Shell, the Compile Pipeline, and the Build Loop"
+        },
+        {
+          "item_index": 4,
+          "item_title": "CPU Fetch-Decode-Execute, Registers, and Flags"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "From Assembly to C: The x86-64 Bridge",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading x86-64: Registers, mov, lea, and Addressing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Control Flow in Assembly: Flags, Jumps, and Loops"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Call Stack: push, pop, call, ret, and Frames"
+        },
+        {
+          "item_index": 4,
+          "item_title": "First C From a Blank File: Types, Calls, and the ABI"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "C Semantics, Integer Rules, and Undefined Behavior",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Scope, Storage Duration, and Pass-by-Value"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Integer Promotion, Conversion, and Overflow Rules"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Undefined Behavior as a Contract With the Optimizer"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Safety Nets: Warnings, UBSan, and a First ASan Run"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Pointers, Arrays, and Strings",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Pointers as Typed Addresses"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Pointer Arithmetic, Arrays, and Bounds"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Out-Parameters, const, and NULL"
+        },
+        {
+          "item_index": 4,
+          "item_title": "C Strings and Buffer Discipline"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pointer Arrays, Pointer-to-Pointer, and Function Pointers"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Structs, Memory Layout, and Heap Lifetime",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Struct Layout, Padding, and Alignment"
+        },
+        {
+          "item_index": 2,
+          "item_title": "malloc, calloc, free, and the Heap Contract"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Lifetime Bugs: Use-After-Free, Double Free, Dangling, and Leaks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Ownership, realloc, and Error-Path Cleanup"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Audit Toolchain and Leak-Free Data Structures",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "GDB Essentials: Break, Step, Print, Backtrace"
+        },
+        {
+          "item_index": 2,
+          "item_title": "GDB Memory Inspection: x, Registers, Watchpoints, Core Dumps"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Valgrind Memcheck: Invalid Accesses and Leak Categories"
+        },
+        {
+          "item_index": 4,
+          "item_title": "ASan and UBSan Triage"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone: Dynamic Array and Linked List From a Blank File"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "System Calls, File Descriptors, and Processes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "System Calls and File Descriptors"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Robust I/O: Short Reads, Short Writes, and EINTR"
+        },
+        {
+          "item_index": 3,
+          "item_title": "fork, wait, and Process Lifecycles"
+        },
+        {
+          "item_index": 4,
+          "item_title": "exec, argv/envp, and File Descriptor Inheritance"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Pipes, Redirection, and Signals",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "pipe(): Byte Channels, Blocking, and EOF"
+        },
+        {
+          "item_index": 2,
+          "item_title": "dup2 Redirection and a Two-Stage Pipeline"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Signals, sigaction, and Async-Signal Safety"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Sockets and epoll Event Loops",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "TCP Sockets: Client and Server Lifecycle"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Byte Streams, Message Framing, and Partial Reads"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Why Blocking Fails: O_NONBLOCK and Readiness"
+        },
+        {
+          "item_index": 4,
+          "item_title": "epoll: Level-Triggered Event Loop With Per-Connection State"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Edge-Triggered Mode, Connection Cleanup, and Event-Loop Audit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Threads, Synchronization, and Concurrent Auditing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "pthreads: Shared Memory, Private Stacks, create and join"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Data Races: Non-Atomic Read-Modify-Write and UB"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mutexes, Critical Sections, and Invariants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Condition Variables and the Bounded Queue"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Deadlock, Lock Ordering, and Concurrency Audit Tools"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Write and Audit a Concurrent Server Unaided"
+        }
+      ]
+    }
+  ]
+}
