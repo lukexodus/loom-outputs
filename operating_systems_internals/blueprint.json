@@ -1,0 +1,1605 @@
+{
+  "schema_version": 2,
+  "topic": "Operating Systems Internals",
+  "expertise_level": "novice",
+  "learning_goal": "Diagnose CPU scheduling starvation, virtual-memory page-table/COW/thrashing behavior, concurrency deadlocks/race conditions, and filesystem journaling/crash-consistency failures from kernel-level traces and design correct synchronization — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Systems Thinking | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Integer arithmetic including division with remainder",
+    "Rearranging a single linear equation",
+    "Reading code at an audit level",
+    "Everyday use of files and a text editor"
+  ],
+  "pretraining_gaps": [
+    "Binary and hexadecimal notation, powers of two, bit masks and shifts",
+    "Unaided writing, compiling and running of small C programs with functions",
+    "Byte-addressed memory, pointers, structs, heap allocation and linked queues",
+    "CPU execution model: registers, program counter, stack and multiple cores",
+    "Ordered trees, directed graphs and cycle finding",
+    "Processes, fork/exec/wait and file descriptors",
+    "Time units, state machines and reading timestamped traces"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: C, Machine, and Trace Foundations",
+      "summary": "[Inference] Build by hand the bit, C, machine, data-structure and trace skills that later kernel mechanisms reuse, with Linux on x86-64 as the assumed reference platform.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Bits, Bytes, and Hexadecimal",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Integer arithmetic including division with remainder"
+          ],
+          "concepts_introduced": [
+            "Binary and hexadecimal place value",
+            "Byte",
+            "Powers of two (KiB, MiB, GiB)"
+          ],
+          "target_mental_model": "Convert values by hand and state how many bits are needed to number every byte in a region of a given size. Boundary: covers unsigned values only.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a hex number is a different value from the same bits written in binary."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "C from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading code at an audit level",
+            "Everyday use of files and a text editor"
+          ],
+          "concepts_introduced": [
+            "Compile-run cycle with warnings",
+            "Typed variables",
+            "Loops and conditionals"
+          ],
+          "target_mental_model": "Predict, then write, compile and run a small program from an empty file. Boundary: code with undefined behaviour has no reliable prediction.",
+          "likely_misconceptions": [
+            "[Inference] Thinks being able to read C means being able to write it.",
+            "[Inference] Thinks a program that compiles is correct."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Writing Functions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Parameters and return values",
+            "Pass-by-value",
+            "Splitting a task into functions"
+          ],
+          "target_mental_model": "Write a multi-function program unaided and predict what the caller sees after each call. Boundary: arrays behave differently when passed, which the pointer unit explains.",
+          "likely_misconceptions": [
+            "[Inference] Thinks assigning to a parameter changes the caller's variable."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Splitting a Number into Fields",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Bitwise AND/OR masks",
+            "Shifts",
+            "Field extraction"
+          ],
+          "target_mental_model": "Extract and set fields inside a word, on paper and as C functions written unaided. Boundary: use unsigned types and shift counts smaller than the type width.",
+          "likely_misconceptions": [
+            "[Inference] Confuses bitwise & with logical &&.",
+            "[Inference] Thinks applying a mask changes a variable without an assignment."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Memory and Pointers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Memory as a byte-addressed array",
+            "Address-of and dereference",
+            "Arrays and pointer arithmetic"
+          ],
+          "target_mental_model": "Draw memory boxes and predict every value after a sequence of pointer writes. Boundary: this single-array picture is refined in ch03, where program addresses become virtual.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a pointer holds the object rather than its address.",
+            "[Inference] Thinks p + 1 always advances by one byte."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Structs, the Heap, and a FIFO Queue",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "struct records",
+            "malloc and free",
+            "Linked-list FIFO queue"
+          ],
+          "target_mental_model": "Write enqueue and dequeue unaided, including the empty and one-element cases. Boundary: correct for one thread only; ch05 breaks it.",
+          "likely_misconceptions": [
+            "[Inference] Thinks free() clears the pointer variable."
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "How a CPU Runs a Function",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Registers, program counter and stack pointer",
+            "Stack frames and return address",
+            "Multiple cores sharing memory"
+          ],
+          "target_mental_model": "Step through a call, showing what sits in registers and on the stack, with each core holding its own registers. Boundary: optimising compilers may inline calls or keep locals only in registers.",
+          "likely_misconceptions": [
+            "[Inference] Thinks each function has private registers.",
+            "[Inference] Thinks local variables always live in memory."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Ordered Trees and Graph Cycles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Ordered binary tree with leftmost minimum",
+            "Directed graph",
+            "Cycle finding by hand"
+          ],
+          "target_mental_model": "Insert into an ordered tree, find its minimum, and decide whether a who-waits-for-whom graph has a cycle. Boundary: self-balancing is treated as a black box that keeps the tree shallow.",
+          "likely_misconceptions": [
+            "[Inference] Thinks the smallest key sits at the root.",
+            "[Inference] Thinks any long chain of arrows is a cycle."
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Processes from User Space",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Process and PID",
+            "fork, exec and wait",
+            "File descriptors"
+          ],
+          "target_mental_model": "Write a fork/exec/wait program with redirected output and predict its processes and possible output orders. Boundary: kernel internals come in ch01, ch03 and ch04.",
+          "likely_misconceptions": [
+            "[Inference] Thinks fork returns only once.",
+            "[Inference] Thinks a process and its program file are the same thing."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Reading a Timeline from a Trace",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Time units (ms, µs, ns)",
+            "Timestamped event log",
+            "State machine"
+          ],
+          "target_mental_model": "Turn timestamped lines into a state timeline and compute how long each state lasted. Boundary: a trace holds only instrumented events, so a missing line does not prove nothing happened.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a trace records everything.",
+            "[Inference] Thinks the line just before a symptom must be its cause."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Traps, Interrupts, and Context Switches",
+      "summary": "[Inference] The kernel takes control through defined entry points, and a context switch is a careful swap of saved CPU state.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Crossing into the Kernel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "User mode and kernel mode",
+            "System-call trap",
+            "Return-from-trap"
+          ],
+          "target_mental_model": "Trace write() into the kernel and back, naming the CPU mode and active stack at each step. [Unverified] Boundary: some library calls, such as clock reads served by the vDSO, do not enter the kernel.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a system call is an ordinary function call.",
+            "[Inference] Thinks every system call switches to another process."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Interrupts, Exceptions, and the Timer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Asynchronous interrupt",
+            "Synchronous exception",
+            "Timer-driven preemption"
+          ],
+          "target_mental_model": "Explain how the kernel regains a CPU from an infinite loop and classify entries as system call, interrupt or exception. Boundary: code running with interrupts disabled delays the response.",
+          "likely_misconceptions": [
+            "[Inference] Thinks the OS is a program running alongside processes and constantly watching them."
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Threads, Task States, and Queues",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it10",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Thread as the schedulable task",
+            "Running, runnable and blocked",
+            "Run queue and wait queue",
+            "Interruptible and uninterruptible sleep"
+          ],
+          "target_mental_model": "Move tasks between states and queues for a given list of events. Boundary: Linux has further states, such as stopped and zombie.",
+          "likely_misconceptions": [
+            "[Inference] Thinks runnable means running.",
+            "[Inference] Thinks a task waiting for disk is using the CPU."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "The Context Switch, Register by Register",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Saved user register frame",
+            "Per-thread kernel stack",
+            "Kernel context switch"
+          ],
+          "target_mental_model": "Hand-execute a switch from thread A to thread B, showing where each register set is saved and restored. Boundary: switching processes also changes the address space, covered in ch03.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a mode switch and a context switch are the same event."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "First Kernel Traces",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "strace output",
+            "sched_switch and sched_wakeup events",
+            "Voluntary and involuntary switches"
+          ],
+          "target_mental_model": "Draw a per-CPU timeline from a short excerpt and say why each task left the CPU. Boundary: strace shows system calls and signals, not page faults or work that stays in user space.",
+          "likely_misconceptions": [
+            "[Inference] Thinks every context switch means the task was preempted."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "CPU Scheduling and Starvation",
+      "summary": "[Inference] A scheduler is a rule for choosing among runnable tasks, and starvation is a runnable task that keeps being passed over.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Measuring a Schedule",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "Rearranging a single linear equation"
+          ],
+          "concepts_introduced": [
+            "Turnaround time",
+            "Response time",
+            "CPU utilization"
+          ],
+          "target_mental_model": "Draw a timeline and compute per-task and average metrics. Boundary: averages can hide one starved task, so inspect the longest wait too.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a good average means no task waits long."
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "FIFO, Shortest-Job, and Round-Robin",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Convoy effect",
+            "Time slice and preemption",
+            "Response versus turnaround trade-off"
+          ],
+          "target_mental_model": "Simulate three policies on one job set and explain the differences. Boundary: shortest-job-first assumes known job lengths, which a general-purpose kernel does not have.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a shorter time slice is always better, ignoring switching cost."
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "MLFQ: Learning from Behaviour",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Multiple priority queues",
+            "Demotion after using an allotment",
+            "Periodic priority boost"
+          ],
+          "target_mental_model": "Step through MLFQ rules, produce starvation without a boost, then repair it. Boundary: a teaching model, not the algorithm of Linux's fair scheduler.",
+          "likely_misconceptions": [
+            "[Inference] Thinks MLFQ knows in advance which jobs are interactive.",
+            "[Inference] Thinks a job cannot exploit a rule that demotes only after one uninterrupted full slice."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Fair Shares and Virtual Runtime (CFS)",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Weight and nice value",
+            "Virtual runtime",
+            "Smallest-vruntime selection"
+          ],
+          "target_mental_model": "Advance vruntime for tasks of different weights and predict the next picks and CPU shares. Boundary: predicted shares need tasks that stay runnable and compete at the same level on the same CPU.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a niced task never runs while a higher-weight task is runnable."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Wakeups and the Move to EEVDF",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Placement of a woken task",
+            "Lag and eligibility",
+            "Virtual deadline"
+          ],
+          "target_mental_model": "[Unverified] Since Linux 6.6 the fair class selects by EEVDF, favouring the earliest virtual deadline among eligible tasks. Predict a pick from given values and check the kernel version before reading a trace. [Unverified] Boundary: older kernels follow the CFS model, and newer tunables can defer preemption.",
+          "likely_misconceptions": [
+            "[Inference] Thinks every Linux kernel simply picks the smallest vruntime.",
+            "[Inference] Thinks a task that slept for an hour is owed an hour of CPU."
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Other Ways to Keep a Task off the CPU",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Real-time scheduling classes",
+            "cgroup CPU quota throttling",
+            "CPU affinity and per-CPU run queues"
+          ],
+          "target_mental_model": "Predict how a real-time spinner, an exhausted quota or pinning delays a runnable task. [Unverified] Boundary: default Linux safeguards may reserve time for normal tasks, so real-time starvation can look like extreme slowness.",
+          "likely_misconceptions": [
+            "[Inference] Thinks an idle CPU elsewhere rules out starvation."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Unaided Starvation Diagnosis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Run-queue latency",
+            "Starved versus blocked",
+            "Evidence-to-mechanism report"
+          ],
+          "target_mental_model": "From an unseen scheduler trace, name the delayed task, the mechanism, the evidence ruling out blocking, and a fix. Boundary: a finite window shows long delay, not proof of indefinite starvation.",
+          "likely_misconceptions": [
+            "[Inference] Thinks any task off the CPU is starved, even while it sleeps."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it03",
+            "ch01.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Address Translation and Multi-Level Page Tables",
+      "summary": "[Inference] Each address a user program uses is translated through kernel-managed tables that the hardware walks.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Virtual Address Spaces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Virtual and physical addresses",
+            "Code, heap and stack regions",
+            "Isolation"
+          ],
+          "target_mental_model": "Explain how two processes can print the same pointer value yet hold different data. Boundary: shared mappings deliberately let two address spaces reach the same physical memory.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a printed pointer is a location on a RAM chip."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Paging by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Pages and frames",
+            "Virtual page number and offset",
+            "Single-level page table"
+          ],
+          "target_mental_model": "Translate addresses with 4 KiB pages using shifts and masks. Boundary: larger page sizes use a wider offset.",
+          "likely_misconceptions": [
+            "[Inference] Thinks the offset is translated too.",
+            "[Inference] Thinks neighbouring virtual pages must be neighbouring frames."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Permissions and Faults",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Present and permission bits",
+            "Accessed and dirty bits",
+            "Fault error code and SIGSEGV"
+          ],
+          "target_mental_model": "Predict whether an access succeeds or faults, and decode the address and error code in a kernel segfault line. Boundary: a not-present entry can still be a legal address that the kernel fills on demand.",
+          "likely_misconceptions": [
+            "[Inference] Thinks every page fault is a program bug."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Multi-Level Page Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Page-table tree",
+            "Per-level index fields",
+            "Sparse allocation of tables"
+          ],
+          "target_mental_model": "Walk a toy two-level table, then an x86-64 four-level 9-9-9-9-12 split, and count table memory. [Unverified] Boundary: some systems use five levels, and huge pages end the walk early.",
+          "likely_misconceptions": [
+            "[Inference] Thinks multi-level tables save memory even when the whole address space is mapped."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The TLB: Caching Translations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "TLB hit and miss",
+            "Locality of reference",
+            "Invalidation after mapping changes"
+          ],
+          "target_mental_model": "Predict hits and misses for an array walk and explain why stale entries must be invalidated on every CPU that may cache them. Boundary: address-space tags can avoid a full flush on a switch.",
+          "likely_misconceptions": [
+            "[Inference] Thinks editing a page table takes effect at once on all CPUs."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Page Faults, Copy-on-Write, and Thrashing",
+      "summary": "[Inference] Page faults let the kernel postpone memory work until it is needed, and thrashing begins when it cannot keep up with that need.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Demand Paging",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "mmap and virtual memory areas",
+            "Lazy allocation",
+            "Minor and major faults"
+          ],
+          "target_mental_model": "Predict faults as a program reserves and then touches memory, separating virtual size from resident size. Boundary: allocator reuse and prefaulting change the fault count.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a large malloc consumes physical memory immediately."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "fork and Copy-on-Write",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch03.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Shared frames after fork",
+            "Write-protect then copy on fault",
+            "Frame reference count"
+          ],
+          "target_mental_model": "Draw parent and child tables before and after each write and count frames. Boundary: shared mappings are not copied, and huge pages can change the copy behaviour.",
+          "likely_misconceptions": [
+            "[Inference] Thinks fork copies all memory at once.",
+            "[Inference] Thinks only the child's writes cause faults."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Reclaim and Page Replacement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Page cache and anonymous pages",
+            "Swap and dirty writeback on eviction",
+            "LRU and clock approximation"
+          ],
+          "target_mental_model": "Simulate FIFO, LRU and clock on one reference string and say what each eviction costs. [Unverified] Boundary: Linux reclaim uses approximations, such as multi-generational LRU, not exact LRU.",
+          "likely_misconceptions": [
+            "[Inference] Thinks every evicted page is written to swap.",
+            "[Inference] Thinks adding frames reduces faults under any policy."
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Working Sets and Thrashing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Working set",
+            "Reinforcing feedback loop",
+            "Thrashing"
+          ],
+          "target_mental_model": "Predict throughput collapse when active working sets exceed memory and draw the loop that sustains it. Boundary: occupied swap alone is not thrashing, since idle pages can rest there harmlessly.",
+          "likely_misconceptions": [
+            "[Inference] Thinks low CPU utilization always means more processes should be started."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Unaided Memory Diagnosis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Fault and reclaim rates",
+            "Pressure stall information",
+            "OOM-killer report"
+          ],
+          "target_mental_model": "From fault events, /proc files, vmstat samples and kernel log lines, tell apart normal paging, copy-on-write growth, a leak and thrashing. Boundary: one snapshot cannot show a rate.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a large virtual size proves a leak.",
+            "[Inference] Thinks little free memory proves pressure, ignoring reclaimable cache."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Races, Atomicity, Locks, and Futexes",
+      "summary": "[Inference] A race is correct-looking code meeting an unlucky interleaving, and synchronization rules the unlucky ones out.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Shared Memory and Interleavings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "pthread create and join",
+            "Interleaving",
+            "Non-atomic read-modify-write"
+          ],
+          "target_mental_model": "Write two threads incrementing a counter and list an instruction order that loses an update. Boundary: a passing run does not show the race is absent.",
+          "likely_misconceptions": [
+            "[Inference] Thinks one line of C executes indivisibly.",
+            "[Inference] Thinks a single core cannot have races."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Invariants, Critical Sections, and Mutexes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Shared-data invariant",
+            "Critical section",
+            "Mutex lock and unlock"
+          ],
+          "target_mental_model": "State the FIFO queue's invariant and place locks unaided so that it holds whenever the lock is free. Boundary: a mutex protects only if every access path takes the same one.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a lock guards data even from code that never acquires it."
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Building a Lock from Atomics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Test-and-set and compare-and-swap",
+            "Spinlock",
+            "Spinning versus sleeping cost"
+          ],
+          "target_mental_model": "Write a spinlock with C11 atomics and show the interleaving that breaks a plain flag. Boundary: user-space spinning wastes CPU badly when the holder is preempted.",
+          "likely_misconceptions": [
+            "[Inference] Thinks checking a flag and then setting it makes a lock."
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Memory Ordering",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Compiler and CPU reordering",
+            "Acquire and release",
+            "Happens-before"
+          ],
+          "target_mental_model": "Break a data-then-ready-flag handoff and repair it with a release and acquire pair; correct mutex use already supplies this ordering. [Unverified] Boundary: x86-64 hardware reorders less than ARM, so a missing ordering can hide until a port or compiler change.",
+          "likely_misconceptions": [
+            "[Inference] Thinks volatile makes code thread-safe.",
+            "[Inference] Thinks other cores always see writes in source order."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Futexes: Sleep Only When Contended",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Futex wait with expected-value check",
+            "Futex wake",
+            "Uncontended fast path"
+          ],
+          "target_mental_model": "Trace a contended futex mutex and show how the value check closes the gap between deciding to sleep and sleeping. Boundary: after an ordinary wake the thread must retry, while priority-inheritance futexes differ.",
+          "likely_misconceptions": [
+            "[Inference] Thinks every pthread mutex operation is a system call.",
+            "[Inference] Thinks an ordinary futex wake hands over lock ownership."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Unaided: Write and Defend a Futex Mutex",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Three-state lock word",
+            "Invariant-based correctness argument",
+            "Adversarial interleaving search"
+          ],
+          "target_mental_model": "Write a futex mutex from a blank file and argue mutual exclusion and no lost wakeup. Boundary: it lacks priority inheritance and robustness handling, so production code should use library primitives.",
+          "likely_misconceptions": [
+            "[Inference] Thinks passing a stress test proves a lock correct."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch05.it03",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Condition Variables, Semaphores, and Synchronization Design",
+      "summary": "[Inference] Waiting is a question about shared state, so define the state first and then decide who sleeps and who wakes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Waiting for a Condition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Condition variable wait and signal",
+            "Atomic unlock-and-sleep",
+            "Lost wakeup"
+          ],
+          "target_mental_model": "Make a parent wait for a child thread using a state variable, mutex and condition variable, and show what fails if one is removed. Boundary: a condition variable does not remember signals.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a signal with no waiter is saved for later."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Bounded Buffer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Predicate re-check in a while loop",
+            "Signal versus broadcast",
+            "Bounded-buffer invariant"
+          ],
+          "target_mental_model": "Trace two consumers to show why an if-test fails, then write producer and consumer unaided. Boundary: broadcast is safe with predicate loops but can wake many threads for nothing.",
+          "likely_misconceptions": [
+            "[Inference] Thinks returning from wait guarantees the predicate is true.",
+            "[Inference] Thinks one condition variable with signal is always enough."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Semaphores",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Counter with wait and post",
+            "Semaphore as lock, event or resource count",
+            "Acquisition order"
+          ],
+          "target_mental_model": "Solve mutual exclusion, ordering and the bounded buffer with semaphores, and show the hang caused by swapping two waits. Boundary: semaphores have no owner, unlike mutexes.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a binary semaphore and a mutex are identical."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Readers, Writers, and Starvation Again",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it07",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Shared and exclusive access",
+            "Writer starvation",
+            "Admission policy"
+          ],
+          "target_mental_model": "Construct a reader stream that starves a writer and redesign admission to stop it. Boundary: a reader-writer lock can be slower than a mutex when critical sections are short.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a reader-writer lock is always faster than a mutex."
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Unaided Synchronization Design",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Safety property",
+            "Liveness property",
+            "State-predicate-waker design recipe"
+          ],
+          "target_mental_model": "From a new specification, such as a queue with shutdown, write the code and argue both safety and liveness. Boundary: an informal argument can miss cases, so follow it with adversarial testing.",
+          "likely_misconceptions": [
+            "[Inference] Thinks adding more locks can only make code safer."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Deadlock, Race, and Hang Diagnosis",
+      "summary": "[Inference] A concurrency failure has a specific mechanism, such as a waiting cycle, lost wakeup or missing ordering, and evidence tells them apart.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Anatomy of Deadlock",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch05.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Four necessary conditions",
+            "Wait-for graph",
+            "Cycle as evidence"
+          ],
+          "target_mental_model": "Build a wait-for graph from lock events and decide whether progress is possible. Boundary: with multiple instances of a resource, a cycle in the allocation graph need not mean deadlock.",
+          "likely_misconceptions": [
+            "[Inference] Thinks any long wait is a deadlock.",
+            "[Inference] Thinks a deadlock needs exactly two threads."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Preventing Deadlock by Design",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Global lock order",
+            "Try-lock with back-off",
+            "Livelock"
+          ],
+          "target_mental_model": "Repair a two-account transfer by ordering locks and show how naive retry can livelock. Boundary: ordering works only if every code path follows it.",
+          "likely_misconceptions": [
+            "[Inference] Thinks releasing and retrying guarantees progress."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Priority Inversion",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch05.it05",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Priority inversion",
+            "Priority inheritance",
+            "Lock ownership"
+          ],
+          "target_mental_model": "Trace low, medium and high priority threads sharing a lock, with and without inheritance. Boundary: inheritance needs a known owner, so a plain counting semaphore cannot provide it.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a medium-priority thread can never delay a high-priority one."
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch02.it07",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Locking Inside the Kernel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch05.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Sleepable and atomic contexts",
+            "Interrupt self-deadlock",
+            "Interrupt-disabling spinlock"
+          ],
+          "target_mental_model": "Find the deadlock when an interrupt handler wants a lock its own CPU already holds, and choose a safe variant. [Unverified] Boundary: real-time kernel configurations change which spinlocks can sleep.",
+          "likely_misconceptions": [
+            "[Inference] Thinks any lock may be taken from any kernel code."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Reading Hang Evidence",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Blocked-thread stacks",
+            "Futex waits in strace",
+            "Lockdep and hung-task reports"
+          ],
+          "target_mental_model": "Reconstruct who waits for whom from backtraces, system-call traces and kernel reports. [Unverified] Boundary: lockdep can warn of possible cycles, and hung-task checks target uninterruptible sleep, so they usually miss user-space futex deadlocks.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a user-space mutex deadlock will raise a kernel hung-task warning.",
+            "[Inference] Thinks a lockdep warning means a deadlock already happened."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Finding Races",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Data race versus race condition",
+            "ThreadSanitizer report",
+            "KCSAN report"
+          ],
+          "target_mental_model": "Locate the unsynchronized access pair in a detector report and construct a race condition that has no data race. Boundary: dynamic detectors see only the paths that ran.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a clean sanitizer run proves there is no race condition."
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Unaided Concurrency Diagnosis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Failure-class discrimination",
+            "CPU and context-switch signatures",
+            "Root-cause-and-fix report"
+          ],
+          "target_mental_model": "Classify unseen traces as deadlock, livelock, starvation, lost wakeup or race, cite the evidence and write the fix. Boundary: when evidence cannot decide, name the extra measurement needed.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a hang at zero CPU and one at full CPU have the same cause."
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch06.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Block Storage and Filesystem Structures",
+      "summary": "[Inference] A filesystem is a data structure on a block device that may persist writes later, and in a different order, than software issued them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Block Devices and Write Ordering",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Sectors and blocks",
+            "Volatile device write cache",
+            "Flush as an ordering point"
+          ],
+          "target_mental_model": "List which combinations of writes can survive a power cut, given where flushes occur. [Unverified] Boundary: multi-sector atomicity cannot be assumed without a device-specific guarantee.",
+          "likely_misconceptions": [
+            "[Inference] Thinks writes persist in the order issued.",
+            "[Inference] Thinks a completed write is already on stable media."
+          ],
+          "spiral_links": [
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Inodes, Bitmaps, and Directories",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Superblock and allocation bitmaps",
+            "Inode and block pointers",
+            "Directory entry"
+          ],
+          "target_mental_model": "Resolve a path to data blocks on a toy disk image by hand. [Unverified] Boundary: ext4 adds extents and block groups to this picture.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a file's name is stored in its inode."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "What One File Operation Writes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Multi-block update",
+            "Data versus metadata",
+            "Delayed writeback"
+          ],
+          "target_mental_model": "List every block changed by create and append, and say when each may be written from the page cache. Boundary: direct I/O skips the page cache but still needs metadata updates and durability steps.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a successful write() means the data is durable."
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Tracing I/O from System Call to Device",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "File I/O system-call trace",
+            "Block-layer trace",
+            "Request merging and reordering"
+          ],
+          "target_mental_model": "Match application writes to later block requests in a paired trace. Boundary: a block trace shows requests and completions, not what would survive a crash.",
+          "likely_misconceptions": [
+            "[Inference] Thinks each write() becomes exactly one device request."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Crash Consistency, Journaling, and Capstone",
+      "summary": "[Inference] Crash consistency means a failure at any instant of a multi-block update still leaves a recoverable state, which you check point by point.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Enumerating Crash States",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Partial failure",
+            "Crash state",
+            "On-disk consistency invariant"
+          ],
+          "target_mental_model": "For an append, enumerate all eight subsets of inode, bitmap and data writes and name the damage in each. Boundary: assumes no single block write is torn.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a crash leaves an operation either fully done or not started."
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "fsck and Its Limits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Post-crash consistency check",
+            "Structural repair",
+            "Consistent versus correct"
+          ],
+          "target_mental_model": "Predict what a checker can and cannot repair on a damaged toy image. Boundary: it cannot recover data that never reached storage.",
+          "likely_misconceptions": [
+            "[Inference] Thinks fsck restores lost file contents."
+          ],
+          "spiral_links": [
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Write-Ahead Journaling",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Transaction and commit record",
+            "Checkpoint",
+            "Idempotent replay"
+          ],
+          "target_mental_model": "For a crash at each step, decide whether recovery replays or discards the transaction. Boundary: a commit record must not be accepted unless the journal contents are intact, which needs ordering or checksums.",
+          "likely_misconceptions": [
+            "[Inference] Thinks journaling means no data can be lost.",
+            "[Inference] Thinks replaying a committed transaction twice must corrupt the disk."
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Journaling Modes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it03"
+          ],
+          "concepts_introduced": [
+            "Data journaling",
+            "Ordered metadata journaling",
+            "Writeback metadata journaling"
+          ],
+          "target_mental_model": "Predict file contents after the same crash under each mode. [Unverified] Boundary: ext4 commonly defaults to data=ordered, so check the mount options of the system under study.",
+          "likely_misconceptions": [
+            "[Inference] Thinks metadata journaling protects file contents."
+          ],
+          "spiral_links": [
+            "ch09.it02",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Crash-Safe Application Updates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch08.it04",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "fsync durability",
+            "Write-then-rename replacement",
+            "Directory fsync"
+          ],
+          "target_mental_model": "Write a crash-safe file replacement unaided and name the failure each omitted step permits. [Unverified] Boundary: guarantees vary with filesystem, mount options and whether the hardware honours flushes.",
+          "likely_misconceptions": [
+            "[Inference] Thinks rename() alone makes new contents durable.",
+            "[Inference] Thinks retrying a failed fsync safely recovers the write."
+          ],
+          "spiral_links": [
+            "ch08.it03",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Unaided Crash-Consistency Diagnosis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch09.it02",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Journal (jbd2) trace events",
+            "Missing ordering point",
+            "Recovery log evidence"
+          ],
+          "target_mental_model": "From system-call, block, journal and recovery excerpts of an unseen failure, locate the missing ordering step and fix it. Boundary: post-recovery evidence may no longer show the crash state.",
+          "likely_misconceptions": [
+            "[Inference] Thinks a clean remount means application data is intact."
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Capstone: A Cross-Subsystem Incident",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it07",
+            "ch04.it05",
+            "ch07.it07",
+            "ch09.it06"
+          ],
+          "concepts_introduced": [
+            "Cross-subsystem causal chain",
+            "Competing-hypothesis elimination",
+            "Verification by reproduction"
+          ],
+          "target_mental_model": "From one mixed trace bundle, separate root cause from symptoms across scheduling, memory, locking and storage, then design the fix and its test. Boundary: matching timestamps alone do not establish causation.",
+          "likely_misconceptions": [
+            "[Inference] Thinks the first visible anomaly in a trace is the root cause."
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch04.it05",
+            "ch07.it07",
+            "ch09.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

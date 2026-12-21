@@ -1,0 +1,310 @@
+{
+  "topic": "operating_systems_internals",
+  "label": "Operating Systems Internals",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: C, Machine, and Trace Foundations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bits, Bytes, and Hexadecimal"
+        },
+        {
+          "item_index": 2,
+          "item_title": "C from a Blank File"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Writing Functions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Splitting a Number into Fields"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Memory and Pointers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Structs, the Heap, and a FIFO Queue"
+        },
+        {
+          "item_index": 7,
+          "item_title": "How a CPU Runs a Function"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Ordered Trees and Graph Cycles"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Processes from User Space"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Reading a Timeline from a Trace"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Traps, Interrupts, and Context Switches",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Crossing into the Kernel"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Interrupts, Exceptions, and the Timer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Threads, Task States, and Queues"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Context Switch, Register by Register"
+        },
+        {
+          "item_index": 5,
+          "item_title": "First Kernel Traces"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "CPU Scheduling and Starvation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Measuring a Schedule"
+        },
+        {
+          "item_index": 2,
+          "item_title": "FIFO, Shortest-Job, and Round-Robin"
+        },
+        {
+          "item_index": 3,
+          "item_title": "MLFQ: Learning from Behaviour"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fair Shares and Virtual Runtime (CFS)"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Wakeups and the Move to EEVDF"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Other Ways to Keep a Task off the CPU"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Starvation Diagnosis"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Address Translation and Multi-Level Page Tables",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Virtual Address Spaces"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Paging by Hand"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Permissions and Faults"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Multi-Level Page Tables"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The TLB: Caching Translations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Page Faults, Copy-on-Write, and Thrashing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Demand Paging"
+        },
+        {
+          "item_index": 2,
+          "item_title": "fork and Copy-on-Write"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reclaim and Page Replacement"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Working Sets and Thrashing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Memory Diagnosis"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Races, Atomicity, Locks, and Futexes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Shared Memory and Interleavings"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Invariants, Critical Sections, and Mutexes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Building a Lock from Atomics"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Memory Ordering"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Futexes: Sleep Only When Contended"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: Write and Defend a Futex Mutex"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Condition Variables, Semaphores, and Synchronization Design",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Waiting for a Condition"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Bounded Buffer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Semaphores"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Readers, Writers, and Starvation Again"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Synchronization Design"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Deadlock, Race, and Hang Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of Deadlock"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Preventing Deadlock by Design"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Priority Inversion"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Locking Inside the Kernel"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reading Hang Evidence"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Finding Races"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Concurrency Diagnosis"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Block Storage and Filesystem Structures",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Block Devices and Write Ordering"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inodes, Bitmaps, and Directories"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What One File Operation Writes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Tracing I/O from System Call to Device"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Crash Consistency, Journaling, and Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Enumerating Crash States"
+        },
+        {
+          "item_index": 2,
+          "item_title": "fsck and Its Limits"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Write-Ahead Journaling"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Journaling Modes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Crash-Safe Application Updates"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Crash-Consistency Diagnosis"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: A Cross-Subsystem Incident"
+        }
+      ]
+    }
+  ]
+}
