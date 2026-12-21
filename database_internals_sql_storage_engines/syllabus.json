@@ -1,0 +1,402 @@
+{
+  "topic": "database_internals_sql_storage_engines",
+  "label": "Database Internals, SQL & Storage Engines",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: The Ground a Database Stands On",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Workbench: Server, Client and a Throwaway Database"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Sets, Bags and Tuples"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Predicates and For-Every Questions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Bytes, Blocks and the Price of a Trip to Storage"
+        },
+        {
+          "item_index": 5,
+          "item_title": "write(), the Page Cache, fsync and What a Crash Erases"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Finding Things: Binary Search, Merging and Hash Buckets"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Trees, Directed Graphs and Cycles"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Two Workers, One Balance"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Relations and Core SQL",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Relations, Schemas and Keys"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Selection and Projection: σ, π and SELECT–WHERE"
+        },
+        {
+          "item_index": 3,
+          "item_title": "NULL and Three-Valued Logic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Joins: Product, Then Filter"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Outer Joins and the ON versus WHERE Trap"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Set Operations"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Grouping and Aggregation"
+        },
+        {
+          "item_index": 8,
+          "item_title": "The Logical Order of a Query"
+        },
+        {
+          "item_index": 9,
+          "item_title": "From English to Algebra to SQL"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Complex SQL: Composing, Windowing, Recursing and Writing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Subqueries: Scalar, IN and Derived Tables"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Correlated Subqueries, EXISTS and For-Every Questions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Common Table Expressions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Window Functions: Partition, Order, Rank"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Window Frames and Neighboring Rows"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Recursive Queries over Hierarchies"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Changing Data Safely"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Schema Design and Normalization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Entities, Relationships and Cardinality"
+        },
+        {
+          "item_index": 2,
+          "item_title": "From Diagram to Tables"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Constraints: Making Bad States Unrepresentable"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Redundancy and the Three Anomalies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Functional Dependencies and Keys"
+        },
+        {
+          "item_index": 6,
+          "item_title": "First to Third Normal Form"
+        },
+        {
+          "item_index": 7,
+          "item_title": "BCNF and Lossless Decomposition"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Design Capstone and Deliberate Denormalization"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Pages, Heap Files and the Buffer Pool",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Row as Bytes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Slotted Page"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Heap Files, Free Space and Oversized Values"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Buffer Pool"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Counting Pages: Your First EXPLAIN"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Index Structures: B+Trees and LSM Trees",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "B+Tree Search and Fan-Out"
+        },
+        {
+          "item_index": 2,
+          "item_title": "B+Tree Insertion and Splits"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deletion, Underflow and Index Bloat"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Composite Indexes and Key Order"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Covering, Partial and Expression Indexes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Choosing an Access Path"
+        },
+        {
+          "item_index": 7,
+          "item_title": "LSM Writes: Log, Memtable and SSTables"
+        },
+        {
+          "item_index": 8,
+          "item_title": "LSM Reads: Newest Wins, Filters Skip"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Compaction: Tiered versus Leveled"
+        },
+        {
+          "item_index": 10,
+          "item_title": "B+Tree versus LSM: Counting Amplification"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Durability: Write-Ahead Logging and Recovery",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Transactions: All or Nothing, and Kept"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Steal, No-Force and Why Redo and Undo Exist"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Write-Ahead Rule"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Commit Latency and Torn Pages"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Checkpoints"
+        },
+        {
+          "item_index": 6,
+          "item_title": "ARIES Analysis"
+        },
+        {
+          "item_index": 7,
+          "item_title": "ARIES Redo: Repeating History"
+        },
+        {
+          "item_index": 8,
+          "item_title": "ARIES Undo and Crashes During Recovery"
+        },
+        {
+          "item_index": 9,
+          "item_title": "PostgreSQL Recovery and Point-in-Time Restore"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Isolation: Schedules, Anomalies and Locks",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Schedules and Serializability"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Conflicts and the Precedence Graph"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dirty Reads, Non-Repeatable Reads and Lost Updates"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Phantoms and Write Skew"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Isolation Levels in PostgreSQL"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Shared, Exclusive and Two-Phase Locking"
+        },
+        {
+          "item_index": 7,
+          "item_title": "PostgreSQL Row and Table Locks"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Deadlocks and Retries"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Protecting Rows That Do Not Exist Yet"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "MVCC: Versions, Snapshots and Serializable",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Row Versions: xmin, xmax and ctid"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Snapshots and the Visibility Test"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Read Committed versus Repeatable Read"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Write-Skew Hole in Snapshot Isolation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Serializable Snapshot Isolation"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Dead Tuples, Vacuum and Bloat"
+        },
+        {
+          "item_index": 7,
+          "item_title": "HOT Updates, the Visibility Map and Freezing"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Query Execution, Planning and Tuning",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Plan Trees and the Pull Model"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Nested Loop Joins"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hash Joins and Merge Joins"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Sorts, Aggregates and work_mem"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Statistics and Row Estimates"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Cost Model and Plan Choice"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Reading EXPLAIN (ANALYZE, BUFFERS)"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Diagnosing a Bad Plan"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Fix It and Prove It"
+        },
+        {
+          "item_index": 10,
+          "item_title": "When the Plan Is Not the Problem"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Capstone I: Rescue a Slow Workload"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Capstone II: Incident Review Across the Engine"
+        }
+      ]
+    }
+  ]
+}

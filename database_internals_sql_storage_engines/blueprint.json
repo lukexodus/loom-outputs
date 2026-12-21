@@ -1,0 +1,2144 @@
+{
+  "schema_version": 2,
+  "topic": "Database Internals, SQL & Storage Engines",
+  "expertise_level": "novice",
+  "learning_goal": "Model normalized relational schemas and complex SQL queries, trace B-tree vs LSM-tree storage, WAL recovery, MVCC snapshots, and lock/isolation anomalies, and diagnose slow PostgreSQL EXPLAIN ANALYZE plans — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "whole-number arithmetic, fractions and percentages",
+    "rearranging a single equation",
+    "reading short code or pseudocode",
+    "editing a text file and running a given terminal command"
+  ],
+  "pretraining_gaps": [
+    "client/server database workflow with psql",
+    "sets, bags, tuples and unordered collections",
+    "predicates, Boolean operators and for-every / there-exists statements",
+    "bytes, fixed-size blocks and the cost gap between memory and storage",
+    "page cache, write versus fsync, and crash loss",
+    "binary search, merging sorted lists and hashing into buckets",
+    "trees, directed graphs and cycle detection",
+    "interleaved execution and race conditions"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: The Ground a Database Stands On",
+      "summary": "Short hand traces for the tooling, logic, storage, data structures and concurrency that every later chapter reuses.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "The Workbench: Server, Client and a Throwaway Database",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "editing a text file and running a given terminal command"
+          ],
+          "concepts_introduced": [
+            "server versus client (psql)",
+            "SQL script and statement terminator",
+            "disposable, resettable database"
+          ],
+          "target_mental_model": "From a blank terminal, connect, load a seed script, locate a failing line from its error message and rebuild the database. Boundary: backslash commands belong to psql, not to SQL or to application drivers.",
+          "likely_misconceptions": [
+            "psql is the database itself",
+            "Pressing Enter runs a statement even without a semicolon"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Sets, Bags and Tuples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "whole-number arithmetic, fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "set versus bag (multiset)",
+            "tuple with named attributes",
+            "order as an explicit extra property"
+          ],
+          "target_mental_model": "For two small row collections, decide equality as sets, bags and lists, and compute union and difference under set and bag rules. Boundary: position means nothing until an explicit sort creates it.",
+          "likely_misconceptions": [
+            "Every collection of rows has a natural first row",
+            "Removing duplicates never changes a count or total"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Predicates and For-Every Questions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "predicate",
+            "AND, OR, NOT truth tables",
+            "for-every and there-exists"
+          ],
+          "target_mental_model": "Evaluate compound predicates row by row and negate statements such as 'every student passed' by hand. Boundary: a for-every claim over an empty collection is true.",
+          "likely_misconceptions": [
+            "NOT (A AND B) means (NOT A) AND (NOT B)",
+            "The opposite of 'all passed' is 'none passed'"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Bytes, Blocks and the Price of a Trip to Storage",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "whole-number arithmetic, fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "byte offset and KiB/MiB units",
+            "fixed-size block transfer",
+            "random versus sequential access cost"
+          ],
+          "target_mental_model": "Count the blocks needed to hold or fetch data and compare rough costs of memory, SSD and spinning disk. Boundary: the random/sequential gap is much smaller on SSDs than on spinning disks but does not vanish.",
+          "likely_misconceptions": [
+            "Reading one byte from storage transfers only one byte",
+            "SSDs make storage as fast as memory"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "write(), the Page Cache, fsync and What a Crash Erases",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "volatile page cache",
+            "fsync as a durability barrier",
+            "partial and reordered writes"
+          ],
+          "target_mental_model": "For a crash injected after any line of a write sequence, list the possible file states. Boundary: fsync is only as strong as the filesystem and device that honor it.",
+          "likely_misconceptions": [
+            "A successful write() means the data is on disk",
+            "Writes reach disk in the order the program issued them"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Finding Things: Binary Search, Merging and Hash Buckets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "reading short code or pseudocode",
+            "whole-number arithmetic, fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "binary search on sorted keys",
+            "merging sorted lists",
+            "hash function into buckets"
+          ],
+          "target_mental_model": "Trace and count the steps of search, merge and bucket lookup on a dozen keys, and say which supports range queries. Boundary: hashing destroys key order, and collisions slow lookups.",
+          "likely_misconceptions": [
+            "A hash table can efficiently return all keys between 10 and 20",
+            "Doubling the data doubles binary search steps"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Trees, Directed Graphs and Cycles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "reading short code or pseudocode"
+          ],
+          "concepts_introduced": [
+            "root, child and leaf",
+            "directed edge and path",
+            "cycle"
+          ],
+          "target_mental_model": "Walk a tree top-down and bottom-up, and decide by hand whether a dependency graph has a cycle and so lacks a valid ordering. Boundary: a tree is the special case with exactly one path from the root to each node.",
+          "likely_misconceptions": [
+            "Any two connected nodes form a cycle",
+            "Edge direction does not matter when looking for a cycle"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Two Workers, One Balance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "reading short code or pseudocode"
+          ],
+          "concepts_introduced": [
+            "interleaving",
+            "race condition",
+            "mutual exclusion"
+          ],
+          "target_mental_model": "Enumerate interleavings of two read-modify-write sequences and mark those that lose an update. Boundary: many passing test runs do not show that no bad interleaving exists.",
+          "likely_misconceptions": [
+            "One line of code executes as one indivisible step",
+            "A bug that rarely appears is practically harmless"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Relations and Core SQL",
+      "summary": "On one small course-enrolment database, each query is a chain of operators that takes tables in, puts a table out and can be executed by hand.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Relations, Schemas and Keys",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "relation and schema",
+            "candidate and primary key",
+            "foreign key reference"
+          ],
+          "target_mental_model": "Say which column sets identify a row, which values must exist elsewhere and which inserts would be refused. Boundary: unlike mathematical relations, SQL tables without a key can hold duplicate rows.",
+          "likely_misconceptions": [
+            "A column unique in today's data is therefore a key",
+            "A foreign key must share its column name with the key it references"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Selection and Projection: σ, π and SELECT–WHERE",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "selection (row filter)",
+            "projection (column choice)",
+            "operator composition"
+          ],
+          "target_mental_model": "Turn an English question into a σ/π tree, write the SQL from a blank page and predict the exact rows. Boundary: relational algebra removes duplicates; SQL keeps them unless DISTINCT is requested.",
+          "likely_misconceptions": [
+            "SQL's SELECT keyword is the algebra's selection operator",
+            "Projecting fewer columns can never produce duplicate rows"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "NULL and Three-Valued Logic",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "NULL as missing value",
+            "UNKNOWN truth value",
+            "IS NULL and COALESCE"
+          ],
+          "target_mental_model": "Hand-evaluate WHERE over rows containing NULL, keeping only TRUE. Boundary: GROUP BY, DISTINCT and set operations treat NULLs as duplicates of each other even though NULL = NULL is not true.",
+          "likely_misconceptions": [
+            "NULL = NULL evaluates to true",
+            "WHERE score <> 50 returns rows whose score is NULL"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Joins: Product, Then Filter",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Cartesian product",
+            "join predicate",
+            "inner join"
+          ],
+          "target_mental_model": "Build a join as product-then-filter and predict row counts for one-to-many and many-to-many matches. Boundary: this defines the result, not how the engine computes it.",
+          "likely_misconceptions": [
+            "A join returns at most one row per left-table row",
+            "The database must build the full product before filtering"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Outer Joins and the ON versus WHERE Trap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "preserved side",
+            "NULL padding",
+            "ON versus WHERE filtering"
+          ],
+          "target_mental_model": "Write a query that keeps students with no enrolments and predict the effect of moving a condition from ON to WHERE. Boundary: for inner joins the two placements give the same result.",
+          "likely_misconceptions": [
+            "A LEFT JOIN condition can move to WHERE without changing results",
+            "A LEFT JOIN returns exactly as many rows as the left table"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Set Operations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "UNION versus UNION ALL",
+            "INTERSECT and EXCEPT",
+            "union compatibility"
+          ],
+          "target_mental_model": "Compute each operation by hand and choose the one matching an 'either', 'both' or 'but not' question. Boundary: compatibility is by column position and type, not by name.",
+          "likely_misconceptions": [
+            "UNION and UNION ALL differ only in speed",
+            "A EXCEPT B equals B EXCEPT A"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Grouping and Aggregation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "grouping key",
+            "aggregate function",
+            "HAVING"
+          ],
+          "target_mental_model": "Partition rows into groups, compute aggregates and write GROUP BY/HAVING queries from blank. Boundary: over zero rows with no GROUP BY, COUNT gives 0 but SUM gives NULL.",
+          "likely_misconceptions": [
+            "COUNT(column) counts every row",
+            "WHERE can filter on an aggregate result"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "The Logical Order of a Query",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "logical clause order",
+            "alias visibility",
+            "ORDER BY with LIMIT"
+          ],
+          "target_mental_model": "Trace FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT as intermediate tables and predict alias errors. Boundary: this order defines results; the physical plan may work in another order.",
+          "likely_misconceptions": [
+            "Clauses execute in the order they are written",
+            "LIMIT without ORDER BY returns the earliest inserted rows"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "From English to Algebra to SQL",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "result grain (what one row means)",
+            "join fan-out",
+            "hand-computed test case"
+          ],
+          "target_mental_model": "On an unfamiliar schema, state the grain, draw the operator tree, write the SQL and verify it against hand-computed rows. Boundary: sample data can expose a wrong query but cannot prove it right.",
+          "likely_misconceptions": [
+            "A query that runs without error answers the question",
+            "DISTINCT is the right repair for unexpected duplicates"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Complex SQL: Composing, Windowing, Recursing and Writing",
+      "summary": "Hard queries are small queries composed in named steps whose grain you check one at a time.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Subqueries: Scalar, IN and Derived Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it09"
+          ],
+          "concepts_introduced": [
+            "scalar subquery",
+            "IN membership subquery",
+            "derived table in FROM"
+          ],
+          "target_mental_model": "Evaluate the inner result first, then plug it into the outer query, choosing the shape by whether a value, list or table is needed. Boundary: NOT IN returns no rows if its subquery yields a NULL.",
+          "likely_misconceptions": [
+            "NOT IN is always the safe opposite of IN",
+            "A scalar subquery silently takes the first of several rows"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Correlated Subqueries, EXISTS and For-Every Questions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "correlation with the outer row",
+            "EXISTS / NOT EXISTS (semi- and anti-join)",
+            "double negation for 'every'"
+          ],
+          "target_mental_model": "Trace the inner query per outer row and write 'students who passed every required course' as a double NOT EXISTS. Boundary: per-row evaluation is the meaning, not necessarily the execution; with no requirements, everyone qualifies.",
+          "likely_misconceptions": [
+            "IN (required courses) means the student has all of them",
+            "The columns selected inside EXISTS change its answer"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Common Table Expressions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "WITH clause",
+            "stepwise composition",
+            "intermediate grain check"
+          ],
+          "target_mental_model": "Decompose a report into named steps, checking each step's grain and rows before composing. Boundary: a CTE lives for one statement, and PostgreSQL may inline it unless materialization applies or is requested.",
+          "likely_misconceptions": [
+            "A CTE is always computed once and stored first",
+            "A CTE remains available to later statements"
+          ],
+          "spiral_links": [
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Window Functions: Partition, Order, Rank",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "OVER with PARTITION BY",
+            "window ORDER BY",
+            "ROW_NUMBER, RANK, DENSE_RANK"
+          ],
+          "target_mental_model": "Annotate rows with per-group values without collapsing them and solve 'top two scores per course' from blank. Boundary: a window result cannot be filtered by the same query level's WHERE.",
+          "likely_misconceptions": [
+            "A window function collapses rows like GROUP BY",
+            "ROW_NUMBER and RANK agree when values tie"
+          ],
+          "spiral_links": [
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Window Frames and Neighboring Rows",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "window frame",
+            "ROWS versus RANGE peers",
+            "LAG and LEAD"
+          ],
+          "target_mental_model": "Mark exactly which rows feed each running total or moving average, then write the frame. Boundary: with ORDER BY and no frame clause, the default RANGE frame includes all tied peers of the current row.",
+          "likely_misconceptions": [
+            "A running SUM always advances one row at a time",
+            "LAG reads the previously stored row of the table"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Recursive Queries over Hierarchies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "anchor and recursive members",
+            "per-iteration working table",
+            "cycle guard"
+          ],
+          "target_mental_model": "Trace iteration by iteration how a recursive CTE walks a course-prerequisite graph and when it stops. Boundary: on cyclic data it can run forever without a visited-path check or the CYCLE clause.",
+          "likely_misconceptions": [
+            "The recursive member sees every row produced so far",
+            "UNION ALL recursion always terminates by itself"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Changing Data Safely",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "INSERT, UPDATE, DELETE",
+            "BEGIN / ROLLBACK safety net",
+            "ON CONFLICT upsert with RETURNING"
+          ],
+          "target_mental_model": "Preview target rows with SELECT, write the change from blank, verify it, then commit or roll back. Boundary: some effects, such as consumed sequence values, survive ROLLBACK.",
+          "likely_misconceptions": [
+            "DELETE without WHERE is rejected as unsafe",
+            "UPDATE ... FROM with several matches applies each match in turn"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Schema Design and Normalization",
+      "summary": "A good schema states each fact once and lets the database refuse impossible states.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Entities, Relationships and Cardinality",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "entity and attribute",
+            "cardinality (1:1, 1:N, M:N)",
+            "optional versus mandatory participation"
+          ],
+          "target_mental_model": "From a requirements paragraph, draw an ER sketch and justify each cardinality with a concrete instance. Boundary: cardinality comes from business rules, not from whatever rows exist today.",
+          "likely_misconceptions": [
+            "Every noun in the requirements becomes a table",
+            "Cardinality can be read off the current data"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "From Diagram to Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "foreign key placement",
+            "junction table",
+            "surrogate versus natural key"
+          ],
+          "target_mental_model": "Map an ER sketch to tables and keys without a template. Boundary: a surrogate id identifies rows but does not stop one real-world item being entered twice.",
+          "likely_misconceptions": [
+            "In 1:N the foreign key belongs on the 'one' side",
+            "A many-to-many link can live in a comma-separated column"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Constraints: Making Bad States Unrepresentable",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch01.it03",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "NOT NULL and CHECK",
+            "UNIQUE and PRIMARY KEY",
+            "foreign key delete actions"
+          ],
+          "target_mental_model": "Write DDL from blank and predict which inserts and deletes it rejects. Boundary: CHECK passes on UNKNOWN and sees only its own row, so rules such as 'at least one tutor on duty' need other machinery.",
+          "likely_misconceptions": [
+            "CHECK (age > 0) rejects a NULL age",
+            "PostgreSQL automatically indexes foreign key columns"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Redundancy and the Three Anomalies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "redundant fact",
+            "update anomaly",
+            "insertion and deletion anomalies"
+          ],
+          "target_mental_model": "Write statements that make one wide table contradict itself or lose a fact. Boundary: a repeated value is redundant only if it restates the same fact; an old invoice's price is history, not a copy.",
+          "likely_misconceptions": [
+            "Redundancy only wastes disk space",
+            "Any repeated value in a column is a design flaw"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Functional Dependencies and Keys",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "functional dependency",
+            "attribute closure",
+            "candidate keys from dependencies"
+          ],
+          "target_mental_model": "Derive dependencies from business rules, compute closures by hand and list every candidate key. Boundary: sample data can refute a dependency but never establish it.",
+          "likely_misconceptions": [
+            "If A determines B then B determines A",
+            "A table has exactly one candidate key"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "First to Third Normal Form",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "atomic values (1NF)",
+            "partial dependency (2NF)",
+            "transitive dependency (3NF)"
+          ],
+          "target_mental_model": "Diagnose the highest normal form a table meets and decompose it to 3NF, naming the dependency behind each split. Boundary: 'atomic' is relative to how the application queries a value.",
+          "likely_misconceptions": [
+            "2NF can be violated when every candidate key is a single column",
+            "Adding an auto-increment id puts a table in 3NF"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "BCNF and Lossless Decomposition",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Boyce–Codd normal form",
+            "lossless-join test",
+            "dependency preservation"
+          ],
+          "target_mental_model": "Split on an offending dependency, rejoin sample rows to expose spurious tuples and say which rules remain enforceable. Boundary: BCNF can sacrifice local enforcement of a dependency; 3NF decomposition need not.",
+          "likely_misconceptions": [
+            "Any split is safe because a join restores the table",
+            "3NF and BCNF are two names for one rule"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Design Capstone and Deliberate Denormalization",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it07",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "denormalization trade-off",
+            "derived data upkeep",
+            "materialized view"
+          ],
+          "target_mental_model": "Design, declare and query a normalized schema from a fresh story, then defend one denormalization by the read it speeds and the write it burdens. Boundary: a PostgreSQL materialized view is stale until refreshed.",
+          "likely_misconceptions": [
+            "Normalized schemas are inherently too slow for real systems",
+            "A materialized view updates itself when base tables change"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Pages, Heap Files and the Buffer Pool",
+      "summary": "A table is a file of fixed-size pages, and every query is paid for in pages touched.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "A Row as Bytes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "tuple header and null bitmap",
+            "variable-length field",
+            "alignment padding"
+          ],
+          "target_mental_model": "Lay out a row's bytes, estimate its size and predict when column reordering saves space. Boundary: these layout details are PostgreSQL's; other engines encode rows differently.",
+          "likely_misconceptions": [
+            "A row occupies the sum of its declared column widths",
+            "A NULL column takes the same space as a value"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "The Slotted Page",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "slot directory (line pointers)",
+            "free space between slots and tuples",
+            "record id (page, slot)"
+          ],
+          "target_mental_model": "Trace inserts, deletes and compaction on an 8 KiB page and show why a record id survives tuples moving within it. Boundary: PostgreSQL's ctid is not a permanent row identity.",
+          "likely_misconceptions": [
+            "The slot number is the row's byte offset",
+            "Deleting a row immediately shrinks the file"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Heap Files, Free Space and Oversized Values",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "unordered heap file",
+            "free space map",
+            "out-of-line storage (TOAST)"
+          ],
+          "target_mental_model": "Predict where a new or oversized row can land and why a sequential scan visits the heap pages. Boundary: MySQL InnoDB instead keeps rows inside the primary key's B+tree.",
+          "likely_misconceptions": [
+            "Heap rows stay sorted by primary key",
+            "Every value is stored inside its row whatever its size"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "The Buffer Pool",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "buffer frame and pin",
+            "dirty page and deferred write",
+            "clock-sweep eviction"
+          ],
+          "target_mental_model": "Simulate page requests against a three-frame pool, choosing victims and forced writes. Boundary: a buffer miss may be served by the OS cache, and large sequential scans use a small ring to avoid flushing the pool.",
+          "likely_misconceptions": [
+            "A modified page reaches disk when the statement finishes",
+            "Every buffer miss is a physical disk read"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Counting Pages: Your First EXPLAIN",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04",
+            "ch00.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Seq Scan plan node",
+            "shared buffers hit versus read",
+            "pages per table"
+          ],
+          "target_mental_model": "Predict pages touched from row size and count, then confirm with relation size and EXPLAIN (ANALYZE, BUFFERS). Boundary: LIMIT can stop a scan early; a WHERE filter alone does not skip pages.",
+          "likely_misconceptions": [
+            "Selecting one column reads fewer heap pages than SELECT *",
+            "A selective WHERE reads fewer pages even without an index"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Index Structures: B+Trees and LSM Trees",
+      "summary": "B+trees update sorted pages in place to favor reads, while LSM trees buffer, flush and merge to favor writes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "B+Tree Search and Fan-Out",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it05",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "index entry pointing to a record id",
+            "separator keys and linked leaves",
+            "fan-out and height"
+          ],
+          "target_mental_model": "Trace point and range lookups and estimate height for millions of keys by repeated multiplication. Boundary: the index finds locations; fetching rows still costs heap visits.",
+          "likely_misconceptions": [
+            "A B-tree is a binary tree",
+            "An index is a sorted copy of the whole table"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "B+Tree Insertion and Splits",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "leaf split",
+            "separator promotion",
+            "root split"
+          ],
+          "target_mental_model": "Insert a key sequence into a small-capacity tree, drawing every split and the added write cost. Boundary: a leaf split copies the separator upward; an internal split moves it.",
+          "likely_misconceptions": [
+            "A B+tree grows taller by adding a level under the leaves",
+            "Every insert reorganizes the whole tree"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Deletion, Underflow and Index Bloat",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "underflow",
+            "borrow or merge",
+            "fill factor and bloat"
+          ],
+          "target_mental_model": "Delete keys under textbook half-full rules, then contrast with PostgreSQL. Boundary: PostgreSQL does not merge half-empty B-tree pages; it reclaims a page once it is empty.",
+          "likely_misconceptions": [
+            "Deleting rows immediately shrinks the index",
+            "Production engines always merge nodes that fall below half full"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Composite Indexes and Key Order",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "lexicographic key order",
+            "leading-column prefix",
+            "equality before range"
+          ],
+          "target_mental_model": "Mark the leaf range a predicate and ORDER BY can use, and choose column order from blank. Boundary: PostgreSQL 18+ can sometimes skip-scan past an unconstrained leading column with few distinct values.",
+          "likely_misconceptions": [
+            "An index on (a, b) serves a filter on b alone just as well",
+            "Column order in a composite index does not matter"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Covering, Partial and Expression Indexes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "covering index and index-only scan",
+            "partial index",
+            "expression index"
+          ],
+          "target_mental_model": "Choose and write an index shape for a given query. Boundary: an index-only scan may still visit the heap to check visibility, and a leading-wildcard LIKE gets no search range from a B-tree.",
+          "likely_misconceptions": [
+            "A plain index on email serves WHERE lower(email) = ...",
+            "A partial index helps a query whatever its WHERE clause says"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Choosing an Access Path",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it05",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "selectivity as matching fraction",
+            "random heap fetches",
+            "bitmap heap scan"
+          ],
+          "target_mental_model": "Predict the move from index scan to bitmap scan to sequential scan as the matching fraction grows, then test it. Boundary: crossover points shift with physical row order, caching and cost settings.",
+          "likely_misconceptions": [
+            "Using an index is always faster",
+            "A Seq Scan in a plan proves something is broken"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "LSM Writes: Log, Memtable and SSTables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "memtable",
+            "write log for recovery",
+            "flush to immutable SSTable",
+            "tombstone"
+          ],
+          "target_mental_model": "Trace puts, updates and deletes through log, memtable and flushed files, stating what a crash loses at each point. Boundary: an acknowledged write's durability depends on when the log is synced.",
+          "likely_misconceptions": [
+            "An update edits the existing SSTable in place",
+            "A delete removes the old value immediately"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "LSM Reads: Newest Wins, Filters Skip",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it07",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "newest-to-oldest lookup",
+            "Bloom filter",
+            "sparse block index"
+          ],
+          "target_mental_model": "Trace point and range reads over a memtable and three SSTables, computing a tiny bit-array filter by hand. Boundary: a Bloom filter may wrongly say 'maybe' but never wrongly 'no', and an ordinary one does not help range scans.",
+          "likely_misconceptions": [
+            "A Bloom filter 'maybe' means the key is present",
+            "Any file holding the key gives its current value"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it09",
+          "item_index": 9,
+          "title": "Compaction: Tiered versus Leveled",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "compaction as multiway merge",
+            "tiered versus leveled layout",
+            "safe tombstone removal"
+          ],
+          "target_mental_model": "Merge runs by hand and predict file count, rewritten volume and lookup cost under each policy. Boundary: a tombstone can be dropped only once no older file or live snapshot still needs it.",
+          "likely_misconceptions": [
+            "Compaction is optional tidying with no effect on reads",
+            "Any compaction that meets a tombstone can discard it"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it10",
+          "item_index": 10,
+          "title": "B+Tree versus LSM: Counting Amplification",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it09"
+          ],
+          "concepts_introduced": [
+            "write amplification",
+            "read amplification",
+            "space amplification"
+          ],
+          "target_mental_model": "For a stated workload, count bytes written, pages or files read and space held, then choose and defend an engine. Boundary: compaction policy, caching and key pattern change the verdict; neither design wins universally.",
+          "likely_misconceptions": [
+            "LSM trees are simply faster than B+trees",
+            "Sequential writes mean an LSM writes less total data"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Durability: Write-Ahead Logging and Recovery",
+      "summary": "Make the intent durable before the data, and a crash becomes a history that can be replayed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Transactions: All or Nothing, and Kept",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "atomicity",
+            "durability",
+            "commit versus abort"
+          ],
+          "target_mental_model": "Crash a multi-statement transfer after each step and list the only legal states afterwards. Boundary: crash durability does not cover a destroyed disk, which needs replicas or backups.",
+          "likely_misconceptions": [
+            "Each statement inside BEGIN is permanent once it succeeds",
+            "ACID consistency means replicas show the same data"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Steal, No-Force and Why Redo and Undo Exist",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "force versus no-force",
+            "steal versus no-steal",
+            "redo and undo obligations"
+          ],
+          "target_mental_model": "Given which pages reached disk before a crash, decide what must be redone or undone. Boundary: an engine that keeps old row versions can hide unfinished work instead of undoing it in place.",
+          "likely_misconceptions": [
+            "COMMIT writes every changed data page to disk",
+            "Uncommitted changes can never reach the data files"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The Write-Ahead Rule",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "log record with before and after images",
+            "LSN and page LSN",
+            "write-ahead rule",
+            "commit record flush"
+          ],
+          "target_mental_model": "Order log appends, log flushes and page writes for a schedule and reject any order that can lose correctness. Boundary: the rule concerns durable writes; a log still only in the page cache protects nothing.",
+          "likely_misconceptions": [
+            "The log is a diagnostic text file that is safe to delete",
+            "Logging must make commits slower than forcing the data pages"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Commit Latency and Torn Pages",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "group commit",
+            "asynchronous commit",
+            "torn page and full-page image"
+          ],
+          "target_mental_model": "Predict what a power cut loses or damages under different commit settings. Boundary: synchronous_commit=off risks recent commits but not consistency; fsync=off risks corruption.",
+          "likely_misconceptions": [
+            "Turning off synchronous_commit can corrupt the database",
+            "Writing an 8 KiB page to disk is atomic"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Checkpoints",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "fuzzy checkpoint",
+            "dirty page table",
+            "active transaction table"
+          ],
+          "target_mental_model": "From a log containing a checkpoint, determine how far back recovery must look. Boundary: under fuzzy checkpointing, required records can predate the checkpoint.",
+          "likely_misconceptions": [
+            "A checkpoint makes all earlier log records disposable",
+            "A checkpoint halts all transactions until every page is flushed"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "ARIES Analysis",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "analysis pass",
+            "winner and loser transactions",
+            "recovery LSN (recLSN)"
+          ],
+          "target_mental_model": "Rebuild both recovery tables from a log tail, naming the losers and redo start point. Boundary: a commit counts only if its record is in the durable log.",
+          "likely_misconceptions": [
+            "Recovery starts at the first record ever logged",
+            "A transaction whose pages reached disk counts as committed"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "ARIES Redo: Repeating History",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "repeating history",
+            "page LSN test",
+            "redo start point"
+          ],
+          "target_mental_model": "Walk the log forward and decide record by record whether each page needs the change reapplied. Boundary: redo includes losers' updates, which undo then removes.",
+          "likely_misconceptions": [
+            "Redo replays only committed transactions",
+            "Reapplying every record blindly is always safe"
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "ARIES Undo and Crashes During Recovery",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "backward undo of losers",
+            "compensation log record (CLR)",
+            "undo-next pointer"
+          ],
+          "target_mental_model": "Write the CLRs for a loser, crash midway and show the restart neither repeats nor misses an undo. Boundary: CLRs are redone but never undone.",
+          "likely_misconceptions": [
+            "A crash during recovery requires undoing the undo",
+            "Undo restores whole pages to their pre-transaction image"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it09",
+          "item_index": 9,
+          "title": "PostgreSQL Recovery and Point-in-Time Restore",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it08",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "redo-only crash recovery",
+            "old row versions plus commit status",
+            "base backup plus WAL replay"
+          ],
+          "target_mental_model": "Contrast PostgreSQL with ARIES and trace a restore to just before a bad DELETE. Boundary: no undo pass is needed because unfinished transactions' row versions are never made visible.",
+          "likely_misconceptions": [
+            "PostgreSQL implements ARIES, undo pass included",
+            "Archived WAL is a complete backup without any base backup"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Isolation: Schedules, Anomalies and Locks",
+      "summary": "Concurrency is fully correct when the outcome matches some one-at-a-time order, and each anomaly is a distinct way of failing that test.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Schedules and Serializability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "schedule",
+            "serial execution",
+            "serializable outcome"
+          ],
+          "target_mental_model": "Compare an interleaved history's reads and final state with every serial order. Boundary: plain serializability does not promise that the equivalent order matches wall-clock order.",
+          "likely_misconceptions": [
+            "Serializable means transactions physically run one at a time",
+            "Only the order in which transactions started counts as correct"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Conflicts and the Precedence Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "conflicting operation pair",
+            "precedence graph",
+            "cycle test"
+          ],
+          "target_mental_model": "Draw dependency edges from a history and decide conflict-serializability by finding cycles. Boundary: the test is sufficient, not necessary; some cyclic histories are still view-serializable.",
+          "likely_misconceptions": [
+            "Two reads of the same row conflict",
+            "Transactions that never write the same row cannot form a cycle"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Dirty Reads, Non-Repeatable Reads and Lost Updates",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "dirty read",
+            "non-repeatable read",
+            "lost update"
+          ],
+          "target_mental_model": "Construct two-session timelines that trigger each anomaly over the last course seat. Boundary: a single 'seats = seats - 1' UPDATE behaves differently from read-then-write across statements.",
+          "likely_misconceptions": [
+            "BEGIN and COMMIT alone prevent lost updates",
+            "Read-then-write in application code is as safe as one UPDATE"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Phantoms and Write Skew",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "predicate read",
+            "phantom",
+            "write skew"
+          ],
+          "target_mental_model": "Build the two-tutors-go-off-duty history and show an invariant breaking although no row is written twice. Boundary: the danger is a decision based on a set that another transaction changes.",
+          "likely_misconceptions": [
+            "Write skew needs both transactions to update the same row",
+            "A phantom is another name for a dirty read"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Isolation Levels in PostgreSQL",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Read Committed",
+            "Repeatable Read",
+            "Serializable"
+          ],
+          "target_mental_model": "Fill in which anomalies each level permits from traces and pick a level for a stated invariant. Boundary: the same level name guarantees different things across database products.",
+          "likely_misconceptions": [
+            "PostgreSQL defaults to Serializable",
+            "Read Uncommitted permits dirty reads in PostgreSQL"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Shared, Exclusive and Two-Phase Locking",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "shared and exclusive locks",
+            "compatibility matrix",
+            "strict two-phase locking"
+          ],
+          "target_mental_model": "Step a schedule through a lock table, marking grants, waits and releases, and show why early release breaks serializability. Boundary: locking only existing rows does not stop phantoms.",
+          "likely_misconceptions": [
+            "Releasing a lock as soon as the row has been used is safe",
+            "Two-phase locking prevents deadlocks"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "PostgreSQL Row and Table Locks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it06",
+            "ch07.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "SELECT FOR UPDATE row lock",
+            "table lock modes",
+            "lock wait queue"
+          ],
+          "target_mental_model": "Predict who blocks whom in a three-session script and confirm with pg_stat_activity and pg_locks. Boundary: plain SELECTs ignore row locks but still conflict with ACCESS EXCLUSIVE table locks.",
+          "likely_misconceptions": [
+            "FOR UPDATE blocks other sessions' plain SELECTs",
+            "A waiting ALTER TABLE cannot delay queries that arrive after it"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Deadlocks and Retries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it07",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "wait-for graph",
+            "deadlock victim",
+            "consistent lock order and retry"
+          ],
+          "target_mental_model": "Draw the wait-for graph, reorder statements so the cycle cannot form and state what the client must retry. Boundary: lock ordering helps only when every participating code path follows it.",
+          "likely_misconceptions": [
+            "A deadlocked database hangs until restarted",
+            "Retrying only the failed statement is enough"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Protecting Rows That Do Not Exist Yet",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it07",
+            "ch03.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "predicate or range lock",
+            "parent-row lock (materialized conflict)",
+            "constraint as a guard"
+          ],
+          "target_mental_model": "Prevent a double booking or write skew and say what each defense blocks. Boundary: PostgreSQL row locks cannot cover absent rows (InnoDB gap locks can), and a locking convention works only if every writer follows it.",
+          "likely_misconceptions": [
+            "FOR UPDATE on an empty result stops matching inserts",
+            "Checking first in application code enforces uniqueness"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "MVCC: Versions, Snapshots and Serializable",
+      "summary": "Writers add row versions instead of overwriting, so each reader sees the database as of its snapshot.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Row Versions: xmin, xmax and ctid",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it07",
+            "ch06.it09"
+          ],
+          "concepts_introduced": [
+            "transaction id",
+            "xmin and xmax",
+            "version chain"
+          ],
+          "target_mental_model": "Draw every tuple version after inserts, updates, deletes and a rollback, then check with pageinspect. Boundary: other engines, such as InnoDB, keep old versions in undo logs.",
+          "likely_misconceptions": [
+            "UPDATE overwrites the row in place",
+            "A non-zero xmax proves the row is deleted"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch06.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Snapshots and the Visibility Test",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "snapshot of in-progress transactions",
+            "commit status lookup",
+            "visibility test"
+          ],
+          "target_mental_model": "Given a snapshot and a version chain, decide which version each reader sees, including its own writes. Boundary: a snapshot is bookkeeping about transaction ids, not a copy of data.",
+          "likely_misconceptions": [
+            "Every lower transaction id is visible to a higher one",
+            "Taking a snapshot copies the database"
+          ],
+          "spiral_links": [
+            "ch06.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Read Committed versus Repeatable Read",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it05",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "per-statement snapshot",
+            "per-transaction snapshot",
+            "concurrent-update serialization error"
+          ],
+          "target_mental_model": "Replay a two-session script and predict every result, wait and error at both levels. Boundary: the Repeatable Read snapshot is taken at the first statement after BEGIN, not at BEGIN itself.",
+          "likely_misconceptions": [
+            "Under MVCC two writers of the same row never block",
+            "Repeatable Read freezes its view at BEGIN"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Write-Skew Hole in Snapshot Isolation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "snapshot isolation guarantee",
+            "read-write antidependency"
+          ],
+          "target_mental_model": "Add antidependency edges to the write-skew history and expose the cycle snapshot isolation misses. Boundary: conflicting writes to one row are caught; disjoint writes after overlapping reads are not.",
+          "likely_misconceptions": [
+            "Consistent snapshots guarantee serializable results",
+            "PostgreSQL Repeatable Read prevents write skew"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Serializable Snapshot Isolation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it04",
+            "ch07.it08",
+            "ch07.it09"
+          ],
+          "concepts_introduced": [
+            "SIRead predicate locks",
+            "dangerous structure",
+            "abort-and-retry contract"
+          ],
+          "target_mental_model": "Spot two consecutive antidependencies, predict an abort and write the retry logic as pseudocode. Boundary: aborts can be false positives, and the guarantee assumes all participating transactions run Serializable.",
+          "likely_misconceptions": [
+            "PostgreSQL Serializable blocks like strict two-phase locking",
+            "A serialization failure is a bug rather than a signal to retry"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Dead Tuples, Vacuum and Bloat",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "dead tuple",
+            "removal horizon from old snapshots",
+            "table and index bloat"
+          ],
+          "target_mental_model": "Given open sessions and version chains, decide what VACUUM may remove and how one old transaction causes bloat. Boundary: plain VACUUM mostly frees space for reuse; VACUUM FULL rewrites under an exclusive lock.",
+          "likely_misconceptions": [
+            "DELETE frees disk space immediately",
+            "VACUUM always returns space to the operating system"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "HOT Updates, the Visibility Map and Freezing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "heap-only tuple (HOT) update",
+            "visibility map",
+            "freezing against id wraparound"
+          ],
+          "target_mental_model": "Predict whether an update touches indexes and whether an index-only scan must visit the heap. Boundary: HOT needs room on the same page and no change to columns used by non-summarizing indexes.",
+          "likely_misconceptions": [
+            "Updating an unindexed column never touches any index",
+            "Transaction ids can never run out"
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Query Execution, Planning and Tuning",
+      "summary": "The planner runs the cheapest plan it can estimate, and tuning means finding where estimates, access paths or waiting go wrong.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Plan Trees and the Pull Model",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it08",
+            "ch00.it07",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "operator tree",
+            "row-at-a-time pull",
+            "streaming versus blocking operator"
+          ],
+          "target_mental_model": "Match SQL to a plan tree and trace rows pulled from the root, predicting when LIMIT stops work early. Boundary: a full sort or a hash build must consume its input before emitting.",
+          "likely_misconceptions": [
+            "Each node finishes entirely before its parent starts",
+            "LIMIT always makes a query cheap"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Nested Loop Joins",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "outer and inner input",
+            "inner index lookup",
+            "loops multiplier"
+          ],
+          "target_mental_model": "Count page visits for a nested loop with and without an inner index. Boundary: it suits few outer rows and degrades badly when that number is underestimated.",
+          "likely_misconceptions": [
+            "A nested loop is always the slow join",
+            "An inner node's printed time is already totalled across loops"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Hash Joins and Merge Joins",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "build and probe",
+            "merge join on sorted inputs",
+            "spill into batches"
+          ],
+          "target_mental_model": "Trace both joins and predict which fits given sizes, ordering and memory. Boundary: in PostgreSQL both need a suitable equality condition, unlike a nested loop.",
+          "likely_misconceptions": [
+            "A hash join works for any join condition",
+            "A merge join always needs explicit Sort nodes"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Sorts, Aggregates and work_mem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "external merge sort",
+            "hash versus sorted aggregation",
+            "per-operation memory budget"
+          ],
+          "target_mental_model": "Predict in-memory or on-disk execution and recognize spill evidence in a plan. Boundary: the work_mem budget applies per operation and per worker, so one query can use many multiples of it.",
+          "likely_misconceptions": [
+            "work_mem caps memory for the whole query",
+            "Raising work_mem globally costs nothing"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Statistics and Row Estimates",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "ANALYZE sample statistics",
+            "selectivity estimate",
+            "independence assumption"
+          ],
+          "target_mental_model": "Reproduce a row estimate from pg_stats fractions by multiplication and build correlated data that breaks it. Boundary: estimates come from a sample and go stale between ANALYZE runs.",
+          "likely_misconceptions": [
+            "The planner counts matching rows before choosing a plan",
+            "Statistics update instantly after each write"
+          ],
+          "spiral_links": [
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "The Cost Model and Plan Choice",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it05",
+            "ch09.it03",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "cost units per page and tuple",
+            "startup versus total cost",
+            "join order search"
+          ],
+          "target_mental_model": "Recompute a sequential scan's cost, solve for a simple crossover and explain why a rejected plan lost. Boundary: costs are relative units for comparing plans, not milliseconds.",
+          "likely_misconceptions": [
+            "Cost is the predicted time in milliseconds",
+            "FROM-clause order dictates join order"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Reading EXPLAIN (ANALYZE, BUFFERS)",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch09.it04",
+            "ch09.it06"
+          ],
+          "concepts_introduced": [
+            "estimated versus actual rows",
+            "per-loop time and rows",
+            "per-node buffers",
+            "self time by subtraction"
+          ],
+          "target_mental_model": "Annotate a plan bottom-up, multiply by loops, subtract children and name the dominant node. Boundary: ANALYZE really executes the statement and adds timing overhead; parallel plans need extra care.",
+          "likely_misconceptions": [
+            "The node with the largest printed time is the culprit",
+            "EXPLAIN ANALYZE on an UPDATE changes nothing"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it08",
+          "item_index": 8,
+          "title": "Diagnosing a Bad Plan",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it07",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "first large misestimate",
+            "index-unusable predicate",
+            "wasted work (removed rows, spills)"
+          ],
+          "target_mental_model": "From plan evidence alone, state a testable hypothesis for why a query is slow. Boundary: a misestimate matters when it changes plan choice or resource use.",
+          "likely_misconceptions": [
+            "Adding an index fixes every slow query",
+            "The topmost slow node is where the problem starts"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it09",
+          "item_index": 9,
+          "title": "Fix It and Prove It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it08",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "query rewrite",
+            "evidence-based index",
+            "extended statistics",
+            "before/after verification"
+          ],
+          "target_mental_model": "Apply the narrowest fix, show results unchanged and plan improved, and state its cost. Boundary: toggles such as enable_seqscan are diagnostic probes; plain CREATE INDEX blocks writes while CONCURRENTLY does not.",
+          "likely_misconceptions": [
+            "A faster query needs no check of its results",
+            "Creating an index has no effect on concurrent writers"
+          ],
+          "spiral_links": [
+            "ch03.it08",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it10",
+          "item_index": 10,
+          "title": "When the Plan Is Not the Problem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it07",
+            "ch07.it07",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "total versus mean time (pg_stat_statements)",
+            "wait events and lock blocking",
+            "bloat as hidden cost"
+          ],
+          "target_mental_model": "Triage a slowdown as expensive, frequent, blocked or bloated using system views. Boundary: one EXPLAIN run on a quiet system cannot reveal contention.",
+          "likely_misconceptions": [
+            "A good plan means the query cannot be slow in production",
+            "The slowest single execution is always the best tuning target"
+          ],
+          "spiral_links": [
+            "ch07.it07",
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it11",
+          "item_index": 11,
+          "title": "Capstone I: Rescue a Slow Workload",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it09",
+            "ch09.it10",
+            "ch03.it08"
+          ],
+          "concepts_introduced": [
+            "workload triage",
+            "evidence-to-hypothesis chain",
+            "trade-off defense"
+          ],
+          "target_mental_model": "On an unfamiliar schema and workload, rank problems, diagnose plans, fix and verify without notes. Boundary: conclusions from small test data may not transfer to production sizes or distributions.",
+          "likely_misconceptions": [
+            "Every slow query should get its own index",
+            "A plan tuned on tiny data behaves the same at scale"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch05.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it12",
+          "item_index": 12,
+          "title": "Capstone II: Incident Review Across the Engine",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it11",
+            "ch05.it10",
+            "ch06.it09",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "symptom-to-layer mapping",
+            "history and log reconstruction",
+            "layered remedy"
+          ],
+          "target_mental_model": "From one incident packet, trace recovery, name the isolation anomaly, justify a storage engine and propose remedies unaided. Boundary: one symptom can have causes in more than one layer.",
+          "likely_misconceptions": [
+            "A commit missing after a crash always means a database bug",
+            "Raising the isolation level fixes every correctness fault"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch07.it09",
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
