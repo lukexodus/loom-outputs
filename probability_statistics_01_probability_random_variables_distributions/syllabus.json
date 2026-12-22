@@ -1,0 +1,252 @@
+{
+  "topic": "probability_statistics_01_probability_random_variables_distributions",
+  "label": "Probability & Statistics 01 — Probability, Random Variables & Distributions",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Proportions, Notation, Sets, Simulation Code and Area",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Proportions and the 'Out of What?' Question"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Fraction of a Fraction"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Powers, Factorials and Square Roots"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Decoding Notation: f(x), Inequalities and Σ"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sets as Filters: OR, AND, NOT"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Your First Trial Loop From a Blank File"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Trial Functions, Tallies and Seeds"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Histograms and Area: Our Stand-In for Calculus"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Assumptions, Examples and Counterexamples"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Counting and Experiments: Where Probabilities Come From",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Flip, Roll, Repeat: Long-Run Frequency"
+        },
+        {
+          "item_index": 2,
+          "item_title": "List Every Outcome: Sample Spaces and Events"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Equally Likely Counting: Favorable Over Total"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Counting in Stages: Trees and the Product Rule"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Does Order Matter? Arrangements and Selections"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Birthday and Hash-Collision Experiment"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "From Counting Pictures to Probability Rules",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "NOT and OR: Complement and Addition Rules"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Three Axioms Behind Every Rule"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Unequal Outcomes: Build a Model, Then Test It"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Conditional Probability: Shrinking the World",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Filter, Then Recount"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Inversion Trap: P(A | B) Is Not P(B | A)"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Multiply Along the Branches"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Total Probability: A Weighted Average Across Groups"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Bayes' Rule: Updating With Evidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Rare-Condition Test in 10,000 People"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Bayes' Rule, Rebuilt From the Tree"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How Did You Learn That? Monty Hall"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Independence: An Assumption You Must Defend",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Does Knowing B Change A?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Many Independent Trials and 'At Least One'"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Shared Causes: Independent Inside, Dependent Overall"
+        },
+        {
+          "item_index": 4,
+          "item_title": "A Second Piece of Evidence: Sequential Updating"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Random Variables, Expectation and Spread",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Random Variables: Numbers Attached to Outcomes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Distributions: PMF and CDF"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Expectation: The Long-Run Average"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Expectation of a Transformed Value"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Linearity and Indicator Counting"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Variance and Standard Deviation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Two Variables: Joint Tables and Sums"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Why Your Simulations Worked: Law of Large Numbers"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Discrete Distributions as Stories With Assumptions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Binomial: Count the Paths"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Binomial Mean and Spread From Indicators"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Geometric: Waiting for the First Success"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Poisson: Rare Events in Many Tiny Slots"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Which Story Is It? Choose and Defend a Model"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Continuous Distributions, the Normal and Model Defense",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Histograms to Density"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Uniform: CDF, Mean and Spread by Slicing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Exponential: Waiting in Continuous Time"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Normal Curve and z-Scores"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why Bells Appear: The Central Limit Theorem"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Model, Compute, Simulate, Defend"
+        }
+      ]
+    }
+  ]
+}

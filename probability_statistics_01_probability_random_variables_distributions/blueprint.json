@@ -1,0 +1,1321 @@
+{
+  "schema_version": 2,
+  "topic": "Probability & Statistics 01 — Probability, Random Variables & Distributions",
+  "expertise_level": "novice",
+  "learning_goal": "Build probability intuition from counting and simulation before formalism: compute conditional probabilities, Bayes updates, distributions, expectations, and variance by hand and defend every independence/model assumption — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Probability & Statistics | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Calculator arithmetic with whole numbers and decimals",
+    "Rearranging a single equation for one unknown",
+    "Reading short Python code line by line",
+    "Running a provided Python script and reading its output",
+    "Reading a table by row and column"
+  ],
+  "pretraining_gaps": [
+    "Proportions and the reference whole (fractions, decimals, percentages)",
+    "Multiplying proportions and restating rates as whole-number counts",
+    "Exponents, factorials, squares and square roots",
+    "Function notation, inequality phrases and Σ summation",
+    "Set operations: union, intersection and complement",
+    "Writing a Monte Carlo simulation from a blank file",
+    "Histograms and area as proportion (in place of calculus)",
+    "Stating assumptions and refuting claims with counterexamples"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Proportions, Notation, Sets, Simulation Code and Area",
+      "summary": "Build the arithmetic, notation, set, coding, area and reasoning tools that every later chapter depends on, so that nothing is silently assumed.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Proportions and the 'Out of What?' Question",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Calculator arithmetic with whole numbers and decimals"
+          ],
+          "concepts_introduced": [
+            "Proportion as part over a reference whole",
+            "Fraction–decimal–percent conversion",
+            "Changing the reference whole"
+          ],
+          "target_mental_model": "Anchor: a log of 200 requests split by server and status. Unaided: turn any count into a fraction, decimal and percent, naming the denominator first. Breaks when: the reference whole is unstated or two percentages refer to different wholes.",
+          "likely_misconceptions": [
+            "A percentage is meaningful without knowing what it is a percentage of",
+            "Percentages from groups of different sizes can be added or averaged directly"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "A Fraction of a Fraction",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Fraction of a fraction as multiplication",
+            "Unit-square picture of a product",
+            "Natural frequencies (counts out of 1,000)"
+          ],
+          "target_mental_model": "Anchor: 30% of users are on mobile and 20% of those hit a crash; shade a 10×10 grid, then recount out of 1,000 users. Unaided: compute a nested proportion both ways and say which whole each rate belongs to. Breaks when: the second rate was measured on a different group from the one being subdivided.",
+          "likely_misconceptions": [
+            "Nested percentages are combined by adding or subtracting",
+            "A rate measured across everyone also holds inside any subgroup"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Powers, Factorials and Square Roots",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Exponent as repeated multiplication",
+            "Factorial, including 0! = 1",
+            "Square and square root"
+          ],
+          "target_mental_model": "Anchor: write out all 3-bit strings and all orderings of 3 books, then match the counts to 2^3 and 3!. Unaided: evaluate 2^n, p^k, n! and √x and cancel factorial ratios by hand. Breaks when: a factorial is used for choices that are allowed to repeat.",
+          "likely_misconceptions": [
+            "2^n means 2 × n",
+            "√(a² + b²) equals a + b"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Decoding Notation: f(x), Inequalities and Σ",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "Rearranging a single equation for one unknown",
+            "Reading short Python code line by line"
+          ],
+          "concepts_introduced": [
+            "Function notation f(x)",
+            "At-least, at-most and strictly-more-than ranges",
+            "Σ as an accumulator loop"
+          ],
+          "target_mental_model": "Anchor: translate a five-line accumulator loop into Σ notation and back. Unaided: expand a sum term by term, substitute into f(x) and turn English thresholds into lists of qualifying integers. Breaks when: a start or end index is off by one.",
+          "likely_misconceptions": [
+            "'At least 3' and 'more than 3' describe the same values",
+            "f(x) means f multiplied by x"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Sets as Filters: OR, AND, NOT",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading a table by row and column"
+          ],
+          "concepts_introduced": [
+            "Membership within a declared universe",
+            "Union and intersection",
+            "Complement"
+          ],
+          "target_mental_model": "Anchor: sort 12 tickets tagged 'urgent' and/or 'database' into Venn regions. Unaided: list and count the members of any OR/AND/NOT expression, counting every item exactly once. Breaks when: the universe is not declared, so NOT has no fixed meaning.",
+          "likely_misconceptions": [
+            "'A or B' leaves out items that are in both",
+            "The size of A ∪ B is always the size of A plus the size of B"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Your First Trial Loop From a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading short Python code line by line",
+            "Running a provided Python script and reading its output"
+          ],
+          "concepts_introduced": [
+            "Pseudo-random draw",
+            "Repeated-trial loop with a condition",
+            "Success counter divided by trials"
+          ],
+          "target_mental_model": "Anchor: simulate one die roll, then 10, then 10,000. Unaided: write the import, loop, draw, test, count and divide from a blank file and predict the rough output before running it. Breaks when: the counter is reset inside the loop or the divisor differs from the number of trials.",
+          "likely_misconceptions": [
+            "A simulation gives the exact probability rather than an estimate that varies",
+            "One random draw made before the loop gives a new value on every trial"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Trial Functions, Tallies and Seeds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "One-trial function that returns an outcome",
+            "Tally of counts per outcome",
+            "Random seed for reproducibility"
+          ],
+          "target_mental_model": "Anchor: tally 6,000 simulated die rolls. Unaided: write a trial function and a dictionary tally, convert counts to proportions that sum to 1, and reproduce a run with a seed. Breaks when: a seeded, repeatable run is mistaken for a more accurate one.",
+          "likely_misconceptions": [
+            "Fixing the seed makes the estimate more accurate",
+            "A fair generator gives every outcome exactly the same count"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Histograms and Area: Our Stand-In for Calculus",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Binning values into a histogram",
+            "Rectangle and triangle area",
+            "Bar area as proportion with total area 1"
+          ],
+          "target_mental_model": "Anchor: bin 20 response times by hand, then thousands with a provided plotting script. Unaided: find the proportion in a range from bar areas and redraw with narrower bins while total area stays 1. Breaks when: bins have unequal widths and height alone is read as proportion.",
+          "likely_misconceptions": [
+            "The tallest bar always holds the largest share, whatever its width",
+            "Changing bin width changes the total proportion"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Assumptions, Examples and Counterexamples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Explicit assumption",
+            "Counterexample to an 'always' claim",
+            "Supporting examples versus a general argument"
+          ],
+          "target_mental_model": "Anchor: a function that passes five tests yet fails on an empty list. Unaided: list the assumptions behind a claim, break an 'always' claim with one counterexample and explain why the passing cases did not prove it. Breaks when: the claim is only 'usually', which a single counterexample cannot refute.",
+          "likely_misconceptions": [
+            "Many confirming examples prove a general claim",
+            "One counterexample refutes a claim that something usually happens"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Counting and Experiments: Where Probabilities Come From",
+      "summary": "Probability first appears as a long-run proportion you can simulate and a fraction of outcomes you can count, before any axiom is named.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Flip, Roll, Repeat: Long-Run Frequency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Random experiment and trial",
+            "Relative frequency",
+            "Settling of relative frequency as trials accumulate"
+          ],
+          "target_mental_model": "Anchor: print the running proportion of heads at 10, 100 and 10,000 flips for several seeds. Unaided: predict how much runs will disagree at each size and explain why no flip is forced to compensate for earlier ones. Breaks when: conditions change between trials, leaving no single long-run value.",
+          "likely_misconceptions": [
+            "After a run of heads, tails is due (gambler's fallacy)",
+            "Ten flips should already land close to half heads"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "List Every Outcome: Sample Spaces and Events",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Outcome",
+            "Sample space with no gaps or overlaps",
+            "Event as a set of outcomes"
+          ],
+          "target_mental_model": "Anchor: draw the 6×6 grid for two dice and circle 'sum is 7'. Unaided: build a sample space at a chosen level of detail and mark any worded event as a set of cells. Breaks when: listed outcomes overlap or a possibility is missing.",
+          "likely_misconceptions": [
+            "Each two-dice sum from 2 to 12 is equally likely",
+            "An event can only be a single outcome"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Equally Likely Counting: Favorable Over Total",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Equally-likely assumption from symmetry",
+            "Favorable-over-total probability",
+            "Cross-checking a count by simulation"
+          ],
+          "target_mental_model": "Anchor: two coins, listing HH, HT, TH, TT and then simulating. Unaided: compute by counting, name the symmetry that justifies equal weights and use a self-written simulation to catch a wrong count. Breaks when: outcomes are loaded, biased or merged into unequal groups.",
+          "likely_misconceptions": [
+            "Two possibilities always means 50–50",
+            "HT and TH are one outcome, so P(exactly one head) = 1/3"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Counting in Stages: Trees and the Product Rule",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Counting tree",
+            "Multiplication principle",
+            "With versus without replacement"
+          ],
+          "target_mental_model": "Anchor: the full tree of 2-character codes from {a, b, c}, with and without repeats. Unaided: count multi-stage outcomes without drawing every leaf and justify the number of branches at each stage. Breaks when: different branches offer different numbers of choices, so they must be counted separately.",
+          "likely_misconceptions": [
+            "Choices at successive stages are added rather than multiplied",
+            "The number of choices is unchanged after drawing without replacement"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Does Order Matter? Arrangements and Selections",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Ordered arrangements",
+            "Unordered selections by dividing out orderings",
+            "'n choose k'"
+          ],
+          "target_mental_model": "Anchor: list every 2-person team from {A, B, C, D} beside its orderings. Unaided: decide whether order matters, rebuild C(n, k) from the listing and keep numerator and denominator on the same convention. Breaks when: items can repeat or are indistinguishable.",
+          "likely_misconceptions": [
+            "Order either always matters or never matters",
+            "An ordered count can be divided by an unordered total"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "The Birthday and Hash-Collision Experiment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "'At least one' by counting the complement",
+            "Any-pair match versus a specific match",
+            "All-assignments-equally-likely assumption"
+          ],
+          "target_mental_model": "Anchor: simulate rooms of 23 people, then keys thrown into hash buckets. Unaided: write the collision simulation, compute the no-collision count by hand for small cases and say how uneven birthdays or hashes change the answer. Breaks when: some values are favored or one choice influences another.",
+          "likely_misconceptions": [
+            "With n people the chance of a shared birthday is about n/365",
+            "'Some pair shares a birthday' is the same as 'someone shares mine'"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "From Counting Pictures to Probability Rules",
+      "summary": "The rules are read off Venn and count pictures, named as axioms, and then carried over to outcomes that are not equally likely.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "NOT and OR: Complement and Addition Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Complement rule",
+            "Addition for mutually exclusive events",
+            "Overlap correction"
+          ],
+          "target_mental_model": "Anchor: 'even or multiple of 3' on a 12-sided die, drawn as Venn regions. Unaided: rebuild P(not A) and P(A or B) from the picture, checking whether the events can co-occur before adding. Breaks when: an overlap exists and is counted twice.",
+          "likely_misconceptions": [
+            "P(A or B) is always P(A) + P(B)",
+            "A total above 1 just means 'very likely' rather than an error"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Three Axioms Behind Every Rule",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Non-negativity",
+            "Total probability of 1",
+            "Additivity over disjoint events"
+          ],
+          "target_mental_model": "Anchor: audit three proposed probability tables for one die, two of them illegal. Unaided: check any assignment against the axioms and re-derive the complement rule in plain steps. Breaks when: the axioms are asked to pick the real-world numbers, which they cannot do on their own.",
+          "likely_misconceptions": [
+            "The axioms determine the numerical probability of an event",
+            "A table that obeys the axioms must describe reality"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Unequal Outcomes: Build a Model, Then Test It",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Probability model as outcomes plus weights",
+            "Event probability as a sum of weights",
+            "Predicted versus observed frequencies"
+          ],
+          "target_mental_model": "Anchor: a loaded die and a router that sends unequal traffic to three servers. Unaided: write outcomes and weights, sum them for any event, simulate the model and judge whether observed counts sit within its run-to-run wobble. Breaks when: the weights drift over time.",
+          "likely_misconceptions": [
+            "Listing n outcomes gives each probability 1/n",
+            "Any gap between data and model proves the model wrong"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Conditional Probability: Shrinking the World",
+      "summary": "Conditioning discards what the evidence rules out and re-measures proportions inside what remains, in one specific direction.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Filter, Then Recount",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Conditioning as restricting the sample space",
+            "P(A | B) = P(A and B) / P(B)",
+            "Two-way frequency table"
+          ],
+          "target_mental_model": "Anchor: keep only simulated two-dice rolls whose first die is 5, then recount. Unaided: compute conditional probabilities from counts, tables and weights, saying the new denominator before dividing. Breaks when: the conditioning event has zero probability, leaving nothing to measure inside.",
+          "likely_misconceptions": [
+            "P(A | B) is the same as P(A and B)",
+            "Conditioning on B means B caused A"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Inversion Trap: P(A | B) Is Not P(B | A)",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Direction of conditioning",
+            "Row share versus column share of one cell",
+            "Base rates as the source of the gap"
+          ],
+          "target_mental_model": "Anchor: one spam-filter table read by row, then by column. Unaided: translate English claims into the correct direction, compute both and construct a table where they differ drastically. They agree only when: P(A) = P(B) or the two events never occur together.",
+          "likely_misconceptions": [
+            "P(A | B) equals P(B | A) (conditional-inversion error)",
+            "If most bugs come from module X, then most of module X is buggy"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Multiply Along the Branches",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Multiplication rule for joint events",
+            "Conditional probabilities on tree branches",
+            "Adding the paths that satisfy an event"
+          ],
+          "target_mental_model": "Anchor: draw two items without replacement from a batch of 10 containing 3 defects. Unaided: label every branch, multiply along paths, add across paths and check that all leaves total 1. Breaks when: first-level probabilities are copied to later branches although the batch has changed.",
+          "likely_misconceptions": [
+            "Second-stage branches repeat the first-stage probabilities",
+            "Probabilities along a single path are added"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Total Probability: A Weighted Average Across Groups",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Partition of the sample space",
+            "Law of total probability",
+            "Weighting group rates by group share"
+          ],
+          "target_mental_model": "Anchor: overall error rate of a fleet mixing two server types with unequal traffic. Unaided: partition, compute the overall rate and predict how it moves when only the traffic mix changes. Breaks when: groups overlap or some cases belong to no group.",
+          "likely_misconceptions": [
+            "The overall rate is the plain average of the group rates",
+            "If no group's rate changes, the overall rate cannot change"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Bayes' Rule: Updating With Evidence",
+      "summary": "To reverse a conditional honestly, weigh how common each hypothesis was against how well it predicted what you actually observed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Rare-Condition Test in 10,000 People",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Prior (base rate)",
+            "Sensitivity and false-positive rate",
+            "Posterior as the true share among positives"
+          ],
+          "target_mental_model": "Anchor: a count tree and icon grid of 10,000 people. Unaided: compute P(condition | positive) from counts and predict its direction when the base rate or false-positive rate changes. Breaks when: the tested person is not from the population behind the base rate, for example someone already showing symptoms.",
+          "likely_misconceptions": [
+            "A 99%-accurate test makes a positive result 99% likely to be right (base-rate neglect)",
+            "Sensitivity is the probability of having the condition given a positive result"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Bayes' Rule, Rebuilt From the Tree",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Likelihood of the evidence under each hypothesis",
+            "Bayes' rule",
+            "Normalizing over all hypotheses"
+          ],
+          "target_mental_model": "Anchor: which of three build servers produced a failed artifact. Unaided: fill a prior, likelihood, product, posterior table and derive the formula from the two ways of splitting P(A and B). Breaks when: hypotheses overlap or the true explanation is missing from the list.",
+          "likely_misconceptions": [
+            "The hypothesis with the largest likelihood must have the largest posterior",
+            "The denominator includes only the favored hypothesis"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "How Did You Learn That? Monty Hall",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Evidence-generating protocol",
+            "Likelihood of what was actually revealed",
+            "Answer sensitivity to stated assumptions"
+          ],
+          "target_mental_model": "Anchor: simulate a host who knows where the prize is, then one who opens a door blindly. Unaided: write both protocols, compute both posteriors and defend which one the story supports. Breaks when: the protocol is unstated, so the puzzle has no single answer.",
+          "likely_misconceptions": [
+            "Two closed doors remain, so each must be 50–50",
+            "Only what was revealed matters, not how it came to be revealed"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Independence: An Assumption You Must Defend",
+      "summary": "Independence is a testable claim about information that needs a mechanism behind it and often fails through shared causes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Does Knowing B Change A?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Independence as P(A | B) = P(A)",
+            "Product test P(A and B) = P(A) × P(B)",
+            "Independent versus mutually exclusive"
+          ],
+          "target_mental_model": "Anchor: two-dice events that look linked but are independent, and the reverse. Unaided: test independence exactly in a finite model, inspect it in simulated counts and give an exclusive-yet-dependent pair. Breaks when: near-equality in a finite sample is treated as proof of independence.",
+          "likely_misconceptions": [
+            "Mutually exclusive events are independent",
+            "Events that sound unrelated are automatically independent"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Many Independent Trials and 'At Least One'",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it06",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Multiplying across independent trials",
+            "At least one as 1 − P(none)",
+            "Same-probability, independent-trials assumption"
+          ],
+          "target_mental_model": "Anchor: 50 requests that each fail with probability 0.02, computed and simulated. Unaided: find P(none), P(at least one) and the probability of a specific sequence, and defend why the trials are treated as independent. Breaks when: outages or retries make one failure raise the chance of the next.",
+          "likely_misconceptions": [
+            "The chance of at least one failure in n trials is n × p",
+            "HHHHHH is less likely than HTHTTH for a fair coin"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Shared Causes: Independent Inside, Dependent Overall",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Common cause",
+            "Conditional independence given that cause",
+            "Dependence created by mixing conditions"
+          ],
+          "target_mental_model": "Anchor: two replicas in one rack whose power sometimes fails. Unaided: simulate it, compute P(both fail) by conditioning on the power state, compare with the naive p² and name the linking mechanism. Breaks when: a further unmodeled cause still links the replicas.",
+          "likely_misconceptions": [
+            "Redundant components fail independently, so P(both fail) = p²",
+            "Independence within each condition implies independence overall"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "A Second Piece of Evidence: Sequential Updating",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Posterior reused as the next prior",
+            "Odds and likelihood ratio",
+            "Conditional independence needed to multiply evidence"
+          ],
+          "target_mental_model": "Anchor: a second, separate test versus a rerun of the same contaminated sample. Unaided: update in two steps and again with odds × likelihood ratios, and reject the multiplication when the errors share a cause. Breaks when: pieces of evidence are copies of each other or share an error source.",
+          "likely_misconceptions": [
+            "Repeating the same test always adds the full weight of new evidence",
+            "Odds and probability are the same number"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Random Variables, Expectation and Spread",
+      "summary": "Attaching numbers to outcomes gives a distribution you can summarize by its long-run average, its spread and how sample averages settle.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Random Variables: Numbers Attached to Outcomes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Random variable as a rule from outcomes to numbers",
+            "{X = x} as an event",
+            "Set of possible values (support)"
+          ],
+          "target_mental_model": "Anchor: relabel the two-dice grid with the sum, then with the larger die. Unaided: define X for an experiment, list its values and translate {X ≤ 4} back into outcomes. Breaks when: the rule leaves some outcome with no number or more than one.",
+          "likely_misconceptions": [
+            "A random variable is an unknown number to solve for",
+            "X and one observed value x are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Distributions: PMF and CDF",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Probability mass function (PMF)",
+            "Cumulative distribution function (CDF)",
+            "Interval probability as a CDF difference"
+          ],
+          "target_mental_model": "Anchor: bars and staircase for heads in 3 flips beside a simulated tally. Unaided: build both tables, draw both graphs and compute P(a < X ≤ b). Breaks when: < and ≤ are swapped at a value that carries probability.",
+          "likely_misconceptions": [
+            "The CDF at x is the probability that X equals x",
+            "< and ≤ always give the same probability"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Expectation: The Long-Run Average",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Probability-weighted average",
+            "Expectation E[X]",
+            "Balance point of the bar chart"
+          ],
+          "target_mental_model": "Anchor: average winnings over 10,000 simulated plays of a dice game, then regroup the total by value. Unaided: compute E[X] from a PMF and say whether the game pays off on average. Breaks when: E[X] is read as a forecast of any single play.",
+          "likely_misconceptions": [
+            "The expected value is the most likely value",
+            "The expected value must be a value X can take"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Expectation of a Transformed Value",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "E[g(X)] as a weighted average of g(x)",
+            "Rescaling rule E[aX + b] = aE[X] + b",
+            "E[g(X)] versus g(E[X])"
+          ],
+          "target_mental_model": "Anchor: a server cost that grows with the square of load, tabulated row by row. Unaided: compute E[g(X)] from the table and show numerically how plugging in the mean misleads. Shortcut is guaranteed only when: g is a straight-line rule.",
+          "likely_misconceptions": [
+            "E[g(X)] equals g(E[X]) for every g",
+            "Adding a constant leaves the expectation unchanged"
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Linearity and Indicator Counting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06",
+            "ch05.it01",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Linearity of expectation",
+            "Indicator variable (1 if it happens, else 0)",
+            "Counting by summing indicators"
+          ],
+          "target_mental_model": "Anchor: the expected number of colliding key pairs in a hash table, checked by simulation. Unaided: split a count into indicators and add their probabilities, noting that linearity needs no independence. Breaks when: the same shortcut is applied to products.",
+          "likely_misconceptions": [
+            "Expectations add only when the variables are independent",
+            "E[XY] always equals E[X] × E[Y]"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Variance and Standard Deviation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Squared deviation from the mean",
+            "Variance",
+            "Standard deviation in original units"
+          ],
+          "target_mental_model": "Anchor: two latency tables with equal means and very different spreads. Unaided: compute variance from the definition, check it with E[X²] − (E[X])² and interpret the standard deviation. Breaks as a summary when: equal mean and variance hide different shapes.",
+          "likely_misconceptions": [
+            "Variance is the average signed deviation from the mean",
+            "Equal means imply similar behaviour"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Two Variables: Joint Tables and Sums",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Joint table and its margins",
+            "Independent random variables",
+            "Variance of scaled values and independent sums"
+          ],
+          "target_mental_model": "Anchor: compare one die doubled with the sum of two dice. Unaided: read margins, test independence cell by cell and find means and variances using Var(aX) = a²Var(X). Adding variances can fail when: the variables move together.",
+          "likely_misconceptions": [
+            "Var(X + Y) = Var(X) + Var(Y) in every case",
+            "X + X has the same spread as the sum of two independent copies"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Why Your Simulations Worked: Law of Large Numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it01",
+            "ch05.it02",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Sample mean as a random variable",
+            "Standard deviation of the mean, σ/√n",
+            "Law of large numbers"
+          ],
+          "target_mental_model": "Anchor: histograms of simulated sample means for n = 10, 100, 1,000. Unaided: compute the wobble of a mean, predict that 100 times more trials cuts it about tenfold and explain the settling seen in chapter 1. Breaks when: trials share a cause or conditions drift.",
+          "likely_misconceptions": [
+            "Later trials compensate for earlier imbalance",
+            "The head count itself gets closer to exactly half of n as n grows"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Discrete Distributions as Stories With Assumptions",
+      "summary": "Each named distribution is a reusable generating story that is valid only when its assumptions match the system.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Binomial: Count the Paths",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it02",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Bernoulli (success/failure) trial",
+            "Binomial setting: fixed n, same p, independent",
+            "PMF C(n, k) p^k (1 − p)^(n − k)"
+          ],
+          "target_mental_model": "Anchor: the full tree for 3 requests grouped by number of failures. Unaided: rebuild the PMF as path count times path probability, compute P(X ≥ k) and check every setting condition. Breaks when: items are drawn without replacement from a small batch or failures cluster.",
+          "likely_misconceptions": [
+            "p^k (1 − p)^(n − k) alone is the probability of k successes",
+            "Every count of successes is binomial"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Binomial Mean and Spread From Indicators",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it07",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Bernoulli mean p and variance p(1 − p)",
+            "Binomial mean np",
+            "Binomial variance np(1 − p)"
+          ],
+          "target_mental_model": "Anchor: the two-row table for one trial, then n copies added and simulated. Unaided: derive both formulas from indicators and predict a typical range of counts. Breaks when: trials are dependent; np still holds if each trial keeps probability p, but np(1 − p) need not.",
+          "likely_misconceptions": [
+            "The count will almost always be exactly np",
+            "np(1 − p) holds even when trials are dependent"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Geometric: Waiting for the First Success",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it03",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Geometric PMF and tail (1 − p)^k",
+            "Memorylessness",
+            "First-step equation for the mean wait"
+          ],
+          "target_mental_model": "Anchor: simulate retries until success. Unaided: compute point and tail probabilities and solve E[X] = 1 + (1 − p)E[X] for the mean, stating whether X counts trials or failures. Breaks when: success odds change between retries, as during a persistent outage.",
+          "likely_misconceptions": [
+            "After many failures, success becomes more likely",
+            "A mean wait of 1/p guarantees success within 1/p tries"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Poisson: Rare Events in Many Tiny Slots",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it02",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Binomial with many slots and small p",
+            "The number e as a settling value",
+            "Poisson PMF with rate λ"
+          ],
+          "target_mental_model": "Anchor: split a minute into 60, 600 and 6,000 slots with np fixed and tabulate the probabilities. Unaided: compute Poisson probabilities, rescale λ to a new window and check numerically that mean and variance are both λ. Breaks when: arrivals come in bursts or the rate varies over time.",
+          "likely_misconceptions": [
+            "λ stays the same when the time window changes",
+            "Any count of events over time is Poisson"
+          ],
+          "spiral_links": [
+            "ch06.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Which Story Is It? Choose and Defend a Model",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it03",
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Matching a generating mechanism to assumptions",
+            "When binomial approximates sampling without replacement",
+            "Mean, variance and tally diagnostics"
+          ],
+          "target_mental_model": "Anchor: four unlabeled datasets, one with clustered arrivals, plus a small-batch inspection. Unaided: name a candidate family, give evidence or doubt for each assumption and reject it when data contradict it. Breaks when: a close-looking fit is taken as proof of the mechanism.",
+          "likely_misconceptions": [
+            "The shape of the numbers alone picks the distribution",
+            "A similar histogram shows that the assumptions hold"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Continuous Distributions, the Normal and Model Defense",
+      "summary": "On a continuum probability becomes area, computed with geometry, slices and tables instead of calculus, and the course closes by defending a full model.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "From Histograms to Density",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Density as proportion per unit width",
+            "Probability as area under the curve",
+            "Zero probability of any single exact value"
+          ],
+          "target_mental_model": "Anchor: shrink histogram bins on 100,000 simulated wait times. Unaided: compute P(a < T < b) as area for flat and triangular densities and explain why a height can exceed 1. Breaks when: a lump of probability sits on one value, such as many exact zeros.",
+          "likely_misconceptions": [
+            "The density height at x is P(X = x)",
+            "Probability zero means that a value is impossible"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Uniform: CDF, Mean and Spread by Slicing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Continuous CDF as accumulated area",
+            "Uniform distribution",
+            "Mean and variance from thin slices"
+          ],
+          "target_mental_model": "Anchor: retry jitter spread evenly from 0 to 10 seconds. Unaided: draw density and CDF, find interval probabilities and percentiles, and approximate mean and variance with a few slices, then many in code. Breaks when: values are not evenly spread across the range.",
+          "likely_misconceptions": [
+            "The CDF goes down wherever the density goes down",
+            "Any quantity with a fixed minimum and maximum is uniform"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Exponential: Waiting in Continuous Time",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Survival probability P(T > t) = e^(−λt)",
+            "Gap between Poisson arrivals, with mean 1/λ",
+            "Continuous memorylessness"
+          ],
+          "target_mental_model": "Anchor: chop time into ever finer geometric trials and watch the tail settle. Unaided: compute survival and interval probabilities and argue whether a real waiting time is memoryless. Breaks when: components wear out or age.",
+          "likely_misconceptions": [
+            "A component that has survived a long time is overdue to fail",
+            "The mean wait 1/λ is also the median wait"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Normal Curve and z-Scores",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Normal curve set by μ and σ",
+            "z-score",
+            "Standard normal table"
+          ],
+          "target_mental_model": "Anchor: slide and stretch a bell over timing-noise histograms. Unaided: standardize, read left, right and between areas from a table, invert for percentiles and sanity-check with 68–95–99.7. Breaks when: the quantity is skewed or hard-bounded, like many real latencies.",
+          "likely_misconceptions": [
+            "Real-world data is normally distributed by default",
+            "A z-score is itself a probability"
+          ],
+          "spiral_links": [
+            "ch06.it06",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Why Bells Appear: The Central Limit Theorem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it08",
+            "ch07.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Shape of sums of many independent terms",
+            "Normal approximation with matched mean and SD",
+            "Continuity correction",
+            "Conditions for trusting the approximation"
+          ],
+          "target_mental_model": "Anchor: histograms of dice sums and of summed exponential waits as n grows. Unaided: approximate a binomial or sum probability with z-scores and say when not to trust it. Breaks when: skew is strong for the n used, a few terms dominate or terms share a cause.",
+          "likely_misconceptions": [
+            "With a large sample the raw data itself becomes normal",
+            "n = 30 is always enough"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it08",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Model, Compute, Simulate, Defend",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it04",
+            "ch07.it05",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Written model with listed assumptions",
+            "Simulation as an independent check of hand arithmetic",
+            "Stress-testing an assumption"
+          ],
+          "target_mental_model": "Anchor: one incident-response case with alert base rates, retries, arrival counts and latency. Unaided: choose models, compute conditional, Bayes, expectation and variance answers by hand, code the simulation from a blank file and report what changes when independence fails. Breaks when: a simulation built on the same assumptions is offered as evidence that they are true.",
+          "likely_misconceptions": [
+            "A matching simulation proves the real-world model is right",
+            "A precise number is trustworthy regardless of its assumptions"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02",
+            "ch04.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}
