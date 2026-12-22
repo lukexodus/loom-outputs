@@ -1,0 +1,1770 @@
+{
+  "schema_version": 2,
+  "topic": "Distributed Systems",
+  "expertise_level": "novice",
+  "learning_goal": "Design and critique replication, partitioning, and consensus protocols: state safety and liveness properties, predict failure modes under partitions/clock skew/asynchrony, and defend an architecture against a hostile reviewer — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Systems Thinking | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Reading and tracing short code snippets",
+    "Running a provided script from a command line",
+    "Basic arithmetic and rearranging a single equation",
+    "Everyday user-level familiarity with client-server apps"
+  ],
+  "pretraining_gaps": [
+    "Writing short programs from a blank page: state, functions, conditionals, loops",
+    "Process memory versus durable storage, and what a crash erases",
+    "Network behavior: delay, loss, duplication, reordering, timeouts",
+    "Reading and drawing space-time diagrams",
+    "Append-only logs, replay, and transaction atomicity",
+    "Concurrent interleavings, lost updates, and serializability",
+    "Deterministic state machines",
+    "Invariants and counterexamples",
+    "Proof by induction and by contradiction",
+    "Sets, intersections, and majority quorums",
+    "Hash functions and modular arithmetic",
+    "Counting-based failure probability and correlated failures"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Code, Crashes, Messages, and Proof",
+      "summary": "Before many machines can disagree, you must be able to program one, crash it, message it, and argue about what it can never do.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "State and Handlers From a Blank Page",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading and tracing short code snippets",
+            "Running a provided script from a command line"
+          ],
+          "concepts_introduced": [
+            "variables and dictionaries as state",
+            "functions with parameters and return values",
+            "conditional branching"
+          ],
+          "target_mental_model": "Writes, unaided, a short function that takes a request and a state dictionary, updates state conditionally, and returns a reply; predicts the state after any sequence of calls.",
+          "likely_misconceptions": [
+            "Being able to read code means being able to write it",
+            "Assigning a dictionary to a second name creates an independent copy"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "What a Crash Erases",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "process and in-memory state",
+            "durable storage and fsync",
+            "process crash versus power loss"
+          ],
+          "target_mental_model": "Given write, fsync, crash, and restart steps, predicts what is guaranteed to survive a process crash versus a power failure; knows this breaks if the disk is lost or lies about flushing.",
+          "likely_misconceptions": [
+            "A returned write call means the data is safely on disk",
+            "A restarted process remembers what it was in the middle of doing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Messages on an Unreliable Network",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday user-level familiarity with client-server apps"
+          ],
+          "concepts_introduced": [
+            "message passing without shared memory",
+            "delay, loss, duplication, and reordering",
+            "round trip and timeout",
+            "space-time diagram"
+          ],
+          "target_mental_model": "Draws a two-process space-time diagram of a request and reply and marks every point where it can be delayed, lost, or duplicated.",
+          "likely_misconceptions": [
+            "TCP guarantees the server processed a request exactly once",
+            "Messages arrive in the order sent, even across reconnections"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Build a Toy Unreliable Network",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "loops over events",
+            "list as a message queue",
+            "seeded random drop, duplication, and reorder"
+          ],
+          "target_mental_model": "Writes from blank a delivery loop that misbehaves on purpose, replays any run from its seed, and predicts each receiver's final state.",
+          "likely_misconceptions": [
+            "A random failure seen once can never be reproduced",
+            "A handler that works when messages arrive in send order is correct"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Logs, Replay, and Atomicity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "append-only write-ahead log",
+            "replay to rebuild state",
+            "transaction commit record"
+          ],
+          "target_mental_model": "Given a log cut short by a crash, replays it to the exact recovered state, applying only committed transactions.",
+          "likely_misconceptions": [
+            "The table is the source of truth and the log is only for debugging",
+            "Changes logged before a crash take effect even without a commit record"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Interleavings and the Lost Update",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "interleaving of concurrent steps",
+            "lost update",
+            "atomic compare-and-set",
+            "serializable execution"
+          ],
+          "target_mental_model": "Enumerates interleavings of two read-modify-write operations, finds one that loses an update, and repairs it with compare-and-set.",
+          "likely_misconceptions": [
+            "Any transaction prevents lost updates at every isolation level",
+            "A race that never appeared in testing cannot happen"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Deterministic State Machines",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "state machine: state, command, transition",
+            "determinism",
+            "same ordered log gives same state"
+          ],
+          "target_mental_model": "Predicts whether two copies fed the same commands end identical, and pinpoints what breaks it: order, local clocks, or randomness.",
+          "likely_misconceptions": [
+            "Receiving the same set of commands in any order yields the same state"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Invariants and Counterexamples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "predicate over a state",
+            "invariant",
+            "counterexample trace"
+          ],
+          "target_mental_model": "Writes an invariant as a true-or-false check, evaluates it after every step of a trace, and produces a shortest trace that violates a broken design.",
+          "likely_misconceptions": [
+            "Many passing test runs prove an invariant holds",
+            "An invariant only needs to hold when the system is idle"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Arguing That It Can Never Happen",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "induction over protocol steps",
+            "contradiction from the first violation"
+          ],
+          "target_mental_model": "Writes a short argument that an invariant holds initially and survives every step, or assumes a first violating step and derives an impossibility.",
+          "likely_misconceptions": [
+            "Checking the first few steps is a proof by induction",
+            "Assuming the invariant before a step is circular reasoning"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Majorities Must Overlap",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "set intersection",
+            "majority quorum",
+            "tolerating f crashes with 2f+1 nodes"
+          ],
+          "target_mental_model": "Computes quorum size and tolerated crashes for any N, proves two majorities share a member, and shows why two halves need not.",
+          "likely_misconceptions": [
+            "A fourth node lets a three-node majority system survive more crashes",
+            "Any two groups holding half the nodes must overlap"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Hashing and Modulo Placement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "stable hash function",
+            "modulo bucketing"
+          ],
+          "target_mental_model": "Writes a placement function from blank and computes which bucket each key lands in, on any machine and any run.",
+          "likely_misconceptions": [
+            "Similar keys hash to neighboring buckets",
+            "A language's built-in hash returns the same value on every machine and run"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Counting Failure Odds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "probability as a long-run fraction",
+            "multiplying independent failures",
+            "correlated failure domain"
+          ],
+          "target_mental_model": "Enumerates up/down cases for three nodes to estimate how often a majority is unavailable, and shows how a shared rack or power feed invalidates the multiplication.",
+          "likely_misconceptions": [
+            "Replicas fail independently wherever they are placed",
+            "Three nodes each down 1% of the time leave a majority system down 3% of the time"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Partial Failure and the Language of Correctness",
+      "summary": "Processes learn about each other only through unreliable messages, so every guarantee must say what may fail, what must never happen, and what must eventually happen.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Three Disasters in Slow Motion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "replica",
+            "network partition",
+            "stale read",
+            "split-brain"
+          ],
+          "target_mental_model": "On a two-replica, two-client timeline with a cut link, points to the exact event where a stale read, lost update, or split-brain first occurs.",
+          "likely_misconceptions": [
+            "Adding a second copy automatically makes a system safer",
+            "A network partition means a node has crashed"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Slow or Dead? The Timeout Dilemma",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "partial failure",
+            "indistinguishable executions",
+            "heartbeat failure detector",
+            "false suspicion"
+          ],
+          "target_mental_model": "Given a missing reply, lists every world consistent with it and predicts what a short versus long timeout costs.",
+          "likely_misconceptions": [
+            "A timeout proves the request was never executed",
+            "A long enough timeout eliminates false suspicion in an asynchronous network"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Retries Without Double Effects",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "at-most-once versus at-least-once",
+            "idempotent operation",
+            "durable request-ID deduplication"
+          ],
+          "target_mental_model": "Writes a handler that applies a retried request once even across a crash, and shows the trace that breaks it if ID and effect are not saved atomically.",
+          "likely_misconceptions": [
+            "The network can provide exactly-once delivery",
+            "Remembering processed request IDs in memory is enough"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Name Your Adversary: System Models",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "synchronous, partially synchronous, and asynchronous timing",
+            "crash-stop and crash-recovery faults",
+            "omission and partition faults",
+            "Byzantine fault"
+          ],
+          "target_mental_model": "States the timing and fault model behind a protocol claim and builds a trace that breaks it under a harsher one, such as a lying node against a crash-only design.",
+          "likely_misconceptions": [
+            "Asynchronous just means the network is slow",
+            "Surviving crashes implies surviving corrupted or malicious nodes"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Safety and Liveness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "safety property",
+            "liveness property",
+            "finite versus never-ending violation"
+          ],
+          "target_mental_model": "Rewrites vague requirements as falsifiable safety and liveness statements, and shows why a do-nothing system is safe but not live.",
+          "likely_misconceptions": [
+            "Liveness means low latency",
+            "A system that stops responding has violated safety"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Two Generals: A Goal No Protocol Reaches",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "uncertainty about the last message",
+            "impossibility argument",
+            "weakening the guarantee"
+          ],
+          "target_mental_model": "Reconstructs unaided why no finite exchange over a lossy link guarantees agreement, and names which demand a practical system relaxes.",
+          "likely_misconceptions": [
+            "Enough rounds of acknowledgements eventually make both sides certain"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Time, Causality, and Order",
+      "summary": "Physical clocks are unreliable witnesses, so order must be reconstructed from which events could have influenced which.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Wall Clocks Lie",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "clock skew and drift",
+            "NTP correction",
+            "wall clock versus monotonic clock"
+          ],
+          "target_mental_model": "Given two machines' offsets, predicts when timestamp order contradicts real order and picks the right clock for measuring a duration.",
+          "likely_misconceptions": [
+            "NTP-synchronized clocks agree exactly",
+            "Monotonic clock readings can be compared across machines"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "How Last-Write-Wins Loses Data",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "last-write-wins",
+            "silent loss of an acknowledged write"
+          ],
+          "target_mental_model": "Constructs a skew trace where a later write is discarded with no error, and computes how much skew is needed.",
+          "likely_misconceptions": [
+            "The write with the larger timestamp happened later"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Happens-Before",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "happens-before relation",
+            "concurrent events",
+            "causal chain"
+          ],
+          "target_mental_model": "Classifies any two events on a space-time diagram as causally ordered or concurrent by tracing message paths.",
+          "likely_misconceptions": [
+            "Concurrent means occurring at the same instant",
+            "An earlier timestamp implies influence on a later event"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Lamport Clocks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "logical counter",
+            "max-then-increment receive rule",
+            "total order by tie-break"
+          ],
+          "target_mental_model": "Implements the rules from blank, stamps a trace by hand, and exhibits concurrent events whose stamps suggest a false order.",
+          "likely_misconceptions": [
+            "A smaller Lamport stamp means that event caused the other"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Vector Clocks Detect Concurrency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "vector timestamp",
+            "element-wise comparison",
+            "merge on receive"
+          ],
+          "target_mental_model": "Writes compare and merge from blank, labels event pairs before, after, or concurrent, and predicts metadata growth as writers increase.",
+          "likely_misconceptions": [
+            "Vector clocks resolve conflicting writes",
+            "Two incomparable vectors indicate a bug"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Single-Leader Replication and Its Failures",
+      "summary": "Letting one node order all writes is simple until lag and failover reveal what an acknowledgement really promised.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Shipping the Log to Followers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "leader and follower roles",
+            "replication log",
+            "follower log position"
+          ],
+          "target_mental_model": "Implements log shipping with a follower that resumes after restart, and names a failure replication cannot undo, such as a bad delete.",
+          "likely_misconceptions": [
+            "Replication makes backups unnecessary",
+            "Followers may apply entries in any order as long as all arrive"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "What Does OK Promise?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "synchronous acknowledgement",
+            "asynchronous acknowledgement",
+            "data-loss window"
+          ],
+          "target_mental_model": "For each acknowledgement policy, predicts which confirmed writes can vanish after a leader crash and what stalls when a follower is slow.",
+          "likely_misconceptions": [
+            "An acknowledged write always survives failover",
+            "Waiting for every follower is strictly better"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Stale Reads and Your Own Writes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "replication lag",
+            "read-your-writes guarantee"
+          ],
+          "target_mental_model": "Traces a user who cannot see their own write, designs a read-routing rule to prevent it, and states when the rule fails, such as on a second device.",
+          "likely_misconceptions": [
+            "Lag is a tiny, bounded delay that can be ignored"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Reads That Go Back in Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "monotonic reads",
+            "consistent-prefix reads"
+          ],
+          "target_mental_model": "Produces traces where data disappears or an answer precedes its question, and chooses a mechanism that prevents each.",
+          "likely_misconceptions": [
+            "Reading your own writes implies every other ordering guarantee"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Failover and Split-Brain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "leader promotion",
+            "divergent histories from two leaders",
+            "epoch number"
+          ],
+          "target_mental_model": "Walks a failover in which a paused leader returns, identifies lost and conflicting writes, and states what an epoch number does and does not prevent.",
+          "likely_misconceptions": [
+            "The old leader knows it has been replaced",
+            "Promoting the most up-to-date follower alone prevents split-brain"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Leases, Pauses, and Fencing Tokens",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "time-bounded lease",
+            "process pause",
+            "fencing token checked by the resource"
+          ],
+          "target_mental_model": "Builds the trace where a paused lease holder corrupts data, then writes the storage-side check that rejects it; knows it fails if the resource cannot check tokens.",
+          "likely_misconceptions": [
+            "A lock with a timeout guarantees mutual exclusion",
+            "Checking your own lease just before writing makes the write safe"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Consistency Models and CAP",
+      "summary": "A consistency model is a contract about which client-observed histories are legal, and stronger contracts cost availability or latency.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Histories: What Clients Actually Saw",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "operation invocation and response",
+            "overlapping operations",
+            "read-write register specification"
+          ],
+          "target_mental_model": "Turns a message trace into a client history of intervals and says which operations are ordered in real time and which overlap.",
+          "likely_misconceptions": [
+            "An operation takes effect the instant the client sends it"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Linearizability: Acting Like One Copy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it09",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "linearization point",
+            "real-time order constraint",
+            "single-copy illusion"
+          ],
+          "target_mental_model": "Either places linearization points that make a history legal or proves that no placement exists.",
+          "likely_misconceptions": [
+            "Linearizable and serializable mean the same thing",
+            "All replicas must hold identical data at every instant"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Weaker Contracts: Sequential, Causal, Eventual",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "sequential consistency",
+            "causal consistency",
+            "eventual consistency"
+          ],
+          "target_mental_model": "Finds the strongest model a history satisfies and writes a small history separating each pair of models.",
+          "likely_misconceptions": [
+            "Eventual consistency promises fresh reads after a short bounded delay",
+            "Causal consistency orders concurrent writes identically everywhere"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "CAP and PACELC, Stated Precisely",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "CAP definition of availability",
+            "forced choice during a partition",
+            "latency versus consistency without a partition"
+          ],
+          "target_mental_model": "Reconstructs the two-sided partition argument and states what a design gives up both during and outside partitions.",
+          "likely_misconceptions": [
+            "CAP means pick any two of three",
+            "A distributed system can simply opt out of partitions"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Replication Without a Single Leader",
+      "summary": "Without one node to order writes, correctness rests on overlapping quorums and merge rules, each with sharp limits.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Quorum Reads and Writes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it10",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "replica count N with write and read quorums",
+            "the W + R > N overlap rule",
+            "version numbers to pick the newest value"
+          ],
+          "target_mental_model": "Implements quorum read and write from blank and predicts whether a read must see the last completed write for any set of responders.",
+          "likely_misconceptions": [
+            "W + R > N by itself guarantees linearizability",
+            "The value held by most responders is the newest"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Where Quorums Break",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "partially failed write",
+            "new-then-old read inversion",
+            "sloppy quorum and hinted handoff"
+          ],
+          "target_mental_model": "Constructs stale or inverted reads despite W + R > N, and shows that write-back before returning fixes inversion but not a sloppy quorum's missing overlap.",
+          "likely_misconceptions": [
+            "A write that reports failure is rolled back everywhere",
+            "A sloppy quorum gives the same overlap guarantee as a strict one"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Healing Divergent Replicas",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "read repair",
+            "anti-entropy with Merkle trees",
+            "tombstone"
+          ],
+          "target_mental_model": "Finds differing key ranges by comparing hash trees by hand, and predicts when a deleted key comes back to life.",
+          "likely_misconceptions": [
+            "Removing a key from reachable replicas deletes it",
+            "Read repair alone eventually fixes every replica"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Multiple Leaders and Write Conflicts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it01",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "multi-leader replication",
+            "write-write conflict",
+            "conflict avoidance through a home leader"
+          ],
+          "target_mental_model": "Predicts which writes conflict across two datacenters and compares avoidance with after-the-fact merging, including what breaks when a record's home moves.",
+          "likely_misconceptions": [
+            "Conflicts are too rare to design for",
+            "A second leader adds capacity without changing any guarantee"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Version Vectors and Siblings",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "version vector per value",
+            "causal context on writes",
+            "sibling values"
+          ],
+          "target_mental_model": "Runs a concurrent shopping-cart trace, deciding which writes overwrite and which survive as siblings.",
+          "likely_misconceptions": [
+            "Taking the union of siblings is always a correct merge"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Merges That Always Converge: CRDTs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it03",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "commutative, associative, idempotent merge",
+            "grow-only counter",
+            "strong eventual consistency"
+          ],
+          "target_mental_model": "Writes a grow-only counter and its merge from blank, tests the merge laws, and names an invariant, such as a non-negative balance, that merging cannot protect.",
+          "likely_misconceptions": [
+            "CRDTs make any application logic conflict-free",
+            "Summing two replicas' totals is a safe merge"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Consensus I: Agreement, Terms, and Elections",
+      "summary": "Consensus lets a group make one irreversible decision despite crashes, and Raft builds it from numbered terms and majority votes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Consensus Problem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it04",
+            "ch01.it05",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "agreement",
+            "validity",
+            "termination"
+          ],
+          "target_mental_model": "States consensus as two safety properties and one liveness property, and breaks a naive one-round vote with a split or crash trace.",
+          "likely_misconceptions": [
+            "Every node must be up before a value can be decided",
+            "A single round of majority voting is a consensus protocol"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "What FLP Does and Does Not Forbid",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "FLP impossibility result",
+            "partial synchrony for liveness",
+            "randomization for liveness"
+          ],
+          "target_mental_model": "States FLP's assumptions exactly, explains why safety can hold while progress stalls, and names how real protocols regain progress.",
+          "likely_misconceptions": [
+            "FLP shows consensus is impossible in practice",
+            "FLP says an asynchronous protocol must eventually decide wrongly"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Raft Terms: Watching Leadership Change",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "term number",
+            "follower, candidate, and leader roles",
+            "step down on a higher term"
+          ],
+          "target_mental_model": "Traces a five-node partition and heal, giving each node's role and term after every message.",
+          "likely_misconceptions": [
+            "Only one node can believe it is leader at any moment",
+            "A term is a fixed length of time"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Winning an Election",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it10",
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "RequestVote exchange",
+            "one vote per term",
+            "randomized election timeout"
+          ],
+          "target_mental_model": "Writes the vote-granting handler from blank, proves at most one leader per term, and predicts split votes.",
+          "likely_misconceptions": [
+            "Randomized timeouts are what make elections safe",
+            "A minority partition can elect a leader if it times out first"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Persist Before You Reply",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "persistent term and vote",
+            "persist-before-reply ordering"
+          ],
+          "target_mental_model": "Builds the crash-restart trace that elects two leaders in one term when the vote lives only in memory, then fixes the handler.",
+          "likely_misconceptions": [
+            "Saving state just after sending the reply is good enough"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Consensus II: The Replicated Log and What Rests on It",
+      "summary": "An elected leader turns repeated agreement into a replicated log whose rules ensure committed entries are never lost or reordered.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "AppendEntries and Log Matching",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "previous-entry consistency check",
+            "log matching property",
+            "conflicting suffix replacement"
+          ],
+          "target_mental_model": "Writes the follower handler from blank, repairs divergent logs step by step, and argues log matching by induction.",
+          "likely_misconceptions": [
+            "Every entry that reaches any log will eventually be committed",
+            "A follower keeps its conflicting entries alongside the leader's"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Who May Lead: The Election Restriction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "last-term-then-index comparison",
+            "vote refusal to stale candidates"
+          ],
+          "target_mental_model": "Given five logs, says who can win an election and shows the trace that erases a committed entry if the restriction is removed.",
+          "likely_misconceptions": [
+            "The longest log is the most up to date"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "When Is an Entry Committed?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "commit index",
+            "current-term commit rule",
+            "indirect commitment of earlier entries"
+          ],
+          "target_mental_model": "Reproduces the trace where a majority-stored old-term entry is overwritten, and shows how counting replicas only for current-term entries prevents a false commit.",
+          "likely_misconceptions": [
+            "An entry stored on a majority is automatically committed"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Proving Committed Entries Survive",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it10",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "leader completeness",
+            "state machine safety",
+            "timing condition for progress"
+          ],
+          "target_mental_model": "Writes unaided the overlap argument that no later leader can lack a committed entry, and separately states the timing needed for liveness.",
+          "likely_misconceptions": [
+            "Raft's safety depends on the same timing assumptions as its liveness"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Exactly-Once Effects Through the Log",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "client session and sequence number",
+            "deduplication inside the state machine"
+          ],
+          "target_mental_model": "Traces a leader crash between commit and reply, and writes the apply step that stops a retried command executing twice on any replica.",
+          "likely_misconceptions": [
+            "Raft executes every client command exactly once automatically",
+            "The deduplication table only needs to exist on the current leader"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Serving Fresh Reads",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it02",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "ReadIndex leadership confirmation",
+            "lease-based read",
+            "no-op entry at the start of a term"
+          ],
+          "target_mental_model": "Shows how a cut-off leader serves stale data, then chooses among logged, ReadIndex, and lease reads while naming each one's assumption.",
+          "likely_misconceptions": [
+            "Reading from the leader is always linearizable"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it06",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Changing Membership Safely",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "disjoint-majorities hazard",
+            "one-server-at-a-time change",
+            "non-voting catch-up"
+          ],
+          "target_mental_model": "Shows how jumping from three to five voters can yield two majorities, then sequences a safe change after the leader has committed in its own term.",
+          "likely_misconceptions": [
+            "Changing members is just a configuration file rollout",
+            "An empty new node can vote immediately with no availability risk"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Lab: Break Your Own Raft",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it08",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "fault-injection schedule",
+            "automated invariant checks",
+            "rule removal experiment"
+          ],
+          "target_mental_model": "Builds election and replication in the toy network, injects partitions, reorders, and crashes, then removes one rule at a time and explains the violation it prevented.",
+          "likely_misconceptions": [
+            "Thousands of passing random runs prove the implementation correct"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it08",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Consensus as a Service: Locks and Configuration",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it06",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "coordination service",
+            "linearizable compare-and-set lock",
+            "consensus-issued fencing token"
+          ],
+          "target_mental_model": "Designs a fenced leader lock, stating its safety at the resource, its liveness, and what stops working without a majority.",
+          "likely_misconceptions": [
+            "A consensus-backed lock makes the whole application safe",
+            "Sending all application data through one consensus group will scale it"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Partitioning and Cross-Shard Coordination",
+      "summary": "Splitting data buys scale at the price of new problems: balance, ownership, and atomicity across independent replication groups.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Key Ranges Versus Hashes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it11",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "partition (shard)",
+            "key-range partitioning",
+            "hash partitioning"
+          ],
+          "target_mental_model": "Places a key set under each scheme and predicts which point and range queries touch one shard or all.",
+          "likely_misconceptions": [
+            "Partitioning and replication are alternative choices"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Skew and Hot Keys",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "load skew",
+            "hot key",
+            "key splitting"
+          ],
+          "target_mental_model": "Given an access log, locates the overloaded shard and weighs each mitigation's added read and ordering cost.",
+          "likely_misconceptions": [
+            "Hashing keys eliminates hot spots",
+            "Equal data per shard means equal load"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Rebalancing and Consistent Hashing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it11",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "key movement under mod N",
+            "hash ring with virtual nodes",
+            "fixed partition count"
+          ],
+          "target_mental_model": "Writes ring lookup from blank and counts keys moved when a node joins under mod N, a ring, and fixed partitions.",
+          "likely_misconceptions": [
+            "Consistent hashing balances load perfectly",
+            "Rebalancing is free once the new map is computed"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Who Owns This Shard Now?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06",
+            "ch07.it09",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "partition map",
+            "request routing",
+            "ownership epoch during migration"
+          ],
+          "target_mental_model": "Traces a stale router writing to a former owner mid-migration and closes the hole with epochs checked at the shard.",
+          "likely_misconceptions": [
+            "A partition map update takes effect everywhere instantly"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch03.it06",
+            "ch07.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Secondary Indexes Across Shards",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "document-partitioned local index",
+            "term-partitioned global index",
+            "scatter-gather read"
+          ],
+          "target_mental_model": "Predicts write fan-out, read fan-out, and staleness of each index design for a given query mix.",
+          "likely_misconceptions": [
+            "A global index stays consistent with the data at no extra cost"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Two-Phase Commit and the In-Doubt Window",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch06.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "coordinator and participants",
+            "prepare vote as a durable promise",
+            "in-doubt blocked state"
+          ],
+          "target_mental_model": "Traces two-phase commit with a crash after each message and says what each participant may decide, including when it must block.",
+          "likely_misconceptions": [
+            "A participant that voted yes may abort after a timeout",
+            "Two-phase commit tolerates coordinator failure as consensus does"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Replicated Commit Versus Sagas",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch07.it04",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "two-phase commit over consensus groups",
+            "saga with compensating actions",
+            "exposed intermediate state"
+          ],
+          "target_mental_model": "Designs a cross-shard transfer both ways, naming the invariant visibly broken mid-saga and the outage that still blocks replicated commit.",
+          "likely_misconceptions": [
+            "A saga gives the same isolation as a transaction",
+            "Replicating the coordinator removes every source of blocking"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Buying Order With Bounded Clocks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch04.it02",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "clock uncertainty interval",
+            "commit wait"
+          ],
+          "target_mental_model": "Computes the wait that keeps timestamp order consistent with real time, and shows the violation when true error exceeds the declared bound.",
+          "likely_misconceptions": [
+            "Atomic clocks or GPS reduce clock error to zero"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Design, Attack, and Defend",
+      "summary": "A design is defensible only when each guarantee is tied to a mechanism, an assumption, and a trace of what happens when that assumption fails.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "From Product Brief to Falsifiable Guarantees",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "invariant-first requirements",
+            "per-operation guarantee",
+            "fault budget"
+          ],
+          "target_mental_model": "Turns a vague brief into a table of operations, each with safety and liveness statements under a named fault model.",
+          "likely_misconceptions": [
+            "One consistency level should cover the whole system",
+            "'Highly available and consistent' is a usable requirement"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Latency and Availability Budgets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it12",
+            "ch07.it01",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "quorum round-trip latency",
+            "failure-domain placement",
+            "quorum availability estimate"
+          ],
+          "target_mental_model": "Estimates commit latency and unavailability for three versus five replicas across zones or regions, stating every independence assumption.",
+          "likely_misconceptions": [
+            "Spreading replicas across regions costs nothing in write latency",
+            "More replicas always make writes more available"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Composing the Architecture",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch08.it04",
+            "ch08.it07",
+            "ch09.it02"
+          ],
+          "concepts_introduced": [
+            "control plane versus data plane",
+            "decision record with rejected alternative",
+            "guarantees across component boundaries"
+          ],
+          "target_mental_model": "Produces from blank an architecture choosing replication, partitioning, and consensus per operation, each choice tied to a guarantee and a rejected alternative.",
+          "likely_misconceptions": [
+            "Combining individually correct components yields a correct system"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch07.it09",
+            "ch08.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Failures That Are Not Clean",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch06.it04",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "gray failure",
+            "asymmetric partition",
+            "retry storm",
+            "backoff with jitter"
+          ],
+          "target_mental_model": "Predicts how a slow or half-connected node disrupts a healthy group, and how retries can sustain an outage after its trigger is gone.",
+          "likely_misconceptions": [
+            "A node is either up or down, and everyone agrees which",
+            "Retrying harder helps a struggling service recover"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Attacking a Design",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it08",
+            "ch09.it03",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "adversarial fault schedule",
+            "guarantee-by-fault audit"
+          ],
+          "target_mental_model": "For each guarantee of an unfamiliar design, constructs a partition, pause, skew, reorder, or crash trace that violates it, or argues why none exists.",
+          "likely_misconceptions": [
+            "A design with no known failing trace has been proven correct"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "The Hostile Review",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "claim, mechanism, assumption answer",
+            "conceding a boundary",
+            "repair with its new cost"
+          ],
+          "target_mental_model": "Without notes, answers each attack with guarantee, mechanism, and assumption, concedes where it breaks, and proposes a repair without silently weakening another guarantee.",
+          "likely_misconceptions": [
+            "A strong defense never concedes a weakness",
+            "Naming a technology such as Raft or Kafka answers an objection"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it04",
+            "ch07.it04",
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

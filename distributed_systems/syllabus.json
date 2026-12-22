@@ -1,0 +1,334 @@
+{
+  "topic": "distributed_systems",
+  "label": "Distributed Systems",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Foundations: Code, Crashes, Messages, and Proof",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "State and Handlers From a Blank Page"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What a Crash Erases"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Messages on an Unreliable Network"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Build a Toy Unreliable Network"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Logs, Replay, and Atomicity"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Interleavings and the Lost Update"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Deterministic State Machines"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Invariants and Counterexamples"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Arguing That It Can Never Happen"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Majorities Must Overlap"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Hashing and Modulo Placement"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Counting Failure Odds"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Partial Failure and the Language of Correctness",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Three Disasters in Slow Motion"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Slow or Dead? The Timeout Dilemma"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Retries Without Double Effects"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Name Your Adversary: System Models"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Safety and Liveness"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Two Generals: A Goal No Protocol Reaches"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Time, Causality, and Order",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Wall Clocks Lie"
+        },
+        {
+          "item_index": 2,
+          "item_title": "How Last-Write-Wins Loses Data"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Happens-Before"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Lamport Clocks"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Vector Clocks Detect Concurrency"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Single-Leader Replication and Its Failures",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Shipping the Log to Followers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What Does OK Promise?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Stale Reads and Your Own Writes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reads That Go Back in Time"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Failover and Split-Brain"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Leases, Pauses, and Fencing Tokens"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Consistency Models and CAP",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Histories: What Clients Actually Saw"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Linearizability: Acting Like One Copy"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Weaker Contracts: Sequential, Causal, Eventual"
+        },
+        {
+          "item_index": 4,
+          "item_title": "CAP and PACELC, Stated Precisely"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Replication Without a Single Leader",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Quorum Reads and Writes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Where Quorums Break"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Healing Divergent Replicas"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Multiple Leaders and Write Conflicts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Version Vectors and Siblings"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Merges That Always Converge: CRDTs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Consensus I: Agreement, Terms, and Elections",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Consensus Problem"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What FLP Does and Does Not Forbid"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Raft Terms: Watching Leadership Change"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Winning an Election"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Persist Before You Reply"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Consensus II: The Replicated Log and What Rests on It",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "AppendEntries and Log Matching"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Who May Lead: The Election Restriction"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When Is an Entry Committed?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Proving Committed Entries Survive"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Exactly-Once Effects Through the Log"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Serving Fresh Reads"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Changing Membership Safely"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Lab: Break Your Own Raft"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Consensus as a Service: Locks and Configuration"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Partitioning and Cross-Shard Coordination",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Key Ranges Versus Hashes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Skew and Hot Keys"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rebalancing and Consistent Hashing"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Who Owns This Shard Now?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Secondary Indexes Across Shards"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Two-Phase Commit and the In-Doubt Window"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Replicated Commit Versus Sagas"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Buying Order With Bounded Clocks"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Design, Attack, and Defend",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Product Brief to Falsifiable Guarantees"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Latency and Availability Budgets"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Composing the Architecture"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Failures That Are Not Clean"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Attacking a Design"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Hostile Review"
+        }
+      ]
+    }
+  ]
+}
