@@ -1,0 +1,1579 @@
+{
+  "schema_version": 2,
+  "topic": "Probability & Statistics 02 — Statistical Inference, Hypothesis Testing & Regression",
+  "expertise_level": "novice",
+  "learning_goal": "Design, run, and interpret estimators, confidence intervals, hypothesis tests, and linear regression from scratch (simulation before formalism) and defend what the evidence can and cannot support — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Probability & Statistics | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots",
+    "Rearranging a single equation to solve for one unknown",
+    "Reading and tracing short code (auditing, not writing)",
+    "Running a provided script and reading its printed output"
+  ],
+  "pretraining_gaps": [
+    "Writing short simulation programs unaided (lists, loops, conditionals, functions)",
+    "Pseudo-random draws, seeds and Monte Carlo relative frequency",
+    "Summation notation, mean, median, variance and standard deviation",
+    "Histograms, proportions as areas and quantiles",
+    "Probability 01 core: events, conditional probability, independence, random variables, expectation, Bernoulli and binomial models",
+    "Exponents and logarithms",
+    "Linear Algebra core: lines, vectors, dot product, length, orthogonality and projection"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Code, Data, Chance and Vectors from Scratch",
+      "summary": "Every later inference is a small program that draws, summarizes and compares numbers, so those moves are secured first.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Write a Simulation Loop Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading and tracing short code (auditing, not writing)",
+            "Running a provided script and reading its printed output"
+          ],
+          "concepts_introduced": [
+            "Lists and indexing",
+            "Loop with a condition and an accumulator",
+            "Function with inputs and a return value"
+          ],
+          "target_mental_model": "Hand-traces, then writes from a blank page, a function that counts or totals items in a list; checks the empty list and the first and last index, where loops often break.",
+          "likely_misconceptions": [
+            "Being able to follow code means being able to write it",
+            "Resetting the accumulator inside the loop does not change the result"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Randomness You Can Replay",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots"
+          ],
+          "concepts_introduced": [
+            "Pseudo-random draw",
+            "Random seed",
+            "Relative frequency as a Monte Carlo estimate"
+          ],
+          "target_mental_model": "Simulates dice rolls to estimate a probability and predicts that the wobble tends to shrink with more trials; a seed reproduces a run but adds no accuracy, and wrong simulation rules give a steady wrong answer.",
+          "likely_misconceptions": [
+            "After a run of heads, tails is due",
+            "Fixing the seed makes the estimate more accurate"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Center: Mean, Median and Summation Notation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots"
+          ],
+          "concepts_introduced": [
+            "Summation notation as a loop",
+            "Sample mean",
+            "Median"
+          ],
+          "target_mental_model": "Reads Σ as a loop, computes mean and median by hand and in code, and predicts which moves more when one extreme value is added.",
+          "likely_misconceptions": [
+            "Half the data always lie below the mean",
+            "The mean is always a typical value"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Spread: Variance and Standard Deviation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots"
+          ],
+          "concepts_introduced": [
+            "Deviation from the mean",
+            "Variance as average squared deviation",
+            "Standard deviation in original units"
+          ],
+          "target_mental_model": "Builds variance for five values (dividing by n for now) and predicts the effect of shifting or rescaling every value; one number for spread hides shape and is sensitive to outliers.",
+          "likely_misconceptions": [
+            "Averaging raw deviations measures spread",
+            "Adding a constant to every value increases the spread"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Histograms, Area and Quantiles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Histogram",
+            "Proportion as area",
+            "Quantile"
+          ],
+          "target_mental_model": "Turns a list into a histogram, reads the share of values in a range as area, and finds the 2.5th and 97.5th percentiles by sorting; bar height alone misleads when bin widths differ.",
+          "likely_misconceptions": [
+            "The 95th percentile is 95% of the maximum",
+            "Bar height is a probability regardless of bin width"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Events, Conditioning and Independence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots"
+          ],
+          "concepts_introduced": [
+            "Event probability",
+            "Conditional probability from a frequency table",
+            "Independence"
+          ],
+          "target_mental_model": "Fills a natural-frequency table, reads both P(A|B) and P(B|A), and treats events as independent only when knowing B leaves the probability of A unchanged.",
+          "likely_misconceptions": [
+            "P(A|B) equals P(B|A)",
+            "Mutually exclusive events are independent"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Random Variables, Expectation and the Binomial",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Random variable and its distribution",
+            "Expected value and variance of a distribution",
+            "Bernoulli and binomial models"
+          ],
+          "target_mental_model": "Enumerates heads in three flips and computes expectation and variance; uses the binomial only with fixed n, independent trials and constant p, and sees it break when drawing without replacement from a small pool.",
+          "likely_misconceptions": [
+            "The expected value is the most likely outcome",
+            "Any count of successes is binomial"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Exponents and Logarithms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots"
+          ],
+          "concepts_introduced": [
+            "Exponent as repeated multiplication",
+            "Logarithm as the inverse of exponentiation",
+            "Logs turn products into sums"
+          ],
+          "target_mental_model": "Converts between powers and logs, turns a long product of probabilities into a sum, and predicts that the largest value stays largest after logging; real logarithms require positive inputs.",
+          "likely_misconceptions": [
+            "log(a + b) equals log a + log b",
+            "Taking logs can change which candidate is largest"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Lines, Vectors and the Dot Product",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Arithmetic with fractions, decimals, percentages, negative numbers, squares and square roots",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Slope and intercept",
+            "Vector as an ordered list",
+            "Dot product and length"
+          ],
+          "target_mental_model": "Plots a line from slope and intercept, computes dot products and lengths by hand and in code, and predicts perpendicularity from a zero dot product; dot products need vectors of equal length.",
+          "likely_misconceptions": [
+            "The dot product of two vectors is a vector",
+            "The slope is the line's angle in degrees"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Projection: the Closest Multiple",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Projection onto a vector",
+            "Residual vector",
+            "Orthogonality at the closest point"
+          ],
+          "target_mental_model": "Finds the multiple of one vector closest to another by trial, confirms the shortest leftover is perpendicular to it, then computes the multiplier with dot products; this is undefined for a zero direction vector.",
+          "likely_misconceptions": [
+            "The multiplier must lie between 0 and 1",
+            "The closest point is found by moving straight down in the drawing"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Estimators: One Sample, Many Possible Answers",
+      "summary": "An estimate is one draw from a procedure's sampling distribution, so judge the procedure by simulating it many times.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Population, Sample, Parameter, Statistic",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Population and sample",
+            "Parameter versus statistic",
+            "Simple random sample"
+          ],
+          "target_mental_model": "Builds a toy population with a known truth, draws random samples and says which number is fixed and which varies; the link back to the population fails if the draw systematically misses part of it.",
+          "likely_misconceptions": [
+            "The sample mean is the population mean",
+            "The parameter changes with each new sample"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Sampling Distribution by Brute Force",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Estimator as a rule",
+            "Sampling distribution",
+            "Standard error"
+          ],
+          "target_mental_model": "Loops over fresh samples from the known population, histograms the estimates and reads their SD as the standard error; a real study usually sees only one of those draws.",
+          "likely_misconceptions": [
+            "Standard error and the SD of the data are the same thing",
+            "A histogram of one sample is the sampling distribution"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Judging Estimators: Bias, Variance and MSE",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Bias",
+            "Variance of an estimator",
+            "Mean squared error"
+          ],
+          "target_mental_model": "Ranks the mean, the median and a shrunken mean by simulated MSE and checks MSE = bias² + variance numerically; the winner depends on the population and the true parameter.",
+          "likely_misconceptions": [
+            "An unbiased estimator is always best",
+            "More data removes bias caused by how the data were collected"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Why Divide by n − 1",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Downward bias of the divide-by-n variance",
+            "Bessel's correction",
+            "Degrees of freedom"
+          ],
+          "target_mental_model": "Enumerates every with-replacement sample of size two from a tiny population to show that dividing by n underestimates σ² on average and n − 1 fixes it for independent draws; s itself remains biased.",
+          "likely_misconceptions": [
+            "n − 1 is an arbitrary convention",
+            "If s² is unbiased then s is too"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Maximum Likelihood by Grid Search",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Likelihood as a function of the parameter",
+            "Maximization over a grid",
+            "Log-likelihood"
+          ],
+          "target_mental_model": "For coin-flip data, scores each candidate p by the probability it gives the data, picks the peak and confirms logs keep the same peak; the answer inherits the flaws of the assumed model.",
+          "likely_misconceptions": [
+            "The likelihood of p is the probability that p is true",
+            "Likelihoods across all candidate values of p must sum to 1"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Why Spread Shrinks Like 1/√n",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Variances add for independent draws",
+            "Standard error of the mean σ/√n",
+            "Law of large numbers"
+          ],
+          "target_mental_model": "Enumerates two dice to see variances add, follows that to σ/√n and predicts that halving the standard error takes four times the data; the formula assumes independent draws with finite variance.",
+          "likely_misconceptions": [
+            "Doubling the sample halves the uncertainty",
+            "Averages settle because later draws compensate for earlier ones"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "The Bell Curve Emerges: Central Limit Theorem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Normal curve as area",
+            "z-score",
+            "Central limit theorem"
+          ],
+          "target_mental_model": "Simulates means from a lopsided population, standardizes them, watches them approach the normal curve and predicts tail shares with 68–95–99.7; the claim concerns averages of independent finite-variance draws, not the raw data.",
+          "likely_misconceptions": [
+            "Large samples make the raw data normal",
+            "n = 30 is always enough"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "When the Bell Curve Fails",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Slow convergence under strong skew",
+            "Heavy tails with no mean",
+            "Effective sample size under dependence"
+          ],
+          "target_mental_model": "Predicts, then simulates, that rare large values demand a much bigger n, Cauchy averages never settle, and positively dependent readings carry less information than their count suggests.",
+          "likely_misconceptions": [
+            "Enough data rescues the normal approximation for any source",
+            "10,000 dependent readings are as informative as 10,000 independent ones"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "Standard Error from One Sample",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Plug-in principle",
+            "Estimated standard error s/√n",
+            "Standard error of a proportion"
+          ],
+          "target_mental_model": "Computes s/√n or √(p̂(1 − p̂)/n) from one sample and checks it against the simulated truth; the estimate is itself noisy and misleadingly reads zero when p̂ is 0 or 1.",
+          "likely_misconceptions": [
+            "The computed standard error is the true one",
+            "A standard error of zero means certainty"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Confidence Intervals: Resample First, Formulas Second",
+      "summary": "An interval is a procedure with a long-run hit rate that you can build by resampling and audit against known truths.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The Bootstrap: Resample Your Sample",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it09"
+          ],
+          "concepts_introduced": [
+            "Resampling with replacement",
+            "Bootstrap distribution",
+            "Bootstrap standard error"
+          ],
+          "target_mental_model": "Codes a bootstrap for a mean and a median from one sample and compares its spread with the fresh-sample truth; it imitates sampling variability but adds no information and repairs no collection bias.",
+          "likely_misconceptions": [
+            "The bootstrap creates new data",
+            "The bootstrap distribution is centered on the true parameter"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Percentile Bootstrap Intervals",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Percentile interval",
+            "Confidence level",
+            "Interval width"
+          ],
+          "target_mental_model": "Takes the middle 95% of bootstrap estimates and predicts how width responds to n, spread and confidence level; with small or skewed samples the method can miss more often than advertised.",
+          "likely_misconceptions": [
+            "A 95% interval for the mean holds 95% of the data",
+            "Higher confidence gives a narrower interval"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "What 95% Means: the Coverage Experiment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it09"
+          ],
+          "concepts_introduced": [
+            "Coverage",
+            "Repeated-sampling interpretation",
+            "Monte Carlo error"
+          ],
+          "target_mental_model": "Builds 1,000 intervals from a known population, counts captures and states that 95% rates the procedure, not one computed interval; a probability about the parameter itself would need a prior (Bayesian) model.",
+          "likely_misconceptions": [
+            "This computed interval has a 95% probability of holding the true value",
+            "95% of future sample means will land in this interval"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Formula Intervals: from z to t",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it07",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Margin of error from a critical value",
+            "Student's t distribution",
+            "Degrees of freedom for one mean"
+          ],
+          "target_mental_model": "Shows by coverage simulation that x̄ ± 1.96·s/√n under-covers at small n and that a t critical value repairs this for normal data; compares both with the bootstrap on normal and skewed sources.",
+          "likely_misconceptions": [
+            "1.96 is right for every 95% interval",
+            "The t interval is exact for any data shape"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Intervals for a Proportion",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it09"
+          ],
+          "concepts_introduced": [
+            "Wald interval",
+            "Coverage failure near 0 and 1",
+            "Agresti–Coull adjustment"
+          ],
+          "target_mental_model": "Maps simulated coverage of p̂ ± 1.96·SE across p and n, sees it collapse for rare events, and applies the add-two-successes-and-two-failures fix for 95% intervals.",
+          "likely_misconceptions": [
+            "Zero observed failures means the failure rate is zero",
+            "A 95% formula always delivers 95% coverage"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Where Resampling and Formulas Break",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Parametric bootstrap",
+            "Cluster resampling",
+            "Bootstrap failure for extremes"
+          ],
+          "target_mental_model": "Chooses among formula, parametric simulation and resampling, and demonstrates failures with the sample maximum, tiny samples, heavy tails and repeated measures treated as independent.",
+          "likely_misconceptions": [
+            "The bootstrap is assumption-free",
+            "Agreement between bootstrap and formula proves both are right"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Hypothesis Tests: Simulate the Null World",
+      "summary": "A test asks how often a specified no-effect world would produce data at least as extreme as yours.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Build the Null World",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Null and alternative hypotheses",
+            "Test statistic",
+            "Null distribution"
+          ],
+          "target_mental_model": "Before looking at the outcome, writes the no-effect world as code (such as a fair coin), picks a statistic and builds its distribution; a wrong null world answers the wrong question.",
+          "likely_misconceptions": [
+            "Hypotheses are statements about the sample",
+            "The null hypothesis is what the researcher believes"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The p-Value as a Tail Proportion",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "p-value",
+            "One-sided versus two-sided tests",
+            "Significance level α"
+          ],
+          "target_mental_model": "Counts null simulations at least as extreme as the observation, with direction and α fixed beforehand; the number is trustworthy only if the null model and data-collection rule match what happened.",
+          "likely_misconceptions": [
+            "The p-value is the probability that the null is true",
+            "The side can be chosen after seeing the data"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Permutation Tests: Shuffle the Labels",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Exchangeability under the null",
+            "Label shuffling",
+            "Add-one Monte Carlo p-value"
+          ],
+          "target_mental_model": "Writes a two-group shuffle test unaided, reports (extreme + 1)/(shuffles + 1) and shuffles only as the design allows; unequal spreads with unequal group sizes can mislead it as a test of means.",
+          "likely_misconceptions": [
+            "Shuffling and bootstrapping answer the same question",
+            "A permutation test has no assumptions"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Evidence, Effect Size and Silence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Failing to reject",
+            "Effect size",
+            "Practical versus statistical significance"
+          ],
+          "target_mental_model": "Rewrites 'p < 0.05' as an estimate with an interval and explains why a large p-value with a wide interval is inconclusive rather than proof of no effect.",
+          "likely_misconceptions": [
+            "Non-significant means no effect",
+            "A smaller p-value means a bigger effect"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Tests and Intervals: One Idea, Two Views",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Test inversion",
+            "Interval as the set of non-rejected values"
+          ],
+          "target_mental_model": "Tests many candidate values and recovers an interval from those not rejected; exact agreement requires a test and interval built from the same statistic and standard error.",
+          "likely_misconceptions": [
+            "Overlapping 95% intervals imply no significant difference",
+            "Any test and any interval must agree"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Parametric Tests Versus Resampling",
+      "summary": "Classical tests are formula shortcuts to null distributions, valid only as far as their assumptions hold.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Proportions: Exact, z and Simulated",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch01.it07",
+            "ch01.it09"
+          ],
+          "concepts_introduced": [
+            "Exact binomial test",
+            "z statistic for a proportion",
+            "Normal approximation to a count"
+          ],
+          "target_mental_model": "Runs one test three ways, uses the null value p₀ in the z standard error and predicts that the shortcut drifts when expected successes or failures are few.",
+          "likely_misconceptions": [
+            "The normal shortcut is equally good for rare events",
+            "All three methods must give identical p-values"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "One-Sample and Paired t-Tests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "t statistic",
+            "t null distribution",
+            "Paired differences"
+          ],
+          "target_mental_model": "Builds t = (x̄ − μ₀)/(s/√n), verifies its null distribution on simulated normal data, reduces before/after pairs to differences and compares with a sign-flip test, which assumes symmetric differences under the null.",
+          "likely_misconceptions": [
+            "Before and after readings are two independent groups",
+            "t-tests cannot be used on small samples"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Two Groups: Welch Versus the Shuffle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch03.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Standard error of a difference",
+            "Welch's t-test",
+            "Cohen's d"
+          ],
+          "target_mental_model": "Adds two independent variances into one standard error and stages cases where Welch and the shuffle agree or part ways as spreads and group sizes change, reporting the raw difference alongside d.",
+          "likely_misconceptions": [
+            "The standard errors of two groups add directly",
+            "The equal-variance t-test is the safe default"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Tables of Counts: Chi-Square",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Expected counts under independence",
+            "Chi-square statistic",
+            "Chi-square reference curve"
+          ],
+          "target_mental_model": "Derives expected counts from margins, shuffles one variable to build the null distribution and overlays the curve; the curve is unreliable for small expected counts, and significance says nothing about strength.",
+          "likely_misconceptions": [
+            "Expected counts are what the researcher hopes to see",
+            "A large chi-square value means a strong association"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Choose a Test and Defend It",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it03",
+            "ch04.it04",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Matching a test to the design",
+            "Assumption checks with plots",
+            "Second-method sensitivity check"
+          ],
+          "target_mental_model": "For an unfamiliar scenario, names the data type, pairing and independence structure, picks a test and states what would invalidate it; no test rescues dependent data treated as independent.",
+          "likely_misconceptions": [
+            "Passing a normality test proves the t-test is safe",
+            "Trying tests until one is significant is legitimate"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Study Design: Errors, Power and Causation",
+      "summary": "What a study can support is largely fixed before data arrive by who is sampled, who is assigned, how many, and what plan.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Two Ways to Be Wrong",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Type I error",
+            "Type II error",
+            "Long-run error rate of a rule"
+          ],
+          "target_mental_model": "Runs one decision rule in a no-effect world and a real-effect world and counts false alarms and misses; α controls the first only if the null model and procedure hold.",
+          "likely_misconceptions": [
+            "α is the chance that this significant result is wrong",
+            "Lowering α at fixed n reduces both errors"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Power and Sample Size by Simulation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Statistical power",
+            "Smallest effect worth detecting",
+            "Sample size from a power curve"
+          ],
+          "target_mental_model": "Codes a power curve and chooses n, predicting that halving the target effect needs about four times the data; the answer is only as good as the assumed effect and spread.",
+          "likely_misconceptions": [
+            "Power computed from the observed effect explains a null result",
+            "Significance in a tiny study is especially convincing"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Who Was Sampled, Who Was Assigned",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Random sampling and generalization",
+            "Random assignment and causation",
+            "Confounding",
+            "Selection bias"
+          ],
+          "target_mental_model": "Places a study in the sampled-by-assigned grid and states what it supports; randomization balances confounders on average, not in every run, and selective dropout can break it.",
+          "likely_misconceptions": [
+            "A huge observational dataset proves causation",
+            "Random sampling and random assignment are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Cutting Noise: Blocking and Pairing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Blocking",
+            "Matched-pairs design",
+            "Analysis that mirrors the design"
+          ],
+          "target_mental_model": "Simulates paired and unpaired experiments, shows pairing buys power when partners are alike and little when they are not, and randomizes and shuffles within pairs.",
+          "likely_misconceptions": [
+            "Pairing always increases power",
+            "A paired design can be analyzed as two independent groups"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Simpson's Paradox and Selection Effects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Stratification",
+            "Simpson's paradox",
+            "Collider bias"
+          ],
+          "target_mental_model": "Builds a table where every subgroup favors A but the total favors B, then uses the causal story, not the numbers alone, to decide which comparison answers the question.",
+          "likely_misconceptions": [
+            "Adjusting for more variables always removes bias",
+            "The subgroup answer is always the right one"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Write the Analysis Plan First",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Primary outcome",
+            "Stopping rule",
+            "Exploratory versus confirmatory analysis"
+          ],
+          "target_mental_model": "Fixes question, outcome, n, test, exclusions and stopping rule on one page before seeing data and labels later choices exploratory; a good plan cannot repair a biased design.",
+          "likely_misconceptions": [
+            "Changing the plan after peeking is fine if the change seems reasonable",
+            "Exploratory analysis is illegitimate"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "The p-Value and Multiple-Testing Traps",
+      "summary": "Error rates belong to the whole search, so every extra look, test and analysis choice must be counted.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "What a Significant Result Is Worth",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Prior share of true effects",
+            "False share among significant results",
+            "Effect of power on that share"
+          ],
+          "target_mental_model": "Builds a 1,000-hypothesis table from prior share, power and α and shows 45 of 125 hits are false at 10% true, 80% power and α = 0.05; in real research the prior share is usually uncertain.",
+          "likely_misconceptions": [
+            "p = 0.04 means a 4% chance the finding is false",
+            "α = 0.05 means 5% of significant findings are false"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Many Tests and Family-Wise Error",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Family-wise error rate",
+            "Uniform p-values under a true null",
+            "Bonferroni and Holm corrections"
+          ],
+          "target_mental_model": "Simulates 20 independent all-null tests, sees at least one hit about 64% of the time, then controls this with Bonferroni or Holm at a cost in power; uniformity requires an exact null and a continuous statistic.",
+          "likely_misconceptions": [
+            "Testing each hypothesis at 0.05 keeps the study at 0.05",
+            "Under a true null, p-values cluster near 1"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "False Discovery Rate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "False discovery rate",
+            "Benjamini–Hochberg procedure",
+            "FDR versus family-wise control"
+          ],
+          "target_mental_model": "Sorts p-values, applies the Benjamini–Hochberg step-up line by hand and in code and checks the average false share across simulations; the guarantee assumes independence or a form of positive dependence.",
+          "likely_misconceptions": [
+            "Each discovery at FDR 10% has a 10% chance of being false",
+            "No single study can exceed 10% false discoveries at FDR 10%"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Peeking and Optional Stopping",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Optional stopping",
+            "Error inflation from repeated looks",
+            "Pre-planned sequential thresholds"
+          ],
+          "target_mental_model": "Simulates a no-effect A/B test checked after every batch, watches false alarms climb past α and repairs it with a fixed n or stricter per-look thresholds planned in advance.",
+          "likely_misconceptions": [
+            "Stopping once p < 0.05 is harmless efficiency",
+            "Peeking is safe if the data are never edited"
+          ],
+          "spiral_links": [
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Forking Paths and the Winner's Curse",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Researcher degrees of freedom",
+            "Selective reporting",
+            "Winner's curse"
+          ],
+          "target_mental_model": "Manufactures significance from pure noise by varying outcomes, subgroups and exclusions, then shows that significance-filtered estimates overstate real effects, especially when power is low.",
+          "likely_misconceptions": [
+            "Multiplicity counts only the tests that are reported",
+            "A significant estimate is an unbiased estimate"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Linear Regression from Scratch: The Fit",
+      "summary": "A least-squares fit is found first by search and then explained as projecting the data onto what the predictors can express.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Scatterplots and Correlation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it09",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Scatterplot pattern",
+            "Covariance",
+            "Correlation coefficient"
+          ],
+          "target_mental_model": "Computes r as an averaged product of z-scores and sketches clouds for a given r; it measures straight-line association only, so curves and single outliers can fool it.",
+          "likely_misconceptions": [
+            "r = 0 means no relationship",
+            "r is the slope of the line"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Fit a Line by Search",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it01",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Residual",
+            "Sum of squared errors",
+            "Grid search over slope and intercept"
+          ],
+          "target_mental_model": "Codes a search over candidate lines for the smallest squared error and predicts how one outlier drags the line compared with an absolute-error fit.",
+          "likely_misconceptions": [
+            "Residuals are measured perpendicular to the line",
+            "The best line passes through the most points"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Least Squares as Projection",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Column space of ones and x",
+            "Centering makes the columns orthogonal",
+            "Residuals orthogonal to every column"
+          ],
+          "target_mental_model": "Centers x, finds intercept and slope as two separate projections, confirms residuals are orthogonal to both columns and matches the search result; there is no unique slope if x never varies.",
+          "likely_misconceptions": [
+            "Residuals summing to zero shows the line fits well",
+            "The projection picture and the scatterplot are the same space"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Reading Slope, Intercept and R²",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Slope as a predicted difference",
+            "Extrapolation",
+            "Coefficient of determination R²"
+          ],
+          "target_mental_model": "States a slope with units in 'associated with' language, checks whether the intercept is meaningful and reads R² as variance accounted for; data alone do not support predictions outside the observed x range.",
+          "likely_misconceptions": [
+            "The slope says what y will do if x is changed",
+            "A high R² proves the model is right"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Regression to the Mean",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Regression to the mean",
+            "Predictions shrink when |r| < 1"
+          ],
+          "target_mental_model": "Simulates two noisy test scores and predicts why the top group falls back with no intervention; this describes group averages, not every individual, and vanishes when |r| = 1.",
+          "likely_misconceptions": [
+            "A drop after an extreme score shows something changed",
+            "Every individual moves toward the average"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Several Predictors: Holding Others Fixed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Multiple regression",
+            "Adjusted coefficient",
+            "Collinearity"
+          ],
+          "target_mental_model": "Reproduces an adjusted slope by regressing residuals on residuals and predicts instability when predictors are nearly redundant; adjustment covers only measured, adequately modelled variables.",
+          "likely_misconceptions": [
+            "Controlling for variables makes a coefficient causal",
+            "Each coefficient equals its one-predictor slope"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Regression Inference, Diagnostics and the Limits of Evidence",
+      "summary": "Coefficients are uncertain estimates, and every claim built on them must survive both a model check and a design check.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "How Much Would the Slope Wobble?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch01.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Signal-plus-noise model",
+            "Sampling distribution of a slope",
+            "Drivers of slope precision"
+          ],
+          "target_mental_model": "Simulates data from a known line, histograms the fitted slopes and predicts a tighter spread with more points, less noise and wider x, under the assumed noise model.",
+          "likely_misconceptions": [
+            "The fitted line is the true line",
+            "Bunching x values together makes the slope more precise"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Resampling a Regression",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Pairs bootstrap",
+            "Residual bootstrap",
+            "Permutation test of no association"
+          ],
+          "target_mental_model": "Codes a pairs-bootstrap interval and a shuffle-y test and states each method's assumptions; the residual bootstrap needs a correct line with independent, equally spread noise.",
+          "likely_misconceptions": [
+            "A slope is bootstrapped by resampling x and y separately",
+            "Rejecting a zero slope shows a strong or causal relationship"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Decoding the Regression Table",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Residual standard error",
+            "Standard error of a coefficient",
+            "Coefficient t-test and interval"
+          ],
+          "target_mental_model": "Rebuilds estimate, SE, t, p and interval for one slope with n − 2 degrees of freedom and compares with resampling; the formulas lean on independent, equal-variance and, at small n, roughly normal noise.",
+          "likely_misconceptions": [
+            "Significance stars mark the important predictors",
+            "A coefficient's p-value measures predictive accuracy"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Mean Line Versus New Point",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Interval for the mean response",
+            "Prediction interval",
+            "Widening away from the center of x"
+          ],
+          "target_mental_model": "Predicts which band is wider and why only the mean-response band shrinks toward zero width with more data; prediction intervals depend heavily on the assumed noise shape.",
+          "likely_misconceptions": [
+            "The confidence band should contain most data points",
+            "Enough data shrinks prediction intervals to zero"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Residual Diagnostics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch01.it08",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Curvature and unequal spread in residual plots",
+            "Leverage and influence",
+            "Dependent errors"
+          ],
+          "target_mental_model": "Matches a residual plot to the broken assumption and the claim it damages, picks a remedy (log transform, added term, cluster resampling) and says what remains unfixed.",
+          "likely_misconceptions": [
+            "x and y themselves must be normally distributed",
+            "Every high-leverage point strongly changes the line"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it08",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Searching for Predictors Without Fooling Yourself",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it06",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Overfitting",
+            "Holdout evaluation",
+            "Post-selection inference"
+          ],
+          "target_mental_model": "Adds pure-noise predictors, watches training R² rise and some look significant, then tests them on held-out data; ordinary p-values are invalid after selecting on the same data.",
+          "likely_misconceptions": [
+            "A higher R² means a better model",
+            "p-values from the finally chosen model can be read as usual"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Design, Analyze and Defend",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it05",
+            "ch08.it04",
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Claim ladder: description, association, causation",
+            "Limitations statement"
+          ],
+          "target_mental_model": "Unaided, plans a study, codes simulation and formula analyses, reports estimates with intervals and states which claims the evidence supports, which it cannot, and what new evidence would change the verdict.",
+          "likely_misconceptions": [
+            "A correct computation guarantees a correct conclusion",
+            "Stating limitations weakens an analysis"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "topic": "probability_statistics_02_statistical_inference_hypothesis_testing_regression",
+  "label": "Probability & Statistics 02 — Statistical Inference, Hypothesis Testing & Regression",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Code, Data, Chance and Vectors from Scratch",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Write a Simulation Loop Unaided"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Randomness You Can Replay"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Center: Mean, Median and Summation Notation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Spread: Variance and Standard Deviation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Histograms, Area and Quantiles"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Events, Conditioning and Independence"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Random Variables, Expectation and the Binomial"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Exponents and Logarithms"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Lines, Vectors and the Dot Product"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Projection: the Closest Multiple"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Estimators: One Sample, Many Possible Answers",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Population, Sample, Parameter, Statistic"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Sampling Distribution by Brute Force"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Judging Estimators: Bias, Variance and MSE"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Divide by n − 1"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Maximum Likelihood by Grid Search"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Spread Shrinks Like 1/√n"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Bell Curve Emerges: Central Limit Theorem"
+        },
+        {
+          "item_index": 8,
+          "item_title": "When the Bell Curve Fails"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Standard Error from One Sample"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Confidence Intervals: Resample First, Formulas Second",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Bootstrap: Resample Your Sample"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Percentile Bootstrap Intervals"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What 95% Means: the Coverage Experiment"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Formula Intervals: from z to t"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Intervals for a Proportion"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Where Resampling and Formulas Break"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Hypothesis Tests: Simulate the Null World",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Build the Null World"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The p-Value as a Tail Proportion"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Permutation Tests: Shuffle the Labels"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Evidence, Effect Size and Silence"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Tests and Intervals: One Idea, Two Views"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Parametric Tests Versus Resampling",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Proportions: Exact, z and Simulated"
+        },
+        {
+          "item_index": 2,
+          "item_title": "One-Sample and Paired t-Tests"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Two Groups: Welch Versus the Shuffle"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Tables of Counts: Chi-Square"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Choose a Test and Defend It"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Study Design: Errors, Power and Causation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Ways to Be Wrong"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Power and Sample Size by Simulation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Who Was Sampled, Who Was Assigned"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cutting Noise: Blocking and Pairing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Simpson's Paradox and Selection Effects"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Write the Analysis Plan First"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "The p-Value and Multiple-Testing Traps",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What a Significant Result Is Worth"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Many Tests and Family-Wise Error"
+        },
+        {
+          "item_index": 3,
+          "item_title": "False Discovery Rate"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Peeking and Optional Stopping"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Forking Paths and the Winner's Curse"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Linear Regression from Scratch: The Fit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Scatterplots and Correlation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Fit a Line by Search"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Least Squares as Projection"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reading Slope, Intercept and R²"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Regression to the Mean"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Several Predictors: Holding Others Fixed"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Regression Inference, Diagnostics and the Limits of Evidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How Much Would the Slope Wobble?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Resampling a Regression"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Decoding the Regression Table"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mean Line Versus New Point"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Residual Diagnostics"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Searching for Predictors Without Fooling Yourself"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Design, Analyze and Defend"
+        }
+      ]
+    }
+  ]
+}
