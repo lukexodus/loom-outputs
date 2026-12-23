@@ -1,0 +1,1853 @@
+{
+  "schema_version": 2,
+  "topic": "Python Production & Numerical Computing",
+  "expertise_level": "novice",
+  "learning_goal": "Write clean, typed, tested Python from a blank file (data structures, OOP/protocols, async, packaging) and implement vectorized numerical/tabular pipelines in NumPy and Polars/Pandas without slow Python loops — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "basic arithmetic",
+    "rearranging a single linear equation",
+    "saving files and navigating folders",
+    "reading technical English"
+  ],
+  "pretraining_gaps": [
+    "Running Python files from a terminal: paths, working directory, REPL vs script",
+    "Execution model: objects, name binding, and tracing code by hand",
+    "Unaided core syntax: expressions, branches, loops, functions",
+    "Reading tracebacks and checking expectations with assert",
+    "Imports, virtual environments, and installing libraries",
+    "Memory layout and number representation (fixed-width integers, floating point)",
+    "Grids: shape, zero-based indexing, row-major order",
+    "Sum, mean, and standard deviation by hand, without probability formalism",
+    "Counting operations to compare how work grows with input size"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Machine, Language Core, and Hand-Tracing",
+      "summary": "Build a runnable, traceable picture of code and of data in memory before any production or numerical work.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Run Your First File: Terminal, Paths, Script vs REPL",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "saving files and navigating folders",
+            "reading technical English"
+          ],
+          "concepts_introduced": [
+            "Working directory and relative paths",
+            "Running a script with python file.py",
+            "REPL session vs saved script"
+          ],
+          "target_mental_model": "Writes a two-line script from a blank file, runs it, and predicts whether a given command will find it. Boundary: REPL state disappears on exit; only saved files are reproducible.",
+          "likely_misconceptions": [
+            "The terminal finds a file by name from any folder",
+            "Code typed into the REPL is saved automatically"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Names Point to Objects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Object with a type and a value",
+            "Name binding with =",
+            "Rebinding a name"
+          ],
+          "target_mental_model": "Types a short script from memory, draws the name-to-object diagram after each line, and predicts the output. Boundary: the 'labels on objects' model survives later topics (mutation, copies); the 'box holding a copy' model does not.",
+          "likely_misconceptions": [
+            "A variable is a box holding its own copy of a value",
+            "x = x + 1 is an impossible equation"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Expressions, Comparisons, and Indented Branches",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Expressions and operators including // and %",
+            "Boolean comparisons with and, or, not",
+            "if/elif/else blocks defined by indentation"
+          ],
+          "target_mental_model": "Writes a threshold classifier from memory and traces which single branch runs, including exact boundary values. Boundary: one if/elif chain runs at most one branch; separate ifs may run several.",
+          "likely_misconceptions": [
+            "Indentation is only cosmetic",
+            "Every true condition in an if/elif chain executes"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Loops and Accumulators, Traced Line by Line",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "for loop over range",
+            "while loop and termination",
+            "Accumulator traced in a state table"
+          ],
+          "target_mental_model": "Fills a per-iteration trace table and writes sum, count, and maximum loops unaided. Boundary: use while for an unknown repeat count; it never ends if nothing in its condition changes.",
+          "likely_misconceptions": [
+            "range(5) produces 1 through 5",
+            "A while condition is checked continuously, even mid-body"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Functions: Inputs, Return Values, Local Names",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "def, parameters, and arguments",
+            "return vs print",
+            "Local scope and call frames"
+          ],
+          "target_mental_model": "Traces nested calls as a stack of frames and writes small functions from a one-sentence spec. Boundary: a function that ends without return gives None.",
+          "likely_misconceptions": [
+            "print and return do the same thing",
+            "Rebinding a parameter rebinds the caller's name"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Tracebacks, Hypotheses, and assert",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Reading a traceback from the bottom up",
+            "Exception type and message",
+            "assert as an executable expectation"
+          ],
+          "target_mental_model": "Names the error, locates the failing frame, states a cause, and writes one check that confirms it before editing. Boundary: the raising line is where failure surfaced, not always where the bad value was made.",
+          "likely_misconceptions": [
+            "The line that raised is always the line with the mistake",
+            "Rerunning after random edits counts as debugging"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Imports, Virtual Environments, and Installing Libraries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "import of standard-library and third-party modules",
+            "Virtual environment",
+            "Installing with python -m pip"
+          ],
+          "target_mental_model": "Creates a fresh environment, installs pytest, and shows which interpreter and packages are in use. Boundary: a virtual environment isolates installed packages, not the operating system.",
+          "likely_misconceptions": [
+            "pip install makes a package available to every Python on the machine",
+            "A virtual environment is a virtual machine"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Bytes in Memory and Why 0.1 + 0.2 Is Not 0.3",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Memory as numbered byte slots",
+            "Fixed-width integer range and overflow",
+            "Floating-point approximation and tolerance checks"
+          ],
+          "target_mental_model": "Counts the values 8 bits can hold, predicts a fixed-width wrap-around on paper, and writes float comparisons with math.isclose. Boundary: Python's own int grows as needed; fixed-width integers in numeric libraries do not.",
+          "likely_misconceptions": [
+            "Computers store 0.1 exactly",
+            "No number in a Python program can ever overflow"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Grids on Paper: Shape, Indices, Row-Major Order",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "rearranging a single linear equation"
+          ],
+          "concepts_introduced": [
+            "Grid shape as (rows, columns)",
+            "Zero-based (row, column) indexing",
+            "Row-major position = row * n_cols + col"
+          ],
+          "target_mental_model": "Writes both conversions between (row, col) and flat memory position and checks them on a drawn grid. Boundary: row-major is one convention; column-major makes vertical neighbours adjacent instead.",
+          "likely_misconceptions": [
+            "Shape (3, 4) means 3 columns and 4 rows",
+            "Index 1 is the first element"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Sum, Mean, and Spread by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07",
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Mean as sum divided by count",
+            "Deviation from the mean",
+            "Standard deviation"
+          ],
+          "target_mental_model": "Computes mean and standard deviation of four numbers in a table, then writes the loops that do it. Boundary: one extreme value can drag the mean away from every typical value.",
+          "likely_misconceptions": [
+            "The mean is always a typical or middle value",
+            "Averaging the raw deviations measures spread"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Counting Steps: How Work Grows with Input",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Counting basic operations",
+            "Linear vs quadratic growth",
+            "Timing with time.perf_counter"
+          ],
+          "target_mental_model": "Writes single and nested loops with step counters, predicts counts from 10 to 1,000 items, then checks by timing. Boundary: counts rank growth, not seconds; on tiny inputs the worse method may win.",
+          "likely_misconceptions": [
+            "Fewer lines of code means faster code",
+            "Doubling the input always doubles the runtime"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Blank-File Gate: Small Programs from Memory",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Turning a spec into function headers",
+            "Self-checking with assert examples"
+          ],
+          "target_mental_model": "Writes three small programs with branches, loops, and functions from a blank file with no reference. Boundary: passing your own examples does not cover cases you never thought of.",
+          "likely_misconceptions": [
+            "Being able to read code means being able to write it"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Core Data Structures from a Blank File",
+      "summary": "Choose and write the right container by predicting its behaviour and its cost.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Lists, Methods, and Slices",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it12",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Method calls such as items.append(x)",
+            "Index and slice start:stop:step",
+            "In-place methods vs operations returning new lists"
+          ],
+          "target_mental_model": "Predicts slices with negative and out-of-range bounds and writes list edits from memory. Boundary: inserting at the front shifts every later element.",
+          "likely_misconceptions": [
+            "items = items.sort() keeps the sorted list",
+            "A list slice is a live window onto the original"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Mutability, Aliasing, and Copies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Mutable vs immutable objects",
+            "Aliasing",
+            "Shallow vs deep copy"
+          ],
+          "target_mental_model": "Draws object diagrams for nested lists, predicts which names see a change, and writes functions that copy exactly as deep as needed. Boundary: a shallow copy still shares inner objects.",
+          "likely_misconceptions": [
+            "b = a makes an independent copy",
+            "[[0] * 3] * 3 creates three independent rows"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Tuples, Unpacking, and Strings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Tuple as a fixed record",
+            "Sequence unpacking",
+            "String split, strip, and f-strings"
+          ],
+          "target_mental_model": "Parses 'name,score' lines into tuples and formats a report unaided. Boundary: a tuple's slots are fixed, but a list inside it can still change.",
+          "likely_misconceptions": [
+            "String methods change the string in place",
+            "Everything inside a tuple is frozen"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Dictionaries: Lookup, Counting, Grouping",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Key-value mapping",
+            "Missing keys with get and in",
+            "Count-by-key and group-by-key loops"
+          ],
+          "target_mental_model": "Writes frequency and grouping loops from memory and predicts when KeyError occurs. Boundary: keys must be hashable; iteration follows insertion order, not sorted order.",
+          "likely_misconceptions": [
+            "A list can be used as a dictionary key",
+            "Looping over a dict yields its values"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Sets, Hashing, and Choosing by Cost",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Set operations and uniqueness",
+            "Hash-based lookup",
+            "Selecting a container by operation cost"
+          ],
+          "target_mental_model": "Picks list, tuple, dict, or set for a spec, writes it, and justifies the choice with step counts and a timing. Boundary: sets drop order and duplicates; for a few items a list is fine.",
+          "likely_misconceptions": [
+            "Sets remember insertion order",
+            "x in a_list and x in a_set cost the same"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Pythonic Iteration and Sorting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "enumerate and zip",
+            "Functions passed as values (key= and lambda)",
+            "sorted with tuple keys"
+          ],
+          "target_mental_model": "Replaces index-juggling loops with direct iteration and writes a two-field record sort from memory. Boundary: zip silently stops at the shortest input unless strict=True.",
+          "likely_misconceptions": [
+            "Visiting items requires range(len(items))",
+            "zip raises by default when lengths differ"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Comprehensions and Generator Expressions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "List, dict, and set comprehensions",
+            "Filter clauses",
+            "Lazy generator expressions"
+          ],
+          "target_mental_model": "Converts accumulator loops to comprehensions and back and predicts when a generator is exhausted. Boundary: use a plain loop for side effects or tangled logic.",
+          "likely_misconceptions": [
+            "A generator can be looped over twice like a list",
+            "A comprehension handles all items at once instead of one at a time"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Blank-File Build: Log Summarizer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Reading a text file line by line inside a with block",
+            "Decomposing a spec into functions"
+          ],
+          "target_mental_model": "From a written spec and sample data only, writes a runnable script that parses, aggregates, and reports. Boundary: reading a whole file at once fails when it exceeds memory.",
+          "likely_misconceptions": [
+            "Code is written top to bottom in its final form",
+            "Iterating over a file gives one character at a time"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Typed, Tested, Packaged Functions",
+      "summary": "Turn loose scripts into contracts that a type checker, a test runner, and an installer can verify.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Function Signatures in Full",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Keyword and keyword-only arguments",
+            "Default values",
+            "*args and **kwargs"
+          ],
+          "target_mental_model": "Writes a signature from example call sites and predicts which calls raise TypeError. Boundary: defaults are evaluated once, when the def statement runs.",
+          "likely_misconceptions": [
+            "A default of [] is a fresh list on each call",
+            "Keyword arguments must follow definition order"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Type Hints and a Static Checker",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Parameter and return annotations",
+            "Container and union types such as list[int] and str | None",
+            "Static checking with mypy or pyright"
+          ],
+          "target_mental_model": "Annotates functions from memory, predicts what the checker rejects, and narrows None before use. Boundary: hints are not enforced at runtime, so outside data still needs checking.",
+          "likely_misconceptions": [
+            "Python raises at runtime when a hint is violated",
+            "str | None means the argument may be omitted"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Exceptions as Contracts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Raising built-in exceptions",
+            "try/except/else/finally control flow",
+            "Validating input at the boundary"
+          ],
+          "target_mental_model": "Traces the path through try blocks and writes a parser that rejects bad input with a clear ValueError. Boundary: catch only what you can actually handle at that point.",
+          "likely_misconceptions": [
+            "except Exception: pass makes code robust",
+            "finally runs only after an error"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Closures and Decorators",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Closure capturing enclosing names",
+            "Function that wraps a function",
+            "@decorator syntax"
+          ],
+          "target_mental_model": "Expands @deco into its explicit reassignment and writes a timing decorator from scratch. Boundary: a wrapper hides the original name and docstring unless functools.wraps is used.",
+          "likely_misconceptions": [
+            "Decorator code runs only when the decorated function is called",
+            "A closure stores a snapshot of the captured value"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Modules and Imports",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Module as a file with its own namespace",
+            "Import forms",
+            "if __name__ == '__main__' guard"
+          ],
+          "target_mental_model": "Splits a script into two modules and predicts what executes on import versus direct run. Boundary: a local file named like a library (random.py) can shadow it.",
+          "likely_misconceptions": [
+            "Importing a module runs none of its code",
+            "Each import statement re-executes the module"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "A Package with pyproject.toml",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "src-layout package directory",
+            "pyproject.toml metadata and dependencies",
+            "Editable install with pip install -e ."
+          ],
+          "target_mental_model": "Builds a minimal installable package from an empty folder and explains why import now works from anywhere in that environment. Boundary: source edits apply on the next run; new dependencies or entry points need reinstalling.",
+          "likely_misconceptions": [
+            "A file is importable just because it is somewhere on disk",
+            "Editing sys.path by hand is the normal way to import project code"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "pytest: From Spec to Failing Test to Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Test discovery and plain assert",
+            "Arrange-act-assert",
+            "Expected errors with pytest.raises"
+          ],
+          "target_mental_model": "Writes failing tests from a spec, reads the assertion diff, then writes code that makes them pass. Boundary: passing tests show only that the tried cases work.",
+          "likely_misconceptions": [
+            "Passing tests prove the code is correct",
+            "A test that has never failed is trustworthy"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Edge Cases, Parametrize, and Fixtures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Edge-case selection (empty, one, many, invalid)",
+            "pytest.mark.parametrize",
+            "Fixtures and tmp_path"
+          ],
+          "target_mental_model": "Derives a case table from a spec and writes file-based tests that leave no residue. Boundary: compare floats with pytest.approx; tests sharing mutable state can depend on run order.",
+          "likely_misconceptions": [
+            "Many typical inputs cover the edge cases",
+            "A fixture value is shared by all tests by default"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it09",
+          "item_index": 9,
+          "title": "Blank-File Build: Typed, Tested Package",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Signature-first, test-first workflow",
+            "Quality gate: pytest, type checker, ruff"
+          ],
+          "target_mental_model": "From a one-page spec, writes an installable package that passes all three gates with no starter code. Boundary: a clean type check says nothing about whether the logic is right.",
+          "likely_misconceptions": [
+            "Tests and types are added after the code is finished",
+            "If it type-checks, it is correct"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Objects, Protocols, and Lazy Iteration",
+      "summary": "Model state and behaviour behind small interfaces that Python's own syntax and your tests can use.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Classes, Instances, and self",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "class and __init__",
+            "self and instance attributes",
+            "obj.m(x) as Class.m(obj, x)"
+          ],
+          "target_mental_model": "Draws instances in memory, rewrites method calls in their explicit form, and writes a small stateful class unaided. Boundary: with no state to keep, a function is simpler.",
+          "likely_misconceptions": [
+            "self refers to the class",
+            "A list defined in the class body is separate for each instance"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Invariants and Properties",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Class invariant",
+            "@property",
+            "Guarding state changes"
+          ],
+          "target_mental_model": "Writes a class that rejects any invalid state through its public interface and tests that illegal operations raise. Boundary: a leading underscore is a convention, not access control.",
+          "likely_misconceptions": [
+            "A leading underscore makes an attribute inaccessible",
+            "Every attribute needs a getter and a setter"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Dunder Methods: Plugging into Python Syntax",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Special methods invoked by syntax (__repr__, __len__)",
+            "Equality and hashing (__eq__, __hash__)",
+            "Container access (__getitem__, __contains__)"
+          ],
+          "target_mental_model": "Predicts which method each expression calls and writes a class that works with len, ==, [] and in. Boundary: defining __eq__ without __hash__ makes instances unhashable.",
+          "likely_misconceptions": [
+            "== compares contents automatically for any class",
+            "is and == are interchangeable"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Dataclasses and Value Objects",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "@dataclass generated methods",
+            "field(default_factory=...)",
+            "frozen=True"
+          ],
+          "target_mental_model": "Rewrites loose tuples and dicts as typed records from memory and predicts the generated equality and repr. Boundary: annotations are not validated at runtime, and frozen is shallow.",
+          "likely_misconceptions": [
+            "@dataclass checks field types",
+            "frozen=True also freezes a list stored in a field"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Composition, Inheritance, and Domain Errors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Composition (has-a)",
+            "Inheritance and super() (is-a)",
+            "Custom exception hierarchy"
+          ],
+          "target_mental_model": "Writes a has-a or is-a design for a spec, traces which method runs, and predicts which except clause catches. Boundary: inherit only when the child can stand in wherever the parent is expected.",
+          "likely_misconceptions": [
+            "Inheritance is the default way to reuse code",
+            "except ChildError also catches the parent error"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Protocols: Typing by Shape",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Duck typing",
+            "typing.Protocol",
+            "Test fakes behind an interface"
+          ],
+          "target_mental_model": "Writes a Protocol with two unrelated implementations, one a test fake, and predicts the checker's verdict. Boundary: protocols are mainly static; runtime_checkable isinstance only checks that members exist.",
+          "likely_misconceptions": [
+            "A class must inherit from a Protocol to satisfy it",
+            "A Protocol enforces signatures while the program runs"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Iterators and Generators",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Iterable vs iterator (iter and next)",
+            "yield pauses and resumes a frame",
+            "Chained lazy pipeline"
+          ],
+          "target_mental_model": "Steps through next() calls showing where execution pauses and writes a constant-memory file pipeline. Boundary: generators are single-pass; build a list if data must be reused.",
+          "likely_misconceptions": [
+            "Calling a generator function runs its body",
+            "yield ends the function like return"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Context Managers and Guaranteed Cleanup",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it07",
+            "ch02.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "__enter__ and __exit__",
+            "contextlib.contextmanager",
+            "Cleanup order on failure"
+          ],
+          "target_mental_model": "Writes a resource manager both ways and predicts what runs when the body raises. Boundary: cleanup covers exceptions and early returns, not a forcibly killed process.",
+          "likely_misconceptions": [
+            "Code after yield in a @contextmanager runs on error even without try/finally",
+            "with is only for files"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it09",
+          "item_index": 9,
+          "title": "Blank-File Build: Pluggable Record Pipeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch03.it08"
+          ],
+          "concepts_introduced": [
+            "Modeling a domain from a spec",
+            "Injecting components through protocols"
+          ],
+          "target_mental_model": "Writes an installable, typed, tested pipeline with dataclass records, a streaming source, and swappable transforms. Boundary: add an abstraction only when a second implementation or a test needs it.",
+          "likely_misconceptions": [
+            "Good design means a class for everything"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch03.it02",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Async: Overlapping Waits Safely",
+      "summary": "Simulate one event loop switching between paused coroutines, then bound, cancel, and test that work.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Waiting vs Computing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "I/O-bound vs CPU-bound work",
+            "Blocking call",
+            "Concurrency vs parallelism"
+          ],
+          "target_mental_model": "Writes and times a sequential baseline of three simulated slow requests, then draws the overlapped timeline and predicts its total. Boundary: overlapping helps waiting; CPU-heavy work needs processes or native array code.",
+          "likely_misconceptions": [
+            "async makes any code faster",
+            "Concurrency means instructions run at the same instant"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Coroutines and the Event Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Coroutine function vs coroutine object",
+            "await suspension",
+            "Event loop started by asyncio.run"
+          ],
+          "target_mental_model": "Writes a small async program from memory and predicts print order by tracing what runs and what is paused. Boundary: awaiting coroutines one after another is still sequential.",
+          "likely_misconceptions": [
+            "Calling an async function runs it",
+            "await pushes work into the background and moves on"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Tasks and Structured Concurrency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch03.it08"
+          ],
+          "concepts_introduced": [
+            "create_task scheduling",
+            "gather and input-ordered results",
+            "TaskGroup with async with"
+          ],
+          "target_mental_model": "Writes fan-out code, predicts elapsed time and result order, and verifies by timing. Boundary: on failure TaskGroup cancels sibling tasks; gather by default leaves them running.",
+          "likely_misconceptions": [
+            "gather returns results in completion order",
+            "create_task runs the task before the next line"
+          ],
+          "spiral_links": [
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "The Blocked Event Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Cooperative scheduling",
+            "A blocking call stalls every task",
+            "Offloading with asyncio.to_thread"
+          ],
+          "target_mental_model": "Diagnoses a concurrent program that runs sequentially, finds the call that never yields, and rewrites it. Boundary: to_thread suits blocking I/O, not speeding up CPU-bound Python on standard builds.",
+          "likely_misconceptions": [
+            "time.sleep and asyncio.sleep behave the same in a coroutine",
+            "Adding async makes a function non-blocking"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Timeouts, Cancellation, and Failure",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "asyncio.timeout",
+            "CancelledError at await points",
+            "ExceptionGroup and except*"
+          ],
+          "target_mental_model": "Predicts which tasks finish, cancel, or raise in a failing group and writes cleanup that still runs. Boundary: swallowing CancelledError breaks timeouts and task groups.",
+          "likely_misconceptions": [
+            "Cancellation stops a task instantly at any line",
+            "After a timeout, the rest of the timed block still runs"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Bounded Concurrency and Backpressure",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Semaphore limit",
+            "Bounded asyncio.Queue producer-consumer",
+            "Async generators and async for"
+          ],
+          "target_mental_model": "Writes a worker pool handling 100 simulated requests with at most 5 in flight and a clean shutdown. Boundary: unbounded fan-out exhausts sockets or quotas; an unbounded queue exhausts memory.",
+          "likely_misconceptions": [
+            "More simultaneous tasks always means more throughput",
+            "Consumers stop by themselves when the producer finishes"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Blank-File Build: Tested Async Ingester",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch03.it06",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Testing coroutines with pytest-asyncio",
+            "Deterministic fake async source"
+          ],
+          "target_mental_model": "From a spec, writes a typed, tested ingester with timeouts, bounded concurrency, and partial-failure reporting. Boundary: tests that rely on real network timing are flaky.",
+          "likely_misconceptions": [
+            "Plain pytest runs async def tests without a plugin",
+            "One passing run proves the concurrency is correct"
+          ],
+          "spiral_links": [
+            "ch03.it09",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "NumPy Arrays: Memory, Shape, and Indexing",
+      "summary": "See an array as a typed memory buffer viewed through shape and strides, so every selection becomes predictable.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The ndarray: One Buffer, One dtype",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it09",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Homogeneous contiguous buffer",
+            "dtype and itemsize",
+            "ndarray shape and ndim"
+          ],
+          "target_mental_model": "Writes arrays with chosen dtypes, predicts shape and byte size, and contrasts the layout with a list of separate objects. Boundary: fixed-width integers wrap silently in array arithmetic.",
+          "likely_misconceptions": [
+            "An array is just a faster list that keeps mixed types",
+            "Assigning 3.7 into an int array turns it into a float array"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Creating and Indexing Arrays",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Constructors np.array, np.zeros, np.arange",
+            "Multi-axis indexing a[i, j]",
+            "Integer index drops an axis, slice keeps it"
+          ],
+          "target_mental_model": "Writes the index expression for a shaded region of a drawn grid and predicts the result's shape. Boundary: a[:2][0] indexes the first axis twice and differs from a[:2, 0].",
+          "likely_misconceptions": [
+            "a[:2][0] selects the first column of the first two rows",
+            "a[1] and a[1:2] have the same shape"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Views, Copies, and Strides",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Strides",
+            "Basic slicing returns a view",
+            "copy() and np.shares_memory"
+          ],
+          "target_mental_model": "Predicts from strides whether writing through a selection changes the original, and writes non-mutating functions with explicit copies. Boundary: basic slices view; mask and integer-array selections copy, yet assigning into a[mask] writes to the original.",
+          "likely_misconceptions": [
+            "Array slices are copies, as list slices are",
+            "Passing an array to a function gives it a private copy"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Boolean Masks and Integer-Array Indexing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Boolean mask selection and assignment",
+            "Element-wise &, |, ~ with parentheses",
+            "Integer-array indexing"
+          ],
+          "target_mental_model": "Writes compound row filters and paired (row, col) picks from memory, predicting each result's shape. Boundary: two index arrays pair up element by element; np.ix_ forms a sub-grid.",
+          "likely_misconceptions": [
+            "a[[0, 1], [0, 1]] returns a 2x2 block",
+            "and / or combine masks element by element"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Reshape, Transpose, and Joining Axes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "reshape and -1 inference",
+            "Transpose as axis reordering",
+            "concatenate vs stack"
+          ],
+          "target_mental_model": "Traces where each element lands and writes the calls that turn a flat sensor log into (days, sensors, readings). Boundary: reshape keeps element order and requires a matching element count.",
+          "likely_misconceptions": [
+            "a.reshape(4, 3) equals a.T for a (3, 4) array",
+            "Transpose physically rewrites the data"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Shape-Debugging Drills I: Indexing and Reshaping",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Predicting each intermediate shape before running",
+            "Reading shape and index errors",
+            "Shape assertions at function boundaries"
+          ],
+          "target_mental_model": "Given broken code, annotates shapes line by line, finds the first divergence, fixes it, and adds a guarding assert. Boundary: a correct shape does not prove the axes mean what you think.",
+          "likely_misconceptions": [
+            "If no shape error is raised, the axes are right",
+            "Trying reshape and .T until it runs is a fix"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Blank-File Build: Loop-Free Grid Toolkit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch02.it09"
+          ],
+          "concepts_introduced": [
+            "np.testing assertions",
+            "NDArray type annotations"
+          ],
+          "target_mental_model": "Writes, types, and tests crop, flip, threshold, and channel-split functions using indexing only. Boundary: NDArray hints describe dtype rather than shape, so check shapes at runtime.",
+          "likely_misconceptions": [
+            "NDArray[np.float64] guarantees a 2-D input",
+            "assert a == b is a valid test for whole arrays"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Vectorization and Broadcasting",
+      "summary": "Replace element loops with whole-array expressions whose shapes you derive before running.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why Loops Are Slow: Universal Functions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Per-element interpreter overhead",
+            "Universal functions and element-wise operators",
+            "Benchmarking with timeit"
+          ],
+          "target_mental_model": "Rewrites an element loop as one array expression and measures the speed-up at several sizes. Boundary: np.vectorize is still a Python-level loop, and tiny arrays may gain nothing.",
+          "likely_misconceptions": [
+            "np.vectorize runs Python functions at compiled speed",
+            "Vectorized code is fast mainly because it does less arithmetic"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Reductions Along an Axis",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Reductions sum, mean, std, max",
+            "axis names the dimension that collapses",
+            "keepdims"
+          ],
+          "target_mental_model": "Writes axis reductions on 2-D and 3-D arrays, predicts output shapes, and hand-checks values. Boundary: a single NaN poisons sum and mean unless deliberately skipped.",
+          "likely_misconceptions": [
+            "axis=0 gives one result per row",
+            "keepdims changes the computed values"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Broadcasting Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Right-aligned shape comparison",
+            "Stretching size-1 dimensions",
+            "Incompatible-shape errors"
+          ],
+          "target_mental_model": "Writes the aligned shape table, states the result shape or error before running, and writes per-row and per-column scaling. Boundary: paired sizes must match or be 1; a length-2 axis never repeats to fill length 4.",
+          "likely_misconceptions": [
+            "Shapes are aligned from the left",
+            "Broadcasting first builds full-size copies of the inputs"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Adding Axes for Pairwise Computation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "np.newaxis",
+            "All-pairs (outer) pattern",
+            "Memory cost of intermediate arrays"
+          ],
+          "target_mental_model": "Writes a pairwise distance matrix from scratch, annotating every intermediate shape. Boundary: intermediates grow as n x n x d; process in chunks when they exceed memory.",
+          "likely_misconceptions": [
+            "(n,) and (n, 1) behave the same in arithmetic",
+            "Vectorizing never needs more memory than looping"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Shape-Debugging Drills II: Silent Broadcast Bugs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch05.it06",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Silent wrong-shape broadcasting",
+            "Non-square test data",
+            "Tiny loop reference for verification"
+          ],
+          "target_mental_model": "Finds bugs that raise nothing by tracing shapes and writing tests against a tiny trusted loop. Boundary: the reference loop is for verification, never the production path.",
+          "likely_misconceptions": [
+            "No exception means the broadcast did what was intended",
+            "Testing with square arrays is enough"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Conditional, Cumulative, and Ordering Operations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "np.where",
+            "cumsum and diff",
+            "argmax and argsort"
+          ],
+          "target_mental_model": "Rewrites branching, running-total, and ranking loops from memory, such as a rolling mean built from cumsum. Boundary: a step that depends on the previous computed result may legitimately need a loop or compiled code.",
+          "likely_misconceptions": [
+            "np.where computes only the branch it picks for each element",
+            "Every loop can be vectorized cleanly"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Matrix Multiplication as Many Weighted Sums",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Dot product",
+            "@ and the inner-dimension rule",
+            "Element-wise * vs @"
+          ],
+          "target_mental_model": "Computes a small (2,3) @ (3,2) product by hand, predicts (n,k) @ (k,m) -> (n,m), and writes weighted scoring with @. Boundary: @ needs equal inner sizes; * broadcasts instead.",
+          "likely_misconceptions": [
+            "* performs matrix multiplication on arrays",
+            "A @ B equals B @ A"
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Numerical Correctness: Precision, NaN, and Seeds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Accumulated rounding error and tolerances",
+            "NaN detection and propagation",
+            "Seeded np.random.default_rng"
+          ],
+          "target_mental_model": "Writes tests with chosen tolerances, handles NaN deliberately, and makes random test data repeatable. Boundary: float32 saves memory but loses precision sooner in large computations.",
+          "likely_misconceptions": [
+            "x == np.nan finds missing values",
+            "Float sums are identical in any order"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it09",
+          "item_index": 9,
+          "title": "Blank-File Build: Numerical Pipeline Without Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch06.it07",
+            "ch06.it08",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Column standardization",
+            "Loop-to-array translation workflow"
+          ],
+          "target_mental_model": "Writes a typed, tested module for standardization, weighted scoring, and nearest neighbours with no element loops. Boundary: zero-spread columns cause division by zero and need explicit handling.",
+          "likely_misconceptions": [
+            "One global mean standardizes every column",
+            "Speed should be tuned before correctness is checked"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Tabular Pipelines and Shipping",
+      "summary": "Express table transformations as column operations in Polars and Pandas, then ship the whole system as a tested package.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "DataFrames: Named, Typed Columns",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "DataFrame as equal-length named columns",
+            "Schema with per-column dtypes",
+            "Reading CSV with explicit types"
+          ],
+          "target_mental_model": "Maps a table to a dict of equal-length arrays, writes a typed CSV load, and predicts its schema. Boundary: type inference can be wrong; IDs with leading zeros must be read as text.",
+          "likely_misconceptions": [
+            "A DataFrame has one dtype, like a 2-D array",
+            "CSV files store column types"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Polars Expressions: Select, Derive, Filter",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Expressions built from pl.col",
+            "select vs with_columns",
+            "filter"
+          ],
+          "target_mental_model": "Writes column transformations from memory and predicts the resulting schema and row count. Boundary: map_elements drops back to per-value Python calls.",
+          "likely_misconceptions": [
+            "with_columns changes the original frame",
+            "A row loop is the normal way to compute a column"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Group-By and Windows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Split-apply-combine",
+            "group_by with agg",
+            "Window expressions with over"
+          ],
+          "target_mental_model": "Assigns six rows to groups by hand, then writes both per-group summaries and per-row group statistics. Boundary: Polars group_by output order is not guaranteed unless requested.",
+          "likely_misconceptions": [
+            "Groups come back in original row order by default",
+            "The mean of group means equals the overall mean"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Joins and Row Counts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Join keys",
+            "Inner, left, and anti joins",
+            "Row multiplication from duplicate keys"
+          ],
+          "target_mental_model": "Predicts joined row counts on tiny tables and writes a check that catches unexpected fan-out. Boundary: correctness depends on key uniqueness and matching dtypes; row order is not guaranteed unless requested.",
+          "likely_misconceptions": [
+            "A left join always keeps exactly the left table's row count",
+            "A left join always preserves the left table's row order"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Missing Data",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Polars null vs NaN",
+            "Fill and drop decisions",
+            "How aggregations treat missing values"
+          ],
+          "target_mental_model": "Predicts counts and means with gaps present, then writes and justifies each fill or drop. Boundary: filling changes the statistics; Pandas often marks missing as NaN where Polars uses null.",
+          "likely_misconceptions": [
+            "NaN and null are the same thing everywhere",
+            "Filling gaps with 0 is harmless"
+          ],
+          "spiral_links": [
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Text and Time Columns Without Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "String operations under .str",
+            "Date parsing and the .dt namespace",
+            "Sorting and rolling over time"
+          ],
+          "target_mental_model": "Writes expressions that clean messy labels and timestamps and compute a per-entity rolling figure. Boundary: rolling results are meaningless on unsorted time, and time zones must be explicit.",
+          "likely_misconceptions": [
+            "Dates stored as text sort correctly in any format",
+            "A 7-row window always means 7 days"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Lazy Queries and Testable Transforms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it06",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "LazyFrame and collect",
+            "Reading the optimized query plan",
+            "Frame-equality tests for pure transforms"
+          ],
+          "target_mental_model": "Writes a lazy pipeline as tested stages and reads explain() to predict which rows and columns are pruned. Boundary: Polars 2 streams lazy queries by default, so sort before relying on row order.",
+          "likely_misconceptions": [
+            "scan_csv loads the whole file immediately",
+            "A lazy query returns rows in input order"
+          ],
+          "spiral_links": [
+            "ch03.it07",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Pandas: Index, Alignment, and Assignment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Index-label alignment",
+            ".loc vs .iloc",
+            "Copy-on-Write assignment"
+          ],
+          "target_mental_model": "Predicts the sum of two differently indexed Series and writes assignments that change the intended frame. Boundary: in Pandas 3, chained assignment never updates the original.",
+          "likely_misconceptions": [
+            "Series arithmetic pairs values by position",
+            "df[mask]['col'] = v updates df"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "One Pipeline, Two Libraries, and the NumPy Hand-Off",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it08",
+            "ch07.it07",
+            "ch06.it09"
+          ],
+          "concepts_introduced": [
+            "Pandas groupby, merge, and assign equivalents",
+            "to_numpy hand-off for numeric kernels",
+            "Library default differences"
+          ],
+          "target_mental_model": "Rewrites a Polars pipeline in Pandas and reconciles group order, null join keys, and std. Boundary: apply with a Python function is a hidden loop; np.std divides by n while frame std divides by n-1 by default.",
+          "likely_misconceptions": [
+            "DataFrame.apply is vectorized",
+            "np.std and a DataFrame's std agree by default"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it10",
+          "item_index": 10,
+          "title": "Shipping: Command Line, Wheel, Clean Install",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it09"
+          ],
+          "concepts_introduced": [
+            "Command-line arguments with argparse",
+            "Console-script entry point",
+            "Building and installing a wheel"
+          ],
+          "target_mental_model": "Writes a command-line program, builds a wheel, installs it in a fresh environment, and runs it. Boundary: a wheel carries your code, not the interpreter; libraries declare version ranges, applications lock exact versions.",
+          "likely_misconceptions": [
+            "Working inside the project folder proves an installed copy works",
+            "A reusable library should pin every dependency exactly"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it11",
+          "item_index": 11,
+          "title": "Capstone: Concurrent Ingest to Vectorized Report",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it10",
+            "ch07.it09",
+            "ch04.it07",
+            "ch03.it09"
+          ],
+          "concepts_introduced": [
+            "Typed data contracts between pipeline stages",
+            "Profiling to find the slow stage"
+          ],
+          "target_mental_model": "From an empty directory and a spec, writes an installable, typed, tested package that ingests concurrently and transforms without Python row loops, unaided. Boundary: optimize only measured bottlenecks; data larger than memory needs streaming.",
+          "likely_misconceptions": [
+            "The slow stage is obvious from reading the code",
+            "Converting between libraries is always free"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch06.it05",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

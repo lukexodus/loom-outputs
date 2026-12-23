@@ -1,0 +1,342 @@
+{
+  "topic": "python_production_numerical_computing",
+  "label": "Python Production & Numerical Computing",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Machine, Language Core, and Hand-Tracing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Run Your First File: Terminal, Paths, Script vs REPL"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Names Point to Objects"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Expressions, Comparisons, and Indented Branches"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Loops and Accumulators, Traced Line by Line"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Functions: Inputs, Return Values, Local Names"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tracebacks, Hypotheses, and assert"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Imports, Virtual Environments, and Installing Libraries"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Bytes in Memory and Why 0.1 + 0.2 Is Not 0.3"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Grids on Paper: Shape, Indices, Row-Major Order"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Sum, Mean, and Spread by Hand"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Counting Steps: How Work Grows with Input"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Blank-File Gate: Small Programs from Memory"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Core Data Structures from a Blank File",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Lists, Methods, and Slices"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Mutability, Aliasing, and Copies"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tuples, Unpacking, and Strings"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Dictionaries: Lookup, Counting, Grouping"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sets, Hashing, and Choosing by Cost"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Pythonic Iteration and Sorting"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Comprehensions and Generator Expressions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Blank-File Build: Log Summarizer"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Typed, Tested, Packaged Functions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Function Signatures in Full"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Type Hints and a Static Checker"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Exceptions as Contracts"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Closures and Decorators"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Modules and Imports"
+        },
+        {
+          "item_index": 6,
+          "item_title": "A Package with pyproject.toml"
+        },
+        {
+          "item_index": 7,
+          "item_title": "pytest: From Spec to Failing Test to Code"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Edge Cases, Parametrize, and Fixtures"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Blank-File Build: Typed, Tested Package"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Objects, Protocols, and Lazy Iteration",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Classes, Instances, and self"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Invariants and Properties"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dunder Methods: Plugging into Python Syntax"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Dataclasses and Value Objects"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Composition, Inheritance, and Domain Errors"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Protocols: Typing by Shape"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Iterators and Generators"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Context Managers and Guaranteed Cleanup"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Blank-File Build: Pluggable Record Pipeline"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Async: Overlapping Waits Safely",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Waiting vs Computing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Coroutines and the Event Loop"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tasks and Structured Concurrency"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Blocked Event Loop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Timeouts, Cancellation, and Failure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Bounded Concurrency and Backpressure"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Blank-File Build: Tested Async Ingester"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "NumPy Arrays: Memory, Shape, and Indexing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The ndarray: One Buffer, One dtype"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Creating and Indexing Arrays"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Views, Copies, and Strides"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Boolean Masks and Integer-Array Indexing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reshape, Transpose, and Joining Axes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Shape-Debugging Drills I: Indexing and Reshaping"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Blank-File Build: Loop-Free Grid Toolkit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Vectorization and Broadcasting",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Loops Are Slow: Universal Functions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reductions Along an Axis"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Broadcasting Rules"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Adding Axes for Pairwise Computation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shape-Debugging Drills II: Silent Broadcast Bugs"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Conditional, Cumulative, and Ordering Operations"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Matrix Multiplication as Many Weighted Sums"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Numerical Correctness: Precision, NaN, and Seeds"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Blank-File Build: Numerical Pipeline Without Loops"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Tabular Pipelines and Shipping",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "DataFrames: Named, Typed Columns"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Polars Expressions: Select, Derive, Filter"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Group-By and Windows"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Joins and Row Counts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Missing Data"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Text and Time Columns Without Loops"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Lazy Queries and Testable Transforms"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Pandas: Index, Alignment, and Assignment"
+        },
+        {
+          "item_index": 9,
+          "item_title": "One Pipeline, Two Libraries, and the NumPy Hand-Off"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Shipping: Command Line, Wheel, Clean Install"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Capstone: Concurrent Ingest to Vectorized Report"
+        }
+      ]
+    }
+  ]
+}
