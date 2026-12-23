@@ -1,0 +1,1810 @@
+{
+  "schema_version": 2,
+  "topic": "Machine Learning",
+  "expertise_level": "novice",
+  "learning_goal": "Derive and implement core classical ML algorithms from the mathematics (linear/logistic regression, gradient descent, regularization, trees/ensembles, SVMs, clustering, PCA) and design leak-free evaluation harnesses with no black boxes — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Machine Learning | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)",
+  "assumed_prerequisites": [
+    "Arithmetic with fractions, negative numbers, exponents and square roots",
+    "Rearranging a single equation to isolate one variable",
+    "Reading points and straight lines on x-y axes",
+    "Reading and auditing short programs (variables, conditionals, loops, function calls)",
+    "Running a Python script or notebook in a working environment"
+  ],
+  "pretraining_gaps": [
+    "Writing Python from a blank file: functions, indexing, loops, classes with state, assert tests",
+    "Summation notation and multi-step algebra",
+    "Exponentials and logarithms",
+    "Vectors, dot products, distance and projection",
+    "NumPy shapes, broadcasting, axis reductions and seeded randomness",
+    "Matrix multiplication, transpose, linear systems, independence, rank and invertibility",
+    "Limits, derivatives and minimization",
+    "Chain rule, partial derivatives and gradients",
+    "Proof technique: definitions, assumptions, direct proof and counterexample",
+    "Probability: events, conditioning, independence and Bayes' rule",
+    "Random variables, distributions, area under a density, expectation, variance and covariance",
+    "Sampling, estimators, estimator bias and variance, standard error"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Code, Algebra, Vectors, Calculus and Chance",
+      "summary": "Build, by producing rather than reading, the code and mathematics tools that every later derivation reuses.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Writing Functions from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading and auditing short programs (variables, conditionals, loops, function calls)",
+            "Running a Python script or notebook in a working environment"
+          ],
+          "concepts_introduced": [
+            "Function contract and return value",
+            "Indexing and accumulator loop",
+            "Assert-based self-check"
+          ],
+          "target_mental_model": "Given a plain-English spec, write a function from an empty file, hand-trace its result, then confirm with asserts. Boundary: passing asserts shows correctness only for the cases tested.",
+          "likely_misconceptions": [
+            "Being able to follow code means being able to write it",
+            "print and return are interchangeable"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Objects That Remember: Your Own fit and predict",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Class and instance",
+            "State stored by a method",
+            "fit/predict separation"
+          ],
+          "target_mental_model": "Write a class whose fit learns a number from data and whose predict reuses it, and trace what is stored after each call. Boundary: passing the wrong rows to fit silently contaminates every later prediction.",
+          "likely_misconceptions": [
+            "predict may recompute statistics from whatever data it receives",
+            "Two instances of a class share learned state"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Summation Notation and Multi-Step Algebra",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Rearranging a single equation to isolate one variable",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Sigma notation and index",
+            "Linearity of sums",
+            "Expanding and regrouping a square"
+          ],
+          "target_mental_model": "Translate a sum into a loop and back, and expand Σ(yᵢ − c)² line by line with a reason for each step. Boundary: a factor leaves a sum only if it does not depend on the summation index.",
+          "likely_misconceptions": [
+            "(a + b)² equals a² + b²",
+            "A sum of products equals the product of the sums"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Exponentials and Logarithms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with fractions, negative numbers, exponents and square roots",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Exponential function and e",
+            "Logarithm as its inverse",
+            "Logs turn products into sums"
+          ],
+          "target_mental_model": "Rewrite a product of many small probabilities as a sum of logs and predict why the raw product underflows in code. Boundary: log needs positive inputs and has no expansion rule for a sum.",
+          "likely_misconceptions": [
+            "log(a + b) = log a + log b",
+            "Taking a log changes where a positive function peaks"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Vectors, Dot Products and Distance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Reading points and straight lines on x-y axes",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Vector as one data row",
+            "Dot product",
+            "Norm and Euclidean distance",
+            "Projection onto a direction"
+          ],
+          "target_mental_model": "Compute dot product, norm, distance and projection for 2-D points by hand and read the sign of a dot product from a sketch. Boundary: Euclidean distance is meaningful only when feature units are comparable.",
+          "likely_misconceptions": [
+            "A dot product returns a vector",
+            "Distance is unaffected by the units of each feature"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "NumPy Shapes, Broadcasting and Axes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Array shape and axis",
+            "Broadcasting rule",
+            "Vectorized reduction",
+            "Seeded random generator"
+          ],
+          "target_mental_model": "Predict an expression's output shape before running it and replace a loop with its vectorized equivalent. Boundary: combining shapes (n,) and (n,1) silently builds an n×n result instead of raising an error.",
+          "likely_misconceptions": [
+            "Shapes (n,) and (n,1) behave identically",
+            "Code that runs without error has the right shapes"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Matrix Multiplication as Batched Dot Products",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Matrix product",
+            "Shape compatibility",
+            "Transpose"
+          ],
+          "target_mental_model": "Read Xw as one dot product per row and as a weighted sum of columns, and state the shapes of XᵀX and Xᵀr before computing them. Boundary: AB and BA generally differ, and one may not exist.",
+          "likely_misconceptions": [
+            "Matrix multiplication is element-wise",
+            "AB equals BA"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Solving Linear Systems by Elimination",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Rearranging a single equation to isolate one variable",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Linear system Aw = b",
+            "Gaussian elimination with row swaps",
+            "Back substitution"
+          ],
+          "target_mental_model": "Solve a 3×3 system by hand, then code the solver and check the leftover Aw − b. Boundary: a zero or tiny pivot fails or amplifies error unless rows are swapped.",
+          "likely_misconceptions": [
+            "Solving Aw = b requires computing the inverse of A first",
+            "Row order never matters numerically"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Independence, Rank and Non-Unique Answers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Linear combination and independence",
+            "Rank",
+            "Invertibility"
+          ],
+          "target_mental_model": "Predict none, one or infinitely many solutions from column dependence and whether b is a combination of the columns. Boundary: nearly dependent columns give unique but unstable solutions.",
+          "likely_misconceptions": [
+            "Every square matrix has an inverse",
+            "More equations than unknowns always means no solution"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Derivatives as Local Slopes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading points and straight lines on x-y axes",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Limit of a difference quotient",
+            "Derivative rules for sums, powers, exp and log",
+            "Stationary point and second-derivative test"
+          ],
+          "target_mental_model": "Estimate a slope numerically, derive it symbolically and find a quadratic's minimum by setting the slope to zero. Boundary: zero slope can mark a maximum or flat inflection, and |w| has no derivative at 0.",
+          "likely_misconceptions": [
+            "A zero derivative always means a minimum",
+            "A function has the same slope everywhere"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "The Chain Rule, Node by Node",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Composite function",
+            "Chain rule",
+            "Adding contributions across paths"
+          ],
+          "target_mental_model": "Break (y − (wx + b))² into small steps and multiply local slopes to get the derivatives for w and b. Boundary: when a variable feeds several paths, their contributions add.",
+          "likely_misconceptions": [
+            "The derivative of f(g(x)) is f′(x)·g′(x)",
+            "Only one path matters when a variable appears twice"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Partial Derivatives, Gradients and Gradient Checks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Partial derivative",
+            "Gradient vector",
+            "Steepest-ascent direction",
+            "Central finite-difference check"
+          ],
+          "target_mental_model": "Compute a gradient by hand, draw it on a contour map and verify it numerically. Boundary: finite differences mislead at kinks and lose accuracy when the step is too large or too small.",
+          "likely_misconceptions": [
+            "The negative gradient points straight at the minimum",
+            "A smaller finite-difference step is always more accurate"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Claims, Proofs and Counterexamples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Definition, assumption and claim",
+            "Direct proof by justified steps",
+            "Counterexample"
+          ],
+          "target_mental_model": "Prove that deviations from the mean sum to zero, name what each step relies on, and defeat a false general claim with one counterexample. Boundary: confirming examples never establish a for-all claim.",
+          "likely_misconceptions": [
+            "Several working examples amount to a proof",
+            "A statement and its converse are equivalent"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it14",
+          "item_index": 14,
+          "title": "Probability, Conditioning and Independence",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Arithmetic with fractions, negative numbers, exponents and square roots",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Sample space and event",
+            "Conditional probability",
+            "Independence",
+            "Bayes' rule"
+          ],
+          "target_mental_model": "Compute joint, conditional and reversed probabilities from a 2×2 count table and confirm them by simulation. Boundary: P(A|B) is undefined when P(B) = 0, and independence must be justified, not assumed.",
+          "likely_misconceptions": [
+            "P(A|B) equals P(B|A)",
+            "Independent and mutually exclusive mean the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it15",
+          "item_index": 15,
+          "title": "Random Variables and Distributions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch00.it14"
+          ],
+          "concepts_introduced": [
+            "Random variable",
+            "Discrete distributions (Bernoulli, categorical)",
+            "Density as area (uniform, Gaussian)"
+          ],
+          "target_mental_model": "Match a story to a distribution, sample it and predict the histogram, reading probability as a sum of bars or an area under a curve (the integral idea). Boundary: a named distribution is an assumption that real data may violate.",
+          "likely_misconceptions": [
+            "A density value is a probability",
+            "Measured data is Gaussian by default"
+          ],
+          "spiral_links": [
+            "ch00.it14"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it16",
+          "item_index": 16,
+          "title": "Expectation, Variance and Covariance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it15"
+          ],
+          "concepts_introduced": [
+            "Expectation and its linearity",
+            "Variance",
+            "Covariance and correlation"
+          ],
+          "target_mental_model": "Compute these exactly from a small table, match them by simulation and predict the variance of a sum. Boundary: expectations always add, but variances add only when covariance is zero.",
+          "likely_misconceptions": [
+            "Var(X + Y) always equals Var(X) + Var(Y)",
+            "Zero correlation implies independence"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it15"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it17",
+          "item_index": 17,
+          "title": "Samples, Estimators and Sampling Noise",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it13",
+            "ch00.it16"
+          ],
+          "concepts_introduced": [
+            "Population versus i.i.d. sample",
+            "Estimator as a random variable",
+            "Bias and variance of an estimator",
+            "Standard error"
+          ],
+          "target_mental_model": "Simulate many samples, picture the spread of the sample mean and predict how it shrinks as n grows. Boundary: the σ/√n rule needs independent draws; duplicated or grouped rows carry less information than their count suggests.",
+          "likely_misconceptions": [
+            "An unbiased estimator is correct on every sample",
+            "Quadrupling the data quarters the standard error"
+          ],
+          "spiral_links": [
+            "ch00.it16"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Learning Problem and the First Honest Test",
+      "summary": "Learning is choosing a function from data by reducing a loss, and the evidence that it works must come from data that had no say in the choice.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Data as Matrices: Rows, Features and Targets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Feature matrix X and target vector y",
+            "Model as a parameterized function",
+            "Supervised versus unsupervised task",
+            "Prediction-time availability"
+          ],
+          "target_mental_model": "Turn a raw table into X and y, name what one row represents and mark which columns are known at the moment of prediction. Boundary: if the row unit or prediction moment is undefined, no evaluation is meaningful.",
+          "likely_misconceptions": [
+            "Every column in the table is a legitimate feature",
+            "A model that predicts well has found the cause"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Loss, Empirical Risk and the Best Constant",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it13",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Loss function",
+            "Empirical risk and argmin",
+            "Squared versus absolute loss",
+            "Baseline predictor"
+          ],
+          "target_mental_model": "Derive that the mean minimizes squared loss, argue why the median minimizes absolute loss and set the best constant as the bar to clear. Boundary: a model that wins under one loss can lose under another.",
+          "likely_misconceptions": [
+            "There is one objectively correct loss",
+            "A small error number is good even without a baseline"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "First Learner: k-Nearest Neighbours from Scratch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Distance-based prediction",
+            "Hyperparameter k",
+            "Model flexibility"
+          ],
+          "target_mental_model": "Hand-trace a query point, implement vectorized fit and predict, and predict how the boundary moves with k and feature units. Boundary: distances lose meaning with many irrelevant dimensions.",
+          "likely_misconceptions": [
+            "k = 1, with its near-perfect training score, is the best setting",
+            "Changing a feature's units cannot change predictions"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Training Error, Test Error and Generalization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it17",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Expected risk on unseen data",
+            "Held-out test set",
+            "Overfitting and underfitting"
+          ],
+          "target_mental_model": "Code a seeded split, predict train and test curves across k and treat the test score as a noisy estimate. Boundary: a random split stands in for the future only if rows are independent and resemble deployment data.",
+          "likely_misconceptions": [
+            "Training error estimates performance on new data",
+            "The test set can be consulted repeatedly at no cost"
+          ],
+          "spiral_links": [
+            "ch00.it17",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Linear Regression from the Mathematics",
+      "summary": "Least squares is one bowl-shaped problem that calculus, geometry and probability each solve or explain.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "One Feature: Deriving Slope and Intercept",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it11",
+            "ch00.it12",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Residual",
+            "Squared error as a function of parameters",
+            "Closed-form slope and intercept"
+          ],
+          "target_mental_model": "From a blank page, set both partial derivatives to zero, solve the pair and verify on four points by hand and in code. Boundary: a line misdescribes curved relationships and is dragged by outliers.",
+          "likely_misconceptions": [
+            "The fit minimizes perpendicular distance to the points",
+            "A non-zero slope shows that x causes y"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Many Features: The Normal Equations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch00.it09",
+            "ch00.it12",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Design matrix with intercept column",
+            "Matrix form of squared error",
+            "Gradient of a quadratic",
+            "Normal equations"
+          ],
+          "target_mental_model": "Derive XᵀXw = Xᵀy entry by entry, then in matrix form, and solve it with your own elimination code. Boundary: collinear features make XᵀX singular, so the weights are not unique.",
+          "likely_misconceptions": [
+            "You must compute the explicit inverse of XᵀX",
+            "The largest coefficient marks the most important feature"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Geometry of Least Squares and Residual Diagnosis",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Column space",
+            "Orthogonal projection of y",
+            "Coefficient of determination R²",
+            "Residual plot"
+          ],
+          "target_mental_model": "Picture predictions as the shadow of y on the column space, check Xᵀr = 0 and diagnose misfit from residual patterns. Boundary: training R² never falls when features are added, while test R² can be negative.",
+          "likely_misconceptions": [
+            "A high R² means the model form is right",
+            "R² cannot be negative"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Least Squares as Maximum Likelihood",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it15",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Noise model",
+            "Likelihood of parameters",
+            "Maximum likelihood estimation",
+            "Log-likelihood"
+          ],
+          "target_mental_model": "Write the Gaussian likelihood, take logs and show that the maximizing weights are the least-squares weights. Boundary: this equivalence needs independent Gaussian noise of constant variance; without it the fit still computes but loses this justification.",
+          "likely_misconceptions": [
+            "Likelihood is the probability that the parameters are correct",
+            "Linear regression requires Gaussian features"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it15"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Feature Maps: Curves from Linear Weights",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Feature map (basis expansion)",
+            "Linear in the parameters",
+            "Interaction terms"
+          ],
+          "target_mental_model": "Expand x into polynomial columns, refit with the same solver and predict train and test error as degree rises. Boundary: high-degree polynomials can swing wildly outside the training range.",
+          "likely_misconceptions": [
+            "Linear regression can only fit straight lines",
+            "Raising the degree always improves test error"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Gradient Descent and the Shape of Loss Surfaces",
+      "summary": "When you cannot or should not solve for the minimum directly, walk downhill and let the shape of the surface govern the step.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Walking Downhill in One and Two Dimensions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it12",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Update rule w ← w − η∇L",
+            "Learning rate",
+            "Convergence and divergence",
+            "Stopping criterion"
+          ],
+          "target_mental_model": "Trace iterates on a quadratic by hand, predict from η whether they crawl, settle, oscillate or explode, then code the loop. Boundary: the largest safe η is set by the sharpest curvature.",
+          "likely_misconceptions": [
+            "A larger learning rate always converges faster",
+            "A small gradient guarantees a near-optimal solution"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Convexity: When Downhill Is Enough",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it13",
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Convex function",
+            "Local versus global minimum",
+            "Hessian and non-negative curvature"
+          ],
+          "target_mental_model": "Test convexity with the chord picture and prove squared error never curves downward using ‖Xa‖² ≥ 0. Boundary: convex does not imply a unique minimizer, since collinear features leave a flat valley.",
+          "likely_misconceptions": [
+            "Gradient descent always finds the global minimum",
+            "A convex loss has exactly one solution"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it13",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Conditioning and Leak-Safe Feature Scaling",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it16",
+            "ch01.it04",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Ill-conditioned loss surface",
+            "Standardization",
+            "Statistics fitted on training data only"
+          ],
+          "target_mental_model": "Predict zig-zag paths from stretched contours, standardize with training mean and spread, and map weights back to original units. Boundary: rescaling changes optimization and distance- or penalty-based models, but not unpenalized least-squares predictions.",
+          "likely_misconceptions": [
+            "Standardize the whole dataset before splitting",
+            "Scaling changes what ordinary least squares can represent"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Stochastic and Mini-Batch Gradient Descent",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it17",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Mini-batch gradient as an estimator",
+            "Epoch and shuffling",
+            "Learning-rate decay"
+          ],
+          "target_mental_model": "Predict how batch size changes the jitter of the loss curve and code a seeded training loop with logging. Boundary: when data cannot be fit exactly, a constant step size leaves the weights hovering around the minimum.",
+          "likely_misconceptions": [
+            "A noisy loss curve always means a bug",
+            "Each mini-batch gradient equals the full gradient"
+          ],
+          "spiral_links": [
+            "ch00.it17",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Generalization: Bias, Variance and Regularization",
+      "summary": "Test error splits into irreducible noise, bias from rigidity and variance from sensitivity, and regularization trades the last two.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Bias-Variance Decomposition",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it16",
+            "ch00.it17",
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Irreducible noise",
+            "Bias of a learner",
+            "Variance of a learner",
+            "Expected squared-error decomposition"
+          ],
+          "target_mental_model": "Derive noise + bias² + variance line by line, then measure all three by refitting on many simulated datasets. Boundary: this additive split is derived for squared loss and does not carry over unchanged to 0-1 loss.",
+          "likely_misconceptions": [
+            "Bias and variance can be read off one trained model",
+            "More data cures underfitting from a too-rigid model"
+          ],
+          "spiral_links": [
+            "ch00.it17",
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Validation, Cross-Validation and Learning Curves",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Validation set",
+            "k-fold cross-validation",
+            "Learning curve"
+          ],
+          "target_mental_model": "Code k-fold index splitting, choose a polynomial degree with it and use learning curves to judge whether more data or flexibility would help. Boundary: the winning validation score is optimistic because it was used to choose.",
+          "likely_misconceptions": [
+            "Cross-validation hands back the final trained model",
+            "Tuning on the test set is acceptable when data is scarce"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Ridge Regression: Shrinking Weights",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it02",
+            "ch03.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "L2 penalty",
+            "Regularization strength λ",
+            "Ridge closed form",
+            "Shrinkage"
+          ],
+          "target_mental_model": "Derive (XᵀX + λI)w = Xᵀy on centred data, predict how λ moves weights, bias and variance, and confirm with gradient descent. Boundary: the penalty depends on feature units and should leave the intercept unshrunk.",
+          "likely_misconceptions": [
+            "Regularization always lowers test error",
+            "The intercept should be penalized like any weight"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "The Kink at Zero: Why L1 Gives Exact Zeros",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "L1 penalty",
+            "Subgradient",
+            "Soft-thresholding"
+          ],
+          "target_mental_model": "Solve the one-weight lasso by cases, derive the soft-threshold rule and predict which weights land exactly at zero. Boundary: plain subgradient steps on |w| rarely produce exact zeros.",
+          "likely_misconceptions": [
+            "L1 and L2 penalties shrink weights the same way",
+            "The derivative of |w| at zero is zero"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Lasso by Coordinate Descent and Regularization Paths",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it16",
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Coordinate descent",
+            "Regularization path",
+            "Selection instability under correlation"
+          ],
+          "target_mental_model": "Code coordinate-wise updates, plot weights against λ and choose λ by cross-validation. Boundary: among strongly correlated features, the one selected can flip when the data changes slightly.",
+          "likely_misconceptions": [
+            "A zero lasso weight proves the feature is irrelevant",
+            "The best λ for prediction recovers the true feature set"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Logistic Regression and Classification",
+      "summary": "Squash a linear score into a probability and choose the weights that make the observed labels most likely.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "From Scores to Probabilities: Odds and the Sigmoid",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it14",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Odds and log-odds",
+            "Sigmoid function",
+            "Linear decision boundary"
+          ],
+          "target_mental_model": "Convert between probability, odds and score by hand and draw the p = 0.5 line for given weights. Boundary: a linear boundary cannot separate XOR-shaped classes without new features.",
+          "likely_misconceptions": [
+            "Logistic regression is least squares on 0/1 labels",
+            "Each unit of a feature adds a fixed amount of probability"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Cross-Entropy from Likelihood and Its Gradient",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it11",
+            "ch00.it12",
+            "ch02.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Bernoulli likelihood",
+            "Cross-entropy (negative log-likelihood)",
+            "Gradient Xᵀ(p − y)",
+            "Numerically stable log computation"
+          ],
+          "target_mental_model": "Derive loss and gradient from a blank page, pass a finite-difference check and explain why confident mistakes cost the most. Boundary: on linearly separable data, unpenalized weights grow without bound.",
+          "likely_misconceptions": [
+            "Squared error on sigmoid outputs is just as good",
+            "log(sigmoid(z)) is safe to compute directly for any z"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch00.it12",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "A Regularized Logistic Classifier from Scratch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it04",
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Penalized log-loss objective",
+            "Convexity of log loss",
+            "Convergence monitoring"
+          ],
+          "target_mental_model": "Assemble train-only scaling, unpenalized intercept, L2 penalty and mini-batch loop into a working classifier unaided. Boundary: convex training finds the best weights in this model family, not proof that the family suits the data.",
+          "likely_misconceptions": [
+            "Gradient descent here maximizes training accuracy directly",
+            "Logistic regression cannot overfit"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Many Classes: Softmax Regression",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "One-hot targets",
+            "Softmax function",
+            "Multiclass cross-entropy"
+          ],
+          "target_mental_model": "Compute softmax by hand, derive the per-class gradient and show that two-class softmax reduces to the sigmoid. Boundary: softmax assumes exactly one true class per example.",
+          "likely_misconceptions": [
+            "Softmax gives each class an independent probability",
+            "Softmax outputs are automatically trustworthy confidences"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Leak-Free Evaluation Harnesses",
+      "summary": "An evaluation is a rehearsal of deployment, and using anything that could not be known then is a leak.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Confusion Matrices, Thresholds and Costs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it14",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Confusion matrix",
+            "Precision and recall",
+            "Decision threshold",
+            "Cost-based metric choice"
+          ],
+          "target_mental_model": "Compute metrics by hand at several thresholds and pick one from stated error costs using validation data only. Boundary: accuracy misleads under class imbalance, and precision shifts with class prevalence.",
+          "likely_misconceptions": [
+            "High accuracy means a useful classifier",
+            "0.5 is always the right threshold"
+          ],
+          "spiral_links": [
+            "ch00.it14",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Ranking Quality versus Probability Quality",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "ROC curve and AUC",
+            "Precision-recall curve",
+            "Calibration"
+          ],
+          "target_mental_model": "Build both curves from a sorted list of scores and tell good ranking apart from good probabilities. Boundary: AUC ignores calibration and can look strong while precision on a rare class is poor.",
+          "likely_misconceptions": [
+            "AUC 0.9 means 90% of predictions are correct",
+            "Good ranking implies good probabilities"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "A Taxonomy of Leakage",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it03",
+            "ch04.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Target leakage",
+            "Preprocessing contamination",
+            "Group leakage",
+            "Temporal leakage"
+          ],
+          "target_mental_model": "Given a schema and pipeline description, locate each leak, predict how it distorts the score and prescribe the repair. Boundary: some leaks are invisible in code and scores and surface only from knowing how data was collected.",
+          "likely_misconceptions": [
+            "Leakage only means test rows appearing in training",
+            "A surprisingly high score is a success"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Building the Harness: Pipelines and Splitters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "fit/transform/predict contract",
+            "Fold-local preprocessing",
+            "Stratified, group and time-ordered splits",
+            "Shuffled-label leak test"
+          ],
+          "target_mental_model": "Code a harness that fits every learned statistic inside the training fold, then reproduce and repair an inflated score on pure noise. Boundary: chance-level results on shuffled labels rule out some label leaks, not group, temporal or label-free preprocessing leaks.",
+          "likely_misconceptions": [
+            "Selecting features before cross-validation is harmless",
+            "Random shuffling is right for time-ordered data"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it03",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Nested Cross-Validation and the Sealed Test Set",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it17",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Selection optimism",
+            "Nested cross-validation",
+            "Test-set budget"
+          ],
+          "target_mental_model": "Code inner and outer loops and predict how optimism grows as more configurations compete on one split. Boundary: nested CV scores the whole tuning procedure, not one particular fitted model.",
+          "likely_misconceptions": [
+            "The best cross-validation score is an honest forecast",
+            "Peeking at the test set a few times is harmless"
+          ],
+          "spiral_links": [
+            "ch00.it17",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Uncertainty and Honest Model Comparison",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it17",
+            "ch06.it01",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Confidence interval",
+            "Bootstrap resampling",
+            "Paired model comparison",
+            "Null hypothesis of no difference"
+          ],
+          "target_mental_model": "Bootstrap a metric and the difference between two models on the same resampled rows, and state what the interval does and does not license. Boundary: resample whole groups or time blocks when rows are dependent; fold scores are not independent.",
+          "likely_misconceptions": [
+            "A higher point score proves a better model",
+            "Overlapping per-model intervals prove there is no difference"
+          ],
+          "spiral_links": [
+            "ch00.it17",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Support Vector Machines and Kernels",
+      "summary": "Choose the widest-margin boundary; its solution rests on a few points and can be written with dot products alone, so it can bend.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Margins: How Far Is a Point from a Boundary?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it13",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Signed distance to a hyperplane",
+            "Functional versus geometric margin",
+            "Maximum-margin objective",
+            "Support vectors"
+          ],
+          "target_mental_model": "Derive the margin width 2/‖w‖ and the hard-margin problem, and identify support vectors on a 2-D sketch. Boundary: a hard margin has no solution when the classes overlap.",
+          "likely_misconceptions": [
+            "Every training point shapes the boundary equally",
+            "The SVM score is a probability"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Soft Margins and Hinge Loss by Subgradient Descent",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Slack and the parameter C",
+            "Hinge loss",
+            "Primal subgradient training"
+          ],
+          "target_mental_model": "Rewrite slack constraints as hinge loss plus an L2 penalty, code the solver and predict how C changes margin width. Boundary: a very large C chases noisy points, and unscaled features distort the margin.",
+          "likely_misconceptions": [
+            "A larger C means stronger regularization",
+            "Correctly classified points never incur hinge loss"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Constrained Optimization and the Lagrangian",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it12",
+            "ch00.it13",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Lagrange multiplier",
+            "KKT conditions and complementary slackness",
+            "Primal and dual problems"
+          ],
+          "target_mental_model": "Solve a two-variable constrained problem by sketch, substitution and multiplier, and say which constraints are active. Boundary: KKT conditions are sufficient here because the problem is convex, not in general.",
+          "likely_misconceptions": [
+            "Zeroing the objective's gradient still works under constraints",
+            "Every constraint influences the optimum"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Deriving the SVM Dual",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Dual objective in α",
+            "Weights as a combination of training points",
+            "Box constraint from C"
+          ],
+          "target_mental_model": "Derive the dual line by line, with the bias absorbed as a constant feature, and show that only pairwise dot products remain. Boundary: absorbing the bias penalizes it; the standard unpenalized bias adds the constraint Σαᵢyᵢ = 0.",
+          "likely_misconceptions": [
+            "The dual yields a different classifier from its primal",
+            "The dual is always the cheaper problem to solve"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Solving the Dual by Coordinate Ascent",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "One-variable dual update",
+            "Clipping to the box",
+            "Reading support vectors from α"
+          ],
+          "target_mental_model": "Update one α at a time, code the solver and check it against the primal of the same formulation. Boundary: with an unpenalized bias, single-variable moves break the equality constraint, so pairs must move together (SMO).",
+          "likely_misconceptions": [
+            "Every training point ends with a non-zero α",
+            "One pass over the data is enough to converge"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "The Kernel Trick: Features You Never Build",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it02",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Kernel as a feature-space dot product",
+            "Gram matrix",
+            "Positive semidefinite validity condition"
+          ],
+          "target_mental_model": "Expand a quadratic kernel to reveal its hidden features, then swap kernels into your dual solver. Boundary: the Gram matrix grows as n², and an arbitrary similarity score need not be a valid kernel.",
+          "likely_misconceptions": [
+            "A kernel first computes the high-dimensional features",
+            "Any similarity function is a valid kernel"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "RBF Kernels and Tuning Flexibility Honestly",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "RBF kernel",
+            "Bandwidth γ",
+            "Joint search over γ and C"
+          ],
+          "target_mental_model": "Predict boundary shape from γ and C before plotting, then tune both with nested cross-validation. Boundary: RBF similarity depends on feature scale and degrades among many irrelevant features.",
+          "likely_misconceptions": [
+            "A more flexible kernel always generalizes better",
+            "γ and C can be tuned independently of one another"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Decision Trees and Ensembles",
+      "summary": "A tree is a greedy sequence of questions; averaging many trees tames variance, while adding them in sequence chips away at bias.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Choosing a Split: Impurity and Information Gain",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it14",
+            "ch00.it16",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Axis-aligned split",
+            "Gini impurity",
+            "Entropy",
+            "Impurity decrease"
+          ],
+          "target_mental_model": "Score every threshold of a tiny table by hand, pick the best split and then code the search. Boundary: a one-step greedy search can miss XOR-like structure where no single split helps.",
+          "likely_misconceptions": [
+            "Trees need standardized features",
+            "The best split now guarantees the best tree overall"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Growing a Classification Tree by Recursion",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it04",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Recursion and base case",
+            "Leaf prediction",
+            "Depth and leaf-size limits"
+          ],
+          "target_mental_model": "Trace the recursion on eight rows, code fit and predict, and forecast train and test error as depth grows. Boundary: an unlimited tree readily memorizes label noise.",
+          "likely_misconceptions": [
+            "Zero training error marks a good tree",
+            "Every branch must grow to the same depth"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Regression Trees and Tree Instability",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Squared-error split criterion",
+            "Piecewise-constant prediction",
+            "High variance of single trees"
+          ],
+          "target_mental_model": "Derive why each leaf predicts its mean and show how changing a few rows can reshape the tree. Boundary: a tree cannot predict outside the range of its training targets.",
+          "likely_misconceptions": [
+            "A regression tree continues a trend beyond the data",
+            "A tree's structure is a stable fact about the data"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Bagging and Random Forests",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it16",
+            "ch06.it06",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Bootstrap aggregation",
+            "Variance of correlated averages",
+            "Random feature subsets",
+            "Out-of-bag estimate"
+          ],
+          "target_mental_model": "Derive ρσ² + (1 − ρ)σ²/B, explain why decorrelating trees helps and code a forest with out-of-bag scoring. Boundary: averaging does not remove bias, and out-of-bag scores are optimistic for grouped or time-ordered data.",
+          "likely_misconceptions": [
+            "Adding trees to a forest overfits it the way adding depth does",
+            "Bagging rescues an underfitting learner"
+          ],
+          "spiral_links": [
+            "ch00.it16",
+            "ch04.it01",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Boosting as Gradient Descent on Predictions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Additive stagewise model",
+            "Negative gradient as pseudo-residual",
+            "Per-tree step size",
+            "Early stopping"
+          ],
+          "target_mental_model": "Show that for squared loss the negative gradient is the residual, add shallow trees one at a time and pick the round count on validation data. Boundary: unlike bagging, too many rounds can overfit.",
+          "likely_misconceptions": [
+            "Boosted trees are trained independently",
+            "Each boosted tree predicts the target itself"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Gradient Boosting for Classification",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Boosting in log-odds space",
+            "Pseudo-residual y − p",
+            "Newton-step leaf value"
+          ],
+          "target_mental_model": "Derive the pseudo-residual and the leaf value Σ(y − p) / Σp(1 − p), then code a boosted classifier. Boundary: noisy labels keep attracting corrections unless depth, step size and rounds are limited.",
+          "likely_misconceptions": [
+            "Summed tree outputs are already probabilities",
+            "The mean pseudo-residual is the right leaf value for every loss"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Feature Importance Without Fooling Yourself",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Impurity-based importance",
+            "Permutation importance",
+            "Correlated-feature masking"
+          ],
+          "target_mental_model": "Predict how a random many-valued column and a duplicated feature distort each score, and treat a dominant feature as a prompt to audit for leakage. Boundary: importance describes model reliance, not causation.",
+          "likely_misconceptions": [
+            "An important feature causes the outcome",
+            "Impurity importance treats all feature types fairly"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Clustering, PCA and the Capstone Harness",
+      "summary": "Without labels an algorithm still optimizes something specific, so know exactly what it is and never let it see held-out data.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "k-Means as Alternating Minimization",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it13",
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Within-cluster sum of squares",
+            "Assignment and update steps",
+            "Never-increasing objective argument",
+            "k-means++ initialization"
+          ],
+          "target_mental_model": "Derive the mean as the best centroid, trace two iterations, prove the objective never rises and code restarts. Boundary: it favours round, similarly sized clusters on comparable scales.",
+          "likely_misconceptions": [
+            "k-means finds the best possible clustering",
+            "Cluster numbers correspond to real class labels"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it02",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Soft Clustering: Gaussian Mixtures and EM",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it14",
+            "ch00.it15",
+            "ch02.it04",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Mixture model",
+            "Responsibility via Bayes' rule",
+            "Expectation-maximization updates"
+          ],
+          "target_mental_model": "Derive the weighted updates, run one E and M step by hand in 1-D, code spherical components and check the log-likelihood never falls. Boundary: without a variance floor a component can collapse onto one point and send the likelihood to infinity.",
+          "likely_misconceptions": [
+            "Responsibilities are hard assignments",
+            "Higher likelihood from more components means a better model"
+          ],
+          "spiral_links": [
+            "ch00.it14",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Choosing k and Doubting Clusters",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it06",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Elbow heuristic",
+            "Silhouette score",
+            "Stability across resamples"
+          ],
+          "target_mental_model": "Compute silhouettes by hand, run stability checks and show that structureless data still gets partitioned into clusters. Boundary: no internal score proves clusters are real or useful.",
+          "likely_misconceptions": [
+            "The elbow reveals the true number of clusters",
+            "If an algorithm returns clusters, the data has clusters"
+          ],
+          "spiral_links": [
+            "ch06.it06",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Covariance Matrices and Eigenvectors",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it09",
+            "ch00.it16"
+          ],
+          "concepts_introduced": [
+            "Covariance matrix of centred data",
+            "Eigenvector and eigenvalue",
+            "Power iteration with deflation"
+          ],
+          "target_mental_model": "Compute a 2×2 covariance matrix and its eigenvectors by hand, then recover them by repeated multiplication. Boundary: power iteration is slow when the two largest eigenvalues are nearly equal.",
+          "likely_misconceptions": [
+            "An eigenvector is left unchanged by its matrix",
+            "Centring is optional when computing covariance"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it16"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "PCA: Directions of Maximum Variance",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch07.it03",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "Variance along a unit direction",
+            "Lagrangian derivation of components",
+            "Reconstruction-error equivalence",
+            "Explained variance ratio"
+          ],
+          "target_mental_model": "Derive Cv = λv, show that maximizing variance minimizes reconstruction error and code projection and reconstruction. Boundary: PCA is linear and unit-sensitive, and a high-variance direction need not be predictive.",
+          "likely_misconceptions": [
+            "PCA selects a subset of the original features",
+            "Top components are always the most useful for prediction"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it03",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Capstone: A From-Scratch, Leak-Free Model Comparison",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it06",
+            "ch07.it07",
+            "ch08.it04",
+            "ch08.it06",
+            "ch09.it01",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Evaluation plan fixed before modelling",
+            "Fold-fitted unsupervised transforms",
+            "Report with stated limits"
+          ],
+          "target_mental_model": "Unaided, design and code a harness comparing a baseline with your logistic, SVM and tree-ensemble models, using per-fold PCA or cluster features, and defend the choice with intervals. Boundary: conclusions hold only for the population, time window and metric evaluated.",
+          "likely_misconceptions": [
+            "Unsupervised preprocessing cannot leak because it ignores labels",
+            "The top-scoring model should always ship"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
