@@ -1,0 +1,1875 @@
+{
+  "schema_version": 2,
+  "topic": "Deep Learning, PyTorch & Modern LLM Systems",
+  "expertise_level": "novice",
+  "learning_goal": "Derive and implement backpropagation, neural architectures (MLPs, CNNs, Transformers with self-attention and KV-cache), training/fine-tuning loops, and rigorous LLM evaluation/RAG pipelines in PyTorch — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Systems Thinking | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Machine Learning | novice]: known=none specified (Prior exposure only; treat as novice and reinforce foundations from first principles.)\nDomain [Modern Hebrew | novice]: known=Alef-Bet (22 consonant letters + 5 final letters / sofiot), Basic nikkud vowel marks (reading voweled Hebrew text) (Already reads the Alef-Bet and basic nikkud. Skip baby-step letter introductions; focus Unit 1 on high-leverage phonology/orthography consolidation (begadkefat dagesh, shin/sin, gutturals, stress, and bridging from voweled nikkud to unvoweled ktiv male). Teach grammar, vocabulary, and binyanim from first principles.)",
+  "assumed_prerequisites": [
+    "Integer, fraction, and decimal arithmetic",
+    "Rearranging a single linear equation",
+    "Reading simple Python code",
+    "Running a script or notebook cell",
+    "Reading an x-y line graph"
+  ],
+  "pretraining_gaps": [
+    "Writing Python functions and classes unaided",
+    "Multi-step algebra, function composition, exponents, and logarithms",
+    "Summation notation and index bookkeeping",
+    "Binary and floating-point number representation",
+    "Vectors, matrices, and matrix multiplication",
+    "Limits, derivatives, the chain rule, and line-by-line derivation",
+    "Partial derivatives, gradients, and gradient descent",
+    "Probability distributions, conditional probability, and expectation",
+    "Variance, sampling, estimators, and standard error",
+    "Machine-learning framing: parameters, loss, data splits, and generalization"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Code, Math, and Machine Learning from Zero",
+      "summary": "Build every term in 'a program adjusts a function's numbers to shrink a measured error' before any deep learning begins.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Writing Python Functions from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading simple Python code",
+            "Running a script or notebook cell"
+          ],
+          "concepts_introduced": [
+            "arguments and return values",
+            "loop with accumulator",
+            "assert-based self-test"
+          ],
+          "target_mental_model": "Traces every variable through a loop on a 3-element list, then writes a sum-of-squared-errors function and its asserts from an empty file. Boundary: passing asserts covers only the cases tested.",
+          "likely_misconceptions": [
+            "If I can follow a function, I can write it",
+            "print and return do the same job"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Classes, Objects, and State",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "class versus instance",
+            "__init__ and self",
+            "__call__ method",
+            "interface versus implementation"
+          ],
+          "target_mental_model": "Predicts which stored values persist across calls and writes a callable object holding its own numbers, the pattern nn.Module builds on. Boundary: mutable state can make identical calls return different results.",
+          "likely_misconceptions": [
+            "b = a makes an independent copy of a list or object",
+            "The caller must pass self explicitly"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Algebra Moves and Function Composition",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Integer, fraction, and decimal arithmetic",
+            "Rearranging a single linear equation",
+            "Reading an x-y line graph"
+          ],
+          "concepts_introduced": [
+            "function as input-output rule",
+            "distributing and factoring",
+            "function composition"
+          ],
+          "target_mental_model": "Expands and factors one justified line at a time and splits (3x−5)² into inner and outer functions. Boundary: a test number can disprove an identity but never prove it.",
+          "likely_misconceptions": [
+            "(a + b)² equals a² + b²",
+            "f(g(x)) and g(f(x)) are interchangeable"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Exponents and Logarithms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "exponent rules",
+            "exp and natural log as inverses",
+            "log turns products into sums"
+          ],
+          "target_mental_model": "Rewrites a product of five numbers between 0 and 1 as a sum of logs and predicts its sign and size. Boundary: the real logarithm is undefined at zero and below.",
+          "likely_misconceptions": [
+            "log(a + b) equals log a + log b",
+            "A more negative log means a larger input"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Summation Notation, Indices, and Means",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "sigma notation",
+            "double sums over two indices",
+            "mean as a normalized sum"
+          ],
+          "target_mental_model": "Translates sigma expressions to nested loops and back, and expands a 2×3 double sum term by term. Boundary: a mean over zero items is undefined.",
+          "likely_misconceptions": [
+            "The summation index keeps a value outside its sum",
+            "The mean of group means always equals the overall mean"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Bits, Bytes, and Floating-Point Numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "bit and byte",
+            "floating-point exponent and mantissa",
+            "rounding, overflow, and underflow"
+          ],
+          "target_mental_model": "Sizes a million-number array in bytes and predicts why 0.1 + 0.2 misses 0.3 and why a large exp becomes inf. Boundary: float32 represents every integer exactly only up to 2²⁴.",
+          "likely_misconceptions": [
+            "Computers store decimal numbers exactly",
+            "Overflow inside a tensor operation always raises an error"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Vectors, Matrices, and Matrix Multiplication",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "vector and matrix",
+            "dot product",
+            "matrix product",
+            "inner-dimension shape rule"
+          ],
+          "target_mental_model": "Computes a 2×3 by 3×2 product by hand and in loops, and predicts output shape or failure before running. Boundary: a shape-legal product can be meaningless if the inner axes measure different things.",
+          "likely_misconceptions": [
+            "Matrix multiplication is element-by-element",
+            "AB always equals BA"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Derivatives as Local Sensitivity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "difference quotient",
+            "limit",
+            "derivative as local slope",
+            "finite-difference estimate"
+          ],
+          "target_mental_model": "Shrinks h on (3w−5)² at w=2 and predicts which way a small nudge moves the output. Boundary: no derivative exists at kinks such as |x| at 0, and a slope describes only nearby points.",
+          "likely_misconceptions": [
+            "A derivative is the function value divided by the input",
+            "A smaller h on a computer always gives a better estimate"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Derivative Rules and the Chain Rule",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "power, sum, and product rules",
+            "derivatives of exp and log",
+            "chain rule"
+          ],
+          "target_mental_model": "Differentiates log(1 + eʷ) line by line, naming each rule, and confirms the result numerically. Boundary: each composed piece must be differentiable at the point used.",
+          "likely_misconceptions": [
+            "The derivative of f(g(x)) is f′(g′(x))",
+            "Factors along a chain are added rather than multiplied"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Partial Derivatives, Gradients, and a Downhill Step",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "partial derivative",
+            "gradient vector",
+            "gradient-descent update with learning rate"
+          ],
+          "target_mental_model": "Hand-computes the gradient of a two-variable squared error, takes one step, and predicts when too large a step raises it. Boundary: a zero gradient can mark a minimum, maximum, or saddle.",
+          "likely_misconceptions": [
+            "The gradient points straight at the minimum",
+            "Moving along the gradient lowers the output"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Probability Distributions and Conditioning",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "discrete distribution",
+            "conditional probability and independence",
+            "chain rule of probability",
+            "expectation"
+          ],
+          "target_mental_model": "From a small count table, computes joint, marginal, and conditional probabilities and factors a 3-word phrase into a product. Boundary: raw counts give unseen events probability zero.",
+          "likely_misconceptions": [
+            "P(A|B) equals P(B|A)",
+            "The expected value is the most likely outcome"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Variance, Sampling, and Estimators",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "variance and standard deviation",
+            "sample versus population",
+            "estimator and bias",
+            "standard error"
+          ],
+          "target_mental_model": "Simulates repeated sampling and predicts that four times more data roughly halves the spread of the mean. Boundary: the 1/√n rule assumes independent samples with finite variance.",
+          "likely_misconceptions": [
+            "Doubling the sample size halves the error",
+            "A large enough sample removes bias"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "The Learning Problem: Model, Loss, Generalization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "parameterized model",
+            "loss function",
+            "train/validation/test split",
+            "underfitting versus overfitting"
+          ],
+          "target_mental_model": "Fits a line to a few points with a hand-written gradient loop and reads train and validation curves to diagnose fit. Boundary: a held-out score says little about data unlike the held-out set.",
+          "likely_misconceptions": [
+            "Low training loss means the model works",
+            "Tuning on the test set is fine if no weights train on it"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Tensors, Shapes, and the PyTorch Execution Model",
+      "summary": "A tensor is a flat block of numbers plus a shape recipe, and you predict the recipe before running the code.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Tensors, Named Shapes, and Indexing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "rank and shape",
+            "named axis meanings",
+            "indexing and slicing"
+          ],
+          "target_mental_model": "Labels each axis by meaning and predicts the shape and values of any slice of a 2×3×4 tensor before printing. Boundary: shapes alone cannot reveal swapped axes of equal size.",
+          "likely_misconceptions": [
+            "The number of dimensions is the number of elements",
+            "x[0] and x[:, 0] select the same data"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Reductions and Broadcasting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "reduction along a dimension",
+            "keepdim",
+            "broadcasting rules"
+          ],
+          "target_mental_model": "Predicts a result shape or error by right-aligning shapes, including the silent (N,) minus (N,1) loss bug. Boundary: aligned sizes must match or one of them must be 1.",
+          "likely_misconceptions": [
+            "sum(dim=0) sums within each row",
+            "If code runs without error, the shapes were right"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Batched Matrix Multiplication and einsum",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "batched matmul",
+            "einsum index notation",
+            "vectorization"
+          ],
+          "target_mental_model": "Writes one batched linear map as loops, @, and einsum, and shows that all three agree. Boundary: floating-point summation order can cause tiny differences.",
+          "likely_misconceptions": [
+            "The * operator performs matrix multiplication",
+            "einsum letters name tensors rather than axes"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Strides, Views, and Copies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "contiguous storage and strides",
+            "view versus copy",
+            "transpose versus reshape",
+            "in-place mutation"
+          ],
+          "target_mental_model": "Draws the flat buffer and predicts whether writing to one tensor changes another. Boundary: reshape may return a view or a copy depending on memory layout.",
+          "likely_misconceptions": [
+            "Transpose and reshape are interchangeable when output shapes match",
+            "Slicing always copies data"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Dtypes, Devices, and Memory Footprint",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "dtype",
+            "device placement",
+            "memory footprint arithmetic"
+          ],
+          "target_mental_model": "Estimates the bytes of a weight matrix by hand and predicts dtype or device mismatch errors. Boundary: raw tensor size omits gradients, activations, and allocator overhead.",
+          "likely_misconceptions": [
+            "Moving one tensor to the GPU moves every tensor it interacts with",
+            "float16 has float32's range with fewer digits"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Backpropagation and Autograd",
+      "summary": "Backpropagation is the chain rule walked backward over a graph, computing each intermediate sensitivity once and reusing it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Computation Graphs and Local Derivatives",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "computation graph",
+            "local derivative",
+            "topological order"
+          ],
+          "target_mental_model": "Draws L = (a·b + c)², evaluates it forward with numbers, and labels every edge using only that node's own rule. Boundary: a dynamic graph records only the branch actually executed.",
+          "likely_misconceptions": [
+            "Each node needs the whole formula to compute its derivative"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Reverse-Mode Accumulation by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "upstream gradient",
+            "local-times-upstream rule",
+            "summing over multiple paths"
+          ],
+          "target_mental_model": "Runs a backward pass on paper for a graph that reuses a value and checks each gradient by finite differences. Boundary: reverse mode is efficient for many inputs and one scalar output, not the reverse case.",
+          "likely_misconceptions": [
+            "A value used twice keeps only the gradient from its last use",
+            "Backpropagation is an approximation like finite differences"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Build a Scalar Autograd Engine",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "node storing data and grad",
+            "closure that remembers its inputs",
+            "reverse topological traversal"
+          ],
+          "target_mental_model": "Writes from a blank file a tiny engine with add, multiply, and power whose gradients match hand results. Boundary: recursive traversal fails on very deep graphs.",
+          "likely_misconceptions": [
+            "Gradients can be assigned with = instead of accumulated with +=",
+            "Any traversal order works if every node is visited"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Gradients of Matrix Operations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Jacobian",
+            "vector-Jacobian product",
+            "gradient takes its variable's shape",
+            "summing out broadcast axes"
+          ],
+          "target_mental_model": "For Y = XW + b with G = dL/dY, derives dL/dW = XᵀG and dL/dX = GWᵀ element by element on a 2×2 case and sums the bias gradient over rows. Boundary: the formulas assume this operand order and a scalar loss.",
+          "likely_misconceptions": [
+            "Backward builds the full Jacobian matrix",
+            "Any transpose order that fits the shapes gives the right gradient"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "PyTorch Autograd",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "leaf tensor with requires_grad",
+            ".grad adds across backward calls",
+            "no_grad and detach",
+            "graph freed after backward"
+          ],
+          "target_mental_model": "Predicts every .grad after two backward calls without zeroing and explains why detach cuts the graph and some in-place edits raise errors. Boundary: integer tensors cannot require gradients.",
+          "likely_misconceptions": [
+            "backward() overwrites .grad",
+            "detach() copies the underlying data"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Gradient Checking and Custom Backward",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch00.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "central-difference check",
+            "relative error tolerance",
+            "custom autograd Function"
+          ],
+          "target_mental_model": "Writes a custom max(0, x) operation and validates its backward in float64. Boundary: the check misleads at the kink and in low precision.",
+          "likely_misconceptions": [
+            "A falling loss proves the gradients are correct",
+            "Numerical gradients are cheap enough to train with"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Multilayer Perceptrons and the Training Loop",
+      "summary": "A classifier is linear maps with bends between them, scored by cross-entropy and improved by a five-step loop.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Linear Layers and Nonlinearity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "affine layer",
+            "activation function",
+            "hidden representation"
+          ],
+          "target_mental_model": "Shows by hand that stacked linear layers collapse into one, then picks weights that solve XOR with a ReLU hidden layer. Boundary: being able to represent a function does not mean training will find it.",
+          "likely_misconceptions": [
+            "Stacking linear layers alone adds expressive power",
+            "An artificial neuron works like a biological neuron"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Softmax and Cross-Entropy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch00.it11",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "logits",
+            "softmax",
+            "cross-entropy as negative log-likelihood",
+            "log-sum-exp stability"
+          ],
+          "target_mental_model": "Turns three logits into probabilities and a loss by hand, predicts the effect of adding a constant to all logits, and explains naive overflow. Boundary: softmax classification assumes mutually exclusive classes.",
+          "likely_misconceptions": [
+            "nn.CrossEntropyLoss expects probabilities as input",
+            "Softmax outputs are trustworthy confidence estimates"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Backpropagating an MLP Without Autograd",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "softmax-cross-entropy gradient p − y",
+            "layer-by-layer backward pass",
+            "mean-reduction scaling"
+          ],
+          "target_mental_model": "Derives and codes forward and backward for linear, ReLU, linear, cross-entropy on raw tensors, matching autograd. Boundary: the p − y shortcut applies only to softmax paired with cross-entropy.",
+          "likely_misconceptions": [
+            "Sum and mean losses produce identical gradients",
+            "A layer's gradient needs no signal from the layer above"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Mini-Batch SGD and the Canonical Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it05",
+            "ch00.it12",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "mini-batch gradient as noisy estimator",
+            "epoch and shuffling",
+            "forward-loss-zero-backward-step cycle"
+          ],
+          "target_mental_model": "Writes the loop from a blank file, predicts updates per epoch, and shows what breaks when gradients are not zeroed. Boundary: the noisy-estimate view assumes batches are sampled representatively.",
+          "likely_misconceptions": [
+            "optimizer.step() computes the gradients",
+            "Every mini-batch gradient matches the full-data direction"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch02.it05",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "nn.Module, DataLoader, and Validation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "parameter registration",
+            "Dataset and DataLoader",
+            "validation loop"
+          ],
+          "target_mental_model": "Refactors the raw MLP into a Module, predicts its parameter count, and spots a layer that is silently never trained. Boundary: default batching requires examples of matching shape.",
+          "likely_misconceptions": [
+            "Layers kept in a plain Python list are registered and trained",
+            "nn.Linear(in, out) holds only in × out parameters by default"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Training Dynamics and Reproducibility",
+      "summary": "Treat training as a system you instrument: signal size, step size, generalization gap, and sources of randomness.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Initialization and Signal Propagation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "symmetry breaking",
+            "activation variance across depth",
+            "vanishing and exploding gradients",
+            "Xavier and He scaling"
+          ],
+          "target_mental_model": "Predicts, then plots, how activation and gradient spread change across ten layers under three initialization scales. Boundary: Xavier and He formulas rest on independence and activation assumptions.",
+          "likely_misconceptions": [
+            "All-zero weights are a neutral starting point",
+            "Poor initialization only slows training and never stalls it"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Momentum, Adam, and AdamW",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "momentum",
+            "per-parameter adaptive scaling",
+            "decoupled weight decay"
+          ],
+          "target_mental_model": "Hand-computes two update steps, then implements AdamW and matches torch.optim numerically. Boundary: a faster fall in training loss does not guarantee better validation results.",
+          "likely_misconceptions": [
+            "Adam removes the need to choose a learning rate",
+            "Weight decay and an L2 penalty are identical under every optimizer"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Schedules, Clipping, and Debugging Training",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "warmup and decay schedule",
+            "gradient-norm clipping",
+            "overfit-one-batch test"
+          ],
+          "target_mental_model": "Given NaN, plateau, and oscillating loss curves, names a likely cause and the experiment that would discriminate it. Boundary: overfitting one batch checks the pipeline, not generalization.",
+          "likely_misconceptions": [
+            "A stalled loss is fixed by more epochs",
+            "Gradient clipping cures every kind of divergence"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Generalization and Regularization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "generalization gap",
+            "dropout",
+            "early stopping",
+            "train versus eval mode"
+          ],
+          "target_mental_model": "Traces dropout scaling on a 4-element vector and predicts which fix narrows a train-validation gap. Boundary: none of these fixes repairs test data drawn from a different source.",
+          "likely_misconceptions": [
+            "model.eval() turns off gradient tracking",
+            "More regularization always improves validation loss"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Reproducible Runs: Seeds, Checkpoints, Configs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it04",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "sources of nondeterminism",
+            "full training checkpoint",
+            "run configuration record",
+            "seed-to-seed variation"
+          ],
+          "target_mental_model": "Interrupts and resumes training to match the uninterrupted loss sequence. Boundary: exact matches can fail across hardware, library versions, or nondeterministic kernels.",
+          "likely_misconceptions": [
+            "One seed guarantees identical results everywhere",
+            "Saving model weights is enough to resume training"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Convolutional Networks and Residual Design",
+      "summary": "A convolution is a small linear layer reused at every position, an assumption about data that buys efficiency and can fail.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Convolution as Weight Sharing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "local connectivity",
+            "weight sharing",
+            "translation equivariance"
+          ],
+          "target_mental_model": "Slides a 3×3 kernel over a 5×5 grid by hand and predicts the output after shifting the input. Boundary: borders and strides break exact shift equivariance, and locality suits unordered table columns poorly.",
+          "likely_misconceptions": [
+            "CNNs are automatically invariant to shifts, rotations, and scale",
+            "Deep-learning convolution flips the kernel like the textbook definition"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Convolution Shapes, Channels, and Pooling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "padding and stride formula",
+            "input and output channels",
+            "pooling",
+            "receptive field"
+          ],
+          "target_mental_model": "Computes output shapes, parameter counts, and receptive field for a three-layer CNN before instantiating it. Boundary: the theoretical receptive field overstates what strongly influences an output.",
+          "likely_misconceptions": [
+            "A 3×3 convolution has 9 weights regardless of channel count",
+            "Pooling layers learn weights"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Implement Conv2d and Compare Against an MLP",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch02.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "unfold-based convolution",
+            "gradient summed over shared positions",
+            "controlled architecture comparison"
+          ],
+          "target_mental_model": "Builds convolution from loops and unfold, matches F.conv2d, and compares CNN with MLP at equal budgets across seeds. Boundary: the winner on one dataset and budget may not transfer.",
+          "likely_misconceptions": [
+            "A shared weight receives gradient from only one position",
+            "Higher accuracy on one seed proves the better architecture"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Normalization and Residual Connections",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it04",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "batch normalization",
+            "layer normalization",
+            "residual connection"
+          ],
+          "target_mental_model": "Computes BatchNorm and LayerNorm on one small tensor by hand and traces how x + f(x) preserves a gradient path. Boundary: BatchNorm degrades with tiny batches and behaves differently in train and eval.",
+          "likely_misconceptions": [
+            "BatchNorm and LayerNorm average over the same axes",
+            "Residual connections help mainly by adding parameters"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Tokens, Embeddings, and Self-Attention",
+      "summary": "Turn text into next-token prediction, then let each position gather information from earlier ones by learned similarity.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Tokenization and Byte-Pair Encoding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "vocabulary and token IDs",
+            "byte-pair merges",
+            "special tokens"
+          ],
+          "target_mental_model": "Runs three merges by hand on a tiny corpus, then writes encode and decode with a round-trip test. Boundary: text unlike the tokenizer's training data usually splits into many more pieces.",
+          "likely_misconceptions": [
+            "One token is one word",
+            "Numerically close token IDs have similar meanings"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Next-Token Prediction and the Bigram Baseline",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch03.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "autoregressive factorization",
+            "shifted input-target pairs",
+            "perplexity"
+          ],
+          "target_mental_model": "Builds a count-based bigram model, forms input-target windows by hand, and computes perplexity. Boundary: one token of memory cannot capture longer dependencies.",
+          "likely_misconceptions": [
+            "Training predicts only the final token of each sequence",
+            "Perplexities from different tokenizers are directly comparable"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch00.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Embeddings and a Fixed-Window Neural LM",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "embedding lookup table",
+            "one-hot times matrix equivalence",
+            "fixed context window"
+          ],
+          "target_mental_model": "Traces (B,n) token IDs through (B,n,C) embeddings to (B,V) logits and trains the model. Boundary: nothing before the window can affect the prediction.",
+          "likely_misconceptions": [
+            "Embedding vectors are hand-written word definitions",
+            "A table lookup cannot receive gradients"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Attention as Soft Lookup",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "query, key, and value",
+            "dot-product similarity scores",
+            "attention-weighted average"
+          ],
+          "target_mental_model": "Computes attention for three tokens with 2-D vectors by hand and predicts the shift when a key turns toward the query. Boundary: one weighted average cannot leave the spread of its value vectors.",
+          "likely_misconceptions": [
+            "Attention weights are fixed learned parameters",
+            "Attention weights faithfully explain the model's decision"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Scaled Causal Self-Attention",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch01.it03",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "scaling by the square root of key size",
+            "causal mask",
+            "batched T×T score matrix"
+          ],
+          "target_mental_model": "Implements causal self-attention from a blank file and verifies that editing a future token leaves earlier outputs unchanged. Boundary: causal masking is wrong for tasks that need later context.",
+          "likely_misconceptions": [
+            "Zeroing future weights after softmax equals setting their scores to −inf before it",
+            "Square-root scaling is cosmetic"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Multi-Head Attention",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "head split and merge",
+            "output projection",
+            "per-head subspaces"
+          ],
+          "target_mental_model": "Tracks (B,T,C) to (B,h,T,d) and back, predicts parameter count, and matches a one-head-at-a-time loop. Boundary: the standard design needs model width divisible by head count.",
+          "likely_misconceptions": [
+            "Each head processes a different subset of tokens",
+            "Doubling heads at fixed width doubles attention parameters"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Giving Attention a Sense of Order",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "permutation symmetry of attention",
+            "learned positional embeddings",
+            "2-D rotation",
+            "rotary position embedding"
+          ],
+          "target_mental_model": "Predicts what shuffling does without positions, then rotates 2-D queries and keys by hand to show scores depend on relative offset. Boundary: quality can degrade beyond trained sequence lengths.",
+          "likely_misconceptions": [
+            "Attention knows token order from tensor index alone",
+            "Rotary embeddings add a position vector to the token embedding"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Transformer Language Models, Decoding, and KV-Cache",
+      "summary": "Stack attention and feed-forward blocks into a GPT, generate token by token, and cache what would otherwise be recomputed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Transformer Block",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch06.it07",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "pre-norm residual block",
+            "position-wise feed-forward network",
+            "token mixing versus feature mixing"
+          ],
+          "target_mental_model": "Writes a block from scratch and predicts which sublayer can move information between positions. Boundary: pre-norm and post-norm variants train differently and are not drop-in equivalents.",
+          "likely_misconceptions": [
+            "The feed-forward sublayer lets tokens exchange information",
+            "LayerNorm in a Transformer averages across the batch"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch06.it05",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Assemble and Train a Mini-GPT",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it02",
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "vocabulary output head",
+            "weight tying",
+            "ln(V) initial-loss check",
+            "parameter budget"
+          ],
+          "target_mental_model": "Predicts initial loss and parameter count, overfits one batch, then trains and checkpoints a small GPT. Boundary: ln(V) applies only when initial predictions are near uniform.",
+          "likely_misconceptions": [
+            "Training needs a separate forward pass per target position",
+            "The initial loss carries no information"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch04.it03",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Decoding Strategies",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "autoregressive generation loop",
+            "temperature",
+            "top-k and nucleus sampling"
+          ],
+          "target_mental_model": "Computes the sampling distribution for five logits under each setting and predicts which runs can differ. Boundary: no decoding setting supplies knowledge the model lacks.",
+          "likely_misconceptions": [
+            "Temperature changes what the model has learned",
+            "Greedy decoding finds the most probable full sequence"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it11",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "KV-Cache: Incremental Attention",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "redundant recomputation",
+            "cached keys and values per layer",
+            "prefill versus decode",
+            "position offset"
+          ],
+          "target_mental_model": "Traces K and V shapes token by token, implements cached generation, and checks its logits against the uncached path. Boundary: cached entries are valid only while earlier tokens and weights are unchanged.",
+          "likely_misconceptions": [
+            "The cache stores earlier logits or attention weights",
+            "With a cache, each new token costs the same at any context length"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch06.it07",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Inference Cost Accounting",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "attention compute versus sequence length",
+            "KV-cache memory formula",
+            "latency versus throughput"
+          ],
+          "target_mental_model": "Estimates weight and cache bytes for given layers, heads, length, and batch, and predicts which dominates. Boundary: operation counts mispredict wall-clock time when memory movement is the bottleneck.",
+          "likely_misconceptions": [
+            "A KV-cache saves memory",
+            "Doubling sequence length only doubles full-sequence attention compute"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Unaided Rebuild: GPT with Cache and Tests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "shape contracts as specification",
+            "causality and cache-equivalence tests"
+          ],
+          "target_mental_model": "Rebuilds the model and cached generator from an interface sketch alone and localizes a planted bug using tests. Boundary: passing tests cannot prove the absence of bugs.",
+          "likely_misconceptions": [
+            "Fluent generated text proves the implementation is correct"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch07.it02",
+            "ch02.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Fine-Tuning, Scaling, and Quantization",
+      "summary": "Adapt a pretrained model inside a hardware budget and measure what every saving costs.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Transfer Learning and Freezing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "pretrained checkpoint reuse",
+            "parameter freezing",
+            "catastrophic forgetting"
+          ],
+          "target_mental_model": "Loads a checkpoint, predicts which parameters receive gradients after freezing, and measures old-domain loss before and after adapting. Boundary: transfer can hurt when source and target differ greatly.",
+          "likely_misconceptions": [
+            "Freezing a layer removes it from the forward pass",
+            "Fine-tuning reliably inserts new facts"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Supervised Fine-Tuning Data and Loss Masking",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch06.it01",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "instruction template",
+            "ignored label positions",
+            "padding and attention mask"
+          ],
+          "target_mental_model": "Hand-builds input IDs, labels, and masks for a two-example batch so only response tokens are scored, then writes the loop. Boundary: a tuned model imitates its examples, mistakes included.",
+          "likely_misconceptions": [
+            "Padding is harmless without any masking",
+            "The prompt template is cosmetic and may change at inference"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "LoRA: Low-Rank Adaptation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "matrix rank",
+            "low-rank update BA",
+            "adapter merging"
+          ],
+          "target_mental_model": "Implements a LoRA linear layer, counts trainable parameters for a rank, and verifies merged and unmerged outputs match. Boundary: a low rank can be too restrictive for a large domain shift.",
+          "likely_misconceptions": [
+            "LoRA shrinks inference memory",
+            "Rank r means only r weights change"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Mixed Precision and Gradient Accumulation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch01.it05",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "autocast with float16 or bfloat16",
+            "loss scaling",
+            "gradient accumulation"
+          ],
+          "target_mental_model": "Adds accumulation with correct loss normalization and matches a large-batch step. Boundary: equivalence breaks with unequal token counts per micro-batch or batch-dependent layers.",
+          "likely_misconceptions": [
+            "bfloat16 is more precise than float16",
+            "Gradient accumulation makes training faster"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it05",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Training Across Multiple Devices",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "workers and all-reduce",
+            "data parallelism",
+            "tensor and pipeline parallelism",
+            "sharded training state"
+          ],
+          "target_mental_model": "Simulates two workers on one machine and shows that averaging equal-shard mean gradients matches the full batch. Boundary: speedup flattens when communication outweighs compute.",
+          "likely_misconceptions": [
+            "Doubling GPUs always doubles training speed",
+            "In data parallelism each worker holds a different slice of the model"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Scaling Laws and Compute Budgets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "power law on log-log axes",
+            "model size versus data trade-off",
+            "extrapolation limits"
+          ],
+          "target_mental_model": "Fits a line to small-run losses on log-log axes and argues where extrapolating it is unjustified. Boundary: fits can break near a loss floor or when data or architecture change.",
+          "likely_misconceptions": [
+            "For fixed compute, the biggest model is always best",
+            "Scaling fits are laws of nature valid at any scale"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it05",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Quantization Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "scale and zero-point",
+            "symmetric versus asymmetric mapping",
+            "rounding and clipping error",
+            "per-channel scaling"
+          ],
+          "target_mental_model": "Quantizes and dequantizes a small matrix by hand, bounds the rounding error, and predicts the damage from one outlier. Boundary: the half-step error bound holds only inside the clipping range.",
+          "likely_misconceptions": [
+            "Int8 quantization just chops off decimal places",
+            "An outlier affects only its own value"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Quantized Inference and Its Trade-offs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it07",
+            "ch08.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "weight-only quantization",
+            "activation calibration",
+            "QLoRA",
+            "quality-memory-speed report"
+          ],
+          "target_mental_model": "Quantizes the mini-GPT's linear weights and reports memory, latency, and perplexity side by side. Boundary: speedups need kernel and hardware support, and perplexity can hide task-level damage.",
+          "likely_misconceptions": [
+            "Fewer bits always means faster inference",
+            "4-bit weights cut total inference memory by the same ratio"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch06.it02",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Reproducible Evaluation and Retrieval-Augmented Generation",
+      "summary": "A claim about an LLM system is only as strong as its frozen data, pinned configuration, uncertainty estimate, and failure breakdown.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "The Evaluation Harness",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "versioned evaluation set",
+            "run manifest",
+            "per-example logging"
+          ],
+          "target_mental_model": "Writes a harness that records model, prompt, decoding, data, and code versions and reruns greedy outputs on one setup. Boundary: hosted or changed backends may not reproduce exactly.",
+          "likely_misconceptions": [
+            "A score is meaningful without its prompt and decoding settings",
+            "Temperature zero guarantees identical outputs on every system"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Metrics and Scorers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "normalized exact match",
+            "precision, recall, and F1",
+            "model-graded scoring with human validation"
+          ],
+          "target_mental_model": "Scores ten outputs by hand, explains why rankings can flip between metrics, and checks a model judge against human labels. Boundary: exact match misjudges open-ended answers.",
+          "likely_misconceptions": [
+            "One benchmark number captures model quality",
+            "An LLM judge is objective ground truth"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Confidence Intervals by Bootstrap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "paired per-example differences",
+            "bootstrap resampling",
+            "confidence interval"
+          ],
+          "target_mental_model": "Implements a bootstrap over score differences and predicts how interval width changes with four times more examples. Boundary: the interval reflects sampling noise, not a biased or unrepresentative set.",
+          "likely_misconceptions": [
+            "A computed 95% interval has a 95% chance of containing the truth",
+            "Resampling can correct a biased evaluation set"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Hypothesis Tests and Decision Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it03",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "null hypothesis with permutation test",
+            "p-value",
+            "multiple comparisons",
+            "practical significance"
+          ],
+          "target_mental_model": "Enumerates a paired sign-flip test on four examples by hand and predicts how trying twenty prompts inflates false wins. Boundary: four examples can never give a two-sided p below 0.05 in this test.",
+          "likely_misconceptions": [
+            "A p-value is the probability that the two models are equal",
+            "A statistically significant gain is automatically worth shipping"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch09.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Validity Threats and Error Analysis",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it04",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "train-test contamination",
+            "dev/test discipline for prompts",
+            "slice-based error analysis"
+          ],
+          "target_mental_model": "Audits a leaky pipeline, finds near-duplicates, and breaks failures into slices before proposing a fix. Boundary: contamination from undisclosed pretraining data may be impossible to rule out.",
+          "likely_misconceptions": [
+            "Tuning prompts on the test set is fine because no weights change",
+            "A high average means every slice is served well"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Chunking, Lexical Retrieval, and Retrieval Metrics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch06.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "document chunking",
+            "TF-IDF and BM25 scoring",
+            "recall@k and mean reciprocal rank"
+          ],
+          "target_mental_model": "Scores three chunks for a query by hand, computes retrieval metrics, and predicts how chunk size changes results. Boundary: lexical scoring misses paraphrases that share no terms.",
+          "likely_misconceptions": [
+            "Keyword search is obsolete once embeddings exist",
+            "Larger chunks are always better because they hold more context"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch09.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Dense Retrieval with Embeddings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it06",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "bidirectional text encoder with pooling",
+            "cosine similarity",
+            "exact versus approximate nearest neighbors"
+          ],
+          "target_mental_model": "Builds brute-force vector search in tensors and compares it with the lexical baseline on the same labelled queries. Boundary: dense retrieval can miss exact identifiers and rare terms.",
+          "likely_misconceptions": [
+            "The most similar chunk necessarily contains the answer",
+            "Embeddings from different models can share one index"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch01.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it08",
+          "item_index": 8,
+          "title": "Assembling a Grounded RAG Pipeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it07",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "token-budgeted context assembly",
+            "cited grounded prompt",
+            "abstention rule"
+          ],
+          "target_mental_model": "Traces one query through retrieval, prompt assembly, and a small pretrained model, including the no-evidence case. Boundary: retrieved text is untrusted input, and attack workflows belong to ctf_13_ai_systems_security.",
+          "likely_misconceptions": [
+            "RAG eliminates hallucination",
+            "Adding more chunks can only help"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch07.it05",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it09",
+          "item_index": 9,
+          "title": "Evaluating RAG: Retrieval Versus Generation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it08",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "failure attribution by stage",
+            "faithfulness to evidence",
+            "no-context and oracle-context ablations"
+          ],
+          "target_mental_model": "Given a wrong answer, runs ablations to decide whether retrieval, generation, or the reference answer failed. Boundary: faithful to a source is not the same as true when the source is wrong.",
+          "likely_misconceptions": [
+            "A correct answer proves the system used the retrieved evidence",
+            "Every wrong answer is a model problem"
+          ],
+          "spiral_links": [
+            "ch09.it02",
+            "ch09.it03",
+            "ch09.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it10",
+          "item_index": 10,
+          "title": "Capstone: Unaided System and Evaluation Report",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it09",
+            "ch08.it08",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "pre-specified comparison plan",
+            "claim-evidence-limitation report"
+          ],
+          "target_mental_model": "Builds base, fine-tuned, and retrieval-augmented variants from a blank repository and reports results another person can reproduce. Boundary: conclusions hold only for the tested data, models, and configuration.",
+          "likely_misconceptions": [
+            "A convincing demo is sufficient evidence of quality"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch08.it08",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    }
+  ]
+}

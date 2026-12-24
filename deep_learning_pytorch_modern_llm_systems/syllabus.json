@@ -1,0 +1,342 @@
+{
+  "topic": "deep_learning_pytorch_modern_llm_systems",
+  "label": "Deep Learning, PyTorch & Modern LLM Systems",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Code, Math, and Machine Learning from Zero",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Writing Python Functions from a Blank File"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Classes, Objects, and State"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Algebra Moves and Function Composition"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Exponents and Logarithms"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Summation Notation, Indices, and Means"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Bits, Bytes, and Floating-Point Numbers"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Vectors, Matrices, and Matrix Multiplication"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Derivatives as Local Sensitivity"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Derivative Rules and the Chain Rule"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Partial Derivatives, Gradients, and a Downhill Step"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Probability Distributions and Conditioning"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Variance, Sampling, and Estimators"
+        },
+        {
+          "item_index": 13,
+          "item_title": "The Learning Problem: Model, Loss, Generalization"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Tensors, Shapes, and the PyTorch Execution Model",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Tensors, Named Shapes, and Indexing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reductions and Broadcasting"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Batched Matrix Multiplication and einsum"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Strides, Views, and Copies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Dtypes, Devices, and Memory Footprint"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Backpropagation and Autograd",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Computation Graphs and Local Derivatives"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reverse-Mode Accumulation by Hand"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Build a Scalar Autograd Engine"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Gradients of Matrix Operations"
+        },
+        {
+          "item_index": 5,
+          "item_title": "PyTorch Autograd"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Gradient Checking and Custom Backward"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Multilayer Perceptrons and the Training Loop",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Linear Layers and Nonlinearity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Softmax and Cross-Entropy"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Backpropagating an MLP Without Autograd"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mini-Batch SGD and the Canonical Loop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "nn.Module, DataLoader, and Validation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Training Dynamics and Reproducibility",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Initialization and Signal Propagation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Momentum, Adam, and AdamW"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Schedules, Clipping, and Debugging Training"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Generalization and Regularization"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reproducible Runs: Seeds, Checkpoints, Configs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Convolutional Networks and Residual Design",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Convolution as Weight Sharing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Convolution Shapes, Channels, and Pooling"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Implement Conv2d and Compare Against an MLP"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Normalization and Residual Connections"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Tokens, Embeddings, and Self-Attention",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Tokenization and Byte-Pair Encoding"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Next-Token Prediction and the Bigram Baseline"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Embeddings and a Fixed-Window Neural LM"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Attention as Soft Lookup"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Scaled Causal Self-Attention"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Multi-Head Attention"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Giving Attention a Sense of Order"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Transformer Language Models, Decoding, and KV-Cache",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Transformer Block"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Assemble and Train a Mini-GPT"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Decoding Strategies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "KV-Cache: Incremental Attention"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Inference Cost Accounting"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Rebuild: GPT with Cache and Tests"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Fine-Tuning, Scaling, and Quantization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Transfer Learning and Freezing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Supervised Fine-Tuning Data and Loss Masking"
+        },
+        {
+          "item_index": 3,
+          "item_title": "LoRA: Low-Rank Adaptation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mixed Precision and Gradient Accumulation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Training Across Multiple Devices"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Scaling Laws and Compute Budgets"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Quantization Arithmetic"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Quantized Inference and Its Trade-offs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Reproducible Evaluation and Retrieval-Augmented Generation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Evaluation Harness"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Metrics and Scorers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Confidence Intervals by Bootstrap"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Hypothesis Tests and Decision Rules"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Validity Threats and Error Analysis"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chunking, Lexical Retrieval, and Retrieval Metrics"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Dense Retrieval with Embeddings"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Assembling a Grounded RAG Pipeline"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Evaluating RAG: Retrieval Versus Generation"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Capstone: Unaided System and Evaluation Report"
+        }
+      ]
+    }
+  ]
+}
