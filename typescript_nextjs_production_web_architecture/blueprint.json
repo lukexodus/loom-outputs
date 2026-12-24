@@ -1,0 +1,1845 @@
+{
+  "schema_version": 2,
+  "topic": "TypeScript, Next.js & Production Web Architecture",
+  "expertise_level": "novice",
+  "learning_goal": "Design and build a type-safe, secure full-stack web application in TypeScript and Next.js (App Router, server/client boundaries, auth/session modeling, Postgres/Redis integration, caching, and API contracts) from scratch — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic computer literacy: managing files and folders and installing software",
+    "Reading-level familiarity with code: recognizing variables, conditionals, loops, and function calls",
+    "Everyday arithmetic and boolean logic (AND, OR, NOT)"
+  ],
+  "pretraining_gaps": [
+    "Running code from a terminal, reading errors, and writing tests",
+    "Writing JavaScript unaided: values, control flow, functions, closures",
+    "Reference semantics and immutable updates of objects and arrays",
+    "Modules, packages, and project tooling",
+    "Asynchronous execution: event loop, promises, async/await, and interleaving",
+    "HTTP messages, JSON serialization, statelessness, and the untrusted client",
+    "Browser runtime: HTML, DOM, events, and forms",
+    "Relational tables, keys, joins, and basic SQL"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Code, Runtime, Wire, and Tables",
+      "summary": "Rebuild the executable models every later chapter simulates: how JavaScript evaluates, how references and async work behave, what crosses an HTTP wire, and how tables relate.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Run It, Read It: Terminal, Node.js, and Error Messages",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic computer literacy: managing files and folders and installing software",
+            "Reading-level familiarity with code: recognizing variables, conditionals, loops, and function calls"
+          ],
+          "concepts_introduced": [
+            "Working directory and terminal commands",
+            "Running a file with Node.js",
+            "Error messages and stack traces"
+          ],
+          "target_mental_model": "Predict which file a command runs and what it prints, then locate and fix a failure from its stack trace unaided. Boundary: a trace shows where an error surfaced, not necessarily where the bad value was created.",
+          "likely_misconceptions": [
+            "Error text is noise; rerun until it goes away",
+            "Node runs whatever is open in the editor, even if it is unsaved or in another folder"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Values, Bindings, and Control Flow as a State Trace",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday arithmetic and boolean logic (AND, OR, NOT)"
+          ],
+          "concepts_introduced": [
+            "Primitive values",
+            "const and let bindings",
+            "Conditionals and loops as state changes"
+          ],
+          "target_mental_model": "Hand-trace a loop as a table of bindings after each step, then write that loop from a spec in a blank file. Boundary: numbers are floating point (0.1 + 0.2 is not exactly 0.3), so money needs integer minor units or exact database types.",
+          "likely_misconceptions": [
+            "A binding defined from an expression recalculates when its inputs change",
+            "== and === compare the same way"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Functions, Scope, and Closures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Parameters and return values",
+            "Lexical scope",
+            "Closures",
+            "Functions passed as values"
+          ],
+          "target_mental_model": "Draw the chain of environments for nested functions, predict what a returned function sees later, and write a counter factory unaided. Boundary: closures capture variables, not frozen copies, so later reassignment is visible.",
+          "likely_misconceptions": [
+            "A closure copies a variable's value when the function is created",
+            "Printing a result is the same as returning it"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Objects, Arrays, and References",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "References vs primitive copies",
+            "Immutable updates with spread",
+            "map, filter, and reduce"
+          ],
+          "target_mental_model": "Draw a memory diagram predicting which names observe a change, then update nested data without mutating the original. Boundary: spread copies one level only; nested objects stay shared.",
+          "likely_misconceptions": [
+            "const makes an object's contents unchangeable",
+            "Spreading an object makes a deep copy"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Exceptions and Executable Predictions (Tests)",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "throw and try/catch propagation",
+            "Assertions",
+            "Test cases with node:test"
+          ],
+          "target_mental_model": "Predict where a thrown error is caught, and turn a spec into failing tests before making them pass (the course's default exit gate). Boundary: passing tests cover only the cases they exercise.",
+          "likely_misconceptions": [
+            "Logging a caught error means it is handled",
+            "Passing tests prove the code is correct"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Modules, Packages, and Project Setup",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "import and export",
+            "package.json and the lockfile",
+            "npm scripts"
+          ],
+          "target_mental_model": "Trace where each imported name comes from and which installed version runs; set up a two-module project with a test script from an empty folder. Boundary: installed packages run with your permissions and are part of your attack surface.",
+          "likely_misconceptions": [
+            "The lockfile can be deleted without changing what gets installed",
+            "Each import re-runs the module's code"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Async I: Call Stack, Event Loop, and Promises",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Call stack and run-to-completion",
+            "Task and microtask queues",
+            "Promise states"
+          ],
+          "target_mental_model": "For code mixing synchronous logs, timers, and promise callbacks, write the exact output order. Boundary: your JavaScript runs on one main thread, so a CPU-heavy function stalls every request handled by that process.",
+          "likely_misconceptions": [
+            "setTimeout with 0 ms runs the callback immediately",
+            "Promises run your functions in parallel"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Async II: async/await, Failure, and Interleaving",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "await as a suspension point",
+            "Rejection handling",
+            "Sequential vs concurrent awaits",
+            "Interleaving of tasks"
+          ],
+          "target_mental_model": "Draw timelines for concurrent operations, predict latency and final shared state, and rewrite a waterfall with Promise.all plus error handling. Boundary: shared state can change across any await, even on one thread.",
+          "likely_misconceptions": [
+            "await freezes the whole program",
+            "Single-threaded code cannot have race conditions"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "HTTP on the Wire and the Untrusted Client",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Request and response anatomy",
+            "Status code classes",
+            "JSON serialization",
+            "Statelessness and the client trust boundary"
+          ],
+          "target_mental_model": "Write the raw request and response for an action, run a tiny Node server, and use curl to send it input no page would send. Boundary: JSON turns dates into strings and drops undefined and function properties.",
+          "likely_misconceptions": [
+            "Only my web page can send requests to my server",
+            "The server automatically remembers who I am between requests"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "The Browser Runtime: DOM, Events, and Forms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "HTML parsed into a DOM tree",
+            "Event handlers and default actions",
+            "Form submission as an HTTP request"
+          ],
+          "target_mental_model": "Predict the DOM tree from HTML and the exact request a form submission sends, then write the handler. Boundary: everything running in the browser can be inspected and altered by its user.",
+          "likely_misconceptions": [
+            "Editing the DOM changes data on the server",
+            "The required or disabled attributes protect the server"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Tables, Keys, and Queries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "Everyday arithmetic and boolean logic (AND, OR, NOT)"
+          ],
+          "concepts_introduced": [
+            "Rows, columns, and primary keys",
+            "Foreign keys and joins",
+            "Filtering with WHERE",
+            "INSERT, UPDATE, and DELETE"
+          ],
+          "target_mental_model": "Hand-compute a join and filter on tiny tables, then write the statements against a throwaway database. Boundary: without ORDER BY, row order is not guaranteed.",
+          "likely_misconceptions": [
+            "Rows always come back in insertion order",
+            "UPDATE or DELETE without WHERE affects only one row"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "TypeScript I: Types as Sets of Values",
+      "summary": "A type describes a set of runtime values, and the checker asks, before anything runs, whether every value reaching a spot belongs to the set allowed there.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Checker vs Runtime: Type Erasure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Static checking with tsc",
+            "Annotations and inference",
+            "Type erasure",
+            "Strict compiler settings"
+          ],
+          "target_mental_model": "Run a file containing a type error with Node (types stripped) and with tsc --noEmit, predicting what each reports and what JavaScript remains. Boundary: types check nothing at runtime, though a few constructs such as enum do emit code.",
+          "likely_misconceptions": [
+            "Annotations validate values while the program runs",
+            "If code runs, it passed the type checker"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Literals, Unions, and Assignability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "Everyday arithmetic and boolean logic (AND, OR, NOT)"
+          ],
+          "concepts_introduced": [
+            "Type as a set of values",
+            "Literal and union types",
+            "Assignability as subset"
+          ],
+          "target_mental_model": "Use set diagrams to predict which assignments compile, then declare precise types for a small domain. Boundary: the set picture guides most code but deliberately fails for any.",
+          "likely_misconceptions": [
+            "A value typed A | B offers the members of both without a check",
+            "A wider type fits wherever a narrower one is expected"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Structural Typing and Object Shapes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Structural compatibility",
+            "Optional and readonly properties",
+            "Excess property checks on literals"
+          ],
+          "target_mental_model": "Write object types for a set of records, predict assignability from members rather than names, and explain why an extra field errors in a literal but passes through a variable. Boundary: extra fields still exist at runtime.",
+          "likely_misconceptions": [
+            "Types with different names are always incompatible",
+            "A value typed PublicUser holds only PublicUser's fields"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Typing Functions and Async Results",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Function type expressions",
+            "Callback compatibility",
+            "Promise<T> results"
+          ],
+          "target_mental_model": "Write types for callbacks and async functions from a spec and predict which assignments compile. Boundary: method-syntax parameters are checked bivariantly, so some unsafe callbacks slip through.",
+          "likely_misconceptions": [
+            "A callback must declare every parameter it is offered",
+            "An async function hands its caller a plain T"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Narrowing Along Control Flow",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "null and undefined under strictNullChecks",
+            "typeof, in, and equality guards",
+            "Control-flow analysis"
+          ],
+          "target_mental_model": "Write the narrowed type at every line of a function and fix unsafe accesses without assertions. Boundary: narrowing is a static approximation; mutation through another reference can invalidate it unnoticed.",
+          "likely_misconceptions": [
+            "A truthiness check is a safe null check even when 0 or an empty string is valid",
+            "The ! operator checks for null at runtime"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Discriminated Unions and Exhaustiveness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Discriminant fields",
+            "never and exhaustive switches",
+            "Making illegal states unrepresentable"
+          ],
+          "target_mental_model": "Model a request lifecycle so impossible states cannot be written, then predict the compile error when a variant is added. Boundary: exhaustiveness holds only for values that truly match the union, not for unchecked external data.",
+          "likely_misconceptions": [
+            "Independent isLoading and isError flags model state safely",
+            "A default branch proves every variant is handled"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Escape Hatches: any, unknown, and Assertions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "unknown as the safe top type",
+            "any as checking switched off",
+            "Assertions (as) vs satisfies"
+          ],
+          "target_mental_model": "Trace how one any spreads through a call chain, predict the crash an as cast hides, then rewrite the module without either. Boundary: assert only when you hold evidence the compiler cannot see.",
+          "likely_misconceptions": [
+            "Writing as User converts or verifies the data",
+            "any and unknown are interchangeable"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "TypeScript II: Generics and Runtime Contracts",
+      "summary": "Generics preserve relationships between types, and runtime parsers are the bridge from untrusted data to trusted types.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Generic Functions Keep Relationships",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Type parameters",
+            "Inference from arguments",
+            "Constraints with extends"
+          ],
+          "target_mental_model": "Predict the inferred type argument at each call and write generic first, groupBy, and Result helpers without any. Boundary: a type parameter used in only one place relates nothing and often acts as a hidden cast.",
+          "likely_misconceptions": [
+            "A generic T behaves like any",
+            "The function can inspect T at runtime"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "keyof, Indexed Access, and Mapped Types",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "keyof and indexed access T[K]",
+            "Mapped types",
+            "Utility types (Pick, Omit, Partial)"
+          ],
+          "target_mental_model": "Expand a mapped or utility type into a concrete object type by hand, then derive a public view from a record type. Boundary: deriving a type removes nothing at runtime; code must strip fields.",
+          "likely_misconceptions": [
+            "Omit<User, 'passwordHash'> removes the hash from the object",
+            "Partial makes nested objects optional too"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Conditional Types and infer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Conditional types",
+            "infer",
+            "Distribution over unions"
+          ],
+          "target_mental_model": "Evaluate a conditional type step by step, including on a union, and write one that unwraps a Promise or Result. Boundary: distribution applies only to a bare type parameter; wrapping it as [T] turns it off.",
+          "likely_misconceptions": [
+            "Conditional types branch at runtime",
+            "A union input is always tested as one whole"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Hand-Written Parsers: From unknown to Trusted",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Type predicates",
+            "Parsing at the trust boundary",
+            "Result values for expected failure"
+          ],
+          "target_mental_model": "For a JSON body typed unknown, write a parser returning a typed value or a precise error, and test it with hostile input. Boundary: the compiler trusts a type predicate even when its body is wrong.",
+          "likely_misconceptions": [
+            "Annotating JSON.parse output guarantees its shape",
+            "Client-side validation makes server validation redundant"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Schema-First Contracts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Runtime schema libraries (e.g. Zod)",
+            "Types inferred from schema values with typeof",
+            "Safe parsing and error mapping"
+          ],
+          "target_mental_model": "Derive validator and static type from one schema and predict which inputs are rejected, stripped, or coerced. Boundary: shape checks alone do not establish uniqueness, existence, or ownership.",
+          "likely_misconceptions": [
+            "Input that passes the schema is therefore authorized",
+            "Unknown extra keys are always rejected by default"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Branded Types and Smart Constructors",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Branded types",
+            "Smart constructors",
+            "Invariants carried by types"
+          ],
+          "target_mental_model": "Make a UserId unusable where an OrderId is required and let only a parser create an Email. Boundary: a cast can forge a brand, and a brand records only what was checked at creation.",
+          "likely_misconceptions": [
+            "A brand adds a field to the runtime value",
+            "An Email brand proves the address exists or belongs to the user"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "React: UI as a Function of State",
+      "summary": "React calls component functions to compute a description of the UI, compares it with the previous one, and commits only the differences to the DOM.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Elements and Components: UI as Data",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "JSX as element objects",
+            "Components as functions of typed props",
+            "Render, then commit"
+          ],
+          "target_mental_model": "Hand-expand JSX into an element tree, predict the resulting DOM, and build a typed component tree from a sketch. Boundary: this models rendering only; where the code runs is added in ch04.",
+          "likely_misconceptions": [
+            "JSX is HTML pasted into JavaScript",
+            "Writing <Card /> creates DOM nodes immediately"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "State, Snapshots, and Re-rendering",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "State as a per-render snapshot",
+            "Updates queue a re-render",
+            "Immutable state updates"
+          ],
+          "target_mental_model": "Step through renders as frames, predicting the values each handler captured across several quick updates, then write a stateful list unaided. Boundary: updates are batched; use an updater function when the next value depends on the previous one.",
+          "likely_misconceptions": [
+            "Calling the setter changes the variable immediately",
+            "Mutating an object and setting it again re-renders"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Events and Forms in React",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Passing handlers vs calling them",
+            "Controlled and uncontrolled inputs",
+            "Reading submitted FormData"
+          ],
+          "target_mental_model": "Predict when each handler runs and what the form data contains, then build a schema-validated form from blank. Boundary: browser-side validation improves feedback but is not a security control.",
+          "likely_misconceptions": [
+            "onClick={save()} registers save as the handler",
+            "Every input needs its own state variable"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Lists, Keys, and Identity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Reconciliation by type and position",
+            "Keys as identity",
+            "Preserving vs resetting state"
+          ],
+          "target_mental_model": "Given an insert or reorder, predict which component instance keeps which state, then fix a list with identity bugs. Boundary: index keys are safe only when items never reorder or get inserted or removed mid-list.",
+          "likely_misconceptions": [
+            "Keys only silence a console warning",
+            "Toggling a condition always resets a component's state"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Effects: Synchronizing with the Outside World",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Effects run after commit",
+            "Dependencies and cleanup",
+            "Deriving instead of syncing"
+          ],
+          "target_mental_model": "Trace setup and cleanup order across renders, delete effects that only compute derived data, and write one with correct cleanup. Boundary: development Strict Mode runs setup, cleanup, then setup again on mount to expose missing cleanup.",
+          "likely_misconceptions": [
+            "Effects are where derived values should be computed",
+            "An empty dependency array means exactly one run in every environment"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Next.js App Router: Server and Client Boundaries",
+      "summary": "In the Next.js 16 App Router, code runs on the server, the client, or both, and data crosses that line only as serialized output you can inspect.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "CSR, SSR, Static Rendering, and Hydration",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it05",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Server-rendered vs client-rendered HTML",
+            "Hydration",
+            "Build time vs request time"
+          ],
+          "target_mental_model": "For each rendering strategy, draw the timeline of requests, HTML, JavaScript, and interactivity, then fix a hydration mismatch. Boundary: hydration assumes server and client produce the same first render; clocks, randomness, or window can break that.",
+          "likely_misconceptions": [
+            "Server-rendered pages need no JavaScript to be interactive",
+            "Request-time server rendering and build-time prerendering are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "File-System Routing: Segments, Layouts, and Params",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Folder segments and page files",
+            "Nested layouts",
+            "Dynamic segments with async params"
+          ],
+          "target_mental_model": "Map any URL to the files that render it, predict what persists across navigation, and build a nested dynamic route unaided. Boundary: only special files such as page and route expose a path; colocated files do not.",
+          "likely_misconceptions": [
+            "Every file inside app/ is reachable by URL",
+            "Layouts re-render on every navigation"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Server Components: Rendering Next to the Data",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Server Components by default",
+            "Async data access during render",
+            "No state or event handlers on the server"
+          ],
+          "target_mental_model": "Predict where each line of a component runs and what reaches the browser; render a data list that ships no component JavaScript of its own. Boundary: Server Components cannot use state, effects, or browser APIs.",
+          "likely_misconceptions": [
+            "Server Components can use useState and onClick",
+            "Server-side rendering and Server Components are the same thing"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Streaming, Suspense, and Request Waterfalls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Suspense fallbacks and loading.tsx",
+            "Streamed HTML",
+            "Sequential vs parallel data loading"
+          ],
+          "target_mental_model": "Draw when each region appears for given query delays, then restructure the tree to remove waterfalls. Boundary: with Cache Components, uncached data outside Suspense is flagged by default; once streaming starts, the status code is already sent.",
+          "likely_misconceptions": [
+            "Suspense makes the slow query faster",
+            "Awaits in parent and child components automatically run in parallel"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The 'use client' Boundary and Serializable Props",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it02",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "'use client' as a module-graph boundary",
+            "Serializable props",
+            "Server content passed as children"
+          ],
+          "target_mental_model": "Color a component tree by where each module is bundled, predict which props cannot cross, and refactor so interactivity sits at the leaves. Boundary: every prop sent to a Client Component is visible to the user, rendered or not.",
+          "likely_misconceptions": [
+            "'use client' means the component renders only in the browser",
+            "Components imported into a client module remain Server Components"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch01.it03",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Tracing the Data Flow: HTML, RSC Payload, and Bundle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Initial HTML vs RSC payload",
+            "Client navigation requests",
+            "Inspecting shipped client code"
+          ],
+          "target_mental_model": "Using the browser network panel, trace a first load and a navigation and account for every piece of data that reached the client. Boundary: the payload encoding is a framework detail; reason about what crosses, not how it is encoded.",
+          "likely_misconceptions": [
+            "Client navigation downloads a whole new HTML document",
+            "Data not shown on screen never left the server"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Secrets and Server-Only Code",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Server variables vs NEXT_PUBLIC_",
+            "The server-only import guard",
+            "Validating configuration at startup"
+          ],
+          "target_mental_model": "Predict, then verify by searching the build output, whether a planted dummy secret reaches the browser. Boundary: NEXT_PUBLIC_ values referenced in client code are baked in at build time and need a rebuild to change.",
+          "likely_misconceptions": [
+            "A variable in a .env file is secret whatever its name",
+            "A module is server-only because of the folder it sits in"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Failure Paths: error, not-found, and Expected Outcomes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "error.tsx boundaries",
+            "notFound() and not-found UI",
+            "Expected outcomes vs unexpected exceptions"
+          ],
+          "target_mental_model": "Predict which boundary renders for each failure and what detail reaches the browser in production, then wire the boundaries up. Boundary: error boundaries do not catch ordinary errors thrown inside event handlers.",
+          "likely_misconceptions": [
+            "error.tsx catches every error in the app",
+            "Server error messages reach production browsers unchanged"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Postgres: Invariants Live with the Data",
+      "summary": "Every writer, whether your code, a script, or a concurrent request, goes through the database, so constraints and transactions are the last line of defense for invariants.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Schemas That Enforce Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Local Postgres in a container",
+            "NOT NULL, UNIQUE, and CHECK constraints",
+            "Foreign keys and ON DELETE"
+          ],
+          "target_mental_model": "Translate business rules into constraints and predict which statements the database rejects. Boundary: some rules spanning many rows need exclusion constraints, locking, or serializable transactions.",
+          "likely_misconceptions": [
+            "Checking in code that an email is unused guarantees uniqueness",
+            "NULL = NULL evaluates to true"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Parameterized Queries and a Typed Data Access Layer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it04",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Parameters keep data out of SQL code",
+            "Row types are claims until checked",
+            "Data access functions returning DTOs"
+          ],
+          "target_mental_model": "Trace what the database receives for a parameterized query and write server-only data functions that return just the intended fields. Boundary: parameters cannot replace identifiers or keywords; choose those from an allow-list.",
+          "likely_misconceptions": [
+            "Building SQL from strings is fine once input is validated",
+            "query<User>() verifies that rows are Users"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Migrations Without Breaking Running Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Versioned migrations",
+            "Expand, migrate, contract",
+            "Backfills"
+          ],
+          "target_mental_model": "Plan a column rename as steps that keep old and new app versions working during a deploy, then write the migrations. Boundary: some schema changes lock tables, so safe patterns depend on table size and traffic.",
+          "likely_misconceptions": [
+            "Editing an applied migration updates existing databases",
+            "Code and schema change at the same instant on deploy"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Connections and Pooling",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Connection cost and server limits",
+            "Pools and exhaustion",
+            "Processes multiplying pools"
+          ],
+          "target_mental_model": "From instance count and pool size, predict when requests queue or the database refuses connections, and write a shared pool module. Boundary: dev hot reload can re-run modules and create extra pools; external poolers change the arithmetic and some session features.",
+          "likely_misconceptions": [
+            "Each request should open its own new connection",
+            "A bigger pool always raises throughput"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Transactions and Concurrent Writes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Atomic commit and rollback",
+            "Lost updates under Read Committed",
+            "Atomic updates and row locks"
+          ],
+          "target_mental_model": "Interleave two transactions step by step, predict the final balance, and fix the anomaly in two ways. Boundary: serializable isolation prevents more anomalies but requires retrying aborted transactions.",
+          "likely_misconceptions": [
+            "Wrapping read-then-write in a transaction by itself prevents lost updates",
+            "Conflicting transactions are retried automatically"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Indexes, Query Plans, and N+1",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "B-tree indexes",
+            "EXPLAIN ANALYZE",
+            "The N+1 query pattern"
+          ],
+          "target_mental_model": "Predict whether a query uses an index, confirm with EXPLAIN ANALYZE, and replace an N+1 loop with one query. Boundary: on small tables a sequential scan is often cheaper, so plans shift with data size.",
+          "likely_misconceptions": [
+            "Postgres indexes referencing foreign-key columns automatically",
+            "Adding indexes only makes things faster"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Mutations and API Contracts",
+      "summary": "Treat every write as reachable by anyone who can send HTTP: parse its input, mutate atomically, and answer with a contract callers can rely on.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Route Handlers as HTTP Contracts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Route handlers per method",
+            "Status codes as contract",
+            "A consistent error body (Problem Details)"
+          ],
+          "target_mental_model": "Predict status, headers, and body for each request, then write create and read endpoints that parse params and body first. Boundary: handler types state your intent, not what a caller actually sends.",
+          "likely_misconceptions": [
+            "Returning 200 with an error field is a fine contract",
+            "TypeScript types stop malformed requests"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Server Actions Are Public Endpoints",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "'use server' functions",
+            "Invocation as HTTP POST",
+            "Treating every argument as untrusted"
+          ],
+          "target_mental_model": "Trace a form submission to the server, then replay your own request with altered arguments to show what must be checked. Boundary: origin checks and hard-to-guess action IDs raise the bar but are not authorization.",
+          "likely_misconceptions": [
+            "Only my UI can invoke a Server Action",
+            "Parameter types are enforced when the action runs"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Forms, Pending State, and Typed Results",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it03",
+            "ch03.it04",
+            "ch01.it06",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Form actions with useActionState",
+            "Pending and optimistic UI",
+            "Expected errors as return values"
+          ],
+          "target_mental_model": "Predict the UI through submit, validation failure, success, and crash, then build a form returning a discriminated-union result. Boundary: optimistic UI is a guess that must reconcile with the server's answer.",
+          "likely_misconceptions": [
+            "Validation failures should be thrown as exceptions",
+            "Disabling the button prevents duplicate writes"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Shared Contracts and Version Skew",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Contract types separate from row types",
+            "Backward-compatible changes",
+            "Version skew during deploys"
+          ],
+          "target_mental_model": "For a proposed contract change, predict which old clients break and plan a compatible rollout. Boundary: shared TypeScript types guarantee agreement only among code checked and built together.",
+          "likely_misconceptions": [
+            "Shared types keep client and server permanently in sync",
+            "Database row types make good API responses"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Idempotency and Safe Retries",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Safe and idempotent methods",
+            "Idempotency keys",
+            "Unique constraints for deduplication"
+          ],
+          "target_mental_model": "Trace a timeout followed by a retry, predict duplicate effects with and without a key, and implement one effect per key. Boundary: database deduplication does not by itself cover external side effects such as emails or payments.",
+          "likely_misconceptions": [
+            "A timed-out request did not happen",
+            "Retrying a POST is harmless"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it05",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Cursor Pagination Contracts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Offset vs cursor pagination",
+            "Stable ordering with a tie-breaker",
+            "Opaque, validated cursors"
+          ],
+          "target_mental_model": "Predict duplicated or skipped rows when data changes between pages, then write a cursor endpoint. Boundary: cursors handle next-page traversal well but not jumping to page N.",
+          "likely_misconceptions": [
+            "Ordering by created_at alone is always stable",
+            "A server-issued cursor can be trusted when it comes back"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Identity, Sessions, and Authorization",
+      "summary": "Authentication establishes who is asking, a session carries that fact across stateless requests, and authorization is checked wherever data is read or written.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Storing Passwords: Salted, Slow Hashes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Hashing vs encryption",
+            "Per-user salts",
+            "Slow memory-hard hashing (Argon2id, scrypt)"
+          ],
+          "target_mental_model": "Predict what a leaked table reveals under each storage scheme, then implement signup storage and verification without ever decrypting. Boundary: slow hashing limits offline guessing but cannot rescue weak or reused passwords.",
+          "likely_misconceptions": [
+            "A fast hash such as SHA-256 is fine for passwords",
+            "Encrypting passwords is as safe as hashing them"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Cookies: State the Browser Sends Back",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Set-Cookie and automatic sending",
+            "HttpOnly and Secure",
+            "SameSite, scope, and lifetime"
+          ],
+          "target_mental_model": "For each cookie and request, predict whether it is sent or script-readable, then set a session cookie correctly. Boundary: same-site is broader than same-origin; sibling subdomains usually count as same-site.",
+          "likely_misconceptions": [
+            "HttpOnly neutralizes cross-site scripting",
+            "SameSite=Lax blocks every cross-site request"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Server-Side Sessions: Issue, Verify, Expire, Revoke",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch07.it02",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Random opaque tokens",
+            "Storing only a token hash",
+            "Expiry and renewal",
+            "Revocation"
+          ],
+          "target_mental_model": "Trace a session from login to logout through cookie and table, including a stolen token, then implement it unaided. Boundary: a fast hash is adequate for long random tokens, unlike passwords.",
+          "likely_misconceptions": [
+            "Deleting the browser cookie fully logs a user out",
+            "A user ID or counter can serve as a session token"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Signed Tokens (JWT) and the Revocation Trade-off",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Signature vs encryption",
+            "Verifying claims and expiry",
+            "Stateless vs stateful sessions"
+          ],
+          "target_mental_model": "Decode a token, predict which tampering a verifier catches, verify one with a library, and choose a session design for stated requirements. Boundary: a stateless token cannot be revoked before expiry without adding server state.",
+          "likely_misconceptions": [
+            "A signed JWT's payload is secret",
+            "Logout immediately invalidates a stateless token"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Authorization in the Data Access Layer",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch05.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Authentication vs authorization",
+            "Object-level ownership checks",
+            "Role permissions",
+            "Data access layer as enforcement point"
+          ],
+          "target_mental_model": "Fill in an actor-by-action allow/deny table, then write data functions that require a verified session and enforce it. Boundary: central checks protect only the paths that actually go through them.",
+          "likely_misconceptions": [
+            "Hiding a button secures the action behind it",
+            "Being logged in entitles a user to any record ID they send"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it02",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Why Proxy and Layout Checks Are Not Enough",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch04.it02",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Optimistic redirects in proxy.ts",
+            "Layouts persisting across navigation",
+            "Defense in depth at the data"
+          ],
+          "target_mental_model": "Given where checks live, identify request paths that skip them and move enforcement to the data. Boundary: proxy.ts suits early redirects but must never be the only authorization check.",
+          "likely_misconceptions": [
+            "A proxy (formerly middleware) check protects every route and action",
+            "A layout check re-runs on each navigation beneath it"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Browser-Mediated Threats: XSS and CSRF Defenses",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch03.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Escaping and unsafe HTML sinks",
+            "CSRF and origin verification",
+            "Content Security Policy as a backstop"
+          ],
+          "target_mental_model": "Classify each render and request path by the defense it needs and add the missing one. Boundary: Server Actions check request origin automatically; cookie-authenticated route handlers you write do not.",
+          "likely_misconceptions": [
+            "React makes cross-site scripting impossible",
+            "CORS by itself prevents CSRF"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Signup, Login, and Logout End to End",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it06",
+            "ch07.it07",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Auth flow as a state machine",
+            "Fresh session on login",
+            "Uniform responses against account enumeration"
+          ],
+          "target_mental_model": "From blank files, implement the three flows and justify every transition and error message. Boundary: third-party login and password reset add flows not covered here; for real products, prefer a maintained auth library you can now audit.",
+          "likely_misconceptions": [
+            "A distinct 'no such email' login message is harmless",
+            "Reusing the pre-login session after login is safe"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch07.it06",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Proving the Rules: Integration and Negative Tests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it08",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Integration tests with a real database",
+            "Negative authorization tests",
+            "End-to-end browser tests"
+          ],
+          "target_mental_model": "Turn each security invariant into a test that fails when the check is removed. Boundary: tests show behavior for the cases tried, not the absence of flaws.",
+          "likely_misconceptions": [
+            "Passing happy-path tests show the app is secure",
+            "A mocked database exercises the real constraints"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch07.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Caching, Redis, and Production Reliability",
+      "summary": "Every cache trades freshness for speed and every dependency eventually fails, so a design must state when answers go stale and what happens when parts break.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Cache Fundamentals: Keys, Freshness, and Layers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Cache keys",
+            "TTL and staleness",
+            "Browser, CDN, server, and database layers"
+          ],
+          "target_mental_model": "For a sequence of requests, predict hit, miss, and staleness at each layer, then write Cache-Control headers for three resources. Boundary: a cache is correct only if its key captures everything that changes the answer.",
+          "likely_misconceptions": [
+            "Caching changes speed but never correctness",
+            "Clearing the server cache clears every layer"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Cache Components: Static Shells and 'use cache'",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch04.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Prerendered shell vs request-time content",
+            "'use cache' keys from arguments and captured values",
+            "cacheLife profiles"
+          ],
+          "target_mental_model": "Label each region of a page as prerendered, cached, or per-request, implement it, and predict what two different users see. Boundary: a shared 'use cache' scope cannot read cookies or headers, and per-user data must never share a key across users.",
+          "likely_misconceptions": [
+            "Next.js caches every fetch by default",
+            "Caching a personalized component is safe because each user sees their own page"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Invalidation and Read-Your-Writes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Cache tags",
+            "updateTag vs revalidateTag",
+            "Invalidate after commit"
+          ],
+          "target_mental_model": "Trace a write through commit, invalidation, and the next reads by the writer and by others, then code it. Boundary: invalidating a server cache does not push new data into other users' already-open tabs.",
+          "likely_misconceptions": [
+            "Revalidating a tag updates every open browser instantly",
+            "Invalidating before the commit is equivalent to invalidating after it"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Redis: Expiry and Atomicity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch05.it01",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Key-value data types",
+            "TTL expiry",
+            "Atomic commands and scripts"
+          ],
+          "target_mental_model": "Interleave two clients' commands, predict final values and expiry, and write code that fixes a race. Boundary: persistence is configurable, and with snapshotting alone recent writes can be lost in a crash.",
+          "likely_misconceptions": [
+            "GET followed by SET is atomic",
+            "Redis stores every acknowledged write as durably as Postgres does"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Cache-Aside, Races, and Shared Caches",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Cache-aside reads",
+            "Stale-fill race",
+            "Stampede protection",
+            "Per-instance vs shared caches"
+          ],
+          "target_mental_model": "Find the interleaving that leaves stale data cached and bound the damage with TTLs, versions, or locks. Boundary: across several instances, in-memory caches and their invalidations stay local unless coordinated through shared infrastructure.",
+          "likely_misconceptions": [
+            "Delete-on-write guarantees fresh reads",
+            "One server's in-memory cache is visible to the others"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Rate Limiting with Atomic Counters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Window and token-bucket limits",
+            "Choosing the limit key",
+            "Fail-open vs fail-closed"
+          ],
+          "target_mental_model": "Predict which requests in a burst are rejected, then protect login with a Redis limiter. Boundary: fixed windows can admit nearly twice the limit around a window edge.",
+          "likely_misconceptions": [
+            "An in-process counter limits a user across all instances",
+            "Limiting by IP address alone stops credential stuffing"
+          ],
+          "spiral_links": [
+            "ch07.it08",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Designing for Failure: Timeouts, Retries, Degradation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch06.it05",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Timeouts and cancellation",
+            "Backoff with jitter",
+            "Graceful degradation",
+            "Health checks"
+          ],
+          "target_mental_model": "For each dependency outage or slowdown, predict what users see, then implement a timeout with a fallback. Boundary: retries help with transient faults but can amplify overload.",
+          "likely_misconceptions": [
+            "Retrying immediately until success improves reliability",
+            "A dependency is always either fully up or fully down"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Observability: Structured Logs, Request IDs, Redaction",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it07",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Structured log events",
+            "Correlation IDs",
+            "Redacting secrets and personal data"
+          ],
+          "target_mental_model": "Instrument a request path, then reconstruct an injected failure from its logs alone. Boundary: logs answer only what you chose to record; trends and latency often need metrics or traces.",
+          "likely_misconceptions": [
+            "Logging full request bodies is harmless",
+            "Scattered console.log lines suffice in production"
+          ],
+          "spiral_links": [
+            "ch04.it08",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Hardening and Shipping",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it08",
+            "ch07.it07",
+            "ch05.it03",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Security headers and HTTPS",
+            "Secret management and rotation",
+            "Migrate-then-deploy pipeline",
+            "Patching dependencies and frameworks"
+          ],
+          "target_mental_model": "Write and run a release checklist, predicting the failure each item prevents, then deploy. Boundary: a nonce-based Content Security Policy needs per-request rendering, giving up static output for those pages.",
+          "likely_misconceptions": [
+            "A successful build means the app is production-safe",
+            "Framework updates matter only for new features"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it03",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it10",
+          "item_index": 10,
+          "title": "Capstone I: Design the System on Paper",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it06",
+            "ch07.it09",
+            "ch08.it06",
+            "ch08.it09"
+          ],
+          "concepts_introduced": [
+            "Trust-boundary data-flow diagram",
+            "Invariants with enforcement points",
+            "Decision records with trade-offs"
+          ],
+          "target_mental_model": "From an unfamiliar brief and without references, specify routes, schema, contracts, sessions, cache keys, and failure behavior, and defend each choice. Boundary: a design is a hypothesis that tests and measurement must confirm.",
+          "likely_misconceptions": [
+            "Security can be added after features work",
+            "One architecture is right for every app"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch07.it05",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it11",
+          "item_index": 11,
+          "title": "Capstone II: Build and Defend from an Empty Folder",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it10"
+          ],
+          "concepts_introduced": [
+            "Vertical-slice delivery",
+            "Invariant verification pass"
+          ],
+          "target_mental_model": "Unaided, ship a typed, authenticated, authorized, cached, and rate-limited app with tests, then show where each invariant is enforced. Boundary: a small app does not exercise large-scale, compliance, or multi-team constraints.",
+          "likely_misconceptions": [
+            "Following the design removes the need to test it",
+            "Working locally means it works in production"
+          ],
+          "spiral_links": [
+            "ch07.it09",
+            "ch08.it07",
+            "ch08.it09"
+          ],
+          "estimated_wm_chunks": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "topic": "typescript_nextjs_production_web_architecture",
+  "label": "TypeScript, Next.js & Production Web Architecture",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Code, Runtime, Wire, and Tables",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Run It, Read It: Terminal, Node.js, and Error Messages"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Values, Bindings, and Control Flow as a State Trace"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Functions, Scope, and Closures"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Objects, Arrays, and References"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Exceptions and Executable Predictions (Tests)"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Modules, Packages, and Project Setup"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Async I: Call Stack, Event Loop, and Promises"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Async II: async/await, Failure, and Interleaving"
+        },
+        {
+          "item_index": 9,
+          "item_title": "HTTP on the Wire and the Untrusted Client"
+        },
+        {
+          "item_index": 10,
+          "item_title": "The Browser Runtime: DOM, Events, and Forms"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Tables, Keys, and Queries"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "TypeScript I: Types as Sets of Values",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Checker vs Runtime: Type Erasure"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Literals, Unions, and Assignability"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Structural Typing and Object Shapes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Typing Functions and Async Results"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Narrowing Along Control Flow"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Discriminated Unions and Exhaustiveness"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Escape Hatches: any, unknown, and Assertions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "TypeScript II: Generics and Runtime Contracts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Generic Functions Keep Relationships"
+        },
+        {
+          "item_index": 2,
+          "item_title": "keyof, Indexed Access, and Mapped Types"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Conditional Types and infer"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Hand-Written Parsers: From unknown to Trusted"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Schema-First Contracts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Branded Types and Smart Constructors"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "React: UI as a Function of State",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Elements and Components: UI as Data"
+        },
+        {
+          "item_index": 2,
+          "item_title": "State, Snapshots, and Re-rendering"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Events and Forms in React"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Lists, Keys, and Identity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Effects: Synchronizing with the Outside World"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Next.js App Router: Server and Client Boundaries",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "CSR, SSR, Static Rendering, and Hydration"
+        },
+        {
+          "item_index": 2,
+          "item_title": "File-System Routing: Segments, Layouts, and Params"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Server Components: Rendering Next to the Data"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Streaming, Suspense, and Request Waterfalls"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The 'use client' Boundary and Serializable Props"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tracing the Data Flow: HTML, RSC Payload, and Bundle"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Secrets and Server-Only Code"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Failure Paths: error, not-found, and Expected Outcomes"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Postgres: Invariants Live with the Data",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Schemas That Enforce Rules"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Parameterized Queries and a Typed Data Access Layer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Migrations Without Breaking Running Code"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Connections and Pooling"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Transactions and Concurrent Writes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Indexes, Query Plans, and N+1"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Mutations and API Contracts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Route Handlers as HTTP Contracts"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Server Actions Are Public Endpoints"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Forms, Pending State, and Typed Results"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Shared Contracts and Version Skew"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Idempotency and Safe Retries"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cursor Pagination Contracts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Identity, Sessions, and Authorization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Storing Passwords: Salted, Slow Hashes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cookies: State the Browser Sends Back"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Server-Side Sessions: Issue, Verify, Expire, Revoke"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Signed Tokens (JWT) and the Revocation Trade-off"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Authorization in the Data Access Layer"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Proxy and Layout Checks Are Not Enough"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Browser-Mediated Threats: XSS and CSRF Defenses"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Signup, Login, and Logout End to End"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Proving the Rules: Integration and Negative Tests"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Caching, Redis, and Production Reliability",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cache Fundamentals: Keys, Freshness, and Layers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cache Components: Static Shells and 'use cache'"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Invalidation and Read-Your-Writes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Redis: Expiry and Atomicity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cache-Aside, Races, and Shared Caches"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Rate Limiting with Atomic Counters"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Designing for Failure: Timeouts, Retries, Degradation"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Observability: Structured Logs, Request IDs, Redaction"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Hardening and Shipping"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Capstone I: Design the System on Paper"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Capstone II: Build and Defend from an Empty Folder"
+        }
+      ]
+    }
+  ]
+}
