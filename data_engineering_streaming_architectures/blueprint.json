@@ -1,0 +1,1611 @@
+{
+  "schema_version": 2,
+  "topic": "Data Engineering & Streaming Architectures",
+  "expertise_level": "novice",
+  "learning_goal": "Architect and debug idempotent batch and streaming data pipelines: design schemas, partitioning, event-time watermarks, exactly-once/at-least-once semantics, lakehouse table formats, and orchestration DAGs from first principles — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic and rearranging a single equation",
+    "Reading short Python code (not writing it from memory)",
+    "Running terminal commands and reading their output"
+  ],
+  "pretraining_gaps": [
+    "Writing small Python programs from a blank file (ch00.it01)",
+    "Relational tables, keys, NULL, and row changes (ch00.it02)",
+    "Filtering and aggregating with SQL (ch00.it03)",
+    "Joins and row multiplication (ch00.it04)",
+    "Serialization, file appends, and durability (ch00.it05)",
+    "Transactions, atomicity, and write-ahead logging (ch00.it06)",
+    "Concurrency, lost updates, and compare-and-swap (ch00.it07)",
+    "Partial failure, timeouts, and retries (ch00.it08)",
+    "Replication, leaders, and failover (ch00.it09)",
+    "Hashing and modulo placement (ch00.it10)",
+    "Timestamps, time zones, and clock skew (ch00.it11)",
+    "Rate and backlog arithmetic (ch00.it12)",
+    "Percentiles without distribution theory (ch00.it13)",
+    "Directed acyclic graphs and topological order (ch00.it14)"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Records, Atomicity, Failure, Time, and Order",
+      "summary": "Every later pipeline guarantee is assembled from a few primitives the learner first produces by hand: records, durable bytes, atomic steps, failures, copies, keys, clocks, rates, and dependency order.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Write It Yourself: Records, Loops, and Accumulators",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Reading short Python code (not writing it from memory)",
+            "Running terminal commands and reading their output"
+          ],
+          "concepts_introduced": [
+            "Record as a dictionary",
+            "Accumulator loop",
+            "Function from input to output"
+          ],
+          "target_mental_model": "Unaided, writes a function that totals order amounts per customer and hand-traces the dictionary after each record. Boundary: an in-memory dictionary works only while the data fits in one process.",
+          "likely_misconceptions": [
+            "Being able to read a loop means I can write it",
+            "totals[key] = amount accumulates (it silently overwrites)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Tables, Keys, and Row Changes in Postgres",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Running terminal commands and reading their output"
+          ],
+          "concepts_introduced": [
+            "Typed rows and columns",
+            "Primary and unique keys",
+            "NULL as unknown",
+            "INSERT, UPDATE, and DELETE"
+          ],
+          "target_mental_model": "Writes table definitions and row changes from a blank page and predicts which statements Postgres rejects. Boundary: by default a unique constraint still allows several NULLs.",
+          "likely_misconceptions": [
+            "A column named id is automatically unique",
+            "NULL = NULL evaluates to true"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Filtering and Aggregating with SQL",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Row filtering with WHERE",
+            "Grouping with aggregates",
+            "Group filtering with HAVING"
+          ],
+          "target_mental_model": "Writes a revenue-per-customer query unaided and computes its result by hand from six rows. Boundary: result order is not guaranteed without ORDER BY.",
+          "likely_misconceptions": [
+            "Rows come back in insertion order",
+            "WHERE can filter on SUM(amount)"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Joins and Row Multiplication",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Inner join",
+            "Left join",
+            "Join fan-out"
+          ],
+          "target_mental_model": "Predicts a join's exact row count before running it and spots a double-counted sum. Boundary: a left join keeps the left row count only when each left row matches at most one right row.",
+          "likely_misconceptions": [
+            "A join never returns more rows than its larger input",
+            "A WHERE filter on the right table keeps a left join's unmatched rows"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Bytes on Disk: Serialization, Appends, and Durability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Serialization to bytes",
+            "Sequential append versus in-place update",
+            "Buffered write versus fsync"
+          ],
+          "target_mental_model": "Given a short file writer and a crash point, predicts which records are readable afterwards, including a torn final line. Boundary: fsync guards against crashes and power loss, not loss of the disk.",
+          "likely_misconceptions": [
+            "Once write() returns, the data survives a power cut",
+            "A JSON round trip preserves types such as datetime automatically"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Atomicity and the Write-Ahead Log",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Commit and rollback",
+            "Atomicity",
+            "Write-ahead log",
+            "Crash recovery"
+          ],
+          "target_mental_model": "Traces a two-account transfer and predicts both balances after a crash at every step. Boundary: atomicity covers one database transaction, not a second system such as a message broker.",
+          "likely_misconceptions": [
+            "Two correct UPDATEs are safe without a transaction",
+            "The database rewrites table files first and logs the change afterwards"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Concurrent Writers: Lost Updates and Compare-and-Swap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Interleaved execution",
+            "Lost update",
+            "Compare-and-swap"
+          ],
+          "target_mental_model": "Draws an interleaving that loses an increment and repairs it with an atomic or conditional UPDATE. Boundary: compare-and-swap guards one value, and the loser must re-read and retry.",
+          "likely_misconceptions": [
+            "Any transaction prevents lost updates, even read-then-write at Postgres's default isolation level",
+            "If a race exists, tests will reliably reveal it"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Partial Failure: Timeouts, Acknowledgements, and Retries",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Acknowledgement",
+            "Timeout ambiguity",
+            "Retry-induced duplicate"
+          ],
+          "target_mental_model": "After a timeout, lists every possible state of the remote system and predicts what a retry does in each. Boundary: no timeout length can tell a slow peer from a dead one with certainty.",
+          "likely_misconceptions": [
+            "A timeout means the operation did not happen",
+            "TCP already makes every operation take effect exactly once"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Copies and Leaders: Replication",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Leader and follower replicas",
+            "Synchronous versus asynchronous copying",
+            "Failover"
+          ],
+          "target_mental_model": "Predicts which acknowledged writes survive a leader crash under each copying mode. Boundary: replication protects against losing a machine, not against a bad write, which is copied faithfully.",
+          "likely_misconceptions": [
+            "An acknowledged write is safe simply because followers exist",
+            "Replication replaces backups"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Hashing and Modulo: Deterministic Placement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Deterministic hash",
+            "Modulo bucketing",
+            "Collision"
+          ],
+          "target_mental_model": "Assigns keys to N buckets by hand and in code, and predicts which keys move when N changes. Boundary: hashing spreads distinct keys, not the rows of one very frequent key.",
+          "likely_misconceptions": [
+            "Python's built-in hash() gives a string the same value in every process",
+            "Hashing guarantees equal-sized buckets"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Time as Data: Instants, Zones, and Clock Skew",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "UTC instant",
+            "Local time zone",
+            "Clock skew"
+          ],
+          "target_mental_model": "Converts between local and UTC timestamps and predicts which day a near-midnight order belongs to in each zone. Boundary: machine timestamps cannot reliably order events closer together than the clock error.",
+          "likely_misconceptions": [
+            "Timestamps from two servers give the true order of events",
+            "Every local calendar day has 24 hours"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Rates, Backlogs, and Drain Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Arrival and processing rate",
+            "Backlog",
+            "Drain time from spare capacity"
+          ],
+          "target_mental_model": "Computes backlog after a traffic spike and the time to drain it by rate arithmetic alone. Boundary: constant-rate arithmetic hides bursts, which can build queues even when averages leave a little headroom.",
+          "likely_misconceptions": [
+            "Backlog disappears as soon as a spike ends",
+            "Processing at exactly the average arrival rate is enough to keep up"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Percentiles by Sorting and Counting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Basic arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Sorted sample",
+            "Percentile by rank",
+            "Long tail"
+          ],
+          "target_mental_model": "Finds p50, p95, and p99 delay from a list by hand and states what share would miss a chosen cutoff. Boundary: past delays predict future ones only while the system keeps behaving the same way.",
+          "likely_misconceptions": [
+            "The average delay shows how late a bad case is",
+            "The 99th percentile is the maximum"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it14",
+          "item_index": 14,
+          "title": "Dependency Graphs: DAGs and Topological Order",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Dependency edge",
+            "Cycle",
+            "Topological order"
+          ],
+          "target_mental_model": "Lists valid orders for a five-task graph, marks what can run in parallel, and detects a cycle. Boundary: a DAG expresses ordering only and says nothing about whether a task's output is correct.",
+          "likely_misconceptions": [
+            "A DAG always has exactly one valid execution order",
+            "A task may start as soon as any one parent finishes"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Log and Derived State",
+      "summary": "Treat an ordered, append-only log as the source of truth: state is rebuilt by replay, and replay is safe only when repeats are harmless.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Append-Only Log and Offsets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Append-only log",
+            "Offset",
+            "Reader position"
+          ],
+          "target_mental_model": "Implements append and read_from for a file-backed log and predicts what two readers at different positions see. Boundary: replay reaches back only as far as the log is retained.",
+          "likely_misconceptions": [
+            "Reading a record removes it, as in a queue",
+            "Correcting a mistake means editing the old record"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "State Is a Fold over the Log",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Derived state",
+            "Replay",
+            "Deterministic processing"
+          ],
+          "target_mental_model": "Rebuilds account balances from events by hand and in code, and predicts whether two replays will agree. Boundary: replay can diverge when logic reads the clock, randomness, or changeable external data.",
+          "likely_misconceptions": [
+            "The current table is the truth and the log is only a backup",
+            "Replaying the same events gives the same result whatever the code reads"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Idempotence: Making Repeats Harmless",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it02",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Idempotent operation",
+            "Stable event ID",
+            "Deduplication"
+          ],
+          "target_mental_model": "Sorts operations such as set-balance and add-to-balance into safe and unsafe to repeat, then fixes the unsafe ones with event IDs. Boundary: deduplication works only while IDs are remembered, and it does not fix out-of-order updates.",
+          "likely_misconceptions": [
+            "Idempotent means the code runs only once",
+            "Identical payloads are always duplicates, so event IDs are unnecessary"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Kafka as a Durable Log (One Partition)",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Topic, producer, and consumer",
+            "Committed consumer offset",
+            "Retention"
+          ],
+          "target_mental_model": "Produces to a one-partition topic, rewinds a consumer, and predicts exactly what it reads again. Boundary: time or size retention can delete records a slow consumer has not read.",
+          "likely_misconceptions": [
+            "The broker deletes a message once someone reads it",
+            "Retention waits until every consumer has caught up"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Tables and Changelogs: Log Compaction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Changelog",
+            "Key-based log compaction",
+            "Tombstone"
+          ],
+          "target_mental_model": "Converts table changes into a changelog and back, predicting what may survive compaction. Boundary: compaction runs lazily and eventually discards history, so it cannot serve as an audit trail.",
+          "likely_misconceptions": [
+            "A compacted topic keeps every past value",
+            "Old values vanish the instant a newer one is written"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Batch and Streaming: Bounded and Unbounded Reads",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Bounded versus unbounded input",
+            "Incremental processing",
+            "Latency-completeness trade-off"
+          ],
+          "target_mental_model": "Computes totals from one log by full recompute and by incremental loop, and explains any gap at a given cutoff. Boundary: the two agree only over the same records with deterministic logic.",
+          "likely_misconceptions": [
+            "Streaming results are inherently approximate and batch results are always complete",
+            "Batch and streaming need separate sources of truth"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Schemas, Grain, and History",
+      "summary": "Data outlives the code that wrote it, so meaning, granularity, history, and compatibility must be designed as explicit contracts.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Event Design: Identity, Time, and Grain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it11",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Event versus current-state record",
+            "Grain",
+            "Event-time field"
+          ],
+          "target_mental_model": "From a short shop description, writes an event schema unaided and states its grain in one sentence. Boundary: fine detail can be rolled up later, but detail never captured cannot be recovered from this data.",
+          "likely_misconceptions": [
+            "An event should hold only the entity's latest state",
+            "Grain can be decided after the data is loaded"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Facts, Dimensions, and Star Schemas",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Fact table",
+            "Dimension table",
+            "Additive versus non-additive measure"
+          ],
+          "target_mental_model": "Splits a wide order export into facts and dimensions and predicts which aggregations mislead. Boundary: star schemas serve analytical reads, while transactional writes usually favor normalized designs.",
+          "likely_misconceptions": [
+            "Every numeric column can be summed",
+            "Maximum normalization is best for every workload"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Keeping History: Versioned Dimensions and As-Of Joins",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it06",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Versioned dimension row",
+            "Half-open validity interval",
+            "As-of join"
+          ],
+          "target_mental_model": "Writes the SQL that versions a customer's address change and joins each order to the version valid at order time. Boundary: history not captured somewhere at change time cannot be rebuilt from the current row.",
+          "likely_misconceptions": [
+            "Joining to the current dimension row gives correct historical reports",
+            "Inclusive start and end times cannot double-match"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Schema Evolution and Data Contracts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Backward compatibility",
+            "Forward compatibility",
+            "Field defaults",
+            "Contract check at the producer"
+          ],
+          "target_mental_model": "Given old and new schemas, predicts which reader-writer pairs fail during a rolling deployment or a replay. Boundary: structural checks cannot detect a change of meaning, such as dollars becoming cents.",
+          "likely_misconceptions": [
+            "Adding a field is always safe",
+            "Old records in a log are upgraded when the schema changes"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Idempotent Batch Pipelines",
+      "summary": "A batch run is a deterministic function of a named input slice that atomically replaces its own output, so rerunning it is safe.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "A Batch Job as a Function of a Data Interval",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it03",
+            "ch00.it11",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Data interval as a run parameter",
+            "Extract, transform, load",
+            "Immutable input slice",
+            "DataFrame transformation"
+          ],
+          "target_mental_model": "Writes a Polars job from a blank file that takes a start and end time and gives the same output on every run. Boundary: reproducibility fails if the source slice can still change.",
+          "likely_misconceptions": [
+            "'The last 24 hours from now' is the same as processing a named day",
+            "A job that succeeded once is automatically safe to rerun"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Idempotent Writes: Replace a Slice or Upsert by Key",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Blind append",
+            "Transactional delete-and-insert",
+            "Upsert on a business key"
+          ],
+          "target_mental_model": "Writes a transactional slice overwrite and an ON CONFLICT upsert unaided, then traces a rerun after a crash. Boundary: upsert does not remove rows that vanished from the source, and concurrent runs of one interval can still collide.",
+          "likely_misconceptions": [
+            "An INSERT inside a transaction is idempotent",
+            "Any upsert, even one that adds amounts, makes a pipeline idempotent"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Atomic Publish: No Half-Finished Output",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Staging area",
+            "Atomic swap",
+            "Reader visibility"
+          ],
+          "target_mental_model": "Traces what a concurrent reader sees at each step of a staged publish versus direct writes. Boundary: a rename within one local filesystem is atomic, but object stores typically offer no atomic directory rename.",
+          "likely_misconceptions": [
+            "Writing straight into the output folder is fine if the job eventually succeeds",
+            "Renaming a folder is atomic on any storage system"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Debugging Batch Output: Duplicates, Gaps, and Drift",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Run-twice test",
+            "Uniqueness check at the declared grain",
+            "Source-to-target reconciliation"
+          ],
+          "target_mental_model": "Given wrong totals, isolates a planted append duplicate, join fan-out, or interval-boundary bug with targeted queries. Boundary: reconciliation is only as trustworthy as the source it compares against.",
+          "likely_misconceptions": [
+            "A successful exit code means the data is correct",
+            "Matching row counts prove the output is right"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Partitioning, Layout, and Parallelism",
+      "summary": "How data is split decides what can be skipped, what runs in parallel, what stays ordered, and where hotspots form.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Columnar Files and Data Skipping",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Row versus columnar layout",
+            "Row-group min/max statistics",
+            "Column and predicate pushdown"
+          ],
+          "target_mental_model": "Predicts which columns and row groups a Parquet query must read, then checks the Polars query plan and file metadata. Boundary: skipping helps little when every row group's range can match, and columnar files handle single-row updates poorly.",
+          "likely_misconceptions": [
+            "Columnar storage is faster for every workload",
+            "Any filter lets the engine skip most of a file"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Table Partitioning and the Small-Files Trap",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Partition key",
+            "Partition pruning",
+            "Small-file overhead"
+          ],
+          "target_mental_model": "Picks a partition scheme from a query mix and data volume, estimating partition count and file size by arithmetic. Boundary: pruning helps only queries whose filters map to the partition key.",
+          "likely_misconceptions": [
+            "More partitions always means faster queries",
+            "A large event table should naturally be partitioned by user ID"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Partitioned Logs: Keys and Ordering",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it10",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Topic partition",
+            "Key-to-partition routing",
+            "Per-partition ordering"
+          ],
+          "target_mental_model": "Given keyed events and N partitions, predicts each partition's contents and which event pairs have a guaranteed order. Boundary: adding partitions can remap keys, and retries without producer idempotence can reorder writes.",
+          "likely_misconceptions": [
+            "Kafka preserves order across a whole topic",
+            "Adding partitions leaves every existing key's routing unchanged"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Consumer Groups and Rebalancing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Consumer group",
+            "Partition assignment",
+            "Rebalance"
+          ],
+          "target_mental_model": "Draws assignments as consumers join, crash, or outnumber partitions, and marks which partitions change owner. Boundary: the partition-count ceiling on parallelism applies to consumer groups, not queue-style share groups.",
+          "likely_misconceptions": [
+            "Adding consumers always adds throughput",
+            "Every consumer in a group receives every message"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Shuffles, Skew, and Hot Keys",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it03",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Shuffle by key",
+            "Data skew",
+            "Salted two-stage aggregation"
+          ],
+          "target_mental_model": "Predicts per-worker load for a group-by with one hot key and rewrites it with salting, in Spark or plain Python. Boundary: salting needs combinable partial results; an exact median cannot be merged from partial medians.",
+          "likely_misconceptions": [
+            "Adding workers fixes a stage slowed by one hot key",
+            "Moving rows between workers is essentially free"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Delivery Guarantees and Backpressure",
+      "summary": "Correctness depends on when progress is recorded relative to effects, and stability depends on how overload is slowed, buffered, or shed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "At-Most-Once versus At-Least-Once",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch01.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "At-most-once",
+            "At-least-once",
+            "Crash-point matrix"
+          ],
+          "target_mental_model": "For either commit order and any crash point, predicts what is lost or reprocessed. Boundary: at-least-once also requires a durable producer write and input still within retention.",
+          "likely_misconceptions": [
+            "Auto-commit guarantees every message is processed",
+            "Duplicates are rare enough to ignore"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Durable Producing and the Idempotent Producer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it03",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "In-sync replica acknowledgement",
+            "Producer sequence numbers",
+            "Deduplication scope"
+          ],
+          "target_mental_model": "Traces a lost acknowledgement with and without sequence numbers and names the duplicates still possible. Boundary: broker deduplication covers a producer's internal retries per partition, not an application resending after a restart.",
+          "likely_misconceptions": [
+            "The idempotent producer gives end-to-end exactly-once",
+            "acks=all by itself guarantees at least two copies"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Effectively-Once Sinks: Commit Results and Progress Together",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it02",
+            "ch01.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Offsets stored in the sink transaction",
+            "Processed-ID table",
+            "Effectively-once effect"
+          ],
+          "target_mental_model": "Writes a consumer that updates Postgres and its offset in one transaction, then shows by crash trace that totals stay exact. Boundary: an outside side effect such as sending an email cannot join the transaction.",
+          "likely_misconceptions": [
+            "Exactly-once means each message crosses the network only once",
+            "Committing the database and then the Kafka offset is one atomic step"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it02",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Kafka Transactions: Atomic Consume-Transform-Produce",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Multi-partition transaction",
+            "Offsets inside the transaction",
+            "Read-committed consumer"
+          ],
+          "target_mental_model": "Predicts what default and read-committed consumers see after a commit, an abort, or a mid-transaction crash. Boundary: the guarantee covers Kafka reads and writes, not a database or API called during processing.",
+          "likely_misconceptions": [
+            "Kafka transactions make a Postgres write exactly-once",
+            "Consumers hide aborted records by default"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Dual Writes, Outbox, and Change Data Capture",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch00.it06",
+            "ch01.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Dual-write problem",
+            "Transactional outbox",
+            "Change data capture from the WAL"
+          ],
+          "target_mental_model": "Finds the crash window in a save-then-publish service and redesigns it with an outbox relayed to Kafka. Boundary: the relay can deliver more than once, so consumers still need deduplication.",
+          "likely_misconceptions": [
+            "Retries make 'write to the database, then publish' safe",
+            "Change data capture delivers each change exactly once"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Backpressure and Consumer Lag",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it12",
+            "ch01.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Consumer lag",
+            "Bounded buffer",
+            "Backpressure",
+            "Load shedding"
+          ],
+          "target_mental_model": "From producer and consumer rates, predicts lag, buffer growth, and time until retention loses data, then chooses to throttle, scale, buffer, or shed. Boundary: throttling works only if the source can slow down or hold unsent data.",
+          "likely_misconceptions": [
+            "Putting Kafka in front removes the need to handle overload",
+            "A bigger buffer fixes sustained overload"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Event Time, State, and Late Data",
+      "summary": "Answers over unbounded input need explicit rules for when events happened, when to emit, what to remember, and how to correct.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Event Time versus Processing Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it11",
+            "ch01.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Event time",
+            "Processing time",
+            "Out-of-order arrival"
+          ],
+          "target_mental_model": "Buckets one event list both ways and predicts how totals differ, including after a replay. Boundary: event time is only as accurate as the source's clock.",
+          "likely_misconceptions": [
+            "Events arrive in the order they happened, at least within a partition",
+            "Grouping by arrival time gives reproducible results"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Windows: Tumbling, Sliding, and Session",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Tumbling window",
+            "Sliding window",
+            "Session window"
+          ],
+          "target_mental_model": "Assigns timestamps to windows by hand and writes the assignment function unaided. Boundary: session edges stay provisional, because an out-of-order event can bridge a gap and merge sessions.",
+          "likely_misconceptions": [
+            "Every event belongs to exactly one window",
+            "A session's bounds are known when its first event arrives"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Watermarks: Deciding When a Window Is Done",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it13",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Watermark",
+            "Out-of-orderness bound",
+            "Minimum across partitions",
+            "Window trigger"
+          ],
+          "target_mental_model": "Steps a watermark through an out-of-order trace and predicts when each window fires and which events are late. Boundary: it is usually an estimate, not a promise, and an idle partition can stall it unless marked idle.",
+          "likely_misconceptions": [
+            "A watermark guarantees no older event will arrive",
+            "The watermark is the wall clock minus the allowed delay"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Late Data: Drop, Divert, or Correct",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch03.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Allowed lateness",
+            "Late-event side output",
+            "Revised result"
+          ],
+          "target_mental_model": "Chooses a late-data policy from latency and accuracy needs and writes an idempotent upsert that revises an emitted window. Boundary: correction works only if the sink and its readers can accept changed values.",
+          "likely_misconceptions": [
+            "Late events are errors and should always be dropped",
+            "Appending a revised total beside the old one is harmless"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Stateful Processing and Checkpoints",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it03",
+            "ch05.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Keyed state",
+            "Checkpoint of state with offsets",
+            "State expiry"
+          ],
+          "target_mental_model": "Simulates a crash and recovery from a checkpoint and predicts reprocessed records and final state. Boundary: restoring state does not unsend output, which can repeat unless the sink is idempotent or transactional.",
+          "likely_misconceptions": [
+            "Saving state without input positions is enough to recover",
+            "State can grow without bound at no cost"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Stream Joins and Enrichment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it05",
+            "ch02.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Time-bounded stream-stream join",
+            "Stream-table join",
+            "Versioned lookup"
+          ],
+          "target_mental_model": "Predicts which order-payment pairs a time-bounded join emits and what state it must hold. Boundary: an unbounded join can grow state forever, and looking up only the latest value is not reproducible on replay.",
+          "likely_misconceptions": [
+            "A stream join finds every match however late the other side arrives",
+            "A replay always sees the same lookup values as the original run"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Lakehouse Table Formats",
+      "summary": "A lakehouse table is a tree of immutable files plus one atomically swapped pointer, which turns object storage into transactional tables.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Why a Folder of Files Is Not a Table",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Immutable object",
+            "Directory listing as table state",
+            "Multi-file atomicity gap"
+          ],
+          "target_mental_model": "Builds a reader-writer interleaving that returns a half-updated table from a plain Parquet folder. Boundary: consistent or conditional single-object writes still do not commit many files at once.",
+          "likely_misconceptions": [
+            "An object store behaves like a local filesystem",
+            "If each file write is atomic, the whole table update is atomic"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Iceberg Metadata Tree",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Table metadata file",
+            "Snapshot",
+            "Manifest list and manifests",
+            "File-level statistics"
+          ],
+          "target_mental_model": "Walks a small metadata tree by hand to list exactly the data files a query must read. Boundary: planning stays fast only while the metadata itself stays compact.",
+          "likely_misconceptions": [
+            "The engine finds a table's files by listing its directory",
+            "Each snapshot is a full copy of the data"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "ACID Commits with Optimistic Concurrency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Atomic catalog pointer swap",
+            "Optimistic concurrency",
+            "Snapshot isolation",
+            "Conflict check and retry"
+          ],
+          "target_mental_model": "Traces two concurrent writers and predicts who commits, who retries or aborts, and what a reader sees throughout. Boundary: the basic commit is atomic for one table; multi-table transactions need extra catalog support.",
+          "likely_misconceptions": [
+            "Writers lock the whole table in order to commit",
+            "Any two concurrent writes force one to fail for good"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it06",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Row-Level Changes: Copy-on-Write and Merge-on-Read",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Copy-on-write",
+            "Merge-on-read delete files",
+            "MERGE into a table"
+          ],
+          "target_mental_model": "Predicts the files written and read for an update under each strategy and picks one for a given workload. Boundary: deleted rows persist in old files until rewrite and snapshot expiry, which matters for erasure requests.",
+          "likely_misconceptions": [
+            "An update edits the Parquet file in place",
+            "Merge-on-read is better in every way because its writes are cheaper"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Table Maintenance: Time Travel, Compaction, and Expiry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Time travel",
+            "Data file compaction",
+            "Snapshot expiry and orphan cleanup"
+          ],
+          "target_mental_model": "Plans a maintenance routine and predicts which historical queries still work afterwards. Boundary: expiry trades history and rollback for storage, and compaction can conflict with concurrent writers.",
+          "likely_misconceptions": [
+            "Table compaction drops older values per key, like Kafka log compaction",
+            "Time travel can reach any past state forever"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Schema and Partition Evolution",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Column identity by ID",
+            "Hidden partition transform",
+            "Partition spec evolution"
+          ],
+          "target_mental_model": "Predicts how old and new files are read after a column rename or a switch from monthly to daily partitioning. Boundary: old data keeps its old layout until it is rewritten.",
+          "likely_misconceptions": [
+            "Renaming a column requires rewriting every data file",
+            "Changing the partition scheme reorganizes existing files automatically"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Streaming into a Lakehouse without Duplicates",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch05.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Micro-batch table commit",
+            "Progress recorded in the snapshot",
+            "Freshness versus file size"
+          ],
+          "target_mental_model": "Designs a sink whose retried commits cannot duplicate data and picks a commit interval by freshness and file-size arithmetic. Boundary: very short intervals create small files and commit contention.",
+          "likely_misconceptions": [
+            "Retrying a commit after a timeout is automatically safe",
+            "Committing every record is the right way to get fresh data"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch00.it08",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Orchestration, Debugging, and Architecture",
+      "summary": "Run idempotent work in dependency order, check before publishing, observe, repair by replay, and then design the whole system unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Orchestration DAGs and Data Intervals",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it14",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Task and DAG run",
+            "Scheduled interval",
+            "Control flow versus data flow"
+          ],
+          "target_mental_model": "Writes a minimal Python scheduler that runs tasks in topological order for a given interval and states which data each run owns. Boundary: interval scheduling suits finite tasks, not a continuously running stream job.",
+          "likely_misconceptions": [
+            "A run should process data relative to when it actually executes",
+            "The orchestrator should carry the data between tasks"
+          ],
+          "spiral_links": [
+            "ch00.it14",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Retries, Task Boundaries, and Zombies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch03.it03",
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Retry with backoff",
+            "Rerunnable task boundary",
+            "Fencing token"
+          ],
+          "target_mental_model": "Places task boundaries so any task can die and rerun safely, and adds a fencing check against a late writer. Boundary: fencing works only if the storage system enforces the token.",
+          "likely_misconceptions": [
+            "Adding retries makes a pipeline reliable",
+            "A task marked dead has definitely stopped writing"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Backfills without Collateral Damage",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch02.it03",
+            "ch03.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Backfill range",
+            "Concurrency limit",
+            "Historically correct reference data"
+          ],
+          "target_mental_model": "Writes a plan that reprocesses a month without duplicating output, starving live work, or applying today's reference data to old events. Boundary: a full recompute is impossible once the needed inputs have expired.",
+          "likely_misconceptions": [
+            "If the daily run is idempotent, any backfill is safe",
+            "Running every past date in parallel changes only the speed"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Data Quality Gates and Quarantine",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch02.it04",
+            "ch03.it04",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Write-audit-publish",
+            "Blocking versus warning checks",
+            "Dead-letter quarantine"
+          ],
+          "target_mental_model": "Designs checks that block publication, warn, or quarantine records, including how quarantined records are replayed. Boundary: checks catch only the failure modes someone thought to encode.",
+          "likely_misconceptions": [
+            "Checking quality after publishing is good enough",
+            "One malformed record should always halt the whole pipeline"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Observability and a Debugging Method",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04",
+            "ch05.it06",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Freshness and lag signals",
+            "Stage-by-stage reconciliation",
+            "Hypothesis-driven bisection"
+          ],
+          "target_mental_model": "From symptoms and metrics, ranks hypotheses and names the next measurement that would rule one out. Boundary: aggregate metrics can look healthy while one partition or key is stuck.",
+          "likely_misconceptions": [
+            "A green task status means the data is right",
+            "Rising lag always means consumers are too slow"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it06",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Fault Drill: Debug a Broken Pipeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05",
+            "ch04.it05",
+            "ch05.it05",
+            "ch06.it04",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Failure signature",
+            "Minimal reproduction",
+            "Repair by replay"
+          ],
+          "target_mental_model": "Unaided, diagnoses planted duplicates, loss, a hot partition, and a stalled watermark, fixes each cause, and repairs the data. Boundary: replay repair needs retained inputs and controlled side effects.",
+          "likely_misconceptions": [
+            "Deduplicating in the final report fixes the bug",
+            "Once the code is fixed, bad data corrects itself"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch05.it01",
+            "ch06.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Architect a Batch and Streaming Pipeline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch08.it03",
+            "ch07.it06",
+            "ch06.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Requirements-to-guarantees mapping",
+            "End-to-end failure-point table",
+            "Trade-off justification"
+          ],
+          "target_mental_model": "From a blank page, designs schemas, partitioning, watermarks, delivery guarantees, table layout, and DAG, then defends them against injected crashes. Boundary: a design is valid only for its stated volume, latency, and correctness needs.",
+          "likely_misconceptions": [
+            "Choosing the tools first settles the architecture",
+            "Correct results always require separate batch and streaming codebases"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it02",
+            "ch05.it03",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

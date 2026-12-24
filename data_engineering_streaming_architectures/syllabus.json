@@ -1,0 +1,296 @@
+{
+  "topic": "data_engineering_streaming_architectures",
+  "label": "Data Engineering & Streaming Architectures",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Records, Atomicity, Failure, Time, and Order",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Write It Yourself: Records, Loops, and Accumulators"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tables, Keys, and Row Changes in Postgres"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Filtering and Aggregating with SQL"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Joins and Row Multiplication"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Bytes on Disk: Serialization, Appends, and Durability"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Atomicity and the Write-Ahead Log"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Concurrent Writers: Lost Updates and Compare-and-Swap"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Partial Failure: Timeouts, Acknowledgements, and Retries"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Copies and Leaders: Replication"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Hashing and Modulo: Deterministic Placement"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Time as Data: Instants, Zones, and Clock Skew"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Rates, Backlogs, and Drain Time"
+        },
+        {
+          "item_index": 13,
+          "item_title": "Percentiles by Sorting and Counting"
+        },
+        {
+          "item_index": 14,
+          "item_title": "Dependency Graphs: DAGs and Topological Order"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Log and Derived State",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Append-Only Log and Offsets"
+        },
+        {
+          "item_index": 2,
+          "item_title": "State Is a Fold over the Log"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Idempotence: Making Repeats Harmless"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Kafka as a Durable Log (One Partition)"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Tables and Changelogs: Log Compaction"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Batch and Streaming: Bounded and Unbounded Reads"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Schemas, Grain, and History",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Event Design: Identity, Time, and Grain"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Facts, Dimensions, and Star Schemas"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Keeping History: Versioned Dimensions and As-Of Joins"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Schema Evolution and Data Contracts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Idempotent Batch Pipelines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Batch Job as a Function of a Data Interval"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Idempotent Writes: Replace a Slice or Upsert by Key"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Atomic Publish: No Half-Finished Output"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Debugging Batch Output: Duplicates, Gaps, and Drift"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Partitioning, Layout, and Parallelism",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Columnar Files and Data Skipping"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Table Partitioning and the Small-Files Trap"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Partitioned Logs: Keys and Ordering"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Consumer Groups and Rebalancing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shuffles, Skew, and Hot Keys"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Delivery Guarantees and Backpressure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "At-Most-Once versus At-Least-Once"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Durable Producing and the Idempotent Producer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Effectively-Once Sinks: Commit Results and Progress Together"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Kafka Transactions: Atomic Consume-Transform-Produce"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Dual Writes, Outbox, and Change Data Capture"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Backpressure and Consumer Lag"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Event Time, State, and Late Data",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Event Time versus Processing Time"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Windows: Tumbling, Sliding, and Session"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Watermarks: Deciding When a Window Is Done"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Late Data: Drop, Divert, or Correct"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stateful Processing and Checkpoints"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Stream Joins and Enrichment"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Lakehouse Table Formats",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why a Folder of Files Is Not a Table"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Iceberg Metadata Tree"
+        },
+        {
+          "item_index": 3,
+          "item_title": "ACID Commits with Optimistic Concurrency"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Row-Level Changes: Copy-on-Write and Merge-on-Read"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Table Maintenance: Time Travel, Compaction, and Expiry"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Schema and Partition Evolution"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Streaming into a Lakehouse without Duplicates"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Orchestration, Debugging, and Architecture",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Orchestration DAGs and Data Intervals"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Retries, Task Boundaries, and Zombies"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Backfills without Collateral Damage"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Data Quality Gates and Quarantine"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Observability and a Debugging Method"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Fault Drill: Debug a Broken Pipeline"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Architect a Batch and Streaming Pipeline"
+        }
+      ]
+    }
+  ]
+}
