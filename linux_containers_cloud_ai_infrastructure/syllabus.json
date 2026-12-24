@@ -1,0 +1,384 @@
+{
+  "topic": "linux_containers_cloud_ai_infrastructure",
+  "label": "Linux, Containers, Cloud & AI Infrastructure",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: The Linux, Code, and Network Floor",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Disposable Linux Lab and the Shell"
+        },
+        {
+          "item_index": 2,
+          "item_title": "One Directory Tree, Users, and Permissions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Processes, Signals, and Exit Status"
+        },
+        {
+          "item_index": 4,
+          "item_title": "File Descriptors, Pipes, and /proc"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shell Scripts from a Blank File"
+        },
+        {
+          "item_index": 6,
+          "item_title": "What a Process Consumes: CPU and Memory"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Addresses, Routes, and Listening Sockets"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Names and Requests: DNS, TCP, and HTTP"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Minimal Python from a Blank File"
+        },
+        {
+          "item_index": 10,
+          "item_title": "A Small HTTP Service You Write Yourself"
+        },
+        {
+          "item_index": 11,
+          "item_title": "YAML and JSON by Hand"
+        },
+        {
+          "item_index": 12,
+          "item_title": "Units, Rates, Latency, and Throughput"
+        },
+        {
+          "item_index": 13,
+          "item_title": "Partial Failure, Timeouts, and Safe Retries"
+        },
+        {
+          "item_index": 14,
+          "item_title": "Keeping a Service Running: systemd and the Journal"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Kernel Isolation: Namespaces and cgroups",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Container Is a Process"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Your First Namespace: Hostnames with unshare"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mount Namespaces"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Swapping the Root Filesystem"
+        },
+        {
+          "item_index": 5,
+          "item_title": "PID Namespaces and PID 1"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Network Namespaces and veth Pairs"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Bridges, NAT, and Published Ports"
+        },
+        {
+          "item_index": 8,
+          "item_title": "User Namespaces and UID Mapping"
+        },
+        {
+          "item_index": 9,
+          "item_title": "cgroups v2: Grouping and Accounting"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Memory Limits and OOM Kills"
+        },
+        {
+          "item_index": 11,
+          "item_title": "CPU Weights, Quotas, and Throttling"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "From Kernel Primitives to Production Images",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Capabilities and System Call Filters"
+        },
+        {
+          "item_index": 2,
+          "item_title": "overlayfs: Layers and Copy-on-Write"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Build a Container by Hand"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What docker run Actually Does"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your First Dockerfile from Blank"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Build Cache and Multi-Stage Builds"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Signals and Graceful Shutdown"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Configuration, Volumes, and Container Networks"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Hardening a Production Image"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Kubernetes Core: Desired State and Scheduling",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reconciliation: Write a Tiny Control Loop"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Control Plane and Node Components"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Quorum: Why etcd Needs a Majority"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Pods, Deployments, and Labels"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Requests, Limits, and QoS Classes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "How the Scheduler Picks a Node"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Steering Placement"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Kubernetes Networking and Day-2 Operations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Pod Network Model"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Services and Cluster DNS"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Traffic from Outside: Load Balancers, Gateways, and TLS"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Network Policies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Readiness, Liveness, and Startup Probes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Rollouts, Rollbacks, and Graceful Termination"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Configuration, Secrets, and Permissions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "State: Persistent Volumes and StatefulSets"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Diagnosing a Broken Workload"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Node Failure, Drains, and Disruption Budgets"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Cloud Primitives and Terraform",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cloud Building Blocks"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cloud Identity and Access"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Declaring Infrastructure with Terraform"
+        },
+        {
+          "item_index": 4,
+          "item_title": "State, Drift, and Reading a Plan"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shared State, Locking, and Secrets"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Variables, Modules, and Environments"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Provisioning a Cluster with Node Pools"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Observability and SLOs with Prometheus",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Instrumenting Your Service"
+        },
+        {
+          "item_index": 2,
+          "item_title": "PromQL: Rates and Aggregation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Percentiles and Histograms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Observing a Cluster"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Golden Signals, Logs, and Traces"
+        },
+        {
+          "item_index": 6,
+          "item_title": "SLIs, SLOs, and Error Budgets"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Alerting on Burn Rate"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Incident Response and Recovery"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "GPUs and Model-Serving Mechanics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What a GPU Is Good At"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inside an Inference Request"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Fitting a Model in GPU Memory"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Batching, Latency, and Throughput"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Queues, Concurrency, and Capacity"
+        },
+        {
+          "item_index": 6,
+          "item_title": "GPUs in Containers and Kubernetes"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Packaging a Model Server and Its Cold Start"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Reliable GPU Serving: SLOs, Scaling, and Recovery",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "SLOs for Model Serving"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Telemetry for GPU Serving"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Routing Requests Across Replicas"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Autoscaling, Warm Capacity, and Cost"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Failure Modes and Detection"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Recovery and Graceful Degradation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Releasing New Models Safely"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone: Design, Defend, and Break It"
+        }
+      ]
+    }
+  ]
+}

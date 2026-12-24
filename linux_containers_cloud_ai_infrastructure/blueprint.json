@@ -1,0 +1,2136 @@
+{
+  "schema_version": 2,
+  "topic": "Linux, Containers, Cloud & AI Infrastructure",
+  "expertise_level": "novice",
+  "learning_goal": "Containerize and operate production services on Linux (namespaces/cgroups, Dockerfiles, Kubernetes scheduling/networking, Terraform IaC, Prometheus observability) and design GPU-aware model-serving infrastructure with clear SLOs and failure recovery — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nGeneral Background: Computer Science student and software engineer with broad, mostly reading-level exposure across software engineering, computer systems, mathematics, natural sciences, economics, accounting, political science, history, and systems thinking. I have just started using constitutional Loom Weave; there may still be gaps in my foundations, so treat me as a novice in every domain and explicitly teach and reinforce prerequisites and fundamentals from first principles rather than assuming mastery.\nDo NOT Assume (teach from scratch if needed): Mastery of any domain's foundations or prerequisites — reinforce fundamentals explicitly even if I have encountered the domain before, Syntax-level code recall — I audit code but cannot write it unaided; make me produce it, never assume it, Manual derivation of formulas, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Everyday computer use: files, folders, installing software",
+    "Basic arithmetic including percentages and ratios",
+    "Rearranging a single equation",
+    "Reading short code snippets at audit level"
+  ],
+  "pretraining_gaps": [
+    "Shell commands and scripts written from a blank file",
+    "Linux files, users, permissions, file descriptors, and /proc",
+    "Processes, signals, and exit status",
+    "CPU time-slicing and virtual memory basics",
+    "IP addressing, ports, sockets, DNS, TCP, and HTTP",
+    "Minimal Python and a small HTTP service written unaided",
+    "YAML and JSON authoring",
+    "Units, rates, latency, and throughput",
+    "Partial failure, timeouts, retries, and idempotency",
+    "Running and inspecting a service on a Linux host"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: The Linux, Code, and Network Floor",
+      "summary": "Everything later is a process that reads files and talks over a network, so learn to drive, inspect, and write each of those first.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "A Disposable Linux Lab and the Shell",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Everyday computer use: files, folders, installing software"
+          ],
+          "concepts_introduced": [
+            "Kernel vs user space",
+            "How the shell finds and runs a program",
+            "Snapshot-and-restore lab VM"
+          ],
+          "target_mental_model": "Trace a typed command from word splitting through PATH lookup to a program asking the kernel for work, and restore a broken lab VM. Shell built-ins such as cd skip the PATH step.",
+          "likely_misconceptions": [
+            "The terminal, the shell, and the Linux kernel are the same thing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "One Directory Tree, Users, and Permissions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Paths in a single rooted tree",
+            "UIDs, GIDs, and root (UID 0)",
+            "Read, write, and execute bits"
+          ],
+          "target_mental_model": "From ls -l output and a user's IDs, predict whether a read, write, or execute succeeds, including search permission on parent directories. Root bypasses most of these checks, but not all.",
+          "likely_misconceptions": [
+            "The kernel decides access by username rather than numeric ID",
+            "Read permission on a file is enough even if a parent directory denies execute"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Processes, Signals, and Exit Status",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Program vs process and PIDs",
+            "Process tree built by fork and exec",
+            "SIGTERM vs SIGKILL",
+            "Exit status"
+          ],
+          "target_mental_model": "Draw the process tree after a series of commands and predict the result of each signal, including which signals a process can catch.",
+          "likely_misconceptions": [
+            "SIGTERM forcibly destroys a process",
+            "Child processes always die when their parent exits"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "File Descriptors, Pipes, and /proc",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "File descriptors 0, 1, and 2",
+            "Redirection and pipes",
+            "/proc as a live view of kernel state"
+          ],
+          "target_mental_model": "Trace where every byte goes in a redirected pipeline and read a process's identity, open files, and status from /proc.",
+          "likely_misconceptions": [
+            "A plain > redirect also captures error output",
+            "/proc entries are ordinary files stored on disk"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Shell Scripts from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "Reading short code snippets at audit level"
+          ],
+          "concepts_introduced": [
+            "Variables and quoting",
+            "Conditionals on exit status",
+            "Loops",
+            "Strict mode and cleanup traps"
+          ],
+          "target_mental_model": "Write unaided a script that checks preconditions, loops, cleans up on exit, and fails loudly, and predict how unquoted values split. Strict mode has gaps the learner can name.",
+          "likely_misconceptions": [
+            "Quoting a variable is only a matter of style",
+            "set -e stops the script on every possible failure"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "What a Process Consumes: CPU and Memory",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "CPU time-slicing across cores",
+            "Virtual vs resident memory",
+            "Page cache",
+            "Kernel OOM killer"
+          ],
+          "target_mental_model": "Estimate CPU shares when runnable tasks outnumber cores, distinguish reserved from resident memory, and predict what happens when RAM runs out.",
+          "likely_misconceptions": [
+            "A large virtual memory figure means that much RAM is in use",
+            "Low free memory always means the machine is short of memory"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Addresses, Routes, and Listening Sockets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "Basic arithmetic including percentages and ratios"
+          ],
+          "concepts_introduced": [
+            "Network interfaces and IP addresses",
+            "CIDR subnets and routes",
+            "Ports and listening sockets",
+            "Loopback vs all-interface binding"
+          ],
+          "target_mental_model": "Given interfaces, a routing table, and a server's bind address, predict where a packet goes and whether a connection is accepted.",
+          "likely_misconceptions": [
+            "A server bound to 127.0.0.1 is reachable from other machines",
+            "A machine has exactly one IP address"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Names and Requests: DNS, TCP, and HTTP",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "DNS resolution and caching",
+            "TCP connections",
+            "HTTP requests and status codes"
+          ],
+          "target_mental_model": "Trace a curl request from name lookup to response and locate the failing layer from the error message.",
+          "likely_misconceptions": [
+            "Connection refused and connection timed out mean the same thing",
+            "A DNS change reaches every client immediately"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Minimal Python from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "Reading short code snippets at audit level"
+          ],
+          "concepts_introduced": [
+            "Functions and return values",
+            "Lists, dictionaries, and loops",
+            "Exceptions"
+          ],
+          "target_mental_model": "Write unaided a program that transforms a list of records and handles bad input, predicting variable values before running it.",
+          "likely_misconceptions": [
+            "Assigning a list to a second name makes a copy"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "A Small HTTP Service You Write Yourself",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Request handlers and routes",
+            "Binding a host and port",
+            "Logging to standard output",
+            "Signal handlers"
+          ],
+          "target_mental_model": "Write unaided a service with a work route and a health route that logs requests and exits cleanly on SIGTERM. Later chapters reuse it.",
+          "likely_misconceptions": [
+            "Handling Ctrl+C also handles SIGTERM"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "YAML and JSON by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Maps, lists, and scalars",
+            "Indentation as structure",
+            "Type coercion traps"
+          ],
+          "target_mental_model": "Turn a described structure into valid YAML and JSON from blank and predict each value's type. Some results depend on the parser's YAML version.",
+          "likely_misconceptions": [
+            "YAML indentation is cosmetic",
+            "Unquoted values such as no or 1.10 always stay strings"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it12",
+          "item_index": 12,
+          "title": "Units, Rates, Latency, and Throughput",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic including percentages and ratios",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Decimal vs binary units",
+            "Rate and throughput",
+            "Latency"
+          ],
+          "target_mental_model": "Convert memory and bandwidth units and solve for transfer time, rate, or amount by rearranging one equation.",
+          "likely_misconceptions": [
+            "GB and GiB are the same size",
+            "Higher throughput implies lower latency"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it13",
+          "item_index": 13,
+          "title": "Partial Failure, Timeouts, and Safe Retries",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Partial failure",
+            "Timeouts",
+            "Retries with backoff and jitter",
+            "Idempotency"
+          ],
+          "target_mental_model": "For a request that timed out, list every possible reality and decide whether retrying is safe.",
+          "likely_misconceptions": [
+            "A timeout proves the operation did not happen",
+            "Immediate repeated retries always aid recovery"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it14",
+          "item_index": 14,
+          "title": "Keeping a Service Running: systemd and the Journal",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Service unit files",
+            "Restart policy",
+            "Reading the journal"
+          ],
+          "target_mental_model": "Write from blank a unit that runs your service as a non-root user, then predict what happens on crash, clean exit, and reboot.",
+          "likely_misconceptions": [
+            "A program started in a terminal with & is a deployed service",
+            "A restart policy fixes the cause of a crash"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Kernel Isolation: Namespaces and cgroups",
+      "summary": "A container is an ordinary process whose view is narrowed by namespaces and whose consumption is bounded by cgroups.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "A Container Is a Process",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Container as a host process",
+            "Namespace as a scoped view",
+            "Shared kernel vs virtual machine"
+          ],
+          "target_mental_model": "Run one prebuilt container, find its process from the host, and state what it shares with the host and what it sees differently.",
+          "likely_misconceptions": [
+            "A container is a small virtual machine with its own kernel"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Your First Namespace: Hostnames with unshare",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "unshare and nsenter",
+            "UTS namespace",
+            "Namespace identity and lifetime"
+          ],
+          "target_mental_model": "Create, inspect, and enter a UTS namespace, predict what each side sees after a hostname change, and say when the namespace disappears.",
+          "likely_misconceptions": [
+            "Creating one kind of namespace also isolates processes and files"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Mount Namespaces",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Mounting onto a directory",
+            "Mount namespace",
+            "Mount propagation"
+          ],
+          "target_mental_model": "Predict whether a mount or a file write made inside a new mount namespace is visible on the host.",
+          "likely_misconceptions": [
+            "A new mount namespace starts with an empty filesystem",
+            "Any file written inside a mount namespace is hidden from the host"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Swapping the Root Filesystem",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Root filesystem",
+            "chroot",
+            "pivot_root"
+          ],
+          "target_mental_model": "Assemble a minimal root filesystem, switch into it, and explain why runtimes pair pivot_root with a mount namespace instead of relying on chroot.",
+          "likely_misconceptions": [
+            "chroot is a security boundary",
+            "A container's root filesystem supplies its own kernel"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "PID Namespaces and PID 1",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "PID namespace",
+            "Fresh /proc mount",
+            "PID 1 signal rules",
+            "Zombie reaping"
+          ],
+          "target_mental_model": "Predict PIDs inside and outside, what SIGTERM does to a PID 1 with no handler, and what happens to the other processes when PID 1 exits.",
+          "likely_misconceptions": [
+            "A PID namespace alone makes ps list only its own processes",
+            "SIGTERM stops a namespace's PID 1 even without a handler"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Network Namespaces and veth Pairs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Network namespace",
+            "veth pair",
+            "Per-namespace routing table"
+          ],
+          "target_mental_model": "Wire two namespaces from memory and predict ping success or failure from link state, addresses, and routes.",
+          "likely_misconceptions": [
+            "A new network namespace already has internet access",
+            "localhost inside a namespace reaches services on the host"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Bridges, NAT, and Published Ports",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Linux bridge",
+            "IP forwarding and source NAT",
+            "Destination NAT for published ports"
+          ],
+          "target_mental_model": "Trace a packet out to the internet and back, and from a host port into a namespace, naming every address rewrite.",
+          "likely_misconceptions": [
+            "Attaching interfaces to a bridge automatically provides internet access",
+            "Publishing a port changes the port the application listens on"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "User Namespaces and UID Mapping",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "User namespace",
+            "UID and GID mapping",
+            "Root inside, unprivileged outside"
+          ],
+          "target_mental_model": "From a UID map, compute which host user owns a file created by in-namespace root and predict which privileged actions fail.",
+          "likely_misconceptions": [
+            "Root inside a user namespace has root power over the whole host",
+            "Without a user namespace, container root is still unrelated to host root"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "cgroups v2: Grouping and Accounting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Unified cgroup hierarchy",
+            "Resource controllers",
+            "Membership and inheritance"
+          ],
+          "target_mental_model": "Create a cgroup by hand, move a process into it, read its usage, and predict where its children land.",
+          "likely_misconceptions": [
+            "cgroups control what a process can see",
+            "A group limit applies separately to each member process"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it10",
+          "item_index": 10,
+          "title": "Memory Limits and OOM Kills",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it09",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "memory.max and memory.current",
+            "Reclaim before killing",
+            "cgroup OOM kill and exit code 137"
+          ],
+          "target_mental_model": "Given a limit and an allocation pattern, predict reclaim or kill and confirm it from cgroup event counters. Exit code 137 alone shows only that SIGKILL arrived.",
+          "likely_misconceptions": [
+            "Exceeding memory.max only slows the process down",
+            "Tools inside a container report the cgroup limit as total memory"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it11",
+          "item_index": 11,
+          "title": "CPU Weights, Quotas, and Throttling",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it09",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Proportional sharing with cpu.weight",
+            "Quota and period with cpu.max",
+            "Throttling"
+          ],
+          "target_mental_model": "Compute the CPU time a group receives with and without contention and explain quota-driven latency spikes on an idle host.",
+          "likely_misconceptions": [
+            "A half-CPU quota runs the process continuously at half speed",
+            "Exceeding a CPU limit kills the process as a memory limit can"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it10"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "From Kernel Primitives to Production Images",
+      "summary": "Add restricted privileges and a copy-on-write disk to get a container, then package it as a reproducible, hardened image.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Capabilities and System Call Filters",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Linux capabilities",
+            "seccomp filtering",
+            "Least privilege"
+          ],
+          "target_mental_model": "Predict which operations fail after capabilities are dropped or a system call is filtered, and justify the minimum set a service needs.",
+          "likely_misconceptions": [
+            "Root is all or nothing, so dropping capabilities changes little",
+            "Namespaces alone make a container a secure sandbox"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "overlayfs: Layers and Copy-on-Write",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Lower, upper, and merged directories",
+            "Copy-up",
+            "Whiteouts"
+          ],
+          "target_mental_model": "From layer contents and a sequence of edits and deletes, predict what appears in the lower, upper, and merged views.",
+          "likely_misconceptions": [
+            "Deleting a lower-layer file from the merged view frees its space",
+            "Editing one line of a lower-layer file stores only that line"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Build a Container by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it07",
+            "ch01.it10",
+            "ch01.it11",
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Assembly order of isolation primitives",
+            "Container lifecycle and teardown"
+          ],
+          "target_mental_model": "From a blank script, combine an overlay root, namespaces, cgroup limits, reduced privileges, and networking around a running service, then tear it all down.",
+          "likely_misconceptions": [
+            "Container engines rely on kernel features that ordinary tools cannot reach"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it10",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "What docker run Actually Does",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Image vs container",
+            "OCI layers and config",
+            "Registry tags and digests",
+            "Engine, containerd, and runc"
+          ],
+          "target_mental_model": "Trace a run command through pull, unpack, isolate, and exec, matching each step to the hand-built version.",
+          "likely_misconceptions": [
+            "A tag such as latest permanently identifies one image",
+            "Changes made in a running container are saved into its image"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Your First Dockerfile from Blank",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Build context",
+            "FROM, COPY, and RUN",
+            "ENTRYPOINT vs CMD"
+          ],
+          "target_mental_model": "Write unaided a Dockerfile for your HTTP service and predict the final command for a given run invocation.",
+          "likely_misconceptions": [
+            "RUN instructions execute when the container starts",
+            "EXPOSE publishes the port on the host"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Build Cache and Multi-Stage Builds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Layer cache invalidation",
+            "Instruction ordering",
+            "Multi-stage builds"
+          ],
+          "target_mental_model": "Given a file change, predict which layers rebuild, then restructure the Dockerfile for cache reuse and a smaller runtime image.",
+          "likely_misconceptions": [
+            "Removing a file in a later instruction shrinks the image",
+            "Instruction order does not affect rebuild time"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Signals and Graceful Shutdown",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Exec form vs shell form",
+            "Stop grace period",
+            "Minimal init process"
+          ],
+          "target_mental_model": "Predict whether docker stop ends cleanly or force-kills after the grace period, and fix the image.",
+          "likely_misconceptions": [
+            "docker stop kills the process immediately",
+            "A shell-form command reliably passes SIGTERM to the application"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Configuration, Volumes, and Container Networks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Environment-based configuration",
+            "Volumes and bind mounts",
+            "User-defined networks with name resolution"
+          ],
+          "target_mental_model": "Run a service and a database that find each other by name and keep data after both containers are replaced.",
+          "likely_misconceptions": [
+            "Two containers on one host reach each other through localhost",
+            "Stopping a container erases its writable layer"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it03",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it09",
+          "item_index": 9,
+          "title": "Hardening a Production Image",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Non-root user",
+            "Minimal, pinned base images",
+            "Secrets kept out of layers"
+          ],
+          "target_mental_model": "Audit an unfamiliar Dockerfile, name each production risk and its consequence, then rewrite it unaided.",
+          "likely_misconceptions": [
+            "Deleting a secret in a later layer removes it from the image",
+            "A smaller base image is automatically secure"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Kubernetes Core: Desired State and Scheduling",
+      "summary": "Control loops push actual state toward declared state, and the scheduler places pods according to what they request.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Reconciliation: Write a Tiny Control Loop",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Declarative desired state",
+            "Observe, compare, act loop",
+            "Self-healing"
+          ],
+          "target_mental_model": "Write a loop that keeps a set number of containers running and simulate it after crashes and count changes. It restores declared state but cannot fix a wrong declaration.",
+          "likely_misconceptions": [
+            "Applying a manifest directly starts containers",
+            "Self-healing repairs bugs in the application"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it14"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Control Plane and Node Components",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "API server and etcd",
+            "Scheduler",
+            "Controllers",
+            "kubelet and container runtime"
+          ],
+          "target_mental_model": "Trace a manifest from apply to running process, naming who acts at each step and what keeps working when each component stops.",
+          "likely_misconceptions": [
+            "Running containers stop when the control plane is unavailable",
+            "The scheduler starts containers"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Quorum: Why etcd Needs a Majority",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it13",
+            "Basic arithmetic including percentages and ratios"
+          ],
+          "concepts_introduced": [
+            "Replication",
+            "Majority quorum",
+            "Leader election"
+          ],
+          "target_mental_model": "For a cluster size and a set of failed or partitioned members, decide whether writes can proceed.",
+          "likely_misconceptions": [
+            "A two-member cluster tolerates one failure",
+            "Adding members always makes writes faster"
+          ],
+          "spiral_links": [
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Pods, Deployments, and Labels",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Pod as shared network and volumes",
+            "Deployment and ReplicaSet",
+            "Labels and selectors"
+          ],
+          "target_mental_model": "Write a Deployment manifest from blank and predict what appears after a pod is deleted or relabelled.",
+          "likely_misconceptions": [
+            "A pod is just another name for a container",
+            "A deleted pod returns with the same identity and IP"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Requests, Limits, and QoS Classes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch01.it10",
+            "ch01.it11"
+          ],
+          "concepts_introduced": [
+            "Resource requests",
+            "Resource limits",
+            "QoS classes and node-pressure eviction"
+          ],
+          "target_mental_model": "Map manifest values to cgroup behaviour and predict throttling, OOM kill, or eviction.",
+          "likely_misconceptions": [
+            "A request caps how much a container may use",
+            "A memory request physically sets aside RAM for the container"
+          ],
+          "spiral_links": [
+            "ch01.it10",
+            "ch01.it11"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "How the Scheduler Picks a Node",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Allocatable capacity",
+            "Filtering feasible nodes",
+            "Scoring",
+            "Pending pods"
+          ],
+          "target_mental_model": "Simulate filtering and scoring over a table of nodes and pods and explain any Pending result.",
+          "likely_misconceptions": [
+            "The default scheduler decides from live CPU and memory usage",
+            "A pod fits whenever total free capacity in the cluster is large enough"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Steering Placement",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Node selectors and affinity",
+            "Taints and tolerations",
+            "Anti-affinity and topology spread"
+          ],
+          "target_mental_model": "Write constraints so replicas survive a node or zone loss and dedicated nodes accept only intended pods. Hard constraints can leave pods stuck in Pending.",
+          "likely_misconceptions": [
+            "A toleration pulls a pod onto the tainted node",
+            "Replicas are guaranteed to land on different nodes by default"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Kubernetes Networking and Day-2 Operations",
+      "summary": "Stable names front disposable pods, while probes, rollouts, and disruption rules decide when traffic can safely reach them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Pod Network Model",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "One IP per pod",
+            "Pod-to-pod routing without NAT",
+            "CNI plugin"
+          ],
+          "target_mental_model": "Trace a packet between pods on one node and across nodes using veth, bridge, and route ideas. The exact data path depends on the CNI plugin.",
+          "likely_misconceptions": [
+            "Separate pods can reach each other through localhost",
+            "A pod's IP survives the pod being replaced"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Services and Cluster DNS",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Virtual ClusterIP",
+            "EndpointSlices from selectors",
+            "kube-proxy connection balancing",
+            "Cluster DNS names"
+          ],
+          "target_mental_model": "Trace a request from a Service name to a chosen pod and diagnose an empty endpoint list.",
+          "likely_misconceptions": [
+            "A Service is a proxy process that all traffic passes through",
+            "A Service rebalances each request on a long-lived connection"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it07",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Traffic from Outside: Load Balancers, Gateways, and TLS",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "NodePort and LoadBalancer Services",
+            "Layer 7 routing with Gateway API or Ingress",
+            "TLS certificates and termination"
+          ],
+          "target_mental_model": "Trace an external HTTPS request hop by hop to a pod and say what each layer can see and route on.",
+          "likely_misconceptions": [
+            "A Gateway or Ingress object routes traffic with no controller installed"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Network Policies",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Default-allow pod traffic",
+            "Ingress and egress rules",
+            "Isolation once a pod is selected"
+          ],
+          "target_mental_model": "Write from blank a policy admitting one client, then predict what else breaks, including DNS lookups.",
+          "likely_misconceptions": [
+            "Network policies are enforced whichever network plugin is installed",
+            "One allow rule leaves other traffic in that direction still allowed"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Readiness, Liveness, and Startup Probes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it13"
+          ],
+          "concepts_introduced": [
+            "Readiness probe",
+            "Liveness probe",
+            "Startup probe"
+          ],
+          "target_mental_model": "For a slow or overloaded app, predict from probe settings whether it is restarted or only removed from traffic.",
+          "likely_misconceptions": [
+            "A failed readiness probe restarts the container",
+            "A liveness probe should fail whenever a downstream dependency is down"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Rollouts, Rollbacks, and Graceful Termination",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "maxSurge and maxUnavailable",
+            "Rollback to a prior revision",
+            "Termination sequence and preStop"
+          ],
+          "target_mental_model": "Simulate a rollout pod by pod, find where requests could drop, and reverse a bad release.",
+          "likely_misconceptions": [
+            "Kubernetes knows a new version is correct even without meaningful probes",
+            "A pod stops receiving traffic before it receives SIGTERM"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Configuration, Secrets, and Permissions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it09"
+          ],
+          "concepts_introduced": [
+            "ConfigMaps",
+            "Secrets",
+            "ServiceAccounts and RBAC"
+          ],
+          "target_mental_model": "Deliver configuration and credentials to a pod and state exactly who can read or change each.",
+          "likely_misconceptions": [
+            "Base64 encoding means a Secret is encrypted",
+            "Editing a ConfigMap updates environment variables in running pods"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "State: Persistent Volumes and StatefulSets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Volume claims and storage classes",
+            "Reclaim policy",
+            "StatefulSet identity"
+          ],
+          "target_mental_model": "Predict which data survives container restart, pod replacement, node loss, and claim deletion.",
+          "likely_misconceptions": [
+            "A volume can always follow its pod to any node or zone",
+            "A StatefulSet replicates data between its pods"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it09",
+          "item_index": 9,
+          "title": "Diagnosing a Broken Workload",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it05",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Events and object status",
+            "Current and previous container logs",
+            "Failure states such as CrashLoopBackOff"
+          ],
+          "target_mental_model": "From symptoms alone, pick the next command and isolate the fault to image, scheduling, configuration, or network.",
+          "likely_misconceptions": [
+            "CrashLoopBackOff is itself the root cause",
+            "Deleting the pod fixes a configuration error"
+          ],
+          "spiral_links": [
+            "ch01.it10",
+            "ch03.it06",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it10",
+          "item_index": 10,
+          "title": "Node Failure, Drains, and Disruption Budgets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Unreachable nodes and eviction delay",
+            "Cordon and drain",
+            "PodDisruptionBudget"
+          ],
+          "target_mental_model": "Draw the timeline of a sudden node death and of a planned drain, including when capacity returns.",
+          "likely_misconceptions": [
+            "Pods on a dead node are replaced instantly",
+            "A PodDisruptionBudget protects against node crashes"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Cloud Primitives and Terraform",
+      "summary": "Cloud resources are API objects, and Terraform compares declared, recorded, and real state to plan each change.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Cloud Building Blocks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Regions and availability zones",
+            "Virtual networks and subnets",
+            "Virtual machines and managed services",
+            "Object storage"
+          ],
+          "target_mental_model": "Sketch where each part of a service lives and say what a single machine or zone failure takes down.",
+          "likely_misconceptions": [
+            "The provider makes any single virtual machine highly available",
+            "A private subnet can never reach the internet"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Cloud Identity and Access",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Principals, roles, and policies",
+            "Short-lived workload identity",
+            "Least-privilege scoping"
+          ],
+          "target_mental_model": "Decide what a deployment pipeline and a pod each need in order to reach storage without long-lived keys.",
+          "likely_misconceptions": [
+            "Network reachability implies permission",
+            "Long-lived keys in environment variables are the proper way for workloads to authenticate"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Declaring Infrastructure with Terraform",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it01",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Providers and resources",
+            "init, plan, and apply",
+            "Dependency graph from references"
+          ],
+          "target_mental_model": "Write two linked resources from blank against a free local provider and predict creation order from their references.",
+          "likely_misconceptions": [
+            "Terraform runs blocks top to bottom like a script",
+            "Running plan changes infrastructure"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "State, Drift, and Reading a Plan",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "State as a map to real objects",
+            "Drift",
+            "Update in place vs replacement"
+          ],
+          "target_mental_model": "From configuration, state, and reality, predict each create, update, replace, or destroy before running plan.",
+          "likely_misconceptions": [
+            "Terraform manages everything that already exists in the account",
+            "Renaming a resource block is a harmless refactor"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Shared State, Locking, and Secrets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Remote backend",
+            "State locking",
+            "Sensitive data in state"
+          ],
+          "target_mental_model": "Design state storage for two operators and say what breaks without locking and who can read secrets.",
+          "likely_misconceptions": [
+            "Marking a value sensitive keeps it out of the state file",
+            "Committing state to a shared Git repository is a safe way to collaborate"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Variables, Modules, and Environments",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Variables and outputs",
+            "Modules",
+            "count vs for_each",
+            "Isolated state per environment"
+          ],
+          "target_mental_model": "Refactor one configuration into a module used by staging and production without destroying existing resources.",
+          "likely_misconceptions": [
+            "count and for_each behave the same when an item is removed"
+          ],
+          "spiral_links": [
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Provisioning a Cluster with Node Pools",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Managed control plane",
+            "Node pools",
+            "Node autoscaling"
+          ],
+          "target_mental_model": "Express a cluster with general and specialised node pools as code and explain what triggers adding a node.",
+          "likely_misconceptions": [
+            "Kubernetes node autoscaling is triggered by high CPU usage",
+            "A managed cluster makes the workloads on it reliable"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Observability and SLOs with Prometheus",
+      "summary": "Turn user experience into time series, set targets for it, and alert on how fast the error budget is being spent.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Instrumenting Your Service",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it12",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Time series and labels",
+            "Counters and gauges",
+            "Pull-based scraping"
+          ],
+          "target_mental_model": "Add metrics to your service by hand, scrape it, and predict which series and values appear after a set of requests.",
+          "likely_misconceptions": [
+            "The application pushes every request to Prometheus",
+            "Adding a user ID as a label is harmless"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "PromQL: Rates and Aggregation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Range selectors",
+            "rate over counters",
+            "Aggregation by label"
+          ],
+          "target_mental_model": "Compute a rate by hand from raw samples, then write from blank an error-ratio query grouped by route.",
+          "likely_misconceptions": [
+            "A graph of a raw counter shows the request rate",
+            "Summing counters before taking the rate gives the same result"
+          ],
+          "spiral_links": [
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Percentiles and Histograms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Percentiles",
+            "Histogram buckets",
+            "Quantile estimation"
+          ],
+          "target_mental_model": "Compute p50 and p95 from a small sorted list, estimate them from bucket counts, and say when bucket edges make the estimate poor.",
+          "likely_misconceptions": [
+            "Average latency describes what an unlucky user experiences",
+            "p99 values from replicas can be averaged into a fleet p99"
+          ],
+          "spiral_links": [
+            "ch00.it12"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Observing a Cluster",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Exporters",
+            "Service discovery",
+            "Container and object-state metrics"
+          ],
+          "target_mental_model": "Pick the metric source that answers each question and detect throttling and OOM kills from data.",
+          "likely_misconceptions": [
+            "Prometheus monitors every workload without configuration",
+            "A successful scrape means users are being served"
+          ],
+          "spiral_links": [
+            "ch01.it10",
+            "ch01.it11",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Golden Signals, Logs, and Traces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch04.it09"
+          ],
+          "concepts_introduced": [
+            "Latency, traffic, errors, and saturation",
+            "Structured logs",
+            "Distributed traces"
+          ],
+          "target_mental_model": "Choose signals for a service and decide which telemetry type answers a given incident question.",
+          "likely_misconceptions": [
+            "High CPU usage always means users are suffering",
+            "More dashboards mean better observability"
+          ],
+          "spiral_links": [
+            "ch04.it09",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "SLIs, SLOs, and Error Budgets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "Basic arithmetic including percentages and ratios"
+          ],
+          "concepts_introduced": [
+            "Service level indicator",
+            "Service level objective",
+            "Error budget"
+          ],
+          "target_mental_model": "Turn a user journey into a measurable indicator and compute the allowed bad events or downtime for a window.",
+          "likely_misconceptions": [
+            "The right availability target is 100%",
+            "An SLO and an SLA are the same thing"
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Alerting on Burn Rate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Alert rules and routing",
+            "Burn rate",
+            "Multi-window alerting"
+          ],
+          "target_mental_model": "Compute burn rate and time to exhaustion, then write from blank a rule that pages only when the budget is at real risk.",
+          "likely_misconceptions": [
+            "Every resource threshold such as high CPU should page someone",
+            "Any brief error spike deserves an immediate page"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Incident Response and Recovery",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch04.it09",
+            "ch06.it05",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Mitigate before full diagnosis",
+            "Runbooks",
+            "Blameless review"
+          ],
+          "target_mental_model": "From a page, choose a safe mitigation, diagnose under time pressure, and record the timeline and follow-ups.",
+          "likely_misconceptions": [
+            "The root cause must be found before anything is changed",
+            "Human error is a sufficient root cause"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch04.it09"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "GPUs and Model-Serving Mechanics",
+      "summary": "Serving a model is a budgeting problem: weights and per-request state must fit in GPU memory, and batching trades per-request speed for throughput.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "What a GPU Is Good At",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it12"
+          ],
+          "concepts_introduced": [
+            "Massively parallel arithmetic",
+            "GPU memory separate from host RAM",
+            "Compute-bound vs bandwidth-bound",
+            "Driver and CUDA libraries"
+          ],
+          "target_mental_model": "Predict whether a workload benefits from a GPU and whether arithmetic speed or memory bandwidth limits it.",
+          "likely_misconceptions": [
+            "A GPU is a faster CPU that speeds up any program",
+            "A full GPU on a Linux server spills into host RAM automatically, like swap"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Inside an Inference Request",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Model as weights plus computation",
+            "Tokens",
+            "Prefill and decode"
+          ],
+          "target_mental_model": "Trace a language-model request token by token and say which phase dominates for a long prompt or a long answer.",
+          "likely_misconceptions": [
+            "The model produces the whole answer in a single pass",
+            "Each served request retrains the model"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Fitting a Model in GPU Memory",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it12",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Weight memory from parameters and precision",
+            "KV cache growth",
+            "Quantization",
+            "Headroom"
+          ],
+          "target_mental_model": "Estimate memory for a model, precision, context length, and concurrency and decide whether it fits. The estimate is a first pass to confirm by measurement.",
+          "likely_misconceptions": [
+            "If the weights fit, the server can handle any load",
+            "Lower precision saves memory with no possible effect on output quality"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Batching, Latency, and Throughput",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Continuous batching",
+            "Time to first token",
+            "Time per output token",
+            "Aggregate token throughput"
+          ],
+          "target_mental_model": "Simulate a few overlapping requests through a batch scheduler and compute each latency measure and total throughput.",
+          "likely_misconceptions": [
+            "Adding requests to a batch is free for those already running",
+            "A new request must always wait for the whole current batch to finish"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Queues, Concurrency, and Capacity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch00.it13",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Little's law",
+            "Saturation and queue growth",
+            "Admission limits and load shedding"
+          ],
+          "target_mental_model": "Use concurrency = arrival rate × time in system to size replicas and predict behaviour when arrivals exceed service rate. The law describes long-run averages of a stable system.",
+          "likely_misconceptions": [
+            "Latency rises gently and proportionally as load approaches capacity",
+            "A longer queue prevents failures"
+          ],
+          "spiral_links": [
+            "ch00.it12",
+            "ch00.it13"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "GPUs in Containers and Kubernetes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch02.it04",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Host driver and container toolkit",
+            "Device plugins and Dynamic Resource Allocation",
+            "Dedicated GPU node pools",
+            "GPU partitioning vs time-slicing"
+          ],
+          "target_mental_model": "Trace how a pod's GPU request becomes a usable device and diagnose a Pending pod or a container that sees no GPU. Without GPU hardware, practise scheduling with a simulated resource.",
+          "likely_misconceptions": [
+            "The container image supplies the GPU kernel driver",
+            "Time-slicing a GPU isolates each pod's memory"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it07",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Packaging a Model Server and Its Cold Start",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it09",
+            "ch04.it05",
+            "ch04.it08",
+            "ch07.it03",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Inference server",
+            "Weight storage and caching",
+            "Cold-start time budget"
+          ],
+          "target_mental_model": "Deploy a small model server on CPU and then GPU, estimate start-up time from weight size and bandwidth, and set probes to match.",
+          "likely_misconceptions": [
+            "A replica is ready as soon as its pod is Running",
+            "Baking weights into the image removes cold-start delay"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Reliable GPU Serving: SLOs, Scaling, and Recovery",
+      "summary": "Design backwards from user-facing objectives, then make every failure detectable, contained, and recoverable.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "SLOs for Model Serving",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Streaming latency indicators",
+            "Success as a completed response",
+            "Goodput"
+          ],
+          "target_mental_model": "Write measurable objectives for an interactive and a batch workload and derive what each demands of capacity.",
+          "likely_misconceptions": [
+            "One latency target suits both interactive and batch traffic",
+            "An HTTP 200 on a streamed response proves the request succeeded"
+          ],
+          "spiral_links": [
+            "ch06.it06",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Telemetry for GPU Serving",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "GPU device metrics",
+            "Queue depth and KV-cache occupancy",
+            "Saturation diagnosis"
+          ],
+          "target_mental_model": "From a set of panels, distinguish memory pressure, compute saturation, queueing, and an idle GPU starved upstream.",
+          "likely_misconceptions": [
+            "100% reported GPU utilization means the GPU is doing all the work it can"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Routing Requests Across Replicas",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Load-aware routing",
+            "Prefix-cache affinity",
+            "Request-level vs connection-level balancing"
+          ],
+          "target_mental_model": "Show how uneven request lengths overload a replica under simple balancing and choose a policy, stating its trade-off.",
+          "likely_misconceptions": [
+            "Round-robin spreads language-model load evenly"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Autoscaling, Warm Capacity, and Cost",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it07",
+            "ch07.it07",
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Pod autoscaling on serving metrics",
+            "Scale-up lead time",
+            "Warm spare capacity",
+            "Cost per token"
+          ],
+          "target_mental_model": "Timeline a traffic spike from metric change to ready replica and justify how much warm capacity the objective and budget allow.",
+          "likely_misconceptions": [
+            "CPU utilization is a good scaling signal for GPU serving",
+            "Autoscaling absorbs a sudden spike immediately"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch05.it07",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Failure Modes and Detection",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it07",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "GPU out-of-memory",
+            "Device and driver faults",
+            "Hung vs crashed server",
+            "Inference-level health checks"
+          ],
+          "target_mental_model": "For each failure, name its signal, blast radius, and automatic response.",
+          "likely_misconceptions": [
+            "A live process with an open port is a healthy model server",
+            "A pod's memory limit also caps GPU memory"
+          ],
+          "spiral_links": [
+            "ch01.it10",
+            "ch04.it05",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Recovery and Graceful Degradation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch04.it10",
+            "ch08.it03",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Draining long-running requests",
+            "Bounded retries",
+            "Fallbacks and load shedding",
+            "Redundancy across failure domains"
+          ],
+          "target_mental_model": "For each failure, state what users see, what recovers automatically, what needs a human, and how much error budget it spends.",
+          "likely_misconceptions": [
+            "Retrying every failed generation improves availability",
+            "Several replicas give redundancy even on one node or zone"
+          ],
+          "spiral_links": [
+            "ch00.it13",
+            "ch04.it06",
+            "ch04.it10",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Releasing New Models Safely",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch06.it07",
+            "ch07.it07",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Canary release",
+            "Versioned model artifacts",
+            "Rollback under tight GPU capacity"
+          ],
+          "target_mental_model": "Plan a model upgrade with no spare GPU, including a rollback trigger tied to the objectives.",
+          "likely_misconceptions": [
+            "A default rolling update always makes progress for GPU pods",
+            "If the new server starts, the new model is good"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone: Design, Defend, and Break It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it07",
+            "ch06.it08",
+            "ch08.it04",
+            "ch08.it06",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Requirement-to-design traceability",
+            "Fault-injection game day"
+          ],
+          "target_mental_model": "From a blank page, produce architecture, capacity estimate, infrastructure code and manifests, objectives, alerts, and a recovery plan, then verify them by injecting failures.",
+          "likely_misconceptions": [
+            "A design is complete once the happy path works"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it07",
+            "ch05.it06",
+            "ch06.it08",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
