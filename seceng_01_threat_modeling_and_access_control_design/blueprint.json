@@ -1,0 +1,1971 @@
+{
+  "schema_version": 2,
+  "topic": "SecEng 01 — Threat Modeling and Access Control Design",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen multi-service web architecture spec with a third-party IdP, non-human service/agent identities, and a multi-tenant database, produce a trust-boundary threat model and an authentication/authorization design (OAuth 2.1/OIDC flows, delegation chains, short-lived scoped tokens, tenant-isolated RBAC/ReBAC enforcement) that prevents privilege escalation and confused-deputy flaws unaided, without reference templates or checklists.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Everyday web use: browsing sites and logging into accounts",
+    "Basic computer literacy: editing text files and running a program",
+    "Whole-number arithmetic and rearranging a single equation"
+  ],
+  "pretraining_gaps": [
+    "HTTP request/response anatomy, JSON bodies, and what TLS does and does not protect",
+    "Cookies, cookie attributes, and server-side sessions",
+    "Origins versus sites, the same-origin policy, CORS, CSRF, and XSS",
+    "Writing small functions with conditions, loops, and lookups from scratch",
+    "SQL keys, filters, joins, and parameterized queries",
+    "Encoding versus encryption, hashes, MACs, and public-key signatures",
+    "State-machine notation: states, events, guards, and rejected transitions"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Web, Data, Code, and Crypto Mechanics",
+      "summary": "Build the seven mechanisms that later attacks and defenses are made of, so that no trace, token, query, or diagram contains an unexplained part.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Reading an HTTP Exchange over TLS",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Everyday web use: browsing sites and logging into accounts",
+            "Basic computer literacy: editing text files and running a program"
+          ],
+          "concepts_introduced": [
+            "HTTP request: method, path, headers, body",
+            "Response status code",
+            "JSON body",
+            "TLS-protected channel"
+          ],
+          "target_mental_model": "Given a raw request and response, states who sent what to whom, which parts the sender chose, and what TLS hides from a network observer but not from either endpoint",
+          "likely_misconceptions": [
+            "HTTPS means the request itself is legitimate",
+            "Only the official app can send requests to its API"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Cookies and Server-Side Sessions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Server-side session ID",
+            "HttpOnly and Secure attributes",
+            "SameSite, Domain, and Max-Age scoping",
+            "Ambient credential (sent automatically)"
+          ],
+          "target_mental_model": "Traces login through Set-Cookie to the next request and predicts from the attributes whether the browser sends the cookie and whether page script can read it",
+          "likely_misconceptions": [
+            "Deleting a cookie in the browser ends the session on the server"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Origins, Sites, and Cross-Site Attacks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Origin versus site",
+            "Same-origin policy and CORS",
+            "Cross-site request forgery (CSRF)",
+            "Cross-site scripting (XSS)"
+          ],
+          "target_mental_model": "Predicts whether a hostile page or sibling subdomain can send a request, read the reply, or ride the victim's cookie, and what injected script can do from inside the origin",
+          "likely_misconceptions": [
+            "CORS or the same-origin policy is the API's access control",
+            "HttpOnly cookies make injected script harmless"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Code It: Small Decision Functions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic computer literacy: editing text files and running a program"
+          ],
+          "concepts_introduced": [
+            "Function inputs and return value",
+            "Conditional with early return",
+            "Loop over a collection",
+            "Set and dictionary lookup"
+          ],
+          "target_mental_model": "Writes from a blank file a function that returns allow or deny, predicts the path each input takes, and checks every branch with assert statements",
+          "likely_misconceptions": [
+            "Inputs the author did not think about will be handled sensibly by default"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Code It: SQL Tables, Filters, Joins, and Parameters",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Primary and foreign keys",
+            "SELECT with WHERE",
+            "JOIN",
+            "Parameterized query"
+          ],
+          "target_mental_model": "Predicts exactly which rows a query returns and writes a joined, parameterized query without an example in view",
+          "likely_misconceptions": [
+            "The database knows which end user the application is serving",
+            "A parameterized query is also a permission check"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Encoding, Hashes, MACs, and Signatures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Base64url encoding versus encryption",
+            "Cryptographic hash",
+            "Message authentication code (shared key)",
+            "Public-key signature"
+          ],
+          "target_mental_model": "For each mechanism, predicts who can read, create, verify, or undetectably alter a value",
+          "likely_misconceptions": [
+            "Unreadable-looking base64 data is encrypted",
+            "A service that can verify a shared-key MAC cannot forge one"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "State-Machine Notation for Protocols",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "State",
+            "Event-triggered transition",
+            "Guard condition",
+            "Rejected transition"
+          ],
+          "target_mental_model": "Draws a password-reset lifecycle as states and guarded transitions and predicts what happens when an event arrives late, twice, or out of order",
+          "likely_misconceptions": [
+            "A protocol is fully described by its successful path"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Reading Traces for Trust: Boundaries and Invariants",
+      "summary": "Threat modeling means stating what must always be true and finding who can cross which boundary to make it false.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Dissecting a Request: Who Acts on What, for Whom",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Principal",
+            "Asset",
+            "Action",
+            "Tenant"
+          ],
+          "target_mental_model": "From a trace of a user fetching an invoice, names the acting principal, the asset, the action, and the customer organization that owns the asset",
+          "likely_misconceptions": [
+            "A principal is always a human at a keyboard"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Claimed Versus Verified: What the Server Really Knows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Attacker-controlled input",
+            "Server-verified fact",
+            "Source of authority"
+          ],
+          "target_mental_model": "Marks each value in a request as merely claimed or verified, names the check that verified it, and predicts what a caller gains by changing a claimed one",
+          "likely_misconceptions": [
+            "Values set by our own frontend, such as hidden fields or custom headers, can be trusted"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Call Graphs and Trust Boundaries",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Service call graph",
+            "Data flow",
+            "Trust boundary",
+            "Trust assumption"
+          ],
+          "target_mental_model": "Draws the flows among browser, API, queue, worker, database, and third-party service, marks where control changes, and writes what each receiver assumes",
+          "likely_misconceptions": [
+            "Everything inside the private network is trusted"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Writing Security Invariants",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Security invariant",
+            "Every-path scope",
+            "Violation condition"
+          ],
+          "target_mental_model": "Turns a vague goal into a testable 'no principal can do X to Y unless Z' sentence and judges whether a given system state breaks it",
+          "likely_misconceptions": [
+            "Naming a control such as encryption states what must be true"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Counterexample Traces: Attacks as Request Sequences",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Threat as a reachable violation",
+            "Attacker capability",
+            "Attack precondition",
+            "Counterexample trace"
+          ],
+          "target_mental_model": "Starting from stated capabilities, writes the exact request sequence that leaves an invariant false, or identifies the check that stops it",
+          "likely_misconceptions": [
+            "Attackers only send requests the user interface can produce"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Why a Passing Checklist Can Still Be Breached",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Control-to-invariant mapping",
+            "Coverage gap",
+            "False assurance"
+          ],
+          "target_mental_model": "Given a design that satisfies every item on a generic security list, predicts which invariant is still unprotected and proves it with a trace",
+          "likely_misconceptions": [
+            "Threat modeling is a compliance checklist rather than invariant violation analysis"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Unaided: Threat-Model a Two-Service, Two-Tenant Spec",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Trust-boundary threat model",
+            "Mitigation",
+            "Residual risk",
+            "Assumption ledger"
+          ],
+          "target_mental_model": "From a blank page, produces the boundary diagram, invariants, counterexample traces, mitigations, and unverified assumptions for an unfamiliar spec",
+          "likely_misconceptions": [
+            "Blocking one attack trace proves the invariant holds"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Authentication Is Not Authorization",
+      "summary": "Knowing who sent a request settles nothing about what they may do, so each action on each object needs its own enforced decision.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Authentication: Binding Requests to a Principal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Credential",
+            "Authentication",
+            "Phishable versus phishing-resistant authenticator",
+            "Session rotation at login"
+          ],
+          "target_mental_model": "Traces how a proven credential becomes a session tied to one principal and predicts what an attacker gains by phishing, stealing, or pre-setting each piece",
+          "likely_misconceptions": [
+            "Any form of multi-factor authentication defeats phishing"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Authorization: A Separate Decision Every Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Authorization decision (subject, action, resource, context)",
+            "Policy",
+            "Deny by default",
+            "Least privilege"
+          ],
+          "target_mental_model": "For an authenticated request, states the four decision inputs and predicts allow or deny from a written policy, including when no rule matches",
+          "likely_misconceptions": [
+            "Authentication implies authorization: a logged-in caller is an allowed caller"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Object-Level Authorization: IDOR in the Trace and the SQL",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Object-level authorization",
+            "Insecure direct object reference (IDOR/BOLA)",
+            "Ownership predicate"
+          ],
+          "target_mental_model": "Changes one ID in a trace, predicts which other tenant's row the SQL returns, and rewrites the query so it cannot",
+          "likely_misconceptions": [
+            "Unguessable IDs such as UUIDs are access control",
+            "A login check at the top of a handler protects every record it touches"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Privilege Escalation: Sideways and Upward",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Horizontal versus vertical escalation",
+            "Function-level authorization",
+            "Mass assignment"
+          ],
+          "target_mental_model": "Predicts how an extra field in a PATCH body or a direct call to an admin route raises privilege, then writes the field allowlist and route check that stop it",
+          "likely_misconceptions": [
+            "Hiding the admin button secures the admin endpoint"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Where the Check Lives",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Policy enforcement point",
+            "Policy decision point",
+            "Complete mediation"
+          ],
+          "target_mental_model": "For every route through a call graph to a protected record, says which component decides, which enforces, and which route skips both",
+          "likely_misconceptions": [
+            "One check at the API gateway covers everything behind it"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Code It: A Deny-by-Default Authorization Function",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Central check function",
+            "Fail closed",
+            "Negative test case"
+          ],
+          "target_mental_model": "Writes can(principal, action, resource) and tests showing that the wrong user, wrong tenant, unknown action, and lookup failure are all refused",
+          "likely_misconceptions": [
+            "Tests showing that permitted users succeed demonstrate that authorization works"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Unaided: Audit an Unseen API for Authorization Gaps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch02.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Principal-by-endpoint access matrix",
+            "Enforcement gap"
+          ],
+          "target_mental_model": "From raw routes and queries alone, reconstructs who should do what, finds every missing or misplaced check, and proves each with a trace",
+          "likely_misconceptions": [
+            "Authentication middleware on a router authorizes its endpoints"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Tokens: Signed Claims, Validation, and Revocation",
+      "summary": "A token is a signed set of claims that is only as safe as the receiver's checks and the state that can end it early.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Bearer Tokens: Possession Is Authority",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Bearer access token",
+            "Token replay",
+            "Leakage surfaces (logs, URLs, browser storage)"
+          ],
+          "target_mental_model": "Predicts what a thief can do with a copied Authorization header and lists every place along a flow where the copy could be taken",
+          "likely_misconceptions": [
+            "Presenting a valid token proves the sender is the person it names"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Reading a JWT Payload",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "JWT header, payload, and signature",
+            "Issuer and subject claims",
+            "Audience claim",
+            "Expiry claim"
+          ],
+          "target_mental_model": "Decodes a token into its parts and says who issued it, whom it describes, which service should accept it, and until when",
+          "likely_misconceptions": [
+            "A signed JWT payload is encrypted and safe for secrets"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Code It: Validating a Token",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Pinned algorithm allowlist",
+            "Issuer key set (JWKS) and key ID",
+            "Claim checks with clock leeway",
+            "Token purpose confusion"
+          ],
+          "target_mental_model": "Writes a validator that rejects forged, expired, wrong-issuer, wrong-audience, and wrong-purpose tokens, and predicts which check stops each",
+          "likely_misconceptions": [
+            "A good signature means the token is meant for this service",
+            "The token header may choose how the token is verified"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Revocation: Where the State Hides",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Opaque token with introspection",
+            "Denylist by token ID",
+            "Per-user token version"
+          ],
+          "target_mental_model": "After a logout or firing, predicts which services still accept the old token under each design and names the server-side state each revocation method relies on",
+          "likely_misconceptions": [
+            "Stateless JWTs eliminate the need for server-side revocation state"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Deriving the Exposure Window and Its Cost",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "Whole-number arithmetic and rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Exposure window",
+            "Cache staleness",
+            "Denylist size bound"
+          ],
+          "target_mental_model": "Derives worst-case access after revocation from lifetime, leeway, and cache time, and derives why denylist size is bounded by revocation rate times retention time",
+          "likely_misconceptions": [
+            "A short expiry is the same as immediate revocation"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Refresh Tokens, Rotation, and Reuse Detection",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Refresh token",
+            "One-time rotation",
+            "Reuse detection",
+            "Token family revocation"
+          ],
+          "target_mental_model": "Steps a token-family state machine and predicts the outcome when a thief and the real client each present the same refresh token, in either order",
+          "likely_misconceptions": [
+            "A refresh token is just a longer-lived access token",
+            "Rotation exposes theft immediately even if the real client never returns"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Unaided: Design a Token Lifecycle for an Offboarding Deadline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Revocation latency requirement",
+            "Trade-off between latency, load, and availability"
+          ],
+          "target_mental_model": "Given 'a removed user loses access within N seconds', produces token types, lifetimes, revocation state, outage behavior, and a state machine that meets it",
+          "likely_misconceptions": [
+            "Deleting the user record instantly invalidates already issued tokens"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "OAuth 2.1 and OpenID Connect from the Wire",
+      "summary": "OAuth delegates limited access and OIDC adds a verifiable login, and each protection in the flow exists to block a specific attack.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Delegation Without Sharing Passwords: Four Roles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Resource owner",
+            "Client application",
+            "Authorization server",
+            "Resource server"
+          ],
+          "target_mental_model": "Assigns a role to each component of a 'connect your calendar' feature and predicts what the client could do if it held the user's password instead",
+          "likely_misconceptions": [
+            "OAuth on its own is a login protocol"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Scopes and the Consent Grant",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Scope",
+            "Consent screen",
+            "Stored grant"
+          ],
+          "target_mental_model": "From a consent screen, predicts which API calls the client can and cannot make for this user and how long that remains true",
+          "likely_misconceptions": [
+            "A granted scope replaces the resource server's own permission check"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Authorization Code Flow, Request by Request",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Front channel (browser redirects)",
+            "Back channel (direct server call)",
+            "Authorization code",
+            "Redirect URI"
+          ],
+          "target_mental_model": "Traces every redirect and token request in order and says which values pass through the browser, which never do, and who can observe each",
+          "likely_misconceptions": [
+            "The authorization code is itself an access token"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "PKCE: Proving You Started the Flow",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it06",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Code verifier",
+            "Code challenge (base64url SHA-256 of the verifier)",
+            "Code interception and injection"
+          ],
+          "target_mental_model": "Derives the challenge from a verifier, writes the server's comparison, and predicts why a stolen or swapped code now fails to redeem",
+          "likely_misconceptions": [
+            "PKCE is only needed by mobile apps",
+            "PKCE replaces client authentication"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Redirect URIs, state, and Forged Callbacks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Exact redirect URI matching",
+            "state parameter bound to the browser session",
+            "Login CSRF",
+            "Open redirect"
+          ],
+          "target_mental_model": "Predicts how a loose redirect rule leaks a code and how an unbound callback attaches an attacker's account to a victim's session",
+          "likely_misconceptions": [
+            "Allowing any URL on our own domain as a redirect target is safe"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Client Types, Browser Apps, and Retired Grants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Public versus confidential client",
+            "Backend-for-frontend (BFF)",
+            "Implicit and password grants (removed in OAuth 2.1)"
+          ],
+          "target_mental_model": "Chooses client type and token storage for web, mobile, and command-line apps and predicts how each retired grant exposes tokens or passwords",
+          "likely_misconceptions": [
+            "A client secret shipped inside a browser or mobile app stays secret",
+            "Moving tokens to a backend-for-frontend removes the need for CSRF defenses"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "OpenID Connect: ID Tokens Are Not Access Tokens",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "ID token",
+            "Nonce",
+            "Stable identity key (issuer plus subject)"
+          ],
+          "target_mental_model": "Tells ID and access token payloads apart by audience and purpose and predicts what breaks when one is accepted as the other",
+          "likely_misconceptions": [
+            "An ID token can be sent to APIs as proof of access",
+            "An email address is a safe permanent user identifier"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Trusting a Third-Party IdP Across Tenants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it07",
+            "ch04.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Issuer pinning via discovery metadata",
+            "Mix-up defense (issuer in the response)",
+            "Account linking",
+            "Tenant-to-IdP binding"
+          ],
+          "target_mental_model": "States exactly what the app takes on faith from an IdP and predicts how one customer's IdP could assert a user inside another customer's tenant",
+          "likely_misconceptions": [
+            "Any token from a trusted identity provider belongs to the right tenant"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it09",
+          "item_index": 9,
+          "title": "Unaided: Audit and Redesign a Broken Sign-In Integration",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05",
+            "ch04.it06",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Protocol invariant",
+            "Flow state-machine audit"
+          ],
+          "target_mental_model": "From traces of an unfamiliar integration, finds each broken binding among browser, client, code, token, and issuer, then writes the corrected flow",
+          "likely_misconceptions": [
+            "Using a reputable OAuth library makes the integration secure"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it05",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Non-Human Identities and Short-Lived Credentials",
+      "summary": "Services, pipelines, and agents need their own verifiable identities with narrow, expiring authority instead of copyable standing secrets.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Finding the Machines That Act",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Non-human identity (NHI)",
+            "Service account",
+            "Identity owner and purpose"
+          ],
+          "target_mental_model": "From a call graph and build pipeline, lists every non-human actor, what it can reach, who answers for it, and what breaks if it is disabled",
+          "likely_misconceptions": [
+            "Identity and access management is only about human users"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Why Long-Lived API Keys Fail",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Long-lived static secret",
+            "Secret sprawl",
+            "Blast radius"
+          ],
+          "target_mental_model": "Follows a key leaked from a log or repository and predicts what it can touch, from where, and for how long before anyone can stop it",
+          "likely_misconceptions": [
+            "Long-lived API keys are acceptable for internal services and agents"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Client Credentials: A Service Gets Its Own Token",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Client credentials grant",
+            "Signed client assertion (private_key_jwt)",
+            "Token with no end user"
+          ],
+          "target_mental_model": "Writes the token request and expected claims for a service acting as itself and predicts what an intercepted secret or assertion allows",
+          "likely_misconceptions": [
+            "A client credentials token carries some user's permissions"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Workload Identity, Mutual TLS, and Secret Zero",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Secret-zero problem",
+            "Platform-attested workload identity",
+            "Mutual TLS",
+            "Service-to-service authorization"
+          ],
+          "target_mental_model": "Explains how a workload gets its first credential with no stored secret and predicts which callers each internal endpoint should admit or refuse",
+          "likely_misconceptions": [
+            "Mutual TLS between services means every authenticated service is authorized",
+            "A secrets manager by itself removes the bootstrap secret"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "CI Tokens and Identity Federation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch03.it03",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Pipeline-issued identity token",
+            "Workload identity federation",
+            "Claim-constrained trust policy"
+          ],
+          "target_mental_model": "Reads a pipeline token and writes the issuer, audience, and subject rules so only the intended repository and branch can obtain cloud credentials",
+          "likely_misconceptions": [
+            "Trusting the CI provider as issuer is enough to restrict who can deploy"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Just-in-Time, Task-Scoped Tokens",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Just-in-time issuance",
+            "Resource indicator (target audience)",
+            "Standing versus ephemeral privilege"
+          ],
+          "target_mental_model": "For one job step, requests the narrowest audience, scope, and lifetime that completes it and predicts what a leak at that moment allows",
+          "likely_misconceptions": [
+            "One broad token is safe as long as it eventually expires"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Sender-Constrained Tokens: DPoP and mTLS Binding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it06",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Proof of possession",
+            "DPoP proof",
+            "Certificate-bound token"
+          ],
+          "target_mental_model": "Predicts whether a stolen token works without the matching private key and writes the extra checks the resource server must run",
+          "likely_misconceptions": [
+            "Sender-constraining still protects when the workload holding the key is compromised"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Unaided: Eliminate Static Keys from a Service Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch05.it06",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Key-to-identity migration plan",
+            "Rotation overlap window"
+          ],
+          "target_mental_model": "From a graph full of shared keys, designs per-workload identities, token requests, validation code, rotation, and a cutover without an outage",
+          "likely_misconceptions": [
+            "Rotating a shared static key on a schedule is as good as ephemeral per-workload credentials"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Delegation Chains and the Confused Deputy",
+      "summary": "When software acts for someone else, every hop must preserve who asked, who is acting, and no more authority than the task needs.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Confused Deputy, Seen in Traces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Confused deputy",
+            "Ambient authority",
+            "Server-side request forgery (SSRF)",
+            "Per-tenant grant binding"
+          ],
+          "target_mental_model": "Predicts when a privileged service can be steered into spending its own authority, or one tenant's grant, on another party's request",
+          "likely_misconceptions": [
+            "If the service making a call is authenticated, whatever it asks for is legitimate"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Token Passthrough Versus Token Exchange",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch03.it03",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Token passthrough",
+            "Token exchange (RFC 8693)",
+            "Per-hop audience restriction"
+          ],
+          "target_mental_model": "Traces a request across three services, predicts where a forwarded token could be replayed, and rewrites each hop with its own narrowed token",
+          "likely_misconceptions": [
+            "Forwarding the user's token downstream preserves least privilege"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Reading Who Acts for Whom in Claims",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Impersonation",
+            "Delegation",
+            "Actor (act) claim"
+          ],
+          "target_mental_model": "From a payload with nested actor claims, names the subject, current actor, and prior actors, and says which of them the access decision may use",
+          "likely_misconceptions": [
+            "Every actor listed in the chain can contribute authority"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Attenuation: Effective Authority as an Intersection",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch02.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Authority intersection",
+            "Attenuation at each hop",
+            "Escalation through delegation"
+          ],
+          "target_mental_model": "Computes a delegate's power as user permissions intersected with its grant and the task limit, and writes the code that enforces it",
+          "likely_misconceptions": [
+            "An agent acting for an administrator should receive all administrator power",
+            "The delegate's own permissions add to the user's"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "AI Agents as Deputies: Untrusted Content Drives Tool Calls",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Agent acting on a user's behalf",
+            "Indirect prompt injection",
+            "Authorization enforced outside the model"
+          ],
+          "target_mental_model": "Treats every tool call a model proposes as attacker-influenced input and predicts which planted instruction would succeed under a given grant",
+          "likely_misconceptions": [
+            "Instructions in a system prompt act as access control"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Consent-Grant Blast Radius",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch03.it06",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Offline access",
+            "Organization-wide admin consent",
+            "Incremental authorization",
+            "Grant revocation"
+          ],
+          "target_mental_model": "For a third-party app or agent grant, enumerates the users, data, actions, and duration exposed if the client is compromised, then shrinks each",
+          "likely_misconceptions": [
+            "A password reset or logout automatically removes third-party grants",
+            "User approval on a consent screen makes a broad scope safe"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it02",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Step-Up and Human Approval for Risky Actions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch00.it07",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Step-up authentication",
+            "Transaction-bound approval",
+            "Fine-grained authorization details"
+          ],
+          "target_mental_model": "Designs an approval that covers one action with its exact parameters and predicts why a replayed or altered action is refused",
+          "likely_misconceptions": [
+            "Approving a session or task approves every action the agent later takes"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Unaided: Design an Agent Delegation Chain End to End",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it04",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Delegation-chain invariant",
+            "Chain-wide revocation",
+            "Chain audit record"
+          ],
+          "target_mental_model": "From a spec where a user's agent calls tools and services, produces grants, exchanges, claims, checks, revocation, and logs so authority never grows at any hop",
+          "likely_misconceptions": [
+            "An internal agent can safely hold a long-lived API key"
+          ],
+          "spiral_links": [
+            "ch03.it07",
+            "ch05.it02",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Tenant Isolation in Queries, Caches, and Call Graphs",
+      "summary": "Tenant isolation is one invariant that every query, cache, file, job, and service hop must preserve using a verified tenant identity.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Isolation Invariant and Where Tenant Data Lives",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Tenant isolation invariant",
+            "Pooled versus siloed tenant data",
+            "Cross-tenant path"
+          ],
+          "target_mental_model": "Compares shared-table, schema-per-tenant, and database-per-tenant layouts by which single mistake would leak data in each",
+          "likely_misconceptions": [
+            "A database per tenant removes the need for application authorization"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Deriving Tenant Context from Verified Identity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch03.it03",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Tenant context",
+            "Membership lookup",
+            "Tenant switching"
+          ],
+          "target_mental_model": "Traces where a query's tenant ID came from and predicts the breach when it is taken from a URL, header, or body without a membership check",
+          "likely_misconceptions": [
+            "A tenant ID sent by an authenticated client must be a tenant they belong to"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it02",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Code It: Tenant-Scoped SQL",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Tenant predicate on every access",
+            "Join leakage",
+            "Composite tenant foreign key"
+          ],
+          "target_mental_model": "Writes reads, joins, inserts, and updates that cannot cross tenants and predicts which row leaks when one predicate is dropped",
+          "likely_misconceptions": [
+            "Filtering one table in a join protects every joined table"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Code It: Row-Level Security as a Backstop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Row-level security policy",
+            "Read (USING) and write (WITH CHECK) rules",
+            "Roles that bypass row security",
+            "Transaction-local tenant setting"
+          ],
+          "target_mental_model": "Writes a PostgreSQL policy, sets tenant context per transaction, and predicts results for the application role, the table owner, and a missing setting",
+          "likely_misconceptions": [
+            "Enabling row-level security constrains every database role that touches the table"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Leaks Outside the Tables: Pools, Caches, Search, and Files",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Connection-pool context bleed",
+            "Tenant-scoped cache key",
+            "Tenant-scoped search and object paths"
+          ],
+          "target_mental_model": "Walks every store and cache in a call graph and predicts how tenant B receives tenant A's data despite correct SQL",
+          "likely_misconceptions": [
+            "Database isolation automatically covers caches, search indexes, and files"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Tenant and Authority Across Queues and Service Hops",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch06.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Job authorization context",
+            "Time-of-check to time-of-use gap",
+            "Re-authorization at execution"
+          ],
+          "target_mental_model": "Predicts what a queued export does when the requester is removed before it runs, and designs the message so the worker can verify and re-check it",
+          "likely_misconceptions": [
+            "Messages on an internal queue can be trusted as written"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Unaided: Hunt Cross-Tenant Paths in a Multi-Service Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Isolation audit trace",
+            "Two-tenant negative test"
+          ],
+          "target_mental_model": "Given unfamiliar services, SQL, and queues, finds each cross-tenant path, proves it with a two-tenant trace, and writes the fix and the regression test",
+          "likely_misconceptions": [
+            "Passing single-tenant tests shows that isolation works"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Authorization Models and Lifecycles: RBAC, ABAC, ReBAC",
+      "summary": "Three models compute the same allow-or-deny decision differently, and each must be guarded against escalation through its own administration.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "From Scattered Checks to Tenant-Scoped RBAC",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Role",
+            "Permission",
+            "Tenant-scoped role assignment"
+          ],
+          "target_mental_model": "Models (user, role, tenant) rows and predicts decisions for someone who is an admin in one tenant and a viewer in another",
+          "likely_misconceptions": [
+            "A user has a single global role"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "ABAC: Conditions on Attributes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Attribute-based condition",
+            "Attribute source integrity",
+            "Role explosion"
+          ],
+          "target_mental_model": "Writes conditions over subject, resource, and context attributes and predicts which attributes a user could tamper with or which could be stale",
+          "likely_misconceptions": [
+            "Any attribute present in a token or profile is safe to decide on"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "ReBAC: Permission from Relationships",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Relationship tuple",
+            "Userset (everyone holding a relation)",
+            "Permission as a graph path"
+          ],
+          "target_mental_model": "Draws tuples for users, groups, folders, and documents and decides access by finding, or failing to find, a permitting path",
+          "likely_misconceptions": [
+            "ReBAC is just RBAC with more roles"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Code It: A Relationship Check",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch00.it04",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Rewrite rule (editor implies viewer)",
+            "Traversal with a visited set",
+            "Tenant-bounded traversal"
+          ],
+          "target_mental_model": "Writes a check function that follows relationship rules, terminates on cycles, and never follows an edge into another tenant",
+          "likely_misconceptions": [
+            "Inherited access is safe whenever each individual tuple was valid when written"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Stale Permissions and the New-Enemy Problem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Decision staleness",
+            "Ordering of permission and content changes",
+            "Consistency token"
+          ],
+          "target_mental_model": "Predicts when a cached or lagging check exposes newly added content to a just-removed user and how a version token prevents it",
+          "likely_misconceptions": [
+            "Caching authorization data affects only performance"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Escalation Through Administration",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Grant-authority rule",
+            "Transitive escalation path",
+            "Separation of duties",
+            "Time-boxed break-glass access"
+          ],
+          "target_mental_model": "Finds chains where permission to invite, edit roles, or manage groups turns into owner or cross-tenant access, and writes rules that cut them",
+          "likely_misconceptions": [
+            "Permission to manage users is low risk",
+            "A permanent global super-admin is an acceptable support tool"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Membership and Grant Lifecycles as State Machines",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch00.it07",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Invitation bound to a verified identity",
+            "Membership states",
+            "Orphaned grant",
+            "IdP-driven deprovisioning"
+          ],
+          "target_mental_model": "Steps invite, accept, suspend, and remove transitions, triggered in-app or by the customer's IdP, and lists every session, share, key, job, and delegation that must change",
+          "likely_misconceptions": [
+            "Disabling a user at the IdP immediately ends their access in every connected app",
+            "Removing a member automatically removes everything that member created or delegated"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it07",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Unaided: Choose, Build, and Attack an Authorization Layer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it04",
+            "ch08.it05",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Model selection by rule shape",
+            "Layered enforcement",
+            "Permission test matrix"
+          ],
+          "target_mental_model": "From product rules, justifies an RBAC, ABAC, ReBAC, or combined design, implements the check with a database backstop, and searches it for escalation",
+          "likely_misconceptions": [
+            "ReBAC is always a better choice than RBAC"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch07.it04",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Formal Lenses and Unaided System Design",
+      "summary": "STRIDE and attack trees organize the hunt for invariant violations, and the capstone demands a full threat model and design without scaffolding.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "STRIDE I: Spoofing, Tampering, Repudiation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch07.it07",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Spoofing",
+            "Tampering",
+            "Repudiation"
+          ],
+          "target_mental_model": "Classifies previously built traces into these categories, then asks each question at every boundary crossing, including what log would settle a denial",
+          "likely_misconceptions": [
+            "Threat modeling means filling every cell of a STRIDE table as a compliance checklist"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it03",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "STRIDE II: Disclosure, Denial of Service, Elevation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Information disclosure",
+            "Denial of service (including noisy tenants)",
+            "Elevation of privilege"
+          ],
+          "target_mental_model": "Applies all six questions to a boundary, ties each finding to the invariant it breaks, and discards entries that break none",
+          "likely_misconceptions": [
+            "Each threat belongs to exactly one STRIDE category"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch06.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Attack Trees: Working Backward from the Goal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it02"
+          ],
+          "concepts_introduced": [
+            "Attacker goal as root",
+            "AND and OR nodes",
+            "Cheapest complete path"
+          ],
+          "target_mental_model": "Builds a tree for reading another tenant's data, finds the cheapest full path, and predicts whether a proposed control actually cuts it",
+          "likely_misconceptions": [
+            "Blocking one leaf secures the goal"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Ranking Threats and Accepting Risk",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Impact ranking",
+            "Attacker effort ranking",
+            "Explicit risk acceptance"
+          ],
+          "target_mental_model": "Orders findings by what is lost and how hard the path is, defends the order in words, and records what is deliberately left open and by whom",
+          "likely_misconceptions": [
+            "Multiplying ordinal scores yields a precise measure of risk"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Auditing Composed State Machines",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03",
+            "ch04.it09",
+            "ch06.it08",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Composed state machine",
+            "Seam between protocols",
+            "Bad-state reachability search"
+          ],
+          "target_mental_model": "Overlays login, token, delegation, and membership machines and finds event orderings where each part behaves correctly but the whole breaks an invariant",
+          "likely_misconceptions": [
+            "If each protocol is implemented correctly, their combination is secure"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it06",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Faded Practice: Complete and Correct a Half-Built Design",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it04",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Spec ambiguity resolution",
+            "Design decision record"
+          ],
+          "target_mental_model": "Finishes and repairs a partial threat model and auth design in a new domain, stating each assumption and the reason behind each decision",
+          "likely_misconceptions": [
+            "A design copied from a familiar reference architecture needs no adversarial review"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch05.it08",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Capstone: Unaided Threat Model and Access Control Design",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it06",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Invariant-to-test traceability",
+            "Design defense against new attacks"
+          ],
+          "target_mental_model": "From only an unseen spec with a third-party IdP, service and agent identities, and a multi-tenant database, produces boundaries, invariants, threats, flows, delegation, tokens, enforcement, and tests, then defends them against new traces",
+          "likely_misconceptions": [
+            "Naming the right standards is the same as showing the invariants hold"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch03.it07",
+            "ch06.it08",
+            "ch08.it08"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

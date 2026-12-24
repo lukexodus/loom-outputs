@@ -1,0 +1,366 @@
+{
+  "topic": "seceng_01_threat_modeling_and_access_control_design",
+  "label": "SecEng 01 — Threat Modeling and Access Control Design",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Web, Data, Code, and Crypto Mechanics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading an HTTP Exchange over TLS"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cookies and Server-Side Sessions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Origins, Sites, and Cross-Site Attacks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Code It: Small Decision Functions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Code It: SQL Tables, Filters, Joins, and Parameters"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Encoding, Hashes, MACs, and Signatures"
+        },
+        {
+          "item_index": 7,
+          "item_title": "State-Machine Notation for Protocols"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Reading Traces for Trust: Boundaries and Invariants",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Dissecting a Request: Who Acts on What, for Whom"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Claimed Versus Verified: What the Server Really Knows"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Call Graphs and Trust Boundaries"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing Security Invariants"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Counterexample Traces: Attacks as Request Sequences"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why a Passing Checklist Can Still Be Breached"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Threat-Model a Two-Service, Two-Tenant Spec"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Authentication Is Not Authorization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Authentication: Binding Requests to a Principal"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Authorization: A Separate Decision Every Time"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Object-Level Authorization: IDOR in the Trace and the SQL"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Privilege Escalation: Sideways and Upward"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Where the Check Lives"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Code It: A Deny-by-Default Authorization Function"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Audit an Unseen API for Authorization Gaps"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Tokens: Signed Claims, Validation, and Revocation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bearer Tokens: Possession Is Authority"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading a JWT Payload"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Code It: Validating a Token"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Revocation: Where the State Hides"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Deriving the Exposure Window and Its Cost"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Refresh Tokens, Rotation, and Reuse Detection"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Design a Token Lifecycle for an Offboarding Deadline"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "OAuth 2.1 and OpenID Connect from the Wire",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Delegation Without Sharing Passwords: Four Roles"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Scopes and the Consent Grant"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Authorization Code Flow, Request by Request"
+        },
+        {
+          "item_index": 4,
+          "item_title": "PKCE: Proving You Started the Flow"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Redirect URIs, state, and Forged Callbacks"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Client Types, Browser Apps, and Retired Grants"
+        },
+        {
+          "item_index": 7,
+          "item_title": "OpenID Connect: ID Tokens Are Not Access Tokens"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Trusting a Third-Party IdP Across Tenants"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Audit and Redesign a Broken Sign-In Integration"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Non-Human Identities and Short-Lived Credentials",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Finding the Machines That Act"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Long-Lived API Keys Fail"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Client Credentials: A Service Gets Its Own Token"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Workload Identity, Mutual TLS, and Secret Zero"
+        },
+        {
+          "item_index": 5,
+          "item_title": "CI Tokens and Identity Federation"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Just-in-Time, Task-Scoped Tokens"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Sender-Constrained Tokens: DPoP and mTLS Binding"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Eliminate Static Keys from a Service Graph"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Delegation Chains and the Confused Deputy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Confused Deputy, Seen in Traces"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Token Passthrough Versus Token Exchange"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading Who Acts for Whom in Claims"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Attenuation: Effective Authority as an Intersection"
+        },
+        {
+          "item_index": 5,
+          "item_title": "AI Agents as Deputies: Untrusted Content Drives Tool Calls"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Consent-Grant Blast Radius"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Step-Up and Human Approval for Risky Actions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Design an Agent Delegation Chain End to End"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Tenant Isolation in Queries, Caches, and Call Graphs",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Isolation Invariant and Where Tenant Data Lives"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving Tenant Context from Verified Identity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Code It: Tenant-Scoped SQL"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Code It: Row-Level Security as a Backstop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Leaks Outside the Tables: Pools, Caches, Search, and Files"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tenant and Authority Across Queues and Service Hops"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Hunt Cross-Tenant Paths in a Multi-Service Graph"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Authorization Models and Lifecycles: RBAC, ABAC, ReBAC",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Scattered Checks to Tenant-Scoped RBAC"
+        },
+        {
+          "item_index": 2,
+          "item_title": "ABAC: Conditions on Attributes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "ReBAC: Permission from Relationships"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Code It: A Relationship Check"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stale Permissions and the New-Enemy Problem"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Escalation Through Administration"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Membership and Grant Lifecycles as State Machines"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Choose, Build, and Attack an Authorization Layer"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Formal Lenses and Unaided System Design",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "STRIDE I: Spoofing, Tampering, Repudiation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "STRIDE II: Disclosure, Denial of Service, Elevation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Attack Trees: Working Backward from the Goal"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Ranking Threats and Accepting Risk"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Auditing Composed State Machines"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Faded Practice: Complete and Correct a Half-Built Design"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Unaided Threat Model and Access Control Design"
+        }
+      ]
+    }
+  ]
+}
