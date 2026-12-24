@@ -1,0 +1,1217 @@
+{
+  "schema_version": 2,
+  "topic": "Systematic Theology (Dogmatics)",
+  "expertise_level": "novice",
+  "learning_goal": "Trace core Christian doctrines (Scripture, Trinity, Creation/Fall, Christology, Soteriology, Pneumatology, Ecclesiology, Eschatology) from exegetical foundations, distinguish primary vs secondary issues, and detect historical heresies — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Adult-level reading comprehension in English",
+    "Access to a complete Bible in a modern English translation"
+  ],
+  "pretraining_gaps": [
+    "Bible navigation: Testaments, literary divisions, references and the overall storyline",
+    "Biblical hermeneutics, rebuilt from scratch: context, genre, authorial intent, exegesis vs eisegesis",
+    "Argument basics: claim, evidence, necessary vs possible inference",
+    "Contradiction vs mystery, equivocation and analogical language",
+    "Church history bearings: eras, creeds, councils and major traditions"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Reading, Reasoning and Historical Bearings",
+      "summary": "Before any doctrine, learn to find a text, read it in context, argue from it soundly and place it in the church's history.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Finding Your Way in the Bible",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "Adult-level reading comprehension in English",
+            "Access to a complete Bible in a modern English translation"
+          ],
+          "concepts_introduced": [
+            "Testaments and literary divisions",
+            "Book-chapter-verse references",
+            "Six-stage storyline (creation, fall, Israel, Christ, church, new creation)"
+          ],
+          "target_mental_model": "Locates John 3:16 or Genesis 1:26, names its Testament and literary division, and places it on the storyline. Limit: Jewish, Protestant, Catholic and Orthodox Bibles differ in book order or number.",
+          "likely_misconceptions": [
+            "Chapter and verse numbers came from the original authors",
+            "Books appear in the order in which they were written"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Context and Genre",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Literary context",
+            "Historical context",
+            "Genre"
+          ],
+          "target_mental_model": "Reads Jeremiah 29:11 inside 29:1–14, predicts how its meaning shifts once the exiles, the seventy years and the letter form are restored, then repeats the move on Philippians 4:13. Limit: historical reconstruction is sometimes uncertain.",
+          "likely_misconceptions": [
+            "A verse keeps the same meaning when lifted out of its paragraph",
+            "Whatever a biblical narrative reports, it also commands"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Exegesis: Observe, Interpret, Apply",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Authorial intent",
+            "Exegesis vs eisegesis",
+            "Observation-interpretation-application sequence",
+            "Word-study fallacies"
+          ],
+          "target_mental_model": "Moves through Mark 2:1–12 from observations to an interpretive claim to an application, and flags where an outside idea has been imported. Limit: good method narrows the readings but does not end all disagreement.",
+          "likely_misconceptions": [
+            "A word's root reveals its real meaning in every sentence",
+            "Application can be drawn before asking what the author meant"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "From Texts to Claims: Evidence and Inference",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Claim, evidence and inference",
+            "Stated vs necessarily implied vs merely possible",
+            "Doctrine as a claim synthesized from texts"
+          ],
+          "target_mental_model": "Diagrams the argument in Acts 5:3–4 and grades each conclusion as stated, necessarily implied or only possible. Limit: a valid inference is only as sound as the exegesis behind its premises.",
+          "likely_misconceptions": [
+            "If no verse says it word for word, it cannot be biblical",
+            "If a verse is compatible with an idea, the verse proves it"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Contradiction, Mystery and Analogy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Contradiction (same sense, same respect, same time)",
+            "Mystery (coherent but not fully comprehensible)",
+            "Analogical language",
+            "Equivocation"
+          ],
+          "target_mental_model": "Tests Proverbs 26:4 against 26:5 and an everyday pair (a woman who is both mother and daughter), and catches a word that shifts meaning mid-argument. Limit: 'mystery' may be claimed only after a contradiction check, never instead of one.",
+          "likely_misconceptions": [
+            "Mystery means a contradiction that believers agree to ignore",
+            "Words about God mean exactly what they mean about creatures, so God's 'arm' is a physical limb"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "A Map of Church History",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Eras of church history",
+            "Creeds and ecumenical councils",
+            "Major Christian traditions"
+          ],
+          "target_mental_model": "Places Nicaea (325), Constantinople (381), Chalcedon (451), 1054 and 1517 on a timeline and says which communions part ways where. Limit: a date such as 1054 marks a long process, not a single-day split.",
+          "likely_misconceptions": [
+            "The Council of Nicaea invented the deity of Christ",
+            "Creeds are later inventions with no connection to the biblical text"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Scripture and Theological Method",
+      "summary": "God makes himself known, and doctrine is built by tracing, weighing and testing what that revelation says.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Revelation: How God Is Known",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Revelation",
+            "General revelation",
+            "Special revelation"
+          ],
+          "target_mental_model": "From Psalm 19, Romans 1:18–20 and Hebrews 1:1–2, predicts what creation can and cannot disclose about God. Limit: how much reason can learn from nature is disputed among theologians.",
+          "likely_misconceptions": [
+            "Creation alone communicates the gospel of Christ's death and resurrection",
+            "'Revelation' in theology refers only to the last book of the Bible"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Inspiration: God's Word in Human Words",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Inspiration (God-breathed)",
+            "Dual authorship",
+            "Verbal-plenary vs dictation vs insight-only accounts"
+          ],
+          "target_mental_model": "Sets 2 Timothy 3:16 and 2 Peter 1:20–21 beside Luke 1:1–4 and explains how research and personal style fit with divine authorship. Limit: the texts affirm inspiration far more than they explain its mechanism.",
+          "likely_misconceptions": [
+            "Inspiration means the writers were passive stenographers",
+            "'Inspired' means the same as 'inspiring' or artistically gifted"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The Doctrine Trace: From Passage to Formulation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Biblical theology (development across the canon)",
+            "Systematic theology or dogmatics (synthesis by topic)",
+            "Proof-texting",
+            "Doctrine trace (question, texts, exegesis, synthesis, test)"
+          ],
+          "target_mental_model": "Follows a worked trace of inspiration, completes a faded trace, then traces a fresh question unaided. Limit: a formulation is revisable and stays answerable to the texts it summarizes.",
+          "likely_misconceptions": [
+            "A long list of verse references is itself a proof",
+            "Systematic theology replaces exegesis once the conclusions are known"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Canon: Which Books and Why",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Canon",
+            "Recognition criteria (apostolic origin, orthodoxy, wide church use)",
+            "Deuterocanon or Apocrypha"
+          ],
+          "target_mental_model": "Walks one New Testament book through the criteria and states what Protestant, Catholic and Orthodox canons share and where they differ. Limit: the criteria describe historical discernment, not a mechanical algorithm.",
+          "likely_misconceptions": [
+            "The Council of Nicaea chose the books of the Bible",
+            "A church vote turned ordinary books into God's word"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Authority, Truthfulness and Tradition",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Sola Scriptura vs Scripture-and-Tradition models",
+            "Inerrancy vs infallibility",
+            "Clarity of Scripture"
+          ],
+          "target_mental_model": "For one dispute, predicts what a Protestant, a Catholic and an Orthodox reasoner would each treat as decisive. Limit: clarity applies to the central saving message, not to every hard passage (2 Peter 3:16).",
+          "likely_misconceptions": [
+            "Sola Scriptura means creeds and church history carry no weight",
+            "Inerrancy requires modern scientific precision from every sentence"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Triage and Heresy Detection",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Theological triage (first, second, third order)",
+            "Heresy vs error vs schism",
+            "Diagnostic test (restate, find denied affirmation, check texts, assign weight)"
+          ],
+          "target_mental_model": "Works Marcion's rejection of the Old Testament as a first-order case against the creed's 'maker of heaven and earth', then contrasts infant baptism (second) with the authorship of Hebrews (third). Limit: tiers depend on a named standard; the course uses the Nicene core as the shared floor and flags tradition-specific additions.",
+          "likely_misconceptions": [
+            "Secondary means unimportant",
+            "Any position I think mistaken is a heresy"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The Doctrine of God: Trinity",
+      "summary": "Hold three claims together (one God; Father, Son and Spirit are each God; the three are distinct) without dissolving any one.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The One God",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Monotheism",
+            "Creator-creature distinction",
+            "Divine attributes (unique to God vs reflected in creatures)"
+          ],
+          "target_mental_model": "From Deuteronomy 6:4, Isaiah 44:6–8 and 1 Corinthians 8:4–6, places any being on one side of the Creator-creature line. Limit: attributes describe one undivided God and are not separable parts.",
+          "likely_misconceptions": [
+            "God is the strongest being inside the universe",
+            "God's love and God's justice are competing parts of him"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Father, Son and Spirit in the Text",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Deity of the Son",
+            "Deity of the Spirit",
+            "Personal distinction among Father, Son and Spirit"
+          ],
+          "target_mental_model": "Sorts John 1:1–3, John 20:28, Acts 5:3–4, Matthew 3:16–17 and Matthew 28:19 into 'is God' and 'is distinct' evidence. Limit: the Old Testament anticipates the Trinity but does not spell it out.",
+          "likely_misconceptions": [
+            "The word 'Trinity' is absent from the Bible, so the doctrine is absent",
+            "The Son first became divine at his baptism or resurrection"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "One Essence, Three Persons",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Essence (ousia): what God is",
+            "Person (hypostasis): who each is",
+            "Analogy breakdown points"
+          ],
+          "target_mental_model": "Builds a three-claim grid and predicts which claim each analogy (water states, clover, one man with three roles) breaks. Limit: the technical terms guard the claims but do not explain God's inner life exhaustively.",
+          "likely_misconceptions": [
+            "Water, ice and steam is a sound picture of the Trinity",
+            "Each person is one third of God"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Nicaea and the Trinitarian Heresies",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Arianism",
+            "Modalism (Sabellianism)",
+            "Tritheism",
+            "Homoousios (of one being)"
+          ],
+          "target_mental_model": "Given an unlabeled sentence, names the claim it denies, the ancient pattern it repeats, and the creed phrase and text that answer it. Limit: one clumsy sentence is not proof of heresy; first establish what the speaker means.",
+          "likely_misconceptions": [
+            "A supreme but created Son is close enough to Nicene faith",
+            "God was Father in the Old Testament, then became Son, then Spirit"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Eternal Relations and Historical Missions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Eternal generation and procession",
+            "Immanent vs economic Trinity",
+            "Filioque dispute"
+          ],
+          "target_mental_model": "Uses John 5:26 and 15:26 to separate who God eternally is from how the Son and Spirit are sent in history. Limit: the filioque divides East and West, and evangelicals dispute 'eternal functional subordination'; both are marked contested.",
+          "likely_misconceptions": [
+            "'Begotten' means the Son had a beginning",
+            "The Son's earthly obedience shows he is a lesser being than the Father"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Creation, Humanity and the Fall",
+      "summary": "A good world and an image-bearing humanity, ruptured by sin, set up the problem the rest of doctrine answers.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Creation from Nothing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Creation ex nihilo",
+            "Goodness of the material world",
+            "Dualism and Gnosticism"
+          ],
+          "target_mental_model": "From Genesis 1, John 1:3 and Colossians 1:16, shows why matter is neither evil nor divine. Limit: the length and literary form of the creation days is a disputed, lower-order question.",
+          "likely_misconceptions": [
+            "Salvation means escaping matter because the physical is evil",
+            "One view of the age of the earth is a creedal test"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Providence and Secondary Causes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Preservation and governance",
+            "Concurrence of primary and secondary causes",
+            "Problem of evil"
+          ],
+          "target_mental_model": "Traces Genesis 50:20 and Acts 2:23 as different agents with different intentions in one event. Limit: this shows that both are affirmed, not why God permits a particular evil.",
+          "likely_misconceptions": [
+            "God made the world and then left it to run by itself",
+            "If God governs events, human choices are fake"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Humanity in God's Image",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Image of God (capacity, role and relationship accounts)",
+            "Unity of body and soul",
+            "Universal human dignity"
+          ],
+          "target_mental_model": "Tests each account of the image with Genesis 1:26–28, 9:6 and James 3:9, including humans after the fall and humans with limited capacities. Limit: whether humans have two parts or three is a secondary question.",
+          "likely_misconceptions": [
+            "The fall erased the image of God completely",
+            "The true self is a soul merely housed in a body"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "The Fall and Original Sin",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "The fall",
+            "Original sin",
+            "Adam-Christ parallel",
+            "Pervasive depravity"
+          ],
+          "target_mental_model": "Traces Genesis 3 into Romans 3:9–23 and 5:12–21 and predicts how sin affects mind, will and relationships. Limit: traditions differ on whether guilt as well as corruption is inherited, and on how to read Genesis 3 historically.",
+          "likely_misconceptions": [
+            "Pervasive depravity means everyone is as evil as possible",
+            "Sin is only a list of individual bad acts"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Pelagius, Augustine and the Need for Grace",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Pelagianism",
+            "Semi-Pelagianism",
+            "Necessity of prior grace"
+          ],
+          "target_mental_model": "Classifies claims about who takes the first step toward God against the councils of Carthage (418) and Orange (529). Limit: 'semi-Pelagian' is a later label, and Eastern theology frames grace and freedom differently.",
+          "likely_misconceptions": [
+            "Affirming that humans make real choices is automatically Pelagian",
+            "Grace is only helpful information or a good example"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Christology: The Person and Work of Christ",
+      "summary": "One person, truly God and truly human, whose life, death, resurrection and reign answer the problem of sin.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Truly God, Truly Human",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Incarnation",
+            "True and sinless humanity",
+            "Docetism",
+            "Adoptionism"
+          ],
+          "target_mental_model": "Shows from John 1:14, Philippians 2:5–11, Hebrews 2:14–18 and Mark 13:32 which data rule out a merely apparent man and which rule out a merely adopted son. Limit: these data establish both truths without yet explaining how they unite.",
+          "likely_misconceptions": [
+            "'Emptied himself' (Philippians 2:7) means he stopped being God",
+            "Someone without sin cannot be really human"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Chalcedon: One Person, Two Natures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Hypostatic union",
+            "Four negations (no confusion, change, division, separation)",
+            "Communication of attributes"
+          ],
+          "target_mental_model": "Explains how Acts 3:15 and 1 Corinthians 2:8 can speak of killing the Author of life and crucifying the Lord of glory. Limit: Chalcedon sets fences rather than a mechanism, and Oriental Orthodox churches reject its wording while confessing Christ as truly God and truly human.",
+          "likely_misconceptions": [
+            "Jesus is half God and half human",
+            "'Person' and 'nature' are interchangeable words"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Diagnosing Christological Heresies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Apollinarianism",
+            "Nestorianism",
+            "Eutychianism",
+            "Monothelitism"
+          ],
+          "target_mental_model": "Runs a four-question tree (complete humanity? one person? unmixed natures? two wills?) on unlabeled statements and explains 'what is not assumed is not healed'. Limit: historical figures did not always hold the view that now bears their name.",
+          "likely_misconceptions": [
+            "Every church that rejects Chalcedon teaches Eutychianism",
+            "Replacing Jesus' human mind with the divine Word leaves his humanity intact"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Cross, Resurrection and Reign",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Threefold office (prophet, priest, king)",
+            "Bodily resurrection",
+            "Ascension and present reign"
+          ],
+          "target_mental_model": "Traces 1 Corinthians 15:3–20, Acts 2:32–36 and Hebrews 7:23–25 and predicts what collapses if the resurrection is only a metaphor. Limit: the three offices organize the data but overlap and do not exhaust it.",
+          "likely_misconceptions": [
+            "The resurrection means only that Jesus' influence lived on",
+            "At the ascension Christ shed his humanity"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Models of the Atonement",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Penal substitution",
+            "Satisfaction",
+            "Christus Victor",
+            "Moral influence"
+          ],
+          "target_mental_model": "Matches Isaiah 53, Mark 10:45, Romans 3:25, Colossians 2:15 and 1 John 4:9–11 to the models each supports. Limit: that Christ died for our salvation is creedal core; how the models are ranked is disputed.",
+          "likely_misconceptions": [
+            "Exactly one atonement model is true and the rest are false",
+            "An angry Father punished an unwilling Son"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Soteriology: Salvation Applied",
+      "summary": "What Christ did becomes true of people through union with him, by grace, through faith and into a changed life.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Union with Christ and the Shape of Salvation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Union with Christ",
+            "Three tenses of salvation",
+            "Order of salvation (ordo salutis)"
+          ],
+          "target_mental_model": "Sorts Ephesians 2:8, 1 Corinthians 1:18 and Romans 5:9 into past, present and future, then locates each benefit within union with Christ (Romans 6:1–11). Limit: the order is chiefly logical, not a stopwatch, and traditions sequence it differently.",
+          "likely_misconceptions": [
+            "Salvation is only a ticket to heaven after death",
+            "Salvation's benefits can be received apart from Christ himself"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Election and Grace",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch03.it02",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Election",
+            "Effectual vs prevenient grace",
+            "Reformed, Arminian and Lutheran accounts"
+          ],
+          "target_mental_model": "Runs Ephesians 1:3–6, John 6:37–44, Romans 9 and 1 Timothy 2:3–4 through each account and names its strongest and hardest text. Limit: second-order among most Protestants; the course does not force a verdict.",
+          "likely_misconceptions": [
+            "Classical Arminianism is just Pelagianism",
+            "Belief in election makes prayer and evangelism pointless"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Justification",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Justification",
+            "Imputed vs infused righteousness",
+            "Relation of faith and works"
+          ],
+          "target_mental_model": "Determines what 'justify' and 'works' refer to in Romans 3:21–4:8, Galatians 2:16 and James 2:14–26. Limit: a major Protestant-Catholic dispute, narrowed but not closed by the 1999 Catholic-Lutheran Joint Declaration.",
+          "likely_misconceptions": [
+            "Paul and James flatly contradict each other",
+            "Catholic teaching says people can earn salvation without grace"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "New Birth, Adoption and Sanctification",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Regeneration",
+            "Adoption",
+            "Sanctification (definitive and progressive)",
+            "Legalism and antinomianism"
+          ],
+          "target_mental_model": "Predicts how John 3:3–8, Romans 8:14–17 and Philippians 2:12–13 relate God's action to human effort. Limit: Orthodox theology frames much of this as theosis, meaning a share in God's life, not becoming God by nature.",
+          "likely_misconceptions": [
+            "Grace makes obedience optional",
+            "A person must become holy enough before God will accept them"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Perseverance and Assurance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Perseverance",
+            "Apostasy warnings",
+            "Assurance"
+          ],
+          "target_mental_model": "Reads John 10:27–29 beside Hebrews 6:4–12 and shows how each position handles both promise and warning. Limit: a second-order dispute that no single proof text settles.",
+          "likely_misconceptions": [
+            "A one-time decision guarantees salvation regardless of later life",
+            "Every serious sin means salvation has been lost"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Pneumatology: The Holy Spirit",
+      "summary": "The Spirit is a divine person who applies the Son's work to people and forms them into a community.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Spirit's Person and Mission",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Personhood of the Spirit",
+            "Pentecost as a redemptive-historical turning point",
+            "Pneumatomachian (Macedonian) heresy"
+          ],
+          "target_mental_model": "Follows the Spirit through Genesis 1:2, Joel 2:28–32, Luke 3:22 and Acts 2, and answers the 'impersonal force' claim from Ephesians 4:30 and Acts 13:2. Limit: 'person' in God does not mean a separate human-like individual.",
+          "likely_misconceptions": [
+            "The Spirit is an impersonal power that believers use",
+            "The Spirit did nothing before Pentecost"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Spirit in the Believer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Indwelling",
+            "Spirit baptism and filling",
+            "Illumination",
+            "Fruit of the Spirit"
+          ],
+          "target_mental_model": "Uses 1 Corinthians 12:13, Romans 8:9, Ephesians 5:18 and Galatians 5:22–23 to separate what is given from what recurs or grows. Limit: whether a Spirit baptism can follow conversion is disputed.",
+          "likely_misconceptions": [
+            "A person can belong to Christ without having the Spirit",
+            "Illumination adds new revelation on the level of Scripture"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Spiritual Gifts and Discernment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Spiritual gifts",
+            "Cessationism vs continuationism",
+            "Discernment tests",
+            "Montanism"
+          ],
+          "target_mental_model": "States each side's best case from 1 Corinthians 13:8–12, Ephesians 2:20 and Hebrews 2:3–4, then tests a claimed message with 1 Thessalonians 5:19–22 and 1 John 4:1–3. Limit: the gifts dispute is lower-order, but claiming authority equal to Scripture is not.",
+          "likely_misconceptions": [
+            "Cessationists deny that the Spirit works today",
+            "Continuationists as a group claim to be adding books to Scripture"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Ecclesiology: The Church",
+      "summary": "The Spirit-formed people of God: what it is, how it is recognized and where Christians differ on its practices.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The People of God",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Church as people, body and temple",
+            "Visible and invisible church",
+            "Israel-church relationship views"
+          ],
+          "target_mental_model": "Reads Matthew 16:18, Ephesians 2:11–22 and 1 Peter 2:9–10 and predicts how covenantal, dispensational and mediating views handle them. Limit: each image of the church highlights some features and hides others.",
+          "likely_misconceptions": [
+            "The church is primarily a building or a weekly event",
+            "Only one view of Israel and the church is open to orthodox Christians"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Marks and Purity of the Church",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "One, holy, catholic and apostolic",
+            "Reformation marks (Word, sacraments, discipline)",
+            "Donatism"
+          ],
+          "target_mental_model": "Uses the Donatist controversy to judge a case in which a minister who baptized many is exposed in grave sin. Limit: traditions differ on whether 'apostolic' requires a succession of bishops.",
+          "likely_misconceptions": [
+            "A sacrament is void if the minister was secretly unworthy",
+            "'Catholic' in the Nicene Creed is just a denomination's name"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Baptism",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Sacrament vs ordinance",
+            "Case for believer's baptism",
+            "Case for infant baptism"
+          ],
+          "target_mental_model": "Reconstructs both cases from Matthew 28:19, Acts 2:38–39, Romans 6:3–4 and Colossians 2:11–12 and locates the premise where they split. Limit: second-order for many Protestants, weightier where baptism is held to regenerate.",
+          "likely_misconceptions": [
+            "Only one side of the baptism dispute argues from Scripture",
+            "Everyone who baptizes infants teaches baptismal regeneration"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Lord's Supper",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Transubstantiation",
+            "Sacramental union",
+            "Spiritual presence",
+            "Memorial view"
+          ],
+          "target_mental_model": "Answers 'How is Christ present?' for each view from Luke 22:19–20 and 1 Corinthians 10:16–17 and 11:23–29, and traces each answer to its Christological premise. Limit: short labels flatten variety within traditions, including Orthodox reticence about mechanism.",
+          "likely_misconceptions": [
+            "Transubstantiation claims the bread's taste and chemistry change",
+            "Lutherans teach a physical mixture of bread and body"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Government, Discipline and Mission",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Episcopal, presbyterian and congregational polity",
+            "Offices (overseer or elder, deacon)",
+            "Church discipline",
+            "Mission of the church"
+          ],
+          "target_mental_model": "Simulates how each polity would settle one doctrinal dispute, using Acts 15, 1 Timothy 3, Matthew 18:15–20 and 28:18–20. Limit: Catholic and Orthodox churches tie order to the church's identity more strongly than most Protestants do.",
+          "likely_misconceptions": [
+            "The New Testament hands down one undisputed organization chart",
+            "Discipline exists mainly to punish and expel"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Eschatology and Integration",
+      "summary": "A kingdom begun but not complete frames the firm hope and the disputed details, then the whole course is put to an unaided audit.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Already and Not Yet",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Inaugurated kingdom",
+            "Overlap of the two ages",
+            "Over- and under-realized eschatology"
+          ],
+          "target_mental_model": "Places Mark 1:15, 1 Corinthians 15:20–28 and Romans 8:18–25 on a two-age timeline and sorts blessings into present, partial and future. Limit: the D-Day and V-Day picture shows overlap but understates ongoing suffering and mission.",
+          "likely_misconceptions": [
+            "Eschatology is only about events at the end of the world",
+            "Because the kingdom has come, faithful believers should not suffer"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Return, Resurrection and Judgment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Second coming",
+            "General bodily resurrection",
+            "Final judgment",
+            "Full preterism"
+          ],
+          "target_mental_model": "From 1 Corinthians 15, 1 Thessalonians 4:13–18, Matthew 25:31–46 and 2 Timothy 2:17–18, separates the creedal core (return, resurrection, judgment) from disputed timing. Limit: apocalyptic imagery is not a minute-by-minute schedule.",
+          "likely_misconceptions": [
+            "Resurrection means only the soul surviving death",
+            "Every promise of Christ's return was exhausted in AD 70"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Final Destinies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Intermediate state",
+            "New creation",
+            "Views of final punishment (conscious punishment, annihilation, universal restoration)"
+          ],
+          "target_mental_model": "Orders death, intermediate state, resurrection and new creation using Philippians 1:23 and Revelation 21–22, and tests each punishment view against its key texts. Limit: traditions differ on purgatory and on how serious a departure annihilationism or universalism is.",
+          "likely_misconceptions": [
+            "The final hope is a bodiless life in the clouds",
+            "People become angels when they die"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Millennium and the Rapture",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Premillennialism (historic and dispensational)",
+            "Amillennialism",
+            "Postmillennialism",
+            "Rapture timing"
+          ],
+          "target_mental_model": "Draws each timeline from Revelation 20:1–6 and names the choice about genre, sequence and Israel that drives it. Limit: no ecumenical creed requires one view, though some confessions reject particular millenarian forms.",
+          "likely_misconceptions": [
+            "Christians have always and everywhere taught a pre-tribulation rapture",
+            "News headlines allow the date of Christ's return to be calculated"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone: The Unaided Doctrinal Audit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it03",
+            "ch07.it05",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Doctrinal interconnection",
+            "Integrated audit (trace, triage, heresy test)"
+          ],
+          "target_mental_model": "Given an unseen statement of faith with planted errors, traces one claim from texts to formulation, tiers each dispute under a named standard and names each heresy with the affirmation it denies, without notes. Limit: where evidence or historical judgment is contested, says so instead of forcing a label.",
+          "likely_misconceptions": [
+            "Each doctrine is a sealed box whose errors stay local",
+            "Attaching a heresy label completes the diagnosis"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it06",
+            "ch02.it04",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

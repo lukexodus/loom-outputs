@@ -1,0 +1,240 @@
+{
+  "topic": "systematic_theology_dogmatics",
+  "label": "Systematic Theology (Dogmatics)",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Reading, Reasoning and Historical Bearings",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Finding Your Way in the Bible"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Context and Genre"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Exegesis: Observe, Interpret, Apply"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Texts to Claims: Evidence and Inference"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Contradiction, Mystery and Analogy"
+        },
+        {
+          "item_index": 6,
+          "item_title": "A Map of Church History"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Scripture and Theological Method",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Revelation: How God Is Known"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inspiration: God's Word in Human Words"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Doctrine Trace: From Passage to Formulation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Canon: Which Books and Why"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Authority, Truthfulness and Tradition"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Triage and Heresy Detection"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The Doctrine of God: Trinity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The One God"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Father, Son and Spirit in the Text"
+        },
+        {
+          "item_index": 3,
+          "item_title": "One Essence, Three Persons"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Nicaea and the Trinitarian Heresies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Eternal Relations and Historical Missions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Creation, Humanity and the Fall",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Creation from Nothing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Providence and Secondary Causes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Humanity in God's Image"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Fall and Original Sin"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pelagius, Augustine and the Need for Grace"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Christology: The Person and Work of Christ",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Truly God, Truly Human"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Chalcedon: One Person, Two Natures"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Diagnosing Christological Heresies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cross, Resurrection and Reign"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Models of the Atonement"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Soteriology: Salvation Applied",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Union with Christ and the Shape of Salvation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Election and Grace"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Justification"
+        },
+        {
+          "item_index": 4,
+          "item_title": "New Birth, Adoption and Sanctification"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Perseverance and Assurance"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Pneumatology: The Holy Spirit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Spirit's Person and Mission"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Spirit in the Believer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Spiritual Gifts and Discernment"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Ecclesiology: The Church",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The People of God"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Marks and Purity of the Church"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Baptism"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Lord's Supper"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Government, Discipline and Mission"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Eschatology and Integration",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Already and Not Yet"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Return, Resurrection and Judgment"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Final Destinies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Millennium and the Rapture"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone: The Unaided Doctrinal Audit"
+        }
+      ]
+    }
+  ]
+}
