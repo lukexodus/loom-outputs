@@ -1,0 +1,1815 @@
+{
+  "schema_version": 2,
+  "topic": "AIEng 01 — LLM Evaluation and Reliability Engineering",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen LLM application specification and raw production failure traces, design and implement an automated evaluation harness—including an open-coded error taxonomy, stratified test slices, deterministic checks, human-calibrated LLM-as-a-judge rubrics, and statistically valid regression gating for CI—unaided, without off-the-shelf evaluation frameworks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Everyday computer use: files, folders, a text editor, and a web browser",
+    "Arithmetic with fractions, decimals, and percentages",
+    "Rearranging a single linear equation",
+    "Reading and writing technical English"
+  ],
+  "pretraining_gaps": [
+    "Writing and running small Python programs from a blank file, and reading error messages",
+    "Loading and writing CSV and JSON data, including missing and malformed values",
+    "What a model API call sends and returns, and why repeated calls differ",
+    "Pass rates as sample estimates of an unknown true rate",
+    "2x2 contingency tables and the choice of positive class",
+    "TPR, TNR, precision, recall, and accuracy under class imbalance",
+    "Bootstrap resampling and percentile confidence intervals in Python"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Code, Counts, and Uncertainty",
+      "summary": "Before judging a stochastic system, you must be able to load its raw outputs, count them, and say how unsure the count is.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Python from zero: hold one raw model reply in a variable",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Everyday computer use: files, folders, a text editor, and a web browser"
+          ],
+          "concepts_introduced": [
+            "Running a script from a terminal",
+            "Variables and types (text, number, true/false)",
+            "Reading a traceback"
+          ],
+          "target_mental_model": "Predicts what a short script prints when it stores and inspects a reply, and uses the traceback to locate a fault.",
+          "likely_misconceptions": [
+            "An error message means the whole program is wrong",
+            "The text '5' and the number 5 behave the same"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Lists, dictionaries, and loops over a batch of replies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Lists and dictionaries",
+            "for loop with an if condition",
+            "Running counter"
+          ],
+          "target_mental_model": "Traces a loop by hand, predicting the counter after each reply, then writes the loop from a blank file.",
+          "likely_misconceptions": [
+            "A counter created inside the loop still holds a running total"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Functions and assert: your first automated check",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Function with inputs and a return value",
+            "assert statement",
+            "Should-pass and should-fail examples"
+          ],
+          "target_mental_model": "Writes a true/false check on one reply and predicts which assertions will fail before running them.",
+          "likely_misconceptions": [
+            "print and return do the same job",
+            "A check that has never failed is proven to work"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Opening a messy 50-row log: CSV and JSON",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Reading and writing CSV rows",
+            "Parsing and writing JSON with try/except",
+            "Missing and malformed values"
+          ],
+          "target_mental_model": "Loads a 50-row log with self-written code and predicts which rows will break a naive parser.",
+          "likely_misconceptions": [
+            "Splitting each line on commas reads a CSV correctly",
+            "Values arrive already typed as numbers or true/false"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "One model call: raw request, raw reply, and why reruns differ",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "System message, user message, and completion",
+            "API request and response with a secret key",
+            "Sampling randomness and temperature"
+          ],
+          "target_mental_model": "Sends one prompt repeatedly from code and predicts that replies vary, so one good reply is a single sample of behavior.",
+          "likely_misconceptions": [
+            "A model returns the same answer every time, like a calculator",
+            "Temperature 0 guarantees identical outputs"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Pass rate as an estimate from a sample",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "Arithmetic with fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Pass rate as a proportion",
+            "Observed rate versus true rate",
+            "Probability as long-run fraction, by simulation"
+          ],
+          "target_mental_model": "Simulates many 10-case samples from a system that truly passes 80% and predicts how widely observed rates scatter.",
+          "likely_misconceptions": [
+            "The pass rate measured on a sample is the system's true pass rate"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "The 2x2 table: a check's verdict against the truth",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Contingency table of two yes/no labels",
+            "Choosing the positive class",
+            "TP, FP, FN, TN"
+          ],
+          "target_mental_model": "Builds the four cells and totals from paired labels in code and narrates what happened to an item in each cell.",
+          "likely_misconceptions": [
+            "'Positive' means good or desirable",
+            "A false alarm and a miss are the same kind of error"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "TPR, TNR, precision, recall: name the denominator",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "Arithmetic with fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "True positive rate (recall) and true negative rate",
+            "Precision",
+            "Accuracy under class imbalance"
+          ],
+          "target_mental_model": "Derives each rate by naming the group it divides by, and predicts how each moves when a check flags more items.",
+          "likely_misconceptions": [
+            "High accuracy means rare failures are being caught",
+            "Precision and recall divide by the same group"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "The bootstrap loop: resample with replacement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Resampling with replacement",
+            "Bootstrap replicate of a statistic",
+            "Random seed"
+          ],
+          "target_mental_model": "Writes the loop that redraws 50 outcomes thousands of times and predicts why some rows repeat while others vanish.",
+          "likely_misconceptions": [
+            "Bootstrapping creates new information or a larger sample",
+            "Drawing without replacement would work just as well"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Percentile confidence intervals and their limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Percentiles from sorted replicates",
+            "95% confidence interval",
+            "Interval width versus sample size"
+          ],
+          "target_mental_model": "Codes an interval for a pass rate and predicts that its width roughly halves when the number of cases is quadrupled.",
+          "likely_misconceptions": [
+            "95% confidence means 95% of future runs will score inside this interval",
+            "A narrow interval shows the sample was representative"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Reading Failure: Promises, Traces, and Misleading Shortcuts",
+      "summary": "Reliability is defined by this application's promises and observed in its raw traces, not inferred from reputation or a few lucky tries.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "From spec to promises: what 'correct' means here",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Application specification",
+            "Testable behavioral requirement",
+            "Hard constraint versus quality preference"
+          ],
+          "target_mental_model": "Rewrites a vague spec sentence into observable pass/fail statements and flags what the spec leaves undecided.",
+          "likely_misconceptions": [
+            "'Be helpful and accurate' is already a testable requirement"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Anatomy of a trace: turns, retrieval, and tool calls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Trace as the full execution record",
+            "Retrieved context",
+            "Tool call and tool result"
+          ],
+          "target_mental_model": "Reconstructs from raw JSON what the model could see at each step and what it did next.",
+          "likely_misconceptions": [
+            "Only the final reply needs inspecting"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Finding the first broken step in a failure trace",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Expected versus observed behavior",
+            "First upstream failure",
+            "Quoted trace evidence"
+          ],
+          "target_mental_model": "Locates the earliest step that broke a promise and predicts which later errors follow from it.",
+          "likely_misconceptions": [
+            "A wrong final answer means the final generation step is at fault"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Unclear instructions or unreliable model?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Specification gap",
+            "Generalization failure",
+            "Analyze-measure-improve loop"
+          ],
+          "target_mental_model": "Predicts whether a failure will persist once the instruction is explicit, then chooses to fix first or to measure.",
+          "likely_misconceptions": [
+            "Every observed failure needs its own automated evaluator",
+            "Evaluation is a one-time step before launch"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Why five good spot checks prove little",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Independent events multiply",
+            "Chance of seeing no failures",
+            "Hand-picked sample bias"
+          ],
+          "target_mental_model": "Derives that a system failing 10% of the time passes five random checks about 59% of the time, then confirms it by simulation.",
+          "likely_misconceptions": [
+            "If the examples I tried look good, the system is reliable"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Why a leaderboard rank does not predict your task",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Benchmark inputs versus your application's inputs",
+            "What a benchmark scores versus what you need",
+            "Task-specific evaluation set"
+          ],
+          "target_mental_model": "Shows from raw outputs how the higher-ranked of two models can break more of this application's promises.",
+          "likely_misconceptions": [
+            "The top public-leaderboard model will be the most reliable in my application"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Open Coding an Error Taxonomy",
+      "summary": "Failure categories are discovered by reading traces, then grouped, defined, and counted.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Open coding: note what you see before naming categories",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Open code (free-form failure note)",
+            "Grounding notes in trace evidence",
+            "Withholding predefined categories"
+          ],
+          "target_mental_model": "Writes one specific note per failing trace that a colleague could verify against the raw text.",
+          "likely_misconceptions": [
+            "Error analysis should start from a ready-made list such as hallucination and toxicity",
+            "'Bad answer' is a useful note"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Which traces to read: sampling for discovery",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Random review sample",
+            "Signal-driven sample (complaints, retries, outliers)",
+            "Discovery versus frequency estimation"
+          ],
+          "target_mental_model": "Mixes both sample types and predicts why only the random part can estimate how often a failure occurs.",
+          "likely_misconceptions": [
+            "Failure rates computed from a pile of complaints reflect production"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Axial coding: grouping notes into failure modes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Axial coding",
+            "Failure mode",
+            "Split-or-merge test by cause and fix"
+          ],
+          "target_mental_model": "Clusters notes and predicts whether two of them would send an engineer to the same remedy.",
+          "likely_misconceptions": [
+            "Notes that share words belong in the same category"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Writing a codebook someone else can apply",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Category definition",
+            "Inclusion and exclusion rules",
+            "Boundary example"
+          ],
+          "target_mental_model": "Writes definitions and predicts which borderline traces a second reader would label differently.",
+          "likely_misconceptions": [
+            "A good category name explains itself"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "When to stop reading: saturation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "New failure modes per batch",
+            "Theoretical saturation",
+            "Re-coding after a taxonomy revision"
+          ],
+          "target_mental_model": "Tracks new modes per batch and judges whether further reading is likely to change the taxonomy.",
+          "likely_misconceptions": [
+            "Saturation means every possible failure has been found"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "From taxonomy to priorities: prevalence and severity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "One yes/no column per failure mode",
+            "Prevalence with an interval",
+            "Severity-weighted priority"
+          ],
+          "target_mental_model": "Tallies labels in code and predicts when a rare severe mode should outrank a frequent mild one.",
+          "likely_misconceptions": [
+            "The most frequent failure is always the most important"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Unaided: taxonomy for an unseen application",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "End-to-end error analysis",
+            "Versioned taxonomy with changelog"
+          ],
+          "target_mental_model": "From a spec and raw traces alone, produces a versioned codebook and a ranked failure table.",
+          "likely_misconceptions": [
+            "A taxonomy from one application transfers unchanged to another"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "From Messy Logs to Stratified Test Slices",
+      "summary": "A test set is a deliberate design that gives every important kind of input enough cases to fail visibly.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Profiling and cleaning a messy 50-row production log",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Column profiling",
+            "Duplicate and near-duplicate rows",
+            "Cleaning audit trail"
+          ],
+          "target_mental_model": "Writes a script that reports every row it changes or drops and predicts how each rule shifts the counts.",
+          "likely_misconceptions": [
+            "Silently dropping rows that fail to parse is harmless"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Dimensions of variation and slices",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Input dimension (intent, user type, difficulty)",
+            "Slice as a filtered subset",
+            "Combination of dimension values"
+          ],
+          "target_mental_model": "Derives dimensions from the spec and taxonomy that predict where failures will cluster.",
+          "likely_misconceptions": [
+            "Slices should be whatever columns the log happens to contain"
+          ],
+          "spiral_links": [
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "When the average improves and a slice breaks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Overall rate as a size-weighted mix of slice rates",
+            "Slice regression (a change that worsens one subset)",
+            "Input mix shift"
+          ],
+          "target_mental_model": "Derives how the mean can rise from 80% to 84% while a 10-of-100 refund slice falls from 90% to 40%.",
+          "likely_misconceptions": [
+            "A higher mean score means nothing important got worse"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Stratified sampling: giving rare slices enough cases",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Strata and quotas",
+            "Oversampling rare high-risk slices",
+            "Reweighting to production frequencies"
+          ],
+          "target_mental_model": "Writes a seeded sampler and recovers the production-level pass rate from an oversampled set using slice weights.",
+          "likely_misconceptions": [
+            "The raw pass rate of an oversampled test set estimates production quality"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Filling coverage gaps with synthetic inputs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Generating inputs from dimension combinations",
+            "Human realism filter",
+            "Real-versus-synthetic provenance tag"
+          ],
+          "target_mental_model": "Generates inputs for empty combinations and predicts which ones will read unlike real users.",
+          "likely_misconceptions": [
+            "Asking a model for 100 test cases yields good coverage"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "What goes into a test case",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Test case record (input, context, slice tags)",
+            "Acceptance criteria versus exact reference answer",
+            "Versioned JSONL dataset"
+          ],
+          "target_mental_model": "Writes criteria that accept many valid wordings yet reject the known failure.",
+          "likely_misconceptions": [
+            "Every test case needs one exact expected string"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Leakage: development cases versus held-out cases",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Development split",
+            "Held-out split",
+            "Contamination through prompt tuning"
+          ],
+          "target_mental_model": "Predicts why scores on the cases used to fix a prompt overstate performance on new inputs.",
+          "likely_misconceptions": [
+            "Passing the cases I tuned against shows a general improvement"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Unaided: a sliced dataset from a fresh log",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it01",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Coverage table by slice",
+            "Dataset notes on assumptions and gaps"
+          ],
+          "target_mental_model": "Turns an unfamiliar 50-row log into a cleaned, stratified, split dataset and states what it cannot test.",
+          "likely_misconceptions": [
+            "A larger dataset automatically has better coverage"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Deterministic Checks and the Harness Core",
+      "summary": "What code can decide reliably, code should decide, inside a harness you wrote and tested yourself.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Choosing the evaluator: code, model judge, or human",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Deterministic code check",
+            "LLM judge (a model grading outputs)",
+            "Criteria that need interpretation",
+            "Cheapest-reliable-evaluator rule"
+          ],
+          "target_mental_model": "Assigns each failure mode to a direct fix or to the cheapest evaluator that can decide it reliably.",
+          "likely_misconceptions": [
+            "An LLM judge is the right tool for every failure mode",
+            "Generic similarity or helpfulness scores capture my application's failures"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Text and pattern checks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Text normalization",
+            "Regular expressions",
+            "False alarms and misses from brittle patterns"
+          ],
+          "target_mental_model": "Writes required-content and forbidden-content checks and predicts replies that will fool them.",
+          "likely_misconceptions": [
+            "Matching a keyword detects the meaning behind it"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Structure checks: parsing, fields, and business rules",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Parse check",
+            "Hand-written schema check (fields and types)",
+            "Value and cross-field rules"
+          ],
+          "target_mental_model": "Predicts which outputs fail at parsing, schema, or business rules, and codes all three layers.",
+          "likely_misconceptions": [
+            "Valid JSON means a correct answer"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Tool-call checks: did it really act?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Tool choice and argument assertions",
+            "Claimed action versus logged action",
+            "Forbidden-action check"
+          ],
+          "target_mental_model": "Verifies from the trace that the right tool ran with the right arguments and no prohibited step occurred.",
+          "likely_misconceptions": [
+            "A reply saying a refund was issued shows that it was"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Retrieval and grounding checks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Labeled relevant documents",
+            "Recall at k",
+            "Tracing quoted values back to context"
+          ],
+          "target_mental_model": "Predicts from a trace whether a wrong answer came from a missing document or from misusing one that arrived.",
+          "likely_misconceptions": [
+            "A wrong answer in a retrieval app is always the generator's fault",
+            "Finding a quoted number somewhere in the context proves it was used correctly"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Testing your checks against labeled traces",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it02",
+            "ch04.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Should-pass and should-fail fixtures",
+            "A check's TPR and TNR",
+            "Precision of its flags"
+          ],
+          "target_mental_model": "Scores each check against hand labels, stating which class is positive, and decides whether it may block a change.",
+          "likely_misconceptions": [
+            "A code check is correct because it is deterministic"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "The harness core: dataset in, results out",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Adapter around the system under test",
+            "Registry of named checks",
+            "Per-case result record with raw output"
+          ],
+          "target_mental_model": "Writes a runner that applies each relevant check to each case and predicts what the results file will hold.",
+          "likely_misconceptions": [
+            "Saving only the final score is enough"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Running a stochastic system: trials, errors, and caching",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Repeated trials per case",
+            "Infrastructure error versus quality failure",
+            "Record-and-replay cache"
+          ],
+          "target_mental_model": "Distinguishes a timeout from a bad answer and predicts when reusing a saved output is invalid.",
+          "likely_misconceptions": [
+            "Timed-out calls can be skipped without affecting the score",
+            "Caching replies makes the system deterministic"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it09",
+          "item_index": 9,
+          "title": "Unaided: a deterministic harness for a new spec",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch04.it06",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Check-to-failure-mode map",
+            "Residual modes left for judges"
+          ],
+          "target_mental_model": "Builds a tested runner from a spec and taxonomy and states which failures it cannot yet detect.",
+          "likely_misconceptions": [
+            "Passing every code check means the output is good"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Human Ground Truth and Agreement",
+      "summary": "Before a machine can judge, people must show they can apply one rubric consistently.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Pass/fail rubrics for one failure mode",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Single-criterion rubric",
+            "Pass and fail definitions with borderline examples",
+            "Written critique with each verdict"
+          ],
+          "target_mental_model": "Writes a rubric that forces an explainable decision on borderline replies and predicts where readers will hesitate.",
+          "likely_misconceptions": [
+            "A 1-to-5 quality scale is more reliable than pass/fail"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Independent labeling and human ground truth",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Human ground truth",
+            "Blind independent annotation",
+            "Domain expert as labeler"
+          ],
+          "target_mental_model": "Sets up labeling so that agreement reflects rubric clarity rather than discussion or copying.",
+          "likely_misconceptions": [
+            "Labeling together and agreeing as you go gives cleaner ground truth"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Why percent agreement misleads",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it07",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Observed agreement",
+            "Each rater's pass rate (marginals)",
+            "Agreement expected by chance"
+          ],
+          "target_mental_model": "Derives that two raters who each pass 90% at random still agree 82% of the time.",
+          "likely_misconceptions": [
+            "85% agreement shows the rubric is reliable"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Deriving and coding Cohen's kappa",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Agreement achieved above chance (p_o - p_e)",
+            "Agreement available above chance (1 - p_e)",
+            "Cohen's kappa as their ratio"
+          ],
+          "target_mental_model": "Rebuilds kappa from those two quantities and computes it from a 2x2 table in code.",
+          "likely_misconceptions": [
+            "Kappa is the percentage of items the raters agreed on"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Reading kappa with care",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it10",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Prevalence effect on kappa",
+            "Bootstrap interval for kappa",
+            "Thresholds as context-dependent conventions"
+          ],
+          "target_mental_model": "Predicts that rare failures can give low kappa despite high agreement, and reports the table and interval with it.",
+          "likely_misconceptions": [
+            "One fixed kappa cutoff certifies any rubric",
+            "Kappa computed from 20 items is a precise number"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Adjudication: disagreement improves the rubric",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Disagreement review by cause",
+            "Rubric revision and re-test on fresh items",
+            "Adjudicated label"
+          ],
+          "target_mental_model": "Sorts each disagreement into unclear rule, slip, or real value conflict and predicts which edits will remove it.",
+          "likely_misconceptions": [
+            "Majority vote settles disagreement, so the rubric can stay unchanged"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Unaided: produce a ground-truth set",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Labeled sample with enough passes and fails",
+            "Label provenance record"
+          ],
+          "target_mental_model": "Delivers adjudicated labels and explains why extra failures keep TPR and TNR measurable yet distort the raw pass rate.",
+          "likely_misconceptions": [
+            "A sample with almost no failures can test a failure detector",
+            "Obviously broken invented failures give a realistic TNR"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "LLM-as-a-Judge: Build, Distrust, Calibrate",
+      "summary": "A model judge is a noisy classifier whose verdicts mean something only after measurement against human labels.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Anatomy of a judge prompt",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "One judge per criterion",
+            "Choosing the evidence the judge sees",
+            "Critique-then-verdict structured output",
+            "Handling unparseable verdicts"
+          ],
+          "target_mental_model": "Writes a judge prompt and parser and predicts how a vague rubric line will show up in verdicts.",
+          "likely_misconceptions": [
+            "One prompt asking 'is this good?' can cover every criterion"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The uncalibrated judge is not ground truth",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Judge as a fallible classifier",
+            "Judge-versus-human 2x2 table",
+            "Persuasive but wrong critiques"
+          ],
+          "target_mental_model": "Runs a first-draft judge against human labels and finds convincing explanations attached to wrong verdicts.",
+          "likely_misconceptions": [
+            "A strong model's scores can be treated as ground truth",
+            "A fluent rationale shows the verdict is right"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Train, development, and test splits for judges",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Prompt examples drawn only from train",
+            "Iteration on the development split",
+            "One-time test measurement"
+          ],
+          "target_mental_model": "Predicts why a rate measured on examples the prompt contains or was tuned on comes out inflated.",
+          "likely_misconceptions": [
+            "Every labeled example should go into the judge prompt"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Improving a judge with TPR and TNR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Review of false passes and false fails",
+            "TPR-TNR trade-off",
+            "Acceptance bar fixed before testing"
+          ],
+          "target_mental_model": "Treating human Pass as the positive class, predicts which rubric edit will move which rate.",
+          "likely_misconceptions": [
+            "Overall accuracy is a sufficient target when failures are rare"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Probing for judge biases",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Length and style bias",
+            "Order bias in side-by-side comparisons",
+            "Self-preference bias",
+            "Perturbation probe pairs"
+          ],
+          "target_mental_model": "Designs padded or order-swapped pairs that expose verdicts depending on irrelevant features.",
+          "likely_misconceptions": [
+            "A judge grades outputs from its own model family neutrally"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Judge instability, injection, and version change",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Verdict flip rate across reruns",
+            "Prompt injection from the text being judged",
+            "Pinned judge version and recalibration trigger"
+          ],
+          "target_mental_model": "Measures self-consistency and predicts how instructions hidden in a judged reply could flip a verdict.",
+          "likely_misconceptions": [
+            "A calibrated judge stays calibrated after its underlying model changes"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Correcting a judge's pass rate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it06",
+            "Rearranging a single linear equation"
+          ],
+          "concepts_introduced": [
+            "Observed passes as correct passes plus false passes",
+            "Corrected pass rate (Rogan-Gladen estimator)",
+            "Breakdown when TPR + TNR is near 1"
+          ],
+          "target_mental_model": "Derives true_rate = (observed + TNR - 1) / (TPR + TNR - 1) from counting and predicts when it breaks.",
+          "likely_misconceptions": [
+            "The pass rate the judge reports is the system's pass rate"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Confidence intervals for corrected rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it07",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Bootstrapping the human-labeled test set",
+            "Carrying judge uncertainty into the estimate",
+            "Values falling outside 0 to 1"
+          ],
+          "target_mental_model": "Codes an interval that stays wide with a small labeled test set, even when thousands of traces are judged.",
+          "likely_misconceptions": [
+            "Judging more traces removes uncertainty that comes from the judge"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it09",
+          "item_index": 9,
+          "title": "Unaided: build and certify a judge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it06",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Judge card (version, rates, known limits)",
+            "Decision on whether it may block releases"
+          ],
+          "target_mental_model": "Delivers a calibrated judge for a new failure mode and defends what its verdicts can and cannot support.",
+          "likely_misconceptions": [
+            "Any judge that has been calibrated is good enough to block releases"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Detecting Real Change: Paired Statistics and Regression Gates",
+      "summary": "A release decision must separate real change from noise, both overall and in every critical slice.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Same system, different score",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it08",
+            "ch06.it06",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Variation from which cases were sampled",
+            "Variation from generation and judging",
+            "A/A comparison"
+          ],
+          "target_mental_model": "Compares a version with itself and predicts the size of differences that noise alone produces.",
+          "likely_misconceptions": [
+            "Any score drop after a change was caused by the change"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Paired comparison: the same cases before and after",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Baseline and candidate versions",
+            "Per-case difference",
+            "Discordant pairs (fixed versus broken)"
+          ],
+          "target_mental_model": "Builds the before/after 2x2 table and derives the change in pass rate from the flipped cases.",
+          "likely_misconceptions": [
+            "An unchanged overall pass rate means no case changed",
+            "Scores from two different sets of cases compare just as well"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The paired bootstrap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Resampling whole cases to keep pairs intact",
+            "Distribution of mean differences",
+            "Confidence interval for the change"
+          ],
+          "target_mental_model": "Codes it from a blank file and predicts why breaking the pairing usually widens the interval.",
+          "likely_misconceptions": [
+            "Each version's results can be resampled separately",
+            "Repeated trials of one case count as independent cases"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "From interval to release decision",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Release gate",
+            "Practically important difference",
+            "Non-inferiority margin",
+            "Pass, fail, or inconclusive"
+          ],
+          "target_mental_model": "Classifies a change by where its interval sits relative to zero and the largest tolerable drop.",
+          "likely_misconceptions": [
+            "An interval that includes zero proves the two versions are equal"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "How many cases are enough?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Smallest detectable drop",
+            "Detection power estimated by simulation",
+            "Failure ceiling after zero failures (rule of three)"
+          ],
+          "target_mental_model": "Simulates how often 50 cases catch a 5-point drop, and derives why 0 failures in 50 still allows a failure rate near 6%.",
+          "likely_misconceptions": [
+            "Zero failures, with a zero-width bootstrap interval, means a zero failure rate",
+            "A 50-case suite reliably detects small regressions"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Slice gates and the many-comparisons trap",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "A paired interval per slice",
+            "False alarms piling up across slices",
+            "Pre-declared critical slices"
+          ],
+          "target_mental_model": "Derives that 20 independent 5% false-alarm chances give about a 64% chance of at least one, and designs a slice policy.",
+          "likely_misconceptions": [
+            "A significant overall improvement rules out a catastrophic slice regression",
+            "Checking more slices at the same threshold costs nothing"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Comparing versions through a fallible judge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it05",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Judge error shrinking measured differences",
+            "Judge bias that differs between versions",
+            "Human audit of flipped cases"
+          ],
+          "target_mental_model": "Derives that average measured change is (TPR + TNR - 1) times true change when error rates match, and spots when they may not.",
+          "likely_misconceptions": [
+            "Judge errors cancel out in a before-and-after comparison"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Composing the gate: hard rules before statistics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it06",
+            "ch07.it07",
+            "ch04.it09"
+          ],
+          "concepts_introduced": [
+            "Zero-tolerance critical check",
+            "Layered gate policy",
+            "Thresholds declared before the run"
+          ],
+          "target_mental_model": "Codes a gate that blocks on one critical violation even when every average improves.",
+          "likely_misconceptions": [
+            "Thresholds may be loosened after seeing an inconvenient result"
+          ],
+          "spiral_links": [
+            "ch04.it09",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Unaided: prove the gate works",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Injected-fault test of the gate",
+            "The gate's own false-alarm and miss rates"
+          ],
+          "target_mental_model": "Runs planted regressions and unchanged reruns through the gate and reports how often it blocks each.",
+          "likely_misconceptions": [
+            "A gate that has never blocked a release is working well"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Continuous Integration, Monitoring, and the Unseen-Spec Capstone",
+      "summary": "The harness becomes engineering when it runs on every change, learns from production, and can be rebuilt unaided for a new application.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Naming versions: commits, hashes, and run manifests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch06.it06",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Commit and merge in version control",
+            "Content hash",
+            "Run manifest (model, prompt, data, judge, gate)"
+          ],
+          "target_mental_model": "Explains a score difference between two runs by comparing manifests, or detects that it cannot.",
+          "likely_misconceptions": [
+            "Recording the model's name is enough to reproduce a result"
+          ],
+          "spiral_links": [
+            "ch04.it08",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Continuous integration from first principles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it08",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Run triggered automatically by a change",
+            "Exit code as allow-or-block signal",
+            "Failure report listing flipped cases",
+            "Baseline promotion and cumulative slippage"
+          ],
+          "target_mental_model": "Predicts what the pipeline does on each exit code, and how repeated within-margin drops add up as the baseline moves.",
+          "likely_misconceptions": [
+            "Continuous integration is a dashboard someone remembers to check",
+            "If every change passed the gate, quality cannot have declined"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Tiered pipelines under cost and time budgets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch04.it08",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Cheap-first evaluation tiers",
+            "Fast subset versus full suite",
+            "Cost and latency budget"
+          ],
+          "target_mental_model": "Predicts what each tier can catch and miss, and places suites at commit, merge, and release.",
+          "likely_misconceptions": [
+            "A small per-commit suite gives the same assurance as the full suite"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Monitoring production and growing the suite",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Random production sampling with corrected rates",
+            "Drift in inputs or behavior",
+            "Turning new failures into regression cases"
+          ],
+          "target_mental_model": "Predicts how a frozen test set goes stale and routes new production failures back into taxonomy and slices.",
+          "likely_misconceptions": [
+            "A passing pipeline proves production is healthy"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone I: unseen spec and traces to taxonomy and slices",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it08",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Evaluation plan derived from a spec",
+            "Assumption and risk log"
+          ],
+          "target_mental_model": "Unaided, turns an unfamiliar spec and raw failure traces into testable promises, a codebook, and a stratified dataset.",
+          "likely_misconceptions": [
+            "The last project's categories and slices can be reused as they are"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone II: checks and a calibrated judge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it09",
+            "ch06.it09",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Evaluator allocation across the failure table",
+            "Labeling budget trade-off"
+          ],
+          "target_mental_model": "Unaided, implements tested code checks and a certified judge and justifies where each failure mode is handled.",
+          "likely_misconceptions": [
+            "Adding more judges always makes a better harness"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it07",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone III: gate, CI wiring, and defense",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it09",
+            "ch08.it03",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Harness validation evidence",
+            "Reliability claim with stated limits"
+          ],
+          "target_mental_model": "Unaided, ships the gated pipeline and states which regressions it would likely catch and which it would miss.",
+          "likely_misconceptions": [
+            "A passing gate proves the application is safe and correct"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch07.it09",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

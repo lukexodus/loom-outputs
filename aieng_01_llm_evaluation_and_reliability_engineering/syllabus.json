@@ -1,0 +1,348 @@
+{
+  "topic": "aieng_01_llm_evaluation_and_reliability_engineering",
+  "label": "AIEng 01 — LLM Evaluation and Reliability Engineering",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Code, Counts, and Uncertainty",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Python from zero: hold one raw model reply in a variable"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Lists, dictionaries, and loops over a batch of replies"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Functions and assert: your first automated check"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Opening a messy 50-row log: CSV and JSON"
+        },
+        {
+          "item_index": 5,
+          "item_title": "One model call: raw request, raw reply, and why reruns differ"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Pass rate as an estimate from a sample"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The 2x2 table: a check's verdict against the truth"
+        },
+        {
+          "item_index": 8,
+          "item_title": "TPR, TNR, precision, recall: name the denominator"
+        },
+        {
+          "item_index": 9,
+          "item_title": "The bootstrap loop: resample with replacement"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Percentile confidence intervals and their limits"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Reading Failure: Promises, Traces, and Misleading Shortcuts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From spec to promises: what 'correct' means here"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Anatomy of a trace: turns, retrieval, and tool calls"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Finding the first broken step in a failure trace"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Unclear instructions or unreliable model?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why five good spot checks prove little"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why a leaderboard rank does not predict your task"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Open Coding an Error Taxonomy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Open coding: note what you see before naming categories"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Which traces to read: sampling for discovery"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Axial coding: grouping notes into failure modes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing a codebook someone else can apply"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When to stop reading: saturation"
+        },
+        {
+          "item_index": 6,
+          "item_title": "From taxonomy to priorities: prevalence and severity"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: taxonomy for an unseen application"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "From Messy Logs to Stratified Test Slices",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Profiling and cleaning a messy 50-row production log"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Dimensions of variation and slices"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When the average improves and a slice breaks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Stratified sampling: giving rare slices enough cases"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Filling coverage gaps with synthetic inputs"
+        },
+        {
+          "item_index": 6,
+          "item_title": "What goes into a test case"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Leakage: development cases versus held-out cases"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: a sliced dataset from a fresh log"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Deterministic Checks and the Harness Core",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Choosing the evaluator: code, model judge, or human"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Text and pattern checks"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Structure checks: parsing, fields, and business rules"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Tool-call checks: did it really act?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Retrieval and grounding checks"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Testing your checks against labeled traces"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The harness core: dataset in, results out"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Running a stochastic system: trials, errors, and caching"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: a deterministic harness for a new spec"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Human Ground Truth and Agreement",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Pass/fail rubrics for one failure mode"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Independent labeling and human ground truth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Why percent agreement misleads"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deriving and coding Cohen's kappa"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reading kappa with care"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Adjudication: disagreement improves the rubric"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: produce a ground-truth set"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "LLM-as-a-Judge: Build, Distrust, Calibrate",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of a judge prompt"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The uncalibrated judge is not ground truth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Train, development, and test splits for judges"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Improving a judge with TPR and TNR"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Probing for judge biases"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Judge instability, injection, and version change"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Correcting a judge's pass rate"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Confidence intervals for corrected rates"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: build and certify a judge"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Detecting Real Change: Paired Statistics and Regression Gates",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same system, different score"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Paired comparison: the same cases before and after"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The paired bootstrap"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From interval to release decision"
+        },
+        {
+          "item_index": 5,
+          "item_title": "How many cases are enough?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Slice gates and the many-comparisons trap"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Comparing versions through a fallible judge"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Composing the gate: hard rules before statistics"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: prove the gate works"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Continuous Integration, Monitoring, and the Unseen-Spec Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Naming versions: commits, hashes, and run manifests"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Continuous integration from first principles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tiered pipelines under cost and time budgets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Monitoring production and growing the suite"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone I: unseen spec and traces to taxonomy and slices"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone II: checks and a calibrated judge"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone III: gate, CI wiring, and defense"
+        }
+      ]
+    }
+  ]
+}
