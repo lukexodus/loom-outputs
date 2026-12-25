@@ -1,0 +1,2062 @@
+{
+  "schema_version": 2,
+  "topic": "AIEng 02 — Retrieval and Grounded Generation Systems",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen heterogeneous document corpus with access-control metadata and a query workload, design and implement a hybrid retrieval and grounded-generation pipeline (structural chunking, BM25 + ANN dense indexing, rank fusion, cross-encoder reranking, citation/abstention enforcement) and diagnose whether failures stem from chunking, recall, ranking, or generation unaided, without wrapper frameworks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Arithmetic with whole numbers, decimals, fractions, and percentages",
+    "Rearranging a single equation for one unknown",
+    "Reading technical English",
+    "Creating, editing, and saving a text file on a computer"
+  ],
+  "pretraining_gaps": [
+    "Writing small programs from a blank file: functions, lists, loops, dictionaries, sets, sorting, file and JSON reading, assertions",
+    "Ratios, means, summation notation, and logarithms",
+    "Vectors, dot product, length, cosine similarity, unit normalization, and distance-ranking equivalence",
+    "Tokenization and inverted-index posting lists",
+    "Operation counts, memory in bytes, and latency percentiles",
+    "Distributed-systems basics: request and response, timeouts, source of truth versus derived copy, staleness",
+    "Language models and embedding models as black boxes: next-token generation, context window, text-to-vector encoding"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Code, Vectors, Posting Lists, and Cost",
+      "summary": "Teach the minimum coding, numeric, geometric, indexing, and service primitives so that no later unit relies on an unexplained idea.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Blank-File Code: Functions, Lists, and Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with whole numbers, decimals, fractions, and percentages",
+            "Creating, editing, and saving a text file on a computer"
+          ],
+          "concepts_introduced": [
+            "Running a script and reading error messages",
+            "Function with arguments and return value",
+            "List traversal with a running accumulator"
+          ],
+          "target_mental_model": "Can write and run from a blank Python file a function that scans a list and returns a total or maximum, predicting the output first and checking it with assert.",
+          "likely_misconceptions": [
+            "Printing a value is the same as returning it",
+            "Code that runs without errors is correct"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Dictionaries, JSON Records, and Top-k",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Dictionary lookup by ID",
+            "File and JSON record loading",
+            "Set intersection",
+            "Top-k by sorting with a tie-break"
+          ],
+          "target_mental_model": "Can load documents with their metadata, accumulate a score per document ID, and return the k best IDs in a repeatable order.",
+          "likely_misconceptions": [
+            "A dictionary automatically keeps entries ordered by score",
+            "An item's position in a list is a safe permanent ID"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Ratios, Sigma Notation, and Logarithms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Ratio and mean",
+            "Sigma as a loop that adds",
+            "Logarithm as a count of repeated multiplications"
+          ],
+          "target_mental_model": "Can turn a Sigma expression into a loop and predict that multiplying an input by 1,000 only adds a fixed amount to its logarithm.",
+          "likely_misconceptions": [
+            "A 1,000-times larger input gives a 1,000-times larger logarithm"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Vectors, Dot Product, and Length",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Vector as an ordered list of numbers",
+            "Dot product",
+            "Length (norm) built from Pythagoras"
+          ],
+          "target_mental_model": "Can compute dot product and length by hand in 2D, code both for any number of dimensions, and predict the sign of a dot product from the angle.",
+          "likely_misconceptions": [
+            "A larger dot product always means two vectors point more alike"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Cosine Similarity and Unit Normalization",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Cosine as a direction-only score",
+            "L2 normalization to length 1"
+          ],
+          "target_mental_model": "Can build cosine by dividing the dot product by both lengths and show that after normalization, dot product and cosine are the same number.",
+          "likely_misconceptions": [
+            "Cosine and raw inner product always rank results identically"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Why Dot, Cosine, and Distance Agree on Unit Vectors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Squared distance expanded into dot products",
+            "Identical ranking for unit vectors",
+            "Length bias of raw inner product"
+          ],
+          "target_mental_model": "Can derive ||a-b||^2 = 2 - 2(a·b) one line at a time, conclude that all three measures give one ordering, and build a counterexample when lengths differ.",
+          "likely_misconceptions": [
+            "Normalizing is always harmless, even for a model trained to use raw inner product"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Tokens and Inverted-Index Posting Lists",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Token and tokenizer",
+            "Posting list from term to document IDs",
+            "Merging posting lists for AND and OR"
+          ],
+          "target_mental_model": "Can build an inverted index from scratch and answer two-term queries while touching only documents that contain the terms.",
+          "likely_misconceptions": [
+            "Keyword search rereads every document at query time"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Counting Cost: Operations, Bytes, and Latency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Operation count as N and d grow",
+            "Bytes per stored vector",
+            "Latency percentiles (p50, p95)"
+          ],
+          "target_mental_model": "Can estimate the work and memory needed to compare one query with N vectors and read p95 from a sorted list of timings.",
+          "likely_misconceptions": [
+            "Average latency tells you what slow requests feel like"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Services, Copies, and Staleness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Request, response, and timeout",
+            "Source of truth versus derived copy (index, cache)",
+            "Staleness window"
+          ],
+          "target_mental_model": "Can trace which copy of a fact a request reads and predict what goes wrong when the copy lags the source or a call never answers.",
+          "likely_misconceptions": [
+            "Updating the original instantly updates every copy",
+            "A request that timed out never happened"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Two Black Boxes: Generators and Encoders",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Language model as next-token predictor",
+            "Prompt and context window",
+            "Encoder as a text-to-vector function"
+          ],
+          "target_mental_model": "Can call each model from their own code and predict that neither consults your documents unless that code places their text in its input.",
+          "likely_misconceptions": [
+            "A language model looks facts up in a stored database",
+            "An embedding preserves every character of the original text"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Four Failures First: Anatomy of a Grounded System",
+      "summary": "Four concrete breakdowns motivate every later component, and labeled evidence makes each breakdown observable.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Failure Case: The Confident Hallucination",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Closed-book answering",
+            "Ungrounded claim",
+            "Grounding in supplied evidence"
+          ],
+          "target_mental_model": "Can explain why a fluent answer about a private policy may be wholly invented, and why pasting in the right passage enables but does not force a correct answer.",
+          "likely_misconceptions": [
+            "A specific, confident answer must come from a real source",
+            "Supplying the right passage guarantees a faithful answer"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Failure Case: The Table Cut in Half",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Chunk as the unit of retrieval",
+            "Fixed-size token splitting",
+            "Values severed from their headers"
+          ],
+          "target_mental_model": "Given a price table split every N tokens, can predict which questions become unanswerable because rows lose their column names.",
+          "likely_misconceptions": [
+            "Fixed-token chunking is a safe default that a capable model will work around"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Failure Case: The Exact-ID Miss",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07",
+            "ch00.it10",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Dense retrieval by vector closeness",
+            "Lexical retrieval by shared terms",
+            "Look-alike identifier confusion"
+          ],
+          "target_mental_model": "Can predict that a query for one error code may rank a sibling code first under embeddings while a term lookup finds the exact one.",
+          "likely_misconceptions": [
+            "Dense embeddings capture meaning, so they subsume BM25 keyword search"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Failure Case: The Silent Permission Leak",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Access-control list (ACL) on a document",
+            "Tenant as one customer's walled-off data",
+            "Post-filtering after top-k",
+            "Restricted text reaching a later stage"
+          ],
+          "target_mental_model": "Can trace one request where post-filtering returns too few results and restricted text still passes through a log or cache, with no error raised.",
+          "likely_misconceptions": [
+            "Filtering permissions after top-k search preserves both recall and security"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Pipeline Anatomy: Build the Index, Answer the Query",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Offline ingestion path",
+            "Online query path",
+            "Stage contract: input, output, invariant"
+          ],
+          "target_mental_model": "Can draw parse, chunk, index, retrieve, fuse, rerank, generate, and verify as stages and place each of the four failures where it originates.",
+          "likely_misconceptions": [
+            "Every bad answer is the language model's fault"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Gold Evidence and Recall@k",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Gold evidence span in the source document",
+            "Hit rate and Recall@k",
+            "Per-stage trace record"
+          ],
+          "target_mental_model": "Can label a query with source evidence spans and the asking user, then compute what share of that evidence appears in the top k.",
+          "likely_misconceptions": [
+            "Gold labels should be chunk IDs",
+            "A few impressive demo queries show the system works"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Unaided Build: The Naive End-to-End Baseline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06",
+            "ch00.it10",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Walking-skeleton pipeline",
+            "Brute-force vector retrieval",
+            "Prompt assembly from retrieved chunks"
+          ],
+          "target_mental_model": "Can write from a blank file a framework-free script that splits, embeds, retrieves, and generates, then reproduce the failure cases on it and measure Recall@k.",
+          "likely_misconceptions": [
+            "A framework is needed to connect these stages"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Parsing and Structural Chunking",
+      "summary": "Chunk along each document's own structure so every retrievable unit stays intact, interpretable, traceable, and permissioned.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Heterogeneous Files into One Block Model",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Typed blocks: heading, paragraph, list, table, code",
+            "Extraction loss from PDF and HTML",
+            "Source offsets for provenance"
+          ],
+          "target_mental_model": "Can convert differently formatted documents into one list of typed blocks that each point to an exact source location, and spot parser damage.",
+          "likely_misconceptions": [
+            "Extracted PDF text preserves reading order and table structure"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Why Fixed-Token Splitting Breaks Meaning",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Boundary damage",
+            "Orphaned reference",
+            "Overlap as a partial patch"
+          ],
+          "target_mental_model": "Given boundary positions, can predict which evidence spans are severed and why overlap rescues short spans but not long tables or distant references.",
+          "likely_misconceptions": [
+            "Adding overlap makes fixed-size chunking safe"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Structure-First Chunking with a Token Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Cuts at structural boundaries",
+            "Greedy packing up to a budget",
+            "Fallback split for oversized blocks"
+          ],
+          "target_mental_model": "Can write a chunker that respects sections and blocks, packs neighbors up to a budget, and splits only oversized prose at sentence boundaries.",
+          "likely_misconceptions": [
+            "Structural chunking means one chunk per heading whatever its size"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Chunking Tables and Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Header repetition across row groups",
+            "Row-as-sentence serialization",
+            "Code split at function boundaries"
+          ],
+          "target_mental_model": "Can chunk a long table so every row stays readable with its headers, caption, and units, and enforce that with assertions.",
+          "likely_misconceptions": [
+            "Raw extracted table text is enough for a model to align values with columns"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Restoring Lost Context: Breadcrumbs and Parents",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Heading-path prefix on indexed text",
+            "Match a child, read its parent",
+            "Deduplication of shared parents"
+          ],
+          "target_mental_model": "Can predict which bare chunks become findable with their heading path and trace a small match expanding to its full section at a known token cost.",
+          "likely_misconceptions": [
+            "The text you search must be identical to the text the generator reads"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Chunk Records: Stable IDs, Versions, and Inherited ACLs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Content hash as a stable chunk ID",
+            "Document version",
+            "Tenant and ACL inheritance"
+          ],
+          "target_mental_model": "Can emit chunk records whose ID, source span, version, tenant, and allowed users and groups survive re-ingestion, rejecting any record with missing permissions.",
+          "likely_misconceptions": [
+            "A chunk with no permission field may be treated as public",
+            "Permissions can be worked out later from the chunk text"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Unaided: Diagnose and Compare Chunkers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it04",
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Evidence-intact rate",
+            "Size trade-off: fragmentation versus dilution",
+            "One-variable-at-a-time comparison"
+          ],
+          "target_mental_model": "On an unseen corpus, can compare chunkers by evidence-intact rate and Recall@k and attribute each miss to parsing, boundary, or size.",
+          "likely_misconceptions": [
+            "Smaller chunks always retrieve better",
+            "One chunk size is best for every corpus"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Lexical Retrieval: BM25 from First Principles",
+      "summary": "Derive BM25 one requirement at a time on top of posting lists, then locate where exact-term matching succeeds and fails.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Analyzers: Deciding What Counts as a Term",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Normalization: case, punctuation, stemming",
+            "Identifier-preserving tokenization",
+            "Same analyzer at index and query time"
+          ],
+          "target_mental_model": "Can predict whether a code, version string, or function name will match under a given tokenizer and design one that keeps it whole and findable.",
+          "likely_misconceptions": [
+            "BM25 matches identifiers correctly however the text is tokenized",
+            "Aggressive stemming always helps"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "An Index with Counts and Lengths",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Term frequency stored in postings",
+            "Document frequency",
+            "Chunk length and average length"
+          ],
+          "target_mental_model": "Can build an index over chunk records that stores term counts, lengths, and document frequencies, verified against hand counts.",
+          "likely_misconceptions": [
+            "Term frequency and document frequency measure the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Rare Terms Matter: Deriving IDF",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Informativeness of rare terms",
+            "log(N/df) weighting",
+            "BM25 smoothed IDF"
+          ],
+          "target_mental_model": "Can derive IDF from the demand that a term found everywhere is worth almost nothing and a rare one is worth much, then compute and compare values.",
+          "likely_misconceptions": [
+            "A word that is frequent across the corpus is therefore important"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Saturating Term Frequency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Diminishing-returns curve tf/(tf+k1)",
+            "Saturation parameter k1"
+          ],
+          "target_mental_model": "Can build the curve step by step, explain why the tenth occurrence adds far less than the first, and predict how k1 changes a ranking.",
+          "likely_misconceptions": [
+            "A chunk using a word 20 times is 20 times as relevant"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Length Normalization",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Long-chunk advantage",
+            "Relative length dl/avgdl",
+            "Strength parameter b"
+          ],
+          "target_mental_model": "Can insert relative length into the saturation curve one step at a time and predict behavior at b = 0 and b = 1.",
+          "likely_misconceptions": [
+            "Longer chunks deserve higher scores because they contain more"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Unaided Build: BM25 Top-k Search",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Sum of per-term contributions",
+            "Score accumulation over matching postings only",
+            "Hand-computed golden test"
+          ],
+          "target_mental_model": "Can write the complete scorer from a blank file and make it match a three-chunk example computed by hand.",
+          "likely_misconceptions": [
+            "BM25 scores are probabilities that can be compared across queries"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Where BM25 Is Blind: Vocabulary Mismatch",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Synonym and paraphrase miss",
+            "Zero-overlap failure",
+            "Query-type slice"
+          ],
+          "target_mental_model": "Can predict from wording alone which relevant chunks cannot be scored, then confirm it with Recall@k grouped by query type.",
+          "likely_misconceptions": [
+            "Tuning k1 and b can fix synonym misses"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Dense Retrieval and Exact Search",
+      "summary": "Use encoders correctly, establish exact nearest-neighbor search as a reference, and show that dense and lexical retrieval fail on different queries.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "How Encoders Learn Closeness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Matching pairs pulled together and others pushed apart",
+            "Semantic neighborhood",
+            "Distinctions that training never rewarded"
+          ],
+          "target_mental_model": "Can explain without calculus why paraphrases land near each other while look-alike codes and numbers may not stay apart.",
+          "likely_misconceptions": [
+            "Each embedding dimension is a human-readable feature",
+            "A similarity of 0.8 means the same thing under any model"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Encoding Chunks and Queries Correctly",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Independent query and chunk encoding (bi-encoder)",
+            "Model-specific query and passage formats",
+            "Silent truncation at the input limit",
+            "One model version per vector space"
+          ],
+          "target_mental_model": "Can produce a table of normalized chunk vectors with a row-to-ID map, detect text that was never encoded, and refuse to mix vectors from different models.",
+          "likely_misconceptions": [
+            "If encoding raises no error, the whole chunk was encoded",
+            "Vectors from two models are compatible when their dimensions match"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Exact Nearest-Neighbor Search",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Flat (exhaustive) index",
+            "Matrix of vectors scored one row per dot product",
+            "Nearest versus relevant"
+          ],
+          "target_mental_model": "Can write exhaustive top-k search from scratch and use it as the reference for what an encoder truly ranks nearest.",
+          "likely_misconceptions": [
+            "Exact search returns exactly the relevant chunks"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Anatomy of Dense Misses: IDs, Numbers, Negation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Identifier and rare-entity blur",
+            "Weak sensitivity to numbers and negation",
+            "Minimal-pair probe"
+          ],
+          "target_mental_model": "Can construct text pairs differing in one detail that expose an encoder's blind spots and name which production queries are at risk.",
+          "likely_misconceptions": [
+            "A larger or newer embedding model removes the need for lexical search"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Unaided: BM25 vs Dense Head-to-Head",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Per-query-type scoreboard",
+            "Retriever-exclusive hits",
+            "Union recall"
+          ],
+          "target_mental_model": "Can show with measurements which queries only BM25 wins, which only dense wins, and how much evidence a combined candidate set could recover.",
+          "likely_misconceptions": [
+            "If dense retrieval wins on average, BM25 adds nothing"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Approximate Nearest-Neighbor Indexes: IVF-PQ and HNSW",
+      "summary": "Build each approximation by hand to see what it skips, what it compresses, and how to measure the loss.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The Approximation Bargain and Index Recall",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Exhaustive-scan cost at scale",
+            "Index recall against exact results",
+            "Index recall versus relevance recall",
+            "Recall-latency trade-off"
+          ],
+          "target_mental_model": "Can estimate when exhaustive search breaks a budget, measure how many true neighbors an approximation returned, and keep that loss separate from encoder loss.",
+          "likely_misconceptions": [
+            "ANN recall of 0.95 means 95 percent of relevant documents are found",
+            "Every vector search needs an ANN index"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Carving Vector Space with k-Means",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Centroid as a group average",
+            "Assign-then-update loop",
+            "Inverted file (IVF) from centroid to vector IDs"
+          ],
+          "target_mental_model": "Can write k-means from scratch on 2D points and turn its result into a list of vectors for each cell.",
+          "likely_misconceptions": [
+            "k-means discovers meaningful human topics"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "IVF Search and the nprobe Dial",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Probing the nearest cells",
+            "nprobe trade-off",
+            "Cell-boundary miss"
+          ],
+          "target_mental_model": "Can implement IVF search, predict which true neighbors a small nprobe misses, and plot recall against vectors scanned.",
+          "likely_misconceptions": [
+            "The true nearest neighbor always lies in the cell of the nearest centroid"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Product Quantization: Shrinking Vectors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Splitting a vector into slices",
+            "Codebook per slice",
+            "Byte codes and compression ratio"
+          ],
+          "target_mental_model": "Can encode a tiny vector by hand and derive why 96 one-byte codes shrink a 768-dimension float32 vector 32-fold.",
+          "likely_misconceptions": [
+            "Quantization drops some dimensions and keeps the rest exact"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "IVF-PQ Scoring and Exact Rescoring",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Lookup-table distance from an exact query to codes",
+            "Residual: vector minus its cell centroid",
+            "Rescoring a shortlist with full vectors"
+          ],
+          "target_mental_model": "Can derive why squared distance splits into a sum over slices, score codes with precomputed tables, and repair compression errors by rescoring a shortlist.",
+          "likely_misconceptions": [
+            "Rescoring recovers neighbors that never reached the shortlist"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Greedy and Beam Search on a Neighbor Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Proximity graph",
+            "Greedy walk and local dead end",
+            "Candidate beam of width ef"
+          ],
+          "target_mental_model": "Can implement best-first search over a nearest-neighbor graph and show a wider beam escaping a dead end that a pure greedy walk cannot.",
+          "likely_misconceptions": [
+            "Always stepping to the closest neighbor reaches the globally nearest point"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "HNSW: Layers, M, and ef",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Sparse upper layers for long jumps",
+            "M links per node",
+            "efConstruction versus efSearch"
+          ],
+          "target_mental_model": "Can trace a query down the layers and predict how each parameter moves recall, memory, build time, and latency.",
+          "likely_misconceptions": [
+            "A well-built HNSW graph returns exact results",
+            "Changing efSearch requires rebuilding the index"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Inserts, Deletes, and Tombstones",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch05.it03",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Tombstoned entries",
+            "Quality decay under churn",
+            "Rebuild and compaction"
+          ],
+          "target_mental_model": "Can predict how a deleted or edited document behaves in each index before compaction and why query-time checks must still exclude it.",
+          "likely_misconceptions": [
+            "Deleting a document immediately removes it from every index structure"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it09",
+          "item_index": 9,
+          "title": "Unaided: Choose and Tune a Vector Index",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it05",
+            "ch05.it07",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Budget: corpus size, memory, p95, recall floor",
+            "Parameter sweep with a low-level ANN library",
+            "Choice among flat, IVF-PQ, and HNSW"
+          ],
+          "target_mental_model": "Given corpus size and budgets, can select an index, sweep its parameters, and defend the choice with measured recall-latency curves.",
+          "likely_misconceptions": [
+            "HNSW is the right choice for every workload"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Hybrid Fusion, Reranking, and Context Assembly",
+      "summary": "Merge lexical and dense candidates by rank, reorder them with a joint model, and pack the survivors into a budgeted context.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why BM25 and Cosine Scores Cannot Simply Be Added",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Incompatible, query-dependent score scales",
+            "Per-query min-max normalization",
+            "Rank as a common currency"
+          ],
+          "target_mental_model": "Can show with real scores how naive addition lets one retriever silently dominate, and what normalization fixes or distorts.",
+          "likely_misconceptions": [
+            "Scores from different retrievers are directly summable"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Deriving Reciprocal Rank Fusion",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Contribution 1/(k + rank)",
+            "Damping constant k",
+            "Summation across ranked lists"
+          ],
+          "target_mental_model": "Can derive the rule from wanting early ranks to count more without total dominance, compute it by hand, and implement it.",
+          "likely_misconceptions": [
+            "RRF uses the retrievers' raw scores",
+            "A chunk ranked first by one retriever is sure to lead the fused list"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Unaided Build: The Hybrid Retriever",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch05.it09",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Parallel fan-out to two indexes",
+            "Merge and deduplicate by chunk ID",
+            "Versioned snapshot with atomic swap"
+          ],
+          "target_mental_model": "Can implement a BM25 plus ANN query path that fuses by chunk ID and never serves indexes built from different document versions.",
+          "likely_misconceptions": [
+            "Two separately built indexes stay in sync on their own"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it02",
+            "ch05.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Measuring Order: MRR and NDCG",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Reciprocal rank of the first hit",
+            "Discounted cumulative gain",
+            "Normalization by the ideal ordering"
+          ],
+          "target_mental_model": "Can derive NDCG step by step and construct two result lists with equal Recall@k but different NDCG.",
+          "likely_misconceptions": [
+            "High Recall@k means the ranking is good"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Cross-Encoders: Reading Query and Chunk Together",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Joint query-chunk relevance scoring",
+            "No precomputed document side",
+            "Truncation of the query-chunk pair"
+          ],
+          "target_mental_model": "Can explain why joint reading catches details that separate vectors miss and why it cannot run over the whole corpus for every query.",
+          "likely_misconceptions": [
+            "A cross-encoder can replace first-stage retrieval"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Retrieve-Then-Rerank and the Recall Ceiling",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Candidate depth",
+            "Final cutoff",
+            "Recall ceiling set by the first stage"
+          ],
+          "target_mental_model": "Can add a reranker, sweep candidate depth against NDCG and latency, and demonstrate that a chunk missing from the candidates can never be recovered.",
+          "likely_misconceptions": [
+            "A strong reranker compensates for poor recall"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Latency Budgets, Timeouts, and Degraded Modes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it09",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Per-stage latency budget",
+            "Timeout with fallback",
+            "Skippable versus must-block stages"
+          ],
+          "target_mental_model": "Can split a p95 budget across serial and parallel stages and decide what may be dropped under load and what must stop the response.",
+          "likely_misconceptions": [
+            "Parallel calls take as long as the sum of their latencies",
+            "Any slow stage can safely be skipped"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Context Assembly Under a Token Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Near-duplicate removal",
+            "Budgeted packing and ordering",
+            "ID-labeled evidence blocks"
+          ],
+          "target_mental_model": "Can turn reranked chunks into a deduplicated, budgeted, labeled context and record what was dropped and why.",
+          "likely_misconceptions": [
+            "Adding more chunks to the context can only help"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Permission-Aware and Multi-Tenant Retrieval",
+      "summary": "Treat authorization as a hard invariant applied before results are selected and rechecked on every path that touches text.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Principals, Tenants, and One Authorization Rule",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Principal: verified user plus groups",
+            "Single authorization predicate",
+            "Deny by default"
+          ],
+          "target_mental_model": "Can write the one function deciding whether a request may see a chunk and test it on edge cases, including missing metadata and wrong tenant.",
+          "likely_misconceptions": [
+            "A user or tenant ID sent by the client can be trusted as is"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Measuring Post-Filter Recall Collapse",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Filter selectivity",
+            "Rough survivor estimate k × selectivity",
+            "Limits of over-fetching"
+          ],
+          "target_mental_model": "Can derive why a user permitted to see 2 percent of chunks averages about 0.2 results from a post-filtered top 10 (if permission is unrelated to similarity), and show that over-fetching only delays the failure.",
+          "likely_misconceptions": [
+            "Post-filtering preserves recall if you fetch a few times more than k"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "How Post-Filtering Leaks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07",
+            "ch06.it08",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Restricted text in rerankers, logs, and traces",
+            "Side channels in counts, timing, and statistics",
+            "One forgotten code path"
+          ],
+          "target_mental_model": "Can walk a request through the pipeline and list every place restricted information escapes even when the final answer looks clean.",
+          "likely_misconceptions": [
+            "If the final answer omits restricted text, nothing leaked"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Pre-Filtering the Lexical Index",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Allowed-ID set per request",
+            "Filtering during score accumulation",
+            "Tenant-scoped term statistics"
+          ],
+          "target_mental_model": "Can enforce authorization before ranking in BM25 so that the top k holds k permitted matches whenever that many exist.",
+          "likely_misconceptions": [
+            "Corpus-wide term statistics reveal nothing about other tenants"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Filtered Vector Search",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it03",
+            "ch05.it07",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Filtering during index traversal",
+            "Graph fragmentation under selective filters",
+            "Exact-search fallback for small allowed sets"
+          ],
+          "target_mental_model": "Can predict how flat, IVF, and HNSW search behave under a very selective filter and pick a strategy from the size of the allowed set.",
+          "likely_misconceptions": [
+            "Adding a filter to HNSW is free and preserves recall"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Tenant Isolation Designs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Index per tenant",
+            "Partitioned shared index",
+            "Noisy neighbors and operating cost"
+          ],
+          "target_mental_model": "Can trade isolation, cost, and operational load for a tenant mix with a few very large and many tiny tenants.",
+          "likely_misconceptions": [
+            "A shared index with a tenant filter isolates as strongly as separate indexes",
+            "An index per user scales cleanly"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Sharding and Scatter-Gather Search",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Shard placement by tenant or hash",
+            "Merging per-shard top k",
+            "Score comparability across shards",
+            "Slowest-shard latency and partial results"
+          ],
+          "target_mental_model": "Can merge shard results correctly, explain why each shard must return up to k, and predict the effect of one slow or failed shard.",
+          "likely_misconceptions": [
+            "Asking each of s shards for k/s results yields the global top k"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Leaks Through Parent Expansion and Caches",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Re-authorization of every expanded chunk",
+            "Permission-scoped cache keys",
+            "Index version in cache keys"
+          ],
+          "target_mental_model": "Can locate the leak when a permitted child expands into a restricted section or one user's cached answer is replayed to another.",
+          "likely_misconceptions": [
+            "Access to a child chunk implies access to its parent",
+            "A cache keyed on question text alone is safe"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Revocation, Deletion, and Staleness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch05.it08",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Permission propagation lag",
+            "Query-time check against the source of truth",
+            "Second check as defense in depth"
+          ],
+          "target_mental_model": "Can bound how long a revoked user might still retrieve a document and add a second check that closes the window while keeping the pre-filter.",
+          "likely_misconceptions": [
+            "Permissions copied into the index at ingestion stay correct"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch05.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it10",
+          "item_index": 10,
+          "title": "Unaided: Enforce, Then Attack Your Filter",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it08",
+            "ch07.it04",
+            "ch07.it05",
+            "ch07.it08",
+            "ch07.it09"
+          ],
+          "concepts_introduced": [
+            "Canary documents",
+            "User-by-document permission matrix",
+            "Leak assertions at every stage boundary"
+          ],
+          "target_mental_model": "Can implement filtered hybrid retrieval end to end and write adversarial tests that fail if any restricted chunk reaches a reranker, prompt, log, or cache.",
+          "likely_misconceptions": [
+            "Passing tests with one admin and one ordinary user proves isolation"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Grounded Generation: Citations and Abstention",
+      "summary": "Turn model output into checkable claims that are either verified against permitted evidence or withheld.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "The Evidence Prompt as a Contract",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it01",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Separated instructions, evidence, and question",
+            "Per-claim citation markers",
+            "Parseable output format"
+          ],
+          "target_mental_model": "Can write a prompt builder and parser that turn a response into a list of claims with cited chunk IDs.",
+          "likely_misconceptions": [
+            "Telling the model to use only the context guarantees it will"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Faithful, Correct, and Complete Differ",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Faithfulness to evidence",
+            "Correctness against reality",
+            "Completeness",
+            "Conflicting or outdated sources"
+          ],
+          "target_mental_model": "Can classify answers that are faithful but stale, true but unsupported, or supported but partial, and surface a source conflict with both citations.",
+          "likely_misconceptions": [
+            "A grounded answer is necessarily true",
+            "The top-ranked chunk is the most current one"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Mechanical Citation Checks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Cited ID must be in this request's context",
+            "Quote and number matching",
+            "Uncited-claim detection"
+          ],
+          "target_mental_model": "Can write a validator that rejects invented IDs, unmatched quotes or figures, and claims lacking citations.",
+          "likely_misconceptions": [
+            "A citation pointing to a real chunk proves the claim"
+          ],
+          "spiral_links": [
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Claim-Level Support Verification",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Atomic claims",
+            "Support check against cited text only",
+            "Verifier error"
+          ],
+          "target_mental_model": "Can check each claim against its cited text with a second model call and count, against hand labels, how often the verifier is wrong.",
+          "likely_misconceptions": [
+            "A second model call is an infallible fact checker"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Abstention When Evidence Is Insufficient",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Answer, partial answer, or abstain",
+            "Unanswerable query cases",
+            "Refusals that reveal nothing restricted"
+          ],
+          "target_mental_model": "Can decide which response a permitted context warrants without hinting at documents the user cannot see.",
+          "likely_misconceptions": [
+            "Abstaining is always a system failure",
+            "Saying that a restricted file exists reveals nothing"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Choosing the Abstention Threshold",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it06",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Evidence-sufficiency signal",
+            "False answers versus false refusals",
+            "Tune and test query split"
+          ],
+          "target_mental_model": "Can sweep a threshold over labeled answerable and unanswerable queries, pick an operating point from the cost of each error, and confirm it on held-out queries.",
+          "likely_misconceptions": [
+            "A retrieval score above a fixed number means the answer is present"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Unaided Build: The Enforcement Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it07",
+            "ch08.it04",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Validation before display",
+            "Bounded repair attempt",
+            "Fail-closed fallback to abstention"
+          ],
+          "target_mental_model": "Can implement generate, validate, repair once, else abstain, and record why any answer was blocked.",
+          "likely_misconceptions": [
+            "Retrying until validation passes is safe"
+          ],
+          "spiral_links": [
+            "ch06.it07",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Instructions Hidden in Documents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it10",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Indirect prompt injection",
+            "Retrieved text as untrusted data",
+            "Layered containment with least privilege"
+          ],
+          "target_mental_model": "Can plant a poisoned chunk in a test corpus, predict its effect, and limit the damage with restricted capabilities and output checks.",
+          "likely_misconceptions": [
+            "Delimiters around retrieved text prevent injection"
+          ],
+          "spiral_links": [
+            "ch07.it10",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Failure Diagnosis, Evaluation, and Capstone",
+      "summary": "Localize each failure to a stage with evidence, then design, build, and debug a complete system on unseen material.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Workload Slices and a Trustworthy Eval Set",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch07.it01",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Query-type slices",
+            "Unanswerable and permission-restricted cases",
+            "Label review and tune-test contamination"
+          ],
+          "target_mental_model": "Can turn a raw query workload into a labeled set spanning identifier, paraphrase, table, multi-document, unanswerable, and restricted queries.",
+          "likely_misconceptions": [
+            "Questions generated from chunks represent real user queries"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it07",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Answer-Side Metrics and Model Judges",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Citation precision and recall",
+            "Correct-abstention and false-refusal rates",
+            "Judge agreement with human labels"
+          ],
+          "target_mental_model": "Can compute generation-side metrics and check an automated judge against hand labels before trusting it.",
+          "likely_misconceptions": [
+            "One end-to-end accuracy number is enough to guide fixes"
+          ],
+          "spiral_links": [
+            "ch08.it02",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Isolating Stages by Substituting Perfect Ones",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch06.it06",
+            "ch08.it07",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Gold-context generation test",
+            "Exact search in place of ANN",
+            "First stage where gold evidence disappears"
+          ],
+          "target_mental_model": "Can swap one stage for a perfect or exhaustive version and infer from what changes whether that stage caused the failure.",
+          "likely_misconceptions": [
+            "A wrong answer when the fact is in the corpus must be a retrieval problem"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "The Failure-Attribution Decision Tree",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch07.it10",
+            "ch09.it02",
+            "ch09.it03"
+          ],
+          "concepts_introduced": [
+            "Chunking or parsing verdict",
+            "Recall versus ranking verdict",
+            "Generation verdict",
+            "Authorization verdict"
+          ],
+          "target_mental_model": "Given a trace, can assign a failure to chunking, recall, ranking, generation, or authorization and name the observation that proves it.",
+          "likely_misconceptions": [
+            "Every bad answer has exactly one cause",
+            "A correctly permission-blocked result is a recall bug"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Is the Gain Real? Noise in Small Eval Sets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Paired per-query comparison",
+            "Resampling queries to see the spread",
+            "Regressions hidden by averages"
+          ],
+          "target_mental_model": "Can resample an eval set in code, see how far a metric moves by luck alone, and inspect which queries got worse.",
+          "likely_misconceptions": [
+            "A two-point gain on 50 queries proves the new system is better"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch09.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Tracing and Regression Gates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it04",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Replayable, redacted request trace",
+            "Regression suite as a release gate",
+            "Workload drift"
+          ],
+          "target_mental_model": "Can instrument the pipeline so that a bad answer can be replayed stage by stage without writing restricted text into logs.",
+          "likely_misconceptions": [
+            "Once evaluation passes at launch, quality stays fixed"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Capstone I: Design from Corpus and Workload",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it07",
+            "ch05.it09",
+            "ch07.it06",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Corpus and workload audit",
+            "Design record with rejected alternatives",
+            "Acceptance criteria per stage"
+          ],
+          "target_mental_model": "Given an unseen corpus, access metadata, and query workload, can justify chunking, index, fusion, reranking, isolation, and abstention choices before coding.",
+          "likely_misconceptions": [
+            "A design that worked on the last corpus transfers unchanged"
+          ],
+          "spiral_links": [
+            "ch06.it07",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it08",
+          "item_index": 8,
+          "title": "Capstone II: Build the Pipeline Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it10",
+            "ch08.it08",
+            "ch09.it06",
+            "ch09.it07"
+          ],
+          "concepts_introduced": [
+            "Module boundaries with testable contracts",
+            "End-to-end integration tests"
+          ],
+          "target_mental_model": "Can implement ingestion, authorized BM25 plus ANN hybrid retrieval, reranking, and verified generation from an empty project without wrapper frameworks.",
+          "likely_misconceptions": [
+            "Stages that pass their own tests will work together"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch06.it03",
+            "ch08.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it09",
+          "item_index": 9,
+          "title": "Capstone III: Diagnose Planted Faults",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it04",
+            "ch09.it05",
+            "ch09.it08"
+          ],
+          "concepts_introduced": [
+            "Blind fault diagnosis",
+            "Predict-probe-fix loop",
+            "Before-and-after evidence report"
+          ],
+          "target_mental_model": "Facing unknown faults in chunking, recall, ranking, generation, or permissions, can localize and fix each one unaided and show that nothing else regressed.",
+          "likely_misconceptions": [
+            "Changing several components at once is a faster way to debug"
+          ],
+          "spiral_links": [
+            "ch09.it03",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}

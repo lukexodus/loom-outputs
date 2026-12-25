@@ -1,0 +1,386 @@
+{
+  "topic": "aieng_02_retrieval_and_grounded_generation_systems",
+  "label": "AIEng 02 — Retrieval and Grounded Generation Systems",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Code, Vectors, Posting Lists, and Cost",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Blank-File Code: Functions, Lists, and Loops"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Dictionaries, JSON Records, and Top-k"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ratios, Sigma Notation, and Logarithms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Vectors, Dot Product, and Length"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cosine Similarity and Unit Normalization"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Dot, Cosine, and Distance Agree on Unit Vectors"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Tokens and Inverted-Index Posting Lists"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Counting Cost: Operations, Bytes, and Latency"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Services, Copies, and Staleness"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Two Black Boxes: Generators and Encoders"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Four Failures First: Anatomy of a Grounded System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Failure Case: The Confident Hallucination"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Failure Case: The Table Cut in Half"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Failure Case: The Exact-ID Miss"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Failure Case: The Silent Permission Leak"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pipeline Anatomy: Build the Index, Answer the Query"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Gold Evidence and Recall@k"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Build: The Naive End-to-End Baseline"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Parsing and Structural Chunking",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Heterogeneous Files into One Block Model"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Fixed-Token Splitting Breaks Meaning"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Structure-First Chunking with a Token Budget"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Chunking Tables and Code"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Restoring Lost Context: Breadcrumbs and Parents"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chunk Records: Stable IDs, Versions, and Inherited ACLs"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Diagnose and Compare Chunkers"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Lexical Retrieval: BM25 from First Principles",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Analyzers: Deciding What Counts as a Term"
+        },
+        {
+          "item_index": 2,
+          "item_title": "An Index with Counts and Lengths"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rare Terms Matter: Deriving IDF"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Saturating Term Frequency"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Length Normalization"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Build: BM25 Top-k Search"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Where BM25 Is Blind: Vocabulary Mismatch"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Dense Retrieval and Exact Search",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How Encoders Learn Closeness"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Encoding Chunks and Queries Correctly"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Exact Nearest-Neighbor Search"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Anatomy of Dense Misses: IDs, Numbers, Negation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided: BM25 vs Dense Head-to-Head"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Approximate Nearest-Neighbor Indexes: IVF-PQ and HNSW",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Approximation Bargain and Index Recall"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Carving Vector Space with k-Means"
+        },
+        {
+          "item_index": 3,
+          "item_title": "IVF Search and the nprobe Dial"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Product Quantization: Shrinking Vectors"
+        },
+        {
+          "item_index": 5,
+          "item_title": "IVF-PQ Scoring and Exact Rescoring"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Greedy and Beam Search on a Neighbor Graph"
+        },
+        {
+          "item_index": 7,
+          "item_title": "HNSW: Layers, M, and ef"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Inserts, Deletes, and Tombstones"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Choose and Tune a Vector Index"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Hybrid Fusion, Reranking, and Context Assembly",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why BM25 and Cosine Scores Cannot Simply Be Added"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving Reciprocal Rank Fusion"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Unaided Build: The Hybrid Retriever"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Measuring Order: MRR and NDCG"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cross-Encoders: Reading Query and Chunk Together"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Retrieve-Then-Rerank and the Recall Ceiling"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Latency Budgets, Timeouts, and Degraded Modes"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Context Assembly Under a Token Budget"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Permission-Aware and Multi-Tenant Retrieval",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Principals, Tenants, and One Authorization Rule"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Measuring Post-Filter Recall Collapse"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How Post-Filtering Leaks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Pre-Filtering the Lexical Index"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Filtered Vector Search"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tenant Isolation Designs"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Sharding and Scatter-Gather Search"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Leaks Through Parent Expansion and Caches"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Revocation, Deletion, and Staleness"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Unaided: Enforce, Then Attack Your Filter"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Grounded Generation: Citations and Abstention",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Evidence Prompt as a Contract"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Faithful, Correct, and Complete Differ"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mechanical Citation Checks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Claim-Level Support Verification"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Abstention When Evidence Is Insufficient"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Choosing the Abstention Threshold"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Build: The Enforcement Loop"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Instructions Hidden in Documents"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Failure Diagnosis, Evaluation, and Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Workload Slices and a Trustworthy Eval Set"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Answer-Side Metrics and Model Judges"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Isolating Stages by Substituting Perfect Ones"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Failure-Attribution Decision Tree"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Is the Gain Real? Noise in Small Eval Sets"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tracing and Regression Gates"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone I: Design from Corpus and Workload"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone II: Build the Pipeline Unaided"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone III: Diagnose Planted Faults"
+        }
+      ]
+    }
+  ]
+}
