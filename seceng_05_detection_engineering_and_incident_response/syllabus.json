@@ -1,0 +1,366 @@
+{
+  "topic": "seceng_05_detection_engineering_and_incident_response",
+  "label": "SecEng 05 — Detection Engineering and Incident Response",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Records, Queries, and Base Rates",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Log Line Is a Witness Statement"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Programs, Processes, and Who Runs Them"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Addresses, Ports, and Connections"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Principals, Credentials, and Permissions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From a Blank File: Read, Parse, Keep"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Group, Count, Rank"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Joining Two Log Streams"
+        },
+        {
+          "item_index": 8,
+          "item_title": "The Four Outcomes of an Alert"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Base Rates: Bayes by Counting"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Host Evidence: auditd, eBPF, and Process Trees",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How a Command Becomes a Process"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reassembling One auditd Event"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Who Really Did It: uid, euid, auid"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Names Lie: comm, argv, exe, and File Hash"
+        },
+        {
+          "item_index": 5,
+          "item_title": "eBPF Events and Sensor Blind Spots"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Build a Process Tree From Shuffled Events"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Intrusion Shapes: Web Service to Reverse Shell"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Persistence and Tampering: What Outlives the Process"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Cloud Evidence: API Audit Logs and AssumeRole Trails",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Every Cloud Action Is an API Call"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Users, Roles, and Policy Decisions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "AssumeRole and Temporary Credentials"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Walking an AssumeRole Chain in Code"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Where Host Meets Cloud: Instance Credentials"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Attacker Behavior in API Trails"
+        },
+        {
+          "item_index": 7,
+          "item_title": "What the Trail Omits and Delays"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Network Evidence: DNS and Encrypted Egress",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Names Before Connections: DNS Query Logs"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Flow Records: Conversations Without Content"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What TLS Hides and What It Shows"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fingerprinting the Client Handshake"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Beaconing: Finding Rhythm in Time Gaps"
+        },
+        {
+          "item_index": 6,
+          "item_title": "DNS as a Smuggling Channel"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Volume and Rarity: Spotting Exfiltration"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Correlation, Timelines, and Root Cause",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Clock for Three Sources"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Shared Schema for Unlike Records"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Pivot Keys Across Host, Cloud, and Network"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Anchor Event to Timeline"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Observed, Inferred, Unknown"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Root Cause Versus Entry Point"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Naming Behaviors: Tactics, Techniques, Procedures"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Drill: One Timeline From Three Raw Sources"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Detection as Code and the Pyramid of Pain",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Yesterday's Blocklist Misses Today"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Pyramid of Pain as a Trade-off"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Finding the Behavior the Attacker Cannot Skip"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Write Your First Rule: Select, Exclude, Explain"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sequence Rules: Linking Steps by Entity and Time"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Detections as Software: Tests and Rollout"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Break Your Own Rule: Evasion Mutations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Alert Fatigue, Baselines, and False-Positive Bounds",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Analyst's Daily Budget"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What You Count Changes the Base Rate"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Measuring Normal: Baselines and First-Seen"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Choosing a Threshold"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Bounding False Positives Honestly"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tuning Without Going Blind"
+        },
+        {
+          "item_index": 7,
+          "item_title": "More Logs, Less Signal"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Engineering Streaming Detection Pipelines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Batch Script to Event Stream"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Parse, Validate, Enrich"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Windows Over an Endless Stream"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Late and Out-of-Order Events"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Bounded State and Slow Attackers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Crashes, Replays, and Duplicate Alerts"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Build and Replay a Streaming Detector"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Watching the Watcher"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Containment, Eradication, and Recovery Decisions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Response Phases and Declaring an Incident"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Before You Touch It: Volatile Evidence"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Host Containment Options and Side Effects"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Containing Stolen Cloud Credentials"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sequencing the Containment Plan"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Rehearsal: A Production Role Under Pressure"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Eradication: Removing Every Foothold"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Recovery, Exit Criteria, and Learning"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Unseen Intrusion Rehearsals",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cold Triage of an Unseen Dump"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rehearsal A: Timeline and Root Cause"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rehearsal A: Rule, Bounds, and Evasion Report"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rehearsal A: Containment and Eradication Plan"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Rehearsal B: Full Solo Run on a New Attack Path"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Red-Team Your Own Findings"
+        }
+      ]
+    }
+  ]
+}

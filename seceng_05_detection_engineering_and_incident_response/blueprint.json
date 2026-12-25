@@ -1,0 +1,1941 @@
+{
+  "schema_version": 2,
+  "topic": "SecEng 05 — Detection Engineering and Incident Response",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen multi-source telemetry dump (Linux audit/process trees, cloud API audit logs, DNS/TLS egress logs) from an active intrusion, reconstruct the attack timeline and root cause, write an evasion-resistant behavioral detection rule with false-positive bounds, and produce a sequenced containment and eradication plan unaided, without SIEM vendor playbooks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Whole-number arithmetic, fractions, and percentages",
+    "Rearranging a single equation to isolate one unknown",
+    "Everyday computer use: files, folders, and running a command in a terminal",
+    "Reading a short, commented program line by line (not writing one from memory)"
+  ],
+  "pretraining_gaps": [
+    "Log records as structured evidence: events, named fields, UTC timestamps",
+    "Operating-system execution basics: programs, processes, parent-child lineage, user IDs",
+    "Network basics: IP addresses, ports, client-server connections",
+    "Identity basics: principals, credentials, permission checks",
+    "Writing log-processing code from a blank file: loops, conditions, dictionaries, JSON parsing",
+    "Structured log query pipelines: filter, group, count, sort, time-bounded join",
+    "Counting-based conditional probability: alert outcomes, precision, recall, base rates, Bayes"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Records, Queries, and Base Rates",
+      "summary": "A log line is a partial witness statement, a query pipeline cross-examines many of them, and base rates decide how far to believe an alert.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "A Log Line Is a Witness Statement",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday computer use: files, folders, and running a command in a terminal"
+          ],
+          "concepts_introduced": [
+            "Event versus log record",
+            "Named field",
+            "UTC timestamp"
+          ],
+          "target_mental_model": "Given one raw record, can state what it claims happened, when, and which component reported it, and name something it cannot show.",
+          "likely_misconceptions": [
+            "A log is a complete recording of reality",
+            "If nothing was logged, nothing happened"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Programs, Processes, and Who Runs Them",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Program versus running process",
+            "Process ID and parent process ID",
+            "User ID and the root account"
+          ],
+          "target_mental_model": "Can predict the parent and user of a newly started program, and explain why two runs of one program are different processes.",
+          "likely_misconceptions": [
+            "A program file and a process are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Addresses, Ports, and Connections",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "IP address",
+            "Port and listening service",
+            "Client-server connection (socket)"
+          ],
+          "target_mental_model": "Given a connection's two address-port pairs, can say which side likely started it and which service was probably listening.",
+          "likely_misconceptions": [
+            "An IP address permanently identifies one person or machine",
+            "A port number guarantees which protocol is being spoken"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Principals, Credentials, and Permissions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Principal",
+            "Credential",
+            "Permission check"
+          ],
+          "target_mental_model": "Can separate who is claimed to be acting, what proved the claim, and what that proof allows.",
+          "likely_misconceptions": [
+            "A successful login proves the legitimate owner is the one acting"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "From a Blank File: Read, Parse, Keep",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading a short, commented program line by line (not writing one from memory)"
+          ],
+          "concepts_introduced": [
+            "Loop over input lines",
+            "Dictionary parsed from a JSON line",
+            "Filter condition"
+          ],
+          "target_mental_model": "Can write a short Python program from an empty file that reads JSON-lines records and keeps those matching two conditions, without crashing on a missing field.",
+          "likely_misconceptions": [
+            "Being able to read code means being able to write it",
+            "Every record carries every field"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Group, Count, Rank",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Grouping key",
+            "Counter table",
+            "Sort by count"
+          ],
+          "target_mental_model": "Can write a pipeline that finds the most and least common value of a field per host or account, and predict its output on ten lines by hand.",
+          "likely_misconceptions": [
+            "The most frequent value is the most suspicious one"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Joining Two Log Streams",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Lookup index",
+            "Join key",
+            "Time-bounded match"
+          ],
+          "target_mental_model": "Can write a join of two record sets on a shared field within a time limit, and predict which rows match, multiply, or drop out.",
+          "likely_misconceptions": [
+            "Two records close in time must be related",
+            "A join returns exactly one match per input row"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "The Four Outcomes of an Alert",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "Whole-number arithmetic, fractions, and percentages"
+          ],
+          "concepts_introduced": [
+            "True and false positives and negatives",
+            "Precision",
+            "Recall"
+          ],
+          "target_mental_model": "From a labeled list of alerts and misses, can fill the four-way table and say which question precision and recall each answer.",
+          "likely_misconceptions": [
+            "High recall means most alerts are real"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Base Rates: Bayes by Counting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Prevalence (base rate)",
+            "False positive rate",
+            "Precision derived from counts"
+          ],
+          "target_mental_model": "Starting from 1,000,000 concrete events, can derive alert precision from prevalence, recall, and false positive rate, and predict how it collapses as attacks get rarer.",
+          "likely_misconceptions": [
+            "A 99% accurate detector produces 99% trustworthy alerts"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Host Evidence: auditd, eBPF, and Process Trees",
+      "summary": "Raw auditd and eBPF records from one running intrusion are rebuilt into a host story of processes, identities, file changes, and known blind spots.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "How a Command Becomes a Process",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "System call",
+            "fork/clone creates a child",
+            "execve replaces the program and carries the argument list"
+          ],
+          "target_mental_model": "Can trace a typed shell command into the kernel calls it causes and predict which PID and parent appear at execve.",
+          "likely_misconceptions": [
+            "execve creates a new process",
+            "Every command typed into a shell, including built-ins, produces its own execve event"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Reassembling One auditd Event",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Multi-record event sharing a serial number",
+            "Audit rule selecting system calls",
+            "Hex-encoded field"
+          ],
+          "target_mental_model": "Can write the rule that records execve, then write a parser that rebuilds SYSCALL, EXECVE, CWD, and PATH lines into one decoded command.",
+          "likely_misconceptions": [
+            "One log line equals one event",
+            "A hex-looking argument is encrypted"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Who Really Did It: uid, euid, auid",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Effective user ID and privilege change",
+            "Audit login ID (auid)",
+            "Login session ID"
+          ],
+          "target_mental_model": "Can trace a root command back to the account that logged in, or show that a service with no login ran it.",
+          "likely_misconceptions": [
+            "uid=0 in a record means someone logged in as root",
+            "Switching users with sudo erases the original identity"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Names Lie: comm, argv, exe, and File Hash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Self-reported names (comm, argv)",
+            "Executable path",
+            "File hash"
+          ],
+          "target_mental_model": "Can predict which of name, arguments, path, and hash change when a tool is renamed, copied, or rebuilt.",
+          "likely_misconceptions": [
+            "The process name shown tells you which binary is running"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "eBPF Events and Sensor Blind Spots",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "eBPF kernel hook",
+            "Event loss under load",
+            "Sensor coverage gap"
+          ],
+          "target_mental_model": "For a list of attacker actions, can predict which ones a given audit rule set and an eBPF exec sensor will and will not record.",
+          "likely_misconceptions": [
+            "A kernel-level sensor sees everything and never drops events"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Build a Process Tree From Shuffled Events",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Stable process key (PID plus start time)",
+            "Ancestry walk",
+            "Reparenting of orphans"
+          ],
+          "target_mental_model": "Can write code that rebuilds a correct tree from unordered records, including reused PIDs and detached children.",
+          "likely_misconceptions": [
+            "A PID uniquely identifies one process in a log dump",
+            "A process's current parent is always the one that created it"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Intrusion Shapes: Web Service to Reverse Shell",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch01.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Standard input and output streams",
+            "Reverse shell",
+            "Anomalous parent-child lineage"
+          ],
+          "target_mental_model": "Can recognize a web service spawning a shell wired to an outbound socket and explain what each link in the tree shows.",
+          "likely_misconceptions": [
+            "An intrusion needs a malware file, so built-in tools are benign"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Persistence and Tampering: What Outlives the Process",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Persistence mechanisms (cron, systemd unit, SSH key)",
+            "File-write watch rule",
+            "Log tampering"
+          ],
+          "target_mental_model": "Can list where an attacker could relaunch or re-enter from after the visible process dies, and which record would reveal each change.",
+          "likely_misconceptions": [
+            "Killing the malicious process removes the attacker"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Cloud Evidence: API Audit Logs and AssumeRole Trails",
+      "summary": "The same intrusion moves into the cloud control plane (AWS CloudTrail as the concrete dialect), where each action is an API call by a traceable credential.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Every Cloud Action Is an API Call",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Control-plane API request",
+            "Audit record anatomy",
+            "Error code"
+          ],
+          "target_mental_model": "Given one raw CloudTrail record, can say which credential asked for what, from where, with which client, and whether it succeeded.",
+          "likely_misconceptions": [
+            "Denied calls are harmless noise"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Users, Roles, and Policy Decisions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Long-term access key of a user",
+            "Assumable role",
+            "Allow and deny policy evaluation"
+          ],
+          "target_mental_model": "Can decide by hand whether a call is allowed from two short policies, applying default deny and explicit deny.",
+          "likely_misconceptions": [
+            "A role is just a second user with a password"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "AssumeRole and Temporary Credentials",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Role trust policy",
+            "Temporary credential with expiry",
+            "Role session name"
+          ],
+          "target_mental_model": "Can predict who may assume a role, what comes back, and whether it keeps working after the caller's own key is disabled.",
+          "likely_misconceptions": [
+            "Disabling the caller's key also ends the temporary credentials already obtained with it"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Walking an AssumeRole Chain in Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Issued-key linkage between records",
+            "Role chaining",
+            "Source identity"
+          ],
+          "target_mental_model": "Can write code that walks from any API call back through each AssumeRole record to the first credential used.",
+          "likely_misconceptions": [
+            "The role name on an event identifies the person behind it"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Where Host Meets Cloud: Instance Credentials",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Virtual machine instance role",
+            "Instance metadata service",
+            "Off-instance credential use"
+          ],
+          "target_mental_model": "Can explain how code running on one server becomes API access from elsewhere, and which host and cloud fields expose it.",
+          "likely_misconceptions": [
+            "A server's cloud credentials can only be used from that server"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it07",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Attacker Behavior in API Trails",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Enumeration burst",
+            "Privilege-escalating change",
+            "Cloud-side persistence"
+          ],
+          "target_mental_model": "Can label which calls in a trail slice look like discovery, escalation, persistence, or logging interference, and why.",
+          "likely_misconceptions": [
+            "Read-only List and Describe calls never matter"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "What the Trail Omits and Delays",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Management versus data events",
+            "Delivery delay",
+            "Event time versus ingestion time"
+          ],
+          "target_mental_model": "Can predict which actions are missing by default and why a freshly arrived record can describe an older action.",
+          "likely_misconceptions": [
+            "The audit log records every object read by default",
+            "Records arrive in the order the actions happened"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Network Evidence: DNS and Encrypted Egress",
+      "summary": "The same intrusion's outbound traffic is read without payloads, using DNS queries, flow records, and handshake metadata to infer destinations, rhythm, and data movement.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Names Before Connections: DNS Query Logs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Resolver and authoritative server",
+            "Query name, type, and answer",
+            "DNS response code"
+          ],
+          "target_mental_model": "Can follow a lookup from host to answer and say what a resolver log does and does not capture about it.",
+          "likely_misconceptions": [
+            "Every name lookup passes through the logged resolver"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Flow Records: Conversations Without Content",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Five-tuple flow record",
+            "Directional byte counts",
+            "Egress versus ingress"
+          ],
+          "target_mental_model": "Given flow rows, can say who talked to whom, for how long, and which way the bytes went.",
+          "likely_misconceptions": [
+            "A flow log contains the packet contents",
+            "One flow row equals one attacker action"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "What TLS Hides and What It Shows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "TLS handshake and encrypted payload",
+            "Server Name Indication (SNI)",
+            "Server certificate visibility"
+          ],
+          "target_mental_model": "Can predict which handshake fields a passive sensor reads under TLS 1.2 versus TLS 1.3 and which stay hidden.",
+          "likely_misconceptions": [
+            "Encrypted traffic gives a defender nothing to work with",
+            "The SNI value proves which server was actually reached"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Fingerprinting the Client Handshake",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "ClientHello offer list",
+            "TLS client fingerprint (JA3/JA4)",
+            "Fingerprint collision"
+          ],
+          "target_mental_model": "Can predict whether changing the destination, TLS library, or offered options changes a client's fingerprint.",
+          "likely_misconceptions": [
+            "A TLS fingerprint uniquely identifies one malware family"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Beaconing: Finding Rhythm in Time Gaps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Inter-arrival gap",
+            "Median gap",
+            "Jitter as median absolute deviation"
+          ],
+          "target_mental_model": "Can derive a regularity score from sorted timestamps by hand, code it, and predict how added randomness changes it.",
+          "likely_misconceptions": [
+            "Command-and-control beacons are perfectly periodic",
+            "Any regular traffic is malicious"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "DNS as a Smuggling Channel",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch01.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "DNS tunneling",
+            "Unique subdomains per parent domain",
+            "Encoded label payload"
+          ],
+          "target_mental_model": "Can estimate how much data a set of queries could carry and separate it from ordinary lookups using counts and label lengths.",
+          "likely_misconceptions": [
+            "Blocking direct outbound connections stops data from leaving"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Volume and Rarity: Spotting Exfiltration",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Upload-to-download byte ratio",
+            "Destination rarity across hosts",
+            "Trusted-service abuse"
+          ],
+          "target_mental_model": "Can rank egress destinations by byte direction and rarity and explain why a popular cloud endpoint may still need scrutiny.",
+          "likely_misconceptions": [
+            "Traffic to a reputable provider is safe"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Correlation, Timelines, and Root Cause",
+      "summary": "Three record streams are merged on shared keys and a corrected clock into an evidence-graded timeline that separates entry point, root cause, and blast radius.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "One Clock for Three Sources",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Timestamp normalization",
+            "Clock skew",
+            "Ordering uncertainty window"
+          ],
+          "target_mental_model": "Can write code converting mixed timestamp formats to UTC and state which event pairs can and cannot be ordered.",
+          "likely_misconceptions": [
+            "The earlier timestamp always happened first"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "A Shared Schema for Unlike Records",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it01",
+            "ch03.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Common event schema (actor, action, target, time)",
+            "Entity",
+            "Provenance pointer to the raw record"
+          ],
+          "target_mental_model": "Can map host, cloud, DNS, and flow records into one shape without inventing values, and trace any row back to its raw source.",
+          "likely_misconceptions": [
+            "Putting all logs in one store makes them correlatable"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Pivot Keys Across Host, Cloud, and Network",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it05",
+            "ch03.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Pivot key",
+            "Process-to-connection event",
+            "Strong versus weak link",
+            "Address translation ambiguity"
+          ],
+          "target_mental_model": "Can chain a process to its connection, DNS lookup, flow, and a later API call, and rate how trustworthy each hop is.",
+          "likely_misconceptions": [
+            "A matching source IP proves the same actor"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "From Anchor Event to Timeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Anchor event",
+            "Backward trace to cause",
+            "Forward trace to impact"
+          ],
+          "target_mental_model": "Starting from one suspicious record, can expand in both directions with queries so that every new link has a record behind it.",
+          "likely_misconceptions": [
+            "The first alert marks the start of the intrusion"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Observed, Inferred, Unknown",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Evidence grade",
+            "Competing hypothesis",
+            "Disconfirming query"
+          ],
+          "target_mental_model": "Can label every timeline claim by its support and design a query whose result could prove the favored story wrong.",
+          "likely_misconceptions": [
+            "A coherent story is a proven story"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Root Cause Versus Entry Point",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Initial access",
+            "Underlying weakness (root cause)",
+            "Blast radius"
+          ],
+          "target_mental_model": "Can distinguish how the attacker got in, why that way was usable, and everything the access could reach.",
+          "likely_misconceptions": [
+            "The process that drew attention is the root cause",
+            "The blast radius is only the host that alerted"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Naming Behaviors: Tactics, Techniques, Procedures",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch01.it08",
+            "ch02.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Tactic (attacker goal)",
+            "Technique (method)",
+            "Procedure (concrete implementation)"
+          ],
+          "target_mental_model": "Can annotate the running timeline with goal, method, and exact implementation, using ATT&CK as shared vocabulary.",
+          "likely_misconceptions": [
+            "Tagging every technique on a matrix means the environment is covered"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it06",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Drill: One Timeline From Three Raw Sources",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch03.it05",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Evidence-linked timeline artifact",
+            "Gap statement"
+          ],
+          "target_mental_model": "Unaided, can turn an unlabeled bundle of host, cloud, and network records into a sourced timeline with entry point, root cause, and explicit unknowns.",
+          "likely_misconceptions": [
+            "Every gap should be filled with a best guess"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it04",
+            "ch03.it05",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Detection as Code and the Pyramid of Pain",
+      "summary": "The observed attack is abstracted into tested behavioral rules, choosing what to match by attacker cost and learning by mutation where each rule breaks.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Why Yesterday's Blocklist Misses Today",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Indicator of compromise",
+            "Blocklist matching",
+            "Indicator rotation"
+          ],
+          "target_mental_model": "Can change one byte or one address in the attack and predict which hash and IP matches disappear.",
+          "likely_misconceptions": [
+            "A large hash and IP blocklist provides durable detection"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "The Pyramid of Pain as a Trade-off",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Pyramid of Pain levels",
+            "Attacker cost to change",
+            "Defender cost in noise and data"
+          ],
+          "target_mental_model": "Can place each observed indicator on the pyramid and argue what matching it costs both sides, including when a cheap indicator is still worth using.",
+          "likely_misconceptions": [
+            "Indicators low on the pyramid are useless",
+            "Higher on the pyramid is automatically more precise"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Finding the Behavior the Attacker Cannot Skip",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Behavioral invariant",
+            "Required-step analysis",
+            "Level of generalization"
+          ],
+          "target_mental_model": "Can separate incidental details from required steps and propose a behavior that survives swaps of tools and infrastructure.",
+          "likely_misconceptions": [
+            "Matching the exact command line seen in the incident is behavioral detection"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Write Your First Rule: Select, Exclude, Explain",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Declarative rule schema",
+            "Selection predicate",
+            "Exclusion predicate"
+          ],
+          "target_mental_model": "Can write a rule file with its data requirements plus the code that evaluates it, and predict matches record by record.",
+          "likely_misconceptions": [
+            "A rule is finished once it fires on the incident"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Sequence Rules: Linking Steps by Entity and Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it07",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Correlation entity",
+            "Ordered sequence",
+            "Correlation window"
+          ],
+          "target_mental_model": "Can write a multi-step rule (service process, then shell, then outbound connection) and predict which reorderings or delays break it.",
+          "likely_misconceptions": [
+            "Any two suspicious events form a sequence"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it06",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Detections as Software: Tests and Rollout",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Attack and benign replay tests",
+            "Version-controlled review",
+            "Shadow mode rollout"
+          ],
+          "target_mental_model": "Can write tests that replay attack and benign records against a rule, and describe how a change moves from review to live alerting.",
+          "likely_misconceptions": [
+            "A rule that fires on the attack sample is correct"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Break Your Own Rule: Evasion Mutations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch01.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Evasion mutation",
+            "Brittle versus invariant field",
+            "Residual evasion statement"
+          ],
+          "target_mental_model": "Can mutate replay data (rename, re-encode, re-parent, slow down), predict which rules go silent, harden them, and state what still evades.",
+          "likely_misconceptions": [
+            "Evasion-resistant means impossible to evade"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it06",
+            "ch03.it05",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Alert Fatigue, Baselines, and False-Positive Bounds",
+      "summary": "Every rule is priced in analyst attention, and base rates, baselines, thresholds, and honest bounds decide whether it is usable.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Analyst's Daily Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Daily alert volume",
+            "Triage capacity",
+            "Backlog growth"
+          ],
+          "target_mental_model": "Can derive expected alerts per day from event volume and error rates, and predict when the queue grows faster than people can clear it.",
+          "likely_misconceptions": [
+            "A tiny false positive rate means few false alerts"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "What You Count Changes the Base Rate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Unit of analysis (event, process, host-day)",
+            "Required false positive rate for a target precision"
+          ],
+          "target_mental_model": "Can derive the false positive rate needed for a chosen precision and show how the answer shifts with the unit counted.",
+          "likely_misconceptions": [
+            "Prevalence is one fixed number for an environment"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Measuring Normal: Baselines and First-Seen",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Baseline window",
+            "First-seen value",
+            "Per-entity rarity"
+          ],
+          "target_mental_model": "Can write a baseline from historical records and predict what it flags on day one, after a deployment, and if built during an intrusion.",
+          "likely_misconceptions": [
+            "Anything new or rare is malicious",
+            "Whatever appears in history is normal and safe"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Choosing a Threshold",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Threshold sweep",
+            "Operating point",
+            "Cost of a miss versus a false alert"
+          ],
+          "target_mental_model": "Can sweep a cutoff over labeled counts, tabulate precision and recall, and defend one operating point from stated costs.",
+          "likely_misconceptions": [
+            "One threshold is objectively correct"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Bounding False Positives Honestly",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Upper bound after zero false alerts (rule of three)",
+            "Independence assumption",
+            "Representative test window"
+          ],
+          "target_mental_model": "Can derive by repeated multiplication how high the true false positive rate could be after a quiet test, and name what would break the bound.",
+          "likely_misconceptions": [
+            "Zero false positives in testing means the false positive rate is zero"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Tuning Without Going Blind",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Scoped exclusion",
+            "Alert grouping per entity",
+            "Exclusion as an attacker hiding place"
+          ],
+          "target_mental_model": "Can cut a noisy rule's volume with exclusions and grouping, and predict which attacks each change newly lets through.",
+          "likely_misconceptions": [
+            "Excluding a noisy process name is a safe fix"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "More Logs, Less Signal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch04.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Detection-driven data requirement",
+            "Field completeness",
+            "Schema drift"
+          ],
+          "target_mental_model": "Can predict whether a new data source adds detections, noise, or neither, by checking which rule needs which reliably parsed field.",
+          "likely_misconceptions": [
+            "Ingesting more logs automatically improves detection"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch03.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Engineering Streaming Detection Pipelines",
+      "summary": "Detections must survive a live stream where events arrive late, twice, malformed, or not at all, with bounded memory and visible pipeline health.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "From Batch Script to Event Stream",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Stream and consumer",
+            "Read offset",
+            "Stateless versus stateful rule"
+          ],
+          "target_mental_model": "Can say which existing rules need memory of past events and what a consumer must remember in order to resume.",
+          "likely_misconceptions": [
+            "A streaming detector is just the batch script run repeatedly"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Parse, Validate, Enrich",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it02",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Schema validation stage",
+            "Dead-letter queue",
+            "Enrichment lookup"
+          ],
+          "target_mental_model": "Can write stages that set bad records aside visibly and attach context such as asset owner before rules run.",
+          "likely_misconceptions": [
+            "A record that fails to parse can be dropped silently"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch06.it07",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Windows Over an Endless Stream",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Tumbling window",
+            "Sliding window",
+            "Session window"
+          ],
+          "target_mental_model": "Can assign events to each window type by hand, code a sliding count, and predict which bursts a fixed boundary splits.",
+          "likely_misconceptions": [
+            "Fixed time buckets catch every burst"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Late and Out-of-Order Events",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Watermark",
+            "Allowed lateness",
+            "Late-event path"
+          ],
+          "target_mental_model": "Can simulate when a window closes, what happens to a delayed cloud record, and choose a lateness allowance from observed delays.",
+          "likely_misconceptions": [
+            "Events arrive in the order they occurred"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Bounded State and Slow Attackers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Keyed state",
+            "State expiry",
+            "State-size estimate"
+          ],
+          "target_mental_model": "Can derive memory use from key count, event rate, and retention, and predict which slowed attacks outlast the expiry.",
+          "likely_misconceptions": [
+            "State expiry is purely a performance setting with no detection cost"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Crashes, Replays, and Duplicate Alerts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "At-least-once delivery",
+            "Checkpoint",
+            "Idempotent alert key"
+          ],
+          "target_mental_model": "Can simulate a crash mid-window and predict which alerts repeat or vanish under a given checkpoint design.",
+          "likely_misconceptions": [
+            "Each event is automatically processed exactly once"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Build and Replay a Streaming Detector",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it04",
+            "ch07.it05",
+            "ch07.it06",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "End-to-end replay",
+            "Detection latency"
+          ],
+          "target_mental_model": "Can write a small streaming sequence detector from a blank file and predict its alerts and delay when the attack is replayed shuffled, duplicated, and late.",
+          "likely_misconceptions": [
+            "Passing on a sorted file means it will work on a live stream"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06",
+            "ch07.it04",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Watching the Watcher",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it07",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Pipeline lag",
+            "Silent-source heartbeat",
+            "Canary detection event"
+          ],
+          "target_mental_model": "Can tell a quiet environment from a broken or tampered pipeline and write checks proving rules still fire end to end.",
+          "likely_misconceptions": [
+            "No alerts means nothing is happening"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it05",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Containment, Eradication, and Recovery Decisions",
+      "summary": "Findings become sequenced decisions that preserve evidence, close every attacker path, and restore service at an acceptable business cost.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Response Phases and Declaring an Incident",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Response phase model",
+            "Severity and incident declaration",
+            "Incident lead role"
+          ],
+          "target_mental_model": "Can place each activity in a response phase, declare severity from evidence, and say when new findings send the team back a phase.",
+          "likely_misconceptions": [
+            "Response phases run once, strictly in order"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Before You Touch It: Volatile Evidence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch01.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Order of volatility",
+            "Memory and live-connection capture",
+            "Evidence integrity hash"
+          ],
+          "target_mental_model": "Can predict what is lost if a host is killed, rebooted, or powered off now, and order the capture steps.",
+          "likely_misconceptions": [
+            "Immediately killing or powering off a compromised host is the best first step"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Host Containment Options and Side Effects",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch01.it08",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Network isolation",
+            "Process suspension versus termination",
+            "Disk snapshot"
+          ],
+          "target_mental_model": "For each option, can predict what the attacker can still do, what evidence survives, and what service breaks.",
+          "likely_misconceptions": [
+            "Isolating or killing one host removes the attacker"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it05",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Containing Stolen Cloud Credentials",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Access key deactivation",
+            "Session revocation by issue time",
+            "Cutting off the credential source"
+          ],
+          "target_mental_model": "Can write the deny condition and predict which old sessions, new sessions, and legitimate workloads survive each action.",
+          "likely_misconceptions": [
+            "Rotating a key ends every session created with it",
+            "Revoking sessions is enough while the attacker still controls a server that can fetch new ones"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Sequencing the Containment Plan",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Action dependency order",
+            "Coordinated cutover",
+            "Watch longer versus act now"
+          ],
+          "target_mental_model": "Can order actions so no open path lets the attacker rebuild, and justify acting now or scoping first.",
+          "likely_misconceptions": [
+            "Contain each foothold the moment it is found",
+            "Nothing should be contained until scoping is complete"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Rehearsal: A Production Role Under Pressure",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Business impact estimate",
+            "Reversibility of an action",
+            "Decision log"
+          ],
+          "target_mental_model": "Can choose among containment options for an enterprise service with dependents, record why, and state what would change the call.",
+          "likely_misconceptions": [
+            "The most technically thorough action is always the right one"
+          ],
+          "spiral_links": [
+            "ch08.it04",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Eradication: Removing Every Foothold",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05",
+            "ch01.it08",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Foothold inventory",
+            "Rebuild from known-good",
+            "Secret rotation scope"
+          ],
+          "target_mental_model": "Can derive the removal list from the timeline and blast radius, including every credential the attacker could have read.",
+          "likely_misconceptions": [
+            "Deleting the known malicious file eradicates the intrusion"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Recovery, Exit Criteria, and Learning",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it07",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Recovery exit criteria",
+            "Re-entry monitoring",
+            "Blameless post-incident review"
+          ],
+          "target_mental_model": "Can define the evidence that closes an incident and turn each detection gap into a tested rule or a data requirement.",
+          "likely_misconceptions": [
+            "Restored service means the incident is over"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Unseen Intrusion Rehearsals",
+      "summary": "The whole learning goal is performed unaided on unseen dumps, first near the running case and then on a different attack path, followed by self-attack of the results.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Cold Triage of an Unseen Dump",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it08",
+            "ch06.it07",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Source inventory and time coverage",
+            "Data quality check",
+            "Triage priority"
+          ],
+          "target_mental_model": "Can open an unfamiliar bundle, establish what it covers and what is broken or missing, and pick anchor events worth chasing.",
+          "likely_misconceptions": [
+            "Triage starts by reading the logs from top to bottom"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Rehearsal A: Timeline and Root Cause",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it01",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Dwell-time estimate",
+            "Affected-entity list"
+          ],
+          "target_mental_model": "Unaided, can reconstruct an unseen web-to-cloud intrusion with entry point, root cause, scope, and graded confidence.",
+          "likely_misconceptions": [
+            "The newest suspicious activity is the most important lead"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it05",
+            "ch03.it07",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Rehearsal A: Rule, Bounds, and Evasion Report",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch05.it07",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Detection design memo",
+            "Assumption register"
+          ],
+          "target_mental_model": "Can deliver a tested behavioral rule with expected daily alerts, a false positive upper bound, its assumptions, and known bypasses.",
+          "likely_misconceptions": [
+            "A bound measured on one quiet week holds everywhere"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Rehearsal A: Containment and Eradication Plan",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it02",
+            "ch08.it06",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Step precondition",
+            "Step verification",
+            "Rollback step"
+          ],
+          "target_mental_model": "Can produce an ordered plan where each action states what must be true first, how success is checked, and whether and how it can be undone.",
+          "likely_misconceptions": [
+            "The plan's first line should be terminating the compromised host"
+          ],
+          "spiral_links": [
+            "ch08.it02",
+            "ch08.it05",
+            "ch08.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Rehearsal B: Full Solo Run on a New Attack Path",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03",
+            "ch09.it04",
+            "ch03.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Time-boxed prioritization",
+            "Interim situation report"
+          ],
+          "target_mental_model": "Unaided and time-boxed, can handle a different chain (leaked automation key, cloud persistence, DNS exfiltration, delayed records) and deliver timeline, rule, and plan.",
+          "likely_misconceptions": [
+            "The next intrusion will follow the same path as the last one"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it06",
+            "ch07.it04",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Red-Team Your Own Findings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Scoring rubric for timeline, rule, and plan",
+            "Adversarial self-review"
+          ],
+          "target_mental_model": "Can score own deliverables, find the weakest claim, rule bypass, and containment step, and revise each.",
+          "likely_misconceptions": [
+            "A completed deliverable is a correct one"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it07",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}
