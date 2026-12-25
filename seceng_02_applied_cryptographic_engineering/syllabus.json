@@ -1,0 +1,348 @@
+{
+  "topic": "seceng_02_applied_cryptographic_engineering",
+  "label": "SecEng 02 — Applied Cryptographic Engineering",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-training: Bytes, XOR, Code, Framing, and Counting",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bytes, Hex, and Encodings That Hide Nothing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reversible Mixing: Remainders and XOR"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Writing Your First Byte Functions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Branches, Errors, and Failing Closed"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Blocks and Unambiguous Framing"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Programs Talking: Requests, Webhooks, and HTTPS"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Powers of Two and Brute-Force Cost"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Collisions by Counting Pairs (Birthday Bound)"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Broken Secrecy: Keys, Ciphers, and Modes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Name the Attacker Before the Algorithm"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Broken Snippet: The Home-Made XOR Cipher"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Real Keys: Bytes Nobody Can Predict"
+        },
+        {
+          "item_index": 4,
+          "item_title": "AES as a Black Box"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Broken Snippet: ECB Leaks Structure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "CBC: Chaining, IVs, and Padding"
+        },
+        {
+          "item_index": 7,
+          "item_title": "CTR: A Block Cipher as a Keystream"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Abstracting Secrecy: The Guessing Game (IND-CPA)"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Encryption Is Not Integrity: From Editable Ciphertexts to AEAD",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: Editing an Encrypted Amount"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Broken Snippet: Unauthenticated CBC"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Padding Oracle"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Hashes: Fingerprints Anyone Can Compute"
+        },
+        {
+          "item_index": 5,
+          "item_title": "MACs and HMAC: Tags Only Key Holders Can Make"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Broken Snippet: The Webhook Check That Leaks Through Time"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Composing Cipher and MAC: Order Matters"
+        },
+        {
+          "item_index": 8,
+          "item_title": "AEAD: One Contract for Secrecy and Integrity"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Binding Context with Associated Data"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Nonce-Management Invariants",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: Two Messages, One AES-GCM Nonce"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reuse Also Breaks Forgery Protection"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Counter Nonces and the Restart Problem"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Many Writers, One Key"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Random Nonces and the Birthday Budget"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Designs That Reduce Nonce Risk"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Abstracting the AEAD Guarantee (IND-CCA)"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Audit Drill: Find the Nonce and Tag Bugs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Key Strength, Derivation, and Hierarchies",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: AES-256 Keyed by a Password"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Slow, Salted Password Hashing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Broken Snippet: One Key for Everything"
+        },
+        {
+          "item_index": 4,
+          "item_title": "HKDF from First Principles: Extract, Then Expand"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Domain Separation with Info Labels"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Designing a Key Hierarchy"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Audit Drill: Derivation and Strength Bugs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Envelope Encryption, KMS, and the Rotation Lifecycle",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: The Master Key in the Config File"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Envelope Encryption: Wrapped Data Keys"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The KMS Trust Boundary"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Designing the Ciphertext Envelope"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Key Lifecycle States and Cryptoperiods"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Zero-Downtime Rotation: Re-wrap or Re-encrypt"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Compromise Response and Crypto-Shredding"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Design Drill: A Multi-Tenant Personal-Data Store"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Authenticating Service Messages: Exact Bytes, Replay, and Ed25519",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: Verify One Thing, Act on Another"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Replay: A Valid Tag Can Arrive Twice"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When Verifiers Must Not Forge: Signatures"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Using Ed25519 Correctly"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What Exactly Was Signed?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Publishing, Rotating, and Revoking Message Keys"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Build-and-Audit Drill: A Webhook Receiver"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "PKI and X.509: Whose Public Key Is This?",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Snippet: verify=False"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Certificates: Signed Name-to-Key Statements"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Chains and Trust Anchors"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Time and Authority Checks"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Name Matching: Is This Who I Meant to Call?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Revocation and Short-Lived Certificates"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Running a Private CA"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Audit Drill: Broken Certificate Validation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "TLS 1.3, mTLS, End-to-End Authenticity, and Capstones",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Agreeing on a Secret in Public"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The TLS 1.3 Handshake"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Traffic Keys, Records, and Early Data"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mutual TLS: Identity Is Not Permission"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Broken Snippet: Trusting a Forwarded Identity Header"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Authenticity That Survives the Middle"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone I: From Requirement to Construction"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone II: Key Lifecycle for an Unseen System"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone III: Unaided Composition Audit"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1921 @@
+{
+  "schema_version": 2,
+  "topic": "SecEng 02 — Applied Cryptographic Engineering",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen production data-protection or service-authentication requirement, specify a sound cryptographic construction from standard primitives (AEAD, HKDF, envelope encryption, Ed25519, TLS/mTLS), design its key-management and rotation lifecycle, and audit a flawed implementation for composition bugs unaided, without consulting cryptography libraries or cheat sheets.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Everyday computer use (files, web browser, typing)",
+    "Whole-number arithmetic with division remainders",
+    "Rearranging a single equation for one unknown",
+    "Reading technical English"
+  ],
+  "pretraining_gaps": [
+    "Bits, bytes, hexadecimal, and keyless encodings",
+    "XOR and remainder (clock) arithmetic",
+    "Writing small byte-handling functions from a blank page",
+    "Conditionals, errors, and fail-closed control flow",
+    "Fixed-size blocks and unambiguous length-prefixed framing",
+    "Client/server requests, domain names, webhooks, and HTTPS as a black box",
+    "Exponents, powers of two, and brute-force search cost",
+    "Birthday-bound collision arithmetic by pair counting"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Bytes, XOR, Code, Framing, and Counting",
+      "summary": "Build the concrete byte, code, messaging, and counting skills that every later attack and design relies on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Bytes, Hex, and Encodings That Hide Nothing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Everyday computer use (files, web browser, typing)",
+            "Whole-number arithmetic with division remainders"
+          ],
+          "concepts_introduced": [
+            "Bits and bytes (values 0–255)",
+            "Hexadecimal notation",
+            "Keyless encodings (UTF-8, Base64)"
+          ],
+          "target_mental_model": "Convert between a byte, its 8 bits, and 2 hex digits; state how many bytes a hex or Base64 string carries and why anyone can reverse it.",
+          "likely_misconceptions": [
+            "Base64 output looks scrambled, so it is encrypted",
+            "A 32-character hex string is a 32-byte key"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Reversible Mixing: Remainders and XOR",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Remainder (clock) arithmetic",
+            "XOR as add-without-carry on bits",
+            "XOR self-cancellation"
+          ],
+          "target_mental_model": "Compute byte XOR by hand, derive (P XOR K) XOR K = P from the bit table, and predict that a value shared by two XOR results cancels out.",
+          "likely_misconceptions": [
+            "XOR destroys information the way AND or OR can",
+            "XOR with any key is secure however that key is used"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Writing Your First Byte Functions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Variables holding byte strings",
+            "Functions with inputs and return values",
+            "Loops over byte positions"
+          ],
+          "target_mental_model": "Write from a blank page a function that XORs two equal-length byte strings, then trace its variables line by line.",
+          "likely_misconceptions": [
+            "Following correct code means I could write it myself",
+            "Text strings and byte strings are interchangeable"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Branches, Errors, and Failing Closed",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Conditional checks",
+            "Raising and handling errors",
+            "Fail-closed control flow"
+          ],
+          "target_mental_model": "Predict which path runs for bad input and write a function that raises, and returns no data, whenever any check fails.",
+          "likely_misconceptions": [
+            "Returning an empty or default value on failure is harmless",
+            "Catching every error and continuing makes code robust"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Blocks and Unambiguous Framing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Fixed-size blocks",
+            "Concatenation ambiguity",
+            "Length-prefixed fields"
+          ],
+          "target_mental_model": "Show two different field lists that join into identical bytes, then write encode and decode functions whose length prefixes remove the ambiguity.",
+          "likely_misconceptions": [
+            "Joining fields preserves where each one ended",
+            "Any separator character is safe even if the data can contain it"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Programs Talking: Requests, Webhooks, and HTTPS",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday computer use (files, web browser, typing)"
+          ],
+          "concepts_introduced": [
+            "Client, server, and domain name",
+            "Request headers and raw body",
+            "Webhook callback",
+            "HTTPS as an encrypted pipe (black box for now)"
+          ],
+          "target_mental_model": "Trace a webhook from sender to receiver and mark each point where someone could try to read, alter, resend, or invent a request.",
+          "likely_misconceptions": [
+            "A request arriving at a secret URL must come from the expected sender",
+            "HTTPS on my endpoint proves who is calling it"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Powers of Two and Brute-Force Cost",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Whole-number arithmetic with division remainders",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Exponents as repeated multiplication",
+            "Search-space size (2^n)",
+            "Guess-rate time estimate"
+          ],
+          "target_mental_model": "Derive why n unpredictable bits give 2^n possibilities and estimate exhaustive-search time for 2^40 versus 2^128 at a stated guess rate.",
+          "likely_misconceptions": [
+            "Doubling the key length merely doubles the attack work"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Collisions by Counting Pairs (Birthday Bound)",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Collision",
+            "Pair count n(n−1)/2",
+            "Small collision chance ≈ pairs ÷ space size"
+          ],
+          "target_mental_model": "Derive the approximate chance that n random picks from N values repeat, and solve for the largest n that keeps the chance under a limit.",
+          "likely_misconceptions": [
+            "Repeats only become likely after roughly N picks"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Broken Secrecy: Keys, Ciphers, and Modes",
+      "summary": "Starting from leaking snippets, learn what an attacker can do and what hiding a message actually requires.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Name the Attacker Before the Algorithm",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Attacker capabilities",
+            "Confidentiality",
+            "Integrity",
+            "Authenticity"
+          ],
+          "target_mental_model": "For a described data flow, list what an attacker can read, change, resend, or forge and name the goal each protection must deliver.",
+          "likely_misconceptions": [
+            "'Secure' is a single property that adding encryption provides",
+            "Traffic inside a company network needs no threat model"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Broken Snippet: The Home-Made XOR Cipher",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Repeating-key weakness",
+            "Known-plaintext key recovery",
+            "Public algorithm, secret key"
+          ],
+          "target_mental_model": "Given ciphertext and one known header, write code that recovers a repeating XOR key and decrypts everything else.",
+          "likely_misconceptions": [
+            "Keeping the algorithm secret is what protects the data",
+            "A longer repeating key fixes the design"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Real Keys: Bytes Nobody Can Predict",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Secret key as random bytes",
+            "Cryptographically secure random generator",
+            "Predictable seeded generators"
+          ],
+          "target_mental_model": "Shrink the search space of a key made by a timestamp-seeded generator, then write key generation that uses the operating system's secure source.",
+          "likely_misconceptions": [
+            "A 256-bit key is 256 bits strong however it was made",
+            "Output that looks random is unpredictable"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "AES as a Black Box",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Block cipher",
+            "Keyed reversible mapping of 16-byte blocks",
+            "Determinism under a fixed key"
+          ],
+          "target_mental_model": "Predict how output behaves when an input or key bit changes, and explain why one block operation cannot by itself protect a long message.",
+          "likely_misconceptions": [
+            "AES alone safely encrypts messages of any length",
+            "Encrypting the same block twice under one key gives different outputs"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Broken Snippet: ECB Leaks Structure",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Mode of operation",
+            "ECB equal-block leakage",
+            "Ciphertext block splicing"
+          ],
+          "target_mental_model": "Given ECB-encrypted user records, detect equal fields and rearrange blocks to change a role without knowing the key.",
+          "likely_misconceptions": [
+            "A strong cipher such as AES-256 makes the mode irrelevant",
+            "Random-looking ciphertext reveals nothing"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "CBC: Chaining, IVs, and Padding",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Initialization vector (IV)",
+            "CBC block chaining",
+            "PKCS#7 padding"
+          ],
+          "target_mental_model": "Trace two-block encryption with a toy block function, derive P_i = D(C_i) XOR C_(i−1) with C_0 = IV, and write pad and unpad functions.",
+          "likely_misconceptions": [
+            "The IV must be kept secret",
+            "A fixed IV is fine because the key is secret"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "CTR: A Block Cipher as a Keystream",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Counter blocks",
+            "Keystream",
+            "Nonce as a public, never-repeating input"
+          ],
+          "target_mental_model": "Write CTR encrypt and decrypt from a given block function and show why both are the same XOR.",
+          "likely_misconceptions": [
+            "A nonce is a second secret key",
+            "CTR needs padding like CBC"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Abstracting Secrecy: The Guessing Game (IND-CPA)",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Chosen-plaintext attacker",
+            "Indistinguishability game",
+            "Randomized encryption",
+            "Length leakage"
+          ],
+          "target_mental_model": "Play the two-message game to defeat any deterministic scheme and state what IND-CPA does not promise: hidden length or tamper detection.",
+          "likely_misconceptions": [
+            "IND-CPA security implies tamper detection",
+            "Encryption hides message length"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Encryption Is Not Integrity: From Editable Ciphertexts to AEAD",
+      "summary": "Tamper with ciphertexts and tags, then repair each failure until AEAD emerges as the necessary contract.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: Editing an Encrypted Amount",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Malleability",
+            "Targeted bit-flipping without the key"
+          ],
+          "target_mental_model": "Knowing a field's position and original value, write the tampering code that turns an encrypted 100 into 900 and predict the decrypted result.",
+          "likely_misconceptions": [
+            "Encryption guarantees integrity",
+            "Tampered ciphertext always decrypts to obvious garbage"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Broken Snippet: Unauthenticated CBC",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Editing the IV or previous ciphertext block",
+            "Controlled change with collateral block corruption"
+          ],
+          "target_mental_model": "Predict exactly which plaintext bytes change, and which block if any is scrambled, when one IV or ciphertext byte is altered.",
+          "likely_misconceptions": [
+            "CBC chaining detects any modification"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Padding Oracle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Padding oracle",
+            "Leakage through distinct errors or timing",
+            "Byte-by-byte plaintext recovery"
+          ],
+          "target_mental_model": "Against a server that distinguishes bad padding from other failures, recover the last bytes of a block by hand.",
+          "likely_misconceptions": [
+            "A yes/no error leaks too little to matter",
+            "Missing integrity lets attackers alter data but never read it"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Hashes: Fingerprints Anyone Can Compute",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Cryptographic hash function",
+            "Preimage resistance",
+            "Collision resistance"
+          ],
+          "target_mental_model": "Show how an attacker edits a message and recomputes its SHA-256, and derive collision work of about 2^(n/2) from pair counting.",
+          "likely_misconceptions": [
+            "Appending a SHA-256 checksum stops deliberate tampering",
+            "Hashing is a form of encryption"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "MACs and HMAC: Tags Only Key Holders Can Make",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Message authentication code (MAC)",
+            "HMAC",
+            "Tag verification",
+            "Length extension of hash(key‖message)"
+          ],
+          "target_mental_model": "Write tag and verify functions around HMAC-SHA-256 and explain why SHA-256(key‖message) lets an attacker append data.",
+          "likely_misconceptions": [
+            "hash(key‖message) is as safe as HMAC",
+            "A MAC tag also keeps the message secret"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Broken Snippet: The Webhook Check That Leaks Through Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Early-exit comparison",
+            "Timing side channel",
+            "Constant-time comparison"
+          ],
+          "target_mental_model": "Derive why a leaky == drops forging a 32-byte tag from 2^256 guesses to about 32 × 256 timed guesses, write the fix, and explain why production should call a vetted comparison.",
+          "likely_misconceptions": [
+            "Network noise makes timing leaks impossible to exploit",
+            "A random delay before replying closes the leak"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Composing Cipher and MAC: Order Matters",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Encrypt-then-MAC",
+            "MAC-then-encrypt and encrypt-and-MAC hazards",
+            "Verify before decrypt",
+            "Separate encryption and MAC keys"
+          ],
+          "target_mental_model": "Diagram the three orderings and write an encrypt-then-MAC opener whose tag covers header, IV, and ciphertext and rejects before decrypting.",
+          "likely_misconceptions": [
+            "Any mix of encryption and MAC is equally safe",
+            "The IV does not need to be authenticated"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "AEAD: One Contract for Secrecy and Integrity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "AEAD seal and open",
+            "Authentication tag",
+            "Associated data (AAD)",
+            "AES-GCM and ChaCha20-Poly1305"
+          ],
+          "target_mental_model": "State from memory every input and output of seal and open, write both calls, and predict open's result for each kind of tampering.",
+          "likely_misconceptions": [
+            "Associated data is encrypted",
+            "Plaintext may be used before the tag check finishes"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it09",
+          "item_index": 9,
+          "title": "Binding Context with Associated Data",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Ciphertext swapping between records",
+            "Context binding (tenant, record, field)",
+            "Canonical AAD encoding"
+          ],
+          "target_mental_model": "Copy a valid ciphertext into another user's row, then define and frame the AAD that makes the swap fail.",
+          "likely_misconceptions": [
+            "A valid AEAD tag proves the ciphertext belongs where it was found",
+            "AAD alone stops an older valid value from being restored"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Nonce-Management Invariants",
+      "summary": "AEAD collapses when nonces are mishandled, so derive uniqueness invariants from failures before stating the formal guarantee.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: Two Messages, One AES-GCM Nonce",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Unique (key, nonce) invariant",
+            "Keystream reuse",
+            "Plaintext XOR leakage"
+          ],
+          "target_mental_model": "From two ciphertexts under one key and nonce plus one known plaintext, write code that recovers the other up to the shared length.",
+          "likely_misconceptions": [
+            "Reusing a nonce only slightly weakens security",
+            "Nonces need to be secret rather than unique"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Reuse Also Breaks Forgery Protection",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it01",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Per-key authentication subkey",
+            "Per-nonce tag mask",
+            "Forgery after nonce reuse"
+          ],
+          "target_mental_model": "In a clearly labeled toy model, tag = block × H + mask, subtract two same-nonce tags to solve for H and forge a third.",
+          "likely_misconceptions": [
+            "After nonce reuse the GCM tag still protects integrity"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Counter Nonces and the Restart Problem",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Counter nonce",
+            "Durably reserved counter ranges",
+            "Restart and snapshot-restore hazards"
+          ],
+          "target_mental_model": "Expose reuse in a service whose counter resets, write an allocator that persists a range before using it, and explain why a full disk rollback still defeats it.",
+          "likely_misconceptions": [
+            "An in-memory counter is unique because it only increases",
+            "Saving the counter after encrypting is safe enough"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Many Writers, One Key",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Fixed-field plus counter nonce layout",
+            "Unique writer identity",
+            "Exhaustion as a rekey trigger"
+          ],
+          "target_mental_model": "Design a 96-bit nonce layout for autoscaled instances, compute its capacity, and state exactly what forces a new key.",
+          "likely_misconceptions": [
+            "Hostname or process ID is a reliably unique writer identity",
+            "Each server only needs uniqueness among its own messages"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Random Nonces and the Birthday Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Random 96-bit nonce strategy",
+            "Per-key message budget",
+            "Accepted collision risk"
+          ],
+          "target_mental_model": "Derive from pair counting why random 96-bit nonces allow about 2^32 messages per key at 2^-32 risk, and test a traffic forecast against it.",
+          "likely_misconceptions": [
+            "96 bits is so large that random nonces never need a limit",
+            "The budget applies per server instead of per key"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Designs That Reduce Nonce Risk",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it08",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Extended-nonce AEAD (XChaCha20-Poly1305)",
+            "Nonce-misuse-resistant AEAD (AES-GCM-SIV)",
+            "Residual equality leakage"
+          ],
+          "target_mental_model": "Choose among counter, random, extended-nonce, and misuse-resistant designs and predict what happens in each if a nonce repeats.",
+          "likely_misconceptions": [
+            "A misuse-resistant mode makes nonces unnecessary",
+            "A longer nonce makes reuse harmless"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Abstracting the AEAD Guarantee (IND-CCA)",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it08",
+            "ch02.it03",
+            "ch02.it08",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Chosen-ciphertext game (IND-CCA)",
+            "Ciphertext integrity",
+            "Nonce-uniqueness precondition"
+          ],
+          "target_mental_model": "Classify each earlier break as a failure of chosen-plaintext secrecy, chosen-ciphertext secrecy, integrity, or a precondition, and justify the choice.",
+          "likely_misconceptions": [
+            "AEAD also stops replayed or reordered messages",
+            "The security guarantee holds even if nonces repeat"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it01",
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Audit Drill: Find the Nonce and Tag Bugs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Nonce-source tracing",
+            "Key lifetime versus nonce-state lifetime"
+          ],
+          "target_mental_model": "In unseen snippets (forked workers, record-ID nonce reused on update, truncated random nonce, ignored tag error), give the failing execution and a code fix.",
+          "likely_misconceptions": [
+            "Deriving the nonce from the record ID guarantees uniqueness"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Key Strength, Derivation, and Hierarchies",
+      "summary": "A key is only as strong as its origin and only as safe as its scope, so derive separated keys from a sound root.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: AES-256 Keyed by a Password",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Entropy as effective guess count",
+            "Low-entropy secrets",
+            "Offline guessing"
+          ],
+          "target_mental_model": "Estimate the effective strength of key = SHA-256(password), compare it with a random 128-bit key, and describe the offline attack.",
+          "likely_misconceptions": [
+            "Key length alone determines security",
+            "Hashing a weak password turns it into a strong key"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Slow, Salted Password Hashing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Per-user salt",
+            "Tunable work factor",
+            "Memory-hard password hashing (Argon2id)"
+          ],
+          "target_mental_model": "Write store and verify functions that keep salt and parameters with each record, and calculate how cost settings change attacker time.",
+          "likely_misconceptions": [
+            "A salt has to be secret",
+            "A fast hash plus a salt is enough for passwords"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Broken Snippet: One Key for Everything",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch02.it09",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Key separation",
+            "Blast radius",
+            "Cross-purpose and cross-tenant reuse"
+          ],
+          "target_mental_model": "Trace what fails when one key encrypts data, authenticates webhooks, and serves every tenant, then list the keys that should exist.",
+          "likely_misconceptions": [
+            "Reusing a strong key is harmless"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "HKDF from First Principles: Extract, Then Expand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it05",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Input keying material and salt",
+            "Extract step",
+            "Expand step",
+            "Output length"
+          ],
+          "target_mental_model": "Rebuild HKDF from HMAC calls on a blank page, deriving the pseudorandom key and each output block T(i) and saying what every input is for.",
+          "likely_misconceptions": [
+            "HKDF can rescue a guessable password",
+            "The salt and info inputs are interchangeable"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Domain Separation with Info Labels",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Info parameter",
+            "Domain-separation labels",
+            "Unambiguous context encoding"
+          ],
+          "target_mental_model": "Write labels encoding application, purpose, version, and tenant that cannot collide, and break a naively concatenated label.",
+          "likely_misconceptions": [
+            "Asking for a longer output under the same label gives an unrelated key",
+            "Any string concatenation yields a unique label"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Designing a Key Hierarchy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Derivation tree from a root",
+            "Downward-only spread of compromise",
+            "Per-object subkeys that reset nonce budgets"
+          ],
+          "target_mental_model": "Draw a tree for a multi-tenant service and predict precisely which data each compromised node exposes.",
+          "likely_misconceptions": [
+            "Changing a child label protects data after the root has leaked",
+            "Compromise of one derived key exposes its siblings"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Audit Drill: Derivation and Strength Bugs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Secret-origin tracing",
+            "Purpose-to-key mapping"
+          ],
+          "target_mental_model": "Diagnose unseen code with weak seeds, fast password derivation, shared labels, and reused keys; rank by exploitability and rewrite it.",
+          "likely_misconceptions": [
+            "Passing encrypt-decrypt tests show the key derivation is sound"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it08",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Envelope Encryption, KMS, and the Rotation Lifecycle",
+      "summary": "Move from a master key in a config file to an architecture where keys can be controlled, rotated, revoked, and destroyed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: The Master Key in the Config File",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Static key exposure",
+            "Key stored beside its data",
+            "Cost of rotation"
+          ],
+          "target_mental_model": "Trace how a leaked repository plus a database backup exposes every row, and estimate the re-encryption work needed to recover.",
+          "likely_misconceptions": [
+            "Environment variables are a key-management system",
+            "Database encryption at rest protects against a compromised application"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Envelope Encryption: Wrapped Data Keys",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Data encryption key (DEK)",
+            "Key-encryption key (KEK)",
+            "Key wrapping"
+          ],
+          "target_mental_model": "Write encrypt and decrypt flows that create a fresh DEK per object, wrap it under a KEK, and store the wrapped DEK with the ciphertext.",
+          "likely_misconceptions": [
+            "Storing the wrapped DEK beside the data defeats the encryption",
+            "Envelope encryption means encrypting the data twice"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "The KMS Trust Boundary",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Non-exportable KEK in a KMS or hardware security module",
+            "Data-key generate and unwrap requests",
+            "Access policy and audit log",
+            "Bounded data-key caching"
+          ],
+          "target_mental_model": "Predict what an attacker gains by stealing the database, the app server, or its KMS credentials, and how cache limits change that.",
+          "likely_misconceptions": [
+            "A KMS makes application compromise harmless"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Designing the Ciphertext Envelope",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it09",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Versioned self-describing header",
+            "Key identifier",
+            "Context bound to both data and wrapped key",
+            "Algorithm allow-list"
+          ],
+          "target_mental_model": "Specify the envelope byte layout and write a parser that rejects unknown versions and authenticates header, tenant, and record.",
+          "likely_misconceptions": [
+            "The decryptor should run whatever algorithm the header requests",
+            "Header fields are safe to trust because they are not secret"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Key Lifecycle States and Cryptoperiods",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "States: pre-active, active, decrypt-only, compromised, destroyed",
+            "Cryptoperiod",
+            "Rotation triggers"
+          ],
+          "target_mental_model": "For any key in a design, state its current state, permitted operations, and the event that moves it onward.",
+          "likely_misconceptions": [
+            "Rotating a key means deleting the old one immediately",
+            "A key that never leaked never needs rotation"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Zero-Downtime Rotation: Re-wrap or Re-encrypt",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Read-old, write-new migration",
+            "KEK re-wrap",
+            "DEK re-encryption",
+            "Backfill verification"
+          ],
+          "target_mental_model": "Sequence KEK and DEK rotations as deploy steps that never leave a row unreadable, including rollback and proof of completion.",
+          "likely_misconceptions": [
+            "Re-wrapping protects data whose plaintext DEK already leaked",
+            "All readers and writers can switch keys at the same instant"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Compromise Response and Crypto-Shredding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Compromise scoping",
+            "Revocation versus rotation",
+            "Crypto-shredding"
+          ],
+          "target_mental_model": "Given which secret leaked, list exposed data, ordered actions, and what cannot be undone; design deletion by destroying keys.",
+          "likely_misconceptions": [
+            "Rotation retroactively protects ciphertext an attacker already copied",
+            "Destroying one key copy shreds data even if caches or backups hold others"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Design Drill: A Multi-Tenant Personal-Data Store",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Requirement-to-key-hierarchy mapping",
+            "Written lifecycle specification"
+          ],
+          "target_mental_model": "Unaided, specify keys, envelope format, AAD, access policy, rotation, compromise response, and deletion for an unfamiliar data store.",
+          "likely_misconceptions": [
+            "Naming AES-256-GCM amounts to a complete design"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it09",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Authenticating Service Messages: Exact Bytes, Replay, and Ed25519",
+      "summary": "Turn a webhook tag check into a full contract covering exact bytes, freshness, forging power, and key rollover.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: Verify One Thing, Act on Another",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Raw-body verification",
+            "Parse-and-reserialize mismatch",
+            "Framed authenticated metadata"
+          ],
+          "target_mental_model": "Build a request whose verified bytes differ from the bytes acted on, then write a verifier over the exact raw body plus framed metadata.",
+          "likely_misconceptions": [
+            "Two JSON documents with the same meaning have the same bytes",
+            "Authenticating a few important fields is enough"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Replay: A Valid Tag Can Arrive Twice",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Replay attack",
+            "Authenticated timestamp window",
+            "Atomic message-ID deduplication"
+          ],
+          "target_mental_model": "Replay a captured payment webhook, then write acceptance logic that stays correct when duplicates arrive concurrently.",
+          "likely_misconceptions": [
+            "A valid MAC proves the message is new",
+            "A timestamp window alone prevents replay"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "When Verifiers Must Not Forge: Signatures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Private and public key pair",
+            "Digital signature",
+            "Verification without forging power"
+          ],
+          "target_mental_model": "Choose a MAC or a signature by asking who could create valid messages after one verifier is compromised.",
+          "likely_misconceptions": [
+            "A shared-secret MAC proves which party sent a message",
+            "Signing is just encrypting with the private key"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Using Ed25519 Correctly",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Ed25519 sign and verify contract",
+            "32-byte keys and 64-byte signatures",
+            "Deterministic signing"
+          ],
+          "target_mental_model": "Write sign and fail-closed verify calls from memory and explain why the caller supplies no per-signature random value.",
+          "likely_misconceptions": [
+            "Verification decrypts the signature to recover the message",
+            "A signed message is also secret"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "What Exactly Was Signed?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Signed token with a header",
+            "Purpose and audience binding",
+            "Verifier-pinned algorithm and key"
+          ],
+          "target_mental_model": "Exploit a verifier that lets the token choose its algorithm or key, then write one that fixes both and checks purpose, audience, and expiry.",
+          "likely_misconceptions": [
+            "A valid signature means the message was meant for this service",
+            "The token header is a trustworthy place to choose verification rules"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it04",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Publishing, Rotating, and Revoking Message Keys",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Key ID lookup",
+            "Overlapping verification window",
+            "Authenticated public-key distribution",
+            "Emergency revocation"
+          ],
+          "target_mental_model": "Plan rollover for a shared webhook secret and an Ed25519 signing key so planned rotation drops no genuine message and a stolen key is cut off.",
+          "likely_misconceptions": [
+            "Public keys can be fetched from anywhere because they are public",
+            "Sender and receiver can swap keys at the same instant"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Build-and-Audit Drill: A Webhook Receiver",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Verification pipeline ordering",
+            "Rejection-path testing"
+          ],
+          "target_mental_model": "Write a receiver from a blank page, then find the planted byte-handling, timing, replay, and key-selection bugs in another.",
+          "likely_misconceptions": [
+            "Passing the happy-path test shows the verifier is sound"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "PKI and X.509: Whose Public Key Is This?",
+      "summary": "Start from a disabled certificate check and derive every validation rule from the impersonation it prevents.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Broken Snippet: verify=False",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Man-in-the-middle interception",
+            "Public-key substitution",
+            "Endpoint authentication"
+          ],
+          "target_mental_model": "Trace an interceptor swapping in its own public key and reading an 'encrypted' connection when verification is off.",
+          "likely_misconceptions": [
+            "An encrypted connection is automatically to the right server",
+            "Skipping verification is fine on a private network"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Certificates: Signed Name-to-Key Statements",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Subject name and public key",
+            "Issuer signature",
+            "Proof of private-key possession"
+          ],
+          "target_mental_model": "Read a simplified certificate, state what the issuer asserts, and explain what else the peer must prove.",
+          "likely_misconceptions": [
+            "Presenting a certificate alone proves identity",
+            "A certificate contains the private key"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Chains and Trust Anchors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Root trust anchor",
+            "Intermediate certificate authority (CA)",
+            "Chain building"
+          ],
+          "target_mental_model": "Build a leaf-to-root path, say which key verifies which signature, and reject a well-signed chain that ends at an untrusted root.",
+          "likely_misconceptions": [
+            "A chain is trustworthy because every certificate in it is signed"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Time and Authority Checks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Validity period",
+            "CA flag and path length (basic constraints)",
+            "Key usage and extended key usage"
+          ],
+          "target_mental_model": "Show how an ordinary server key could issue fake certificates if the CA flag is ignored, and apply each check to candidate chains.",
+          "likely_misconceptions": [
+            "Any certificate chaining to a trusted root may issue others or serve any purpose"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Name Matching: Is This Who I Meant to Call?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Subject Alternative Name",
+            "Wildcard matching rules",
+            "Expected identity chosen by the caller"
+          ],
+          "target_mental_model": "Accept or reject hostname and certificate-name pairs and explain why a perfectly valid certificate for another name must fail.",
+          "likely_misconceptions": [
+            "A trusted chain is enough and the name is cosmetic",
+            "*.example.com also covers a.b.example.com"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Revocation and Short-Lived Certificates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Revocation lists and online status checks",
+            "Soft-fail versus hard-fail",
+            "Short certificate lifetimes"
+          ],
+          "target_mental_model": "Predict whether a stolen, revoked key is still accepted under each policy and choose a policy for internal services.",
+          "likely_misconceptions": [
+            "Revocation takes effect everywhere immediately"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Running a Private CA",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Certificate signing request",
+            "Automated issuance and renewal",
+            "Trust-bundle overlap for root rotation"
+          ],
+          "target_mental_model": "Design identity proofing, issuance, and renewal for services and sequence a root rotation with no outage.",
+          "likely_misconceptions": [
+            "Replacing a root is a single switch",
+            "A CA should sign any well-formed signing request"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Audit Drill: Broken Certificate Validation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Unsafe trust-callback patterns",
+            "Ordered validation decision",
+            "Certificate or key pinning"
+          ],
+          "target_mental_model": "Find the flaw in accept-all callbacks, swallowed errors, and substring name checks, and write the full validation decision from memory.",
+          "likely_misconceptions": [
+            "A custom verification callback can only add checks",
+            "Certificate pinning is a safe reason to remove validation"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch07.it01",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "TLS 1.3, mTLS, End-to-End Authenticity, and Capstones",
+      "summary": "Assemble earlier primitives into TLS and mTLS, mark where transport protection ends, then design and audit unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Agreeing on a Secret in Public",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it07",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Toy Diffie-Hellman exchange",
+            "Ephemeral keys (X25519) and forward secrecy",
+            "Interception of an unauthenticated exchange"
+          ],
+          "target_mental_model": "Compute a small-number exchange by hand, derive why both sides get the same value, and show an attacker running two separate exchanges.",
+          "likely_misconceptions": [
+            "Diffie-Hellman by itself authenticates the other side",
+            "Forward secrecy protects a session while an endpoint is compromised"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The TLS 1.3 Handshake",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch07.it08",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Key shares in the hello messages",
+            "Certificate and CertificateVerify over the transcript",
+            "Finished check"
+          ],
+          "target_mental_model": "Draw the handshake from memory and say which message stops a substituted key share, a copied certificate, and an edited negotiation.",
+          "likely_misconceptions": [
+            "The certificate's key encrypts all the application data"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch07.it02",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Traffic Keys, Records, and Early Data",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it06",
+            "ch06.it02",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "HKDF key schedule",
+            "Sequence-number record nonces",
+            "0-RTT early-data replay"
+          ],
+          "target_mental_model": "Explain how TLS meets the nonce and key-separation invariants and decide which requests must never be sent as early data.",
+          "likely_misconceptions": [
+            "Early (0-RTT) data has the same replay protection as the rest of the connection",
+            "One traffic key protects both directions"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Mutual TLS: Identity Is Not Permission",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it07",
+            "ch07.it08",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Client certificate authentication",
+            "Workload identity named in the certificate",
+            "Authentication versus authorization"
+          ],
+          "target_mental_model": "Write server acceptance logic that requires a client certificate, validates chain and purpose, then checks that identity's permissions.",
+          "likely_misconceptions": [
+            "Any certificate from our CA may call any service",
+            "Optionally requesting a client certificate still enforces it"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Broken Snippet: Trusting a Forwarded Identity Header",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "TLS termination at proxies",
+            "Hop-by-hop protection",
+            "Identity-header spoofing"
+          ],
+          "target_mental_model": "Trace a request through a load balancer and message queue, mark where each TLS guarantee ends, and spoof the identity header a backend trusts.",
+          "likely_misconceptions": [
+            "Transport TLS provides end-to-end application authenticity",
+            "Only the proxy can ever reach the backend"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Authenticity That Survives the Middle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it09",
+            "ch06.it05",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Message-level signature or AEAD across intermediaries",
+            "Binding operation, target, body, and freshness",
+            "Layering message protection over mTLS"
+          ],
+          "target_mental_model": "Decide when mTLS suffices and when a message must stay verifiable through proxies, queues, and storage, and specify what protection covers.",
+          "likely_misconceptions": [
+            "With mTLS everywhere, message signatures are always redundant",
+            "A signed body is safe to accept at any endpoint or time"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone I: From Requirement to Construction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch05.it08",
+            "ch06.it07",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Threat-model-first decision procedure",
+            "Explicit non-guarantees"
+          ],
+          "target_mental_model": "For unseen data-protection and service-authentication requirements, write from memory the goals, attacker, primitives, formats, and limits.",
+          "likely_misconceptions": [
+            "Picking the strongest-sounding primitives is the design"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it08",
+            "ch04.it04",
+            "ch05.it02",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone II: Key Lifecycle for an Unseen System",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it07",
+            "ch06.it06",
+            "ch07.it07",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Key inventory",
+            "Rotation and compromise runbook"
+          ],
+          "target_mental_model": "For your own capstone design, record every key's origin, scope, holder, states, rotation steps, and compromise response unaided.",
+          "likely_misconceptions": [
+            "Key management can be added after the cryptography ships"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Capstone III: Unaided Composition Audit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it08",
+            "ch04.it07",
+            "ch07.it08",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Layered audit pass (primitive, composition, key, protocol)",
+            "Exploit-based severity ranking"
+          ],
+          "target_mental_model": "Audit an unfamiliar multi-service codebase with interleaved planted bugs, giving an attack, root cause, and repaired code for each.",
+          "likely_misconceptions": [
+            "Standard libraries and 256-bit keys mean the system is probably safe"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it06",
+            "ch03.it01",
+            "ch06.it02",
+            "ch07.it01",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 4
+        }
+      ]
+    }
+  ]
+}
