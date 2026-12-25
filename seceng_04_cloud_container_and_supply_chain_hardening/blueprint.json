@@ -1,0 +1,2090 @@
+{
+  "schema_version": 2,
+  "topic": "SecEng 04 — Cloud Container and Supply Chain Hardening",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen cloud deployment bundle (containerfiles, orchestrator manifests, IAM policy documents, and CI/CD workflow YAML), trace end-to-end container-breakout, IAM privilege-escalation, and build-pipeline compromise paths, and produce hardened least-privilege configurations with verifiable isolation invariants unaided, without vendor security-posture scanners.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Creating, editing, and saving plain-text files",
+    "Reading technical English",
+    "Basic whole-number arithmetic",
+    "Everyday reasoning with and, or, not"
+  ],
+  "pretraining_gaps": [
+    "Processes, the kernel, and system calls",
+    "Linux users, groups, and file permission checks",
+    "Filesystem paths and mounts",
+    "Reading and writing JSON and YAML",
+    "IP addresses, ports, and API requests",
+    "Authentication, authorization, credentials, and least privilege",
+    "Attack paths and testable security invariants"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: The Machine, Its Config Files, and the Security Questions",
+      "summary": "Builds from zero the process, permission, filesystem, config, network, and identity basics that namespaces, capabilities, and policy evaluation rest on, so none is assumed from earlier study.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Processes, the Kernel, and System Calls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Creating, editing, and saving plain-text files"
+          ],
+          "concepts_introduced": [
+            "Process and process ID",
+            "Kernel",
+            "System call",
+            "Shell commands and the /proc view"
+          ],
+          "target_mental_model": "Types commands to list processes and read one process's status file, and predicts which of its actions must be requested from the kernel.",
+          "likely_misconceptions": [
+            "A program touches files and the network directly, with no kernel in between",
+            "A program on disk and a running process are the same thing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Users, Groups, and Permission Checks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Numeric user and group IDs",
+            "Owner, group, and other permission bits",
+            "Root (UID 0)"
+          ],
+          "target_mental_model": "Given a process's IDs and an ls -l line, predicts whether read, write, or execute succeeds and writes the command that tightens the file mode.",
+          "likely_misconceptions": [
+            "The kernel checks usernames rather than numeric IDs",
+            "The owner also receives whatever the group and other bits allow"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "The Filesystem Tree and Mounts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Path lookup from the root directory",
+            "Mount point and mount table",
+            "Read-only mount"
+          ],
+          "target_mental_model": "Reads a mount listing, says which filesystem serves a given path, and predicts whether a write there fails even for root.",
+          "likely_misconceptions": [
+            "Every path lives on one disk",
+            "Root's file permissions let it write through a read-only mount"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Writing JSON and YAML by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Creating, editing, and saving plain-text files"
+          ],
+          "concepts_introduced": [
+            "Key-value map",
+            "List",
+            "Nesting and indentation"
+          ],
+          "target_mental_model": "Writes one nested structure in both JSON and YAML from a blank file and predicts how an indentation change moves a field to another parent.",
+          "likely_misconceptions": [
+            "YAML indentation is only cosmetic",
+            "A field under the wrong parent is always rejected by the tool reading it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Addresses, Ports, and API Requests",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "IP address and port",
+            "Client and server",
+            "API request and response"
+          ],
+          "target_mental_model": "Given a request log line, names who initiated it, what received it, and which operation was asked for.",
+          "likely_misconceptions": [
+            "A service on a private or local address is unreachable to attackers",
+            "Only separate computers can send requests to a server"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Identity, Permission, and Credentials",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Authentication",
+            "Authorization",
+            "Bearer credential",
+            "Least privilege"
+          ],
+          "target_mental_model": "Separates the identity check from the permission check for a request and predicts what someone who copies the credential can do, and for how long.",
+          "likely_misconceptions": [
+            "A stolen token is useless outside the program it was issued to",
+            "Proving identity is the same as being allowed"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Attack Paths and Testable Invariants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Foothold and trust boundary",
+            "Attack path as chained preconditions",
+            "Invariant paired with a probe that can fail"
+          ],
+          "target_mental_model": "Turns 'the app is isolated' into a precise statement plus a command or request whose result would show it is false.",
+          "likely_misconceptions": [
+            "A control is verified because it appears in a config file",
+            "One failed attack attempt shows that no path exists"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "A Container Is a Process: Namespaces and the Shared Kernel",
+      "summary": "Host-side and container-side inspect output shows that a container is an ordinary process given restricted views of one shared kernel.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "One Process, Two Views",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Container as an ordinary host process",
+            "Image versus running container",
+            "Container runtime"
+          ],
+          "target_mental_model": "Matches a process seen inside a container to the same process on the host and predicts what the host sees that the container cannot.",
+          "likely_misconceptions": [
+            "A container is a small virtual machine that boots its own operating system",
+            "The image and the running container are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Reading Namespace Identifiers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Kernel namespace",
+            "Namespace links under /proc/<pid>/ns",
+            "Shared versus separate view"
+          ],
+          "target_mental_model": "Writes the commands that list two processes' namespace links and states, type by type, which views they share.",
+          "likely_misconceptions": [
+            "A container is one single namespace",
+            "A container is separated from the host in every namespace type by default"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "PID Namespaces and One-Way Visibility",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Nested PID numbering",
+            "One-way visibility",
+            "Namespace init (PID 1)"
+          ],
+          "target_mental_model": "Given nested PID namespaces, predicts each process's number at every level and which processes can signal which.",
+          "likely_misconceptions": [
+            "Parent and child namespaces see each other equally",
+            "PID 1 in a container is the host's init process"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Mount Namespaces and the Container Root",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Private mount table",
+            "Root filesystem switch",
+            "Bind mount"
+          ],
+          "target_mental_model": "Compares two mount listings, separates image files from bound-in host files, and predicts whether a write changes the host.",
+          "likely_misconceptions": [
+            "A new mount namespace starts out empty",
+            "Writes through a bind mount stay inside the container"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Network, IPC, and Hostname Namespaces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Network namespace",
+            "Inter-process communication (IPC) namespace",
+            "Hostname (UTS) namespace"
+          ],
+          "target_mental_model": "Predicts what a process can reach, read, or rename when each of these namespaces is shared with the host.",
+          "likely_misconceptions": [
+            "A private network namespace means no network access",
+            "localhost inside a container means the host machine"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "User Namespaces and UID Mapping",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "User namespace",
+            "UID map range",
+            "Privilege relative to a namespace"
+          ],
+          "target_mental_model": "Derives the host UID for any in-container UID from a uid_map line by offset arithmetic and predicts file access for container root.",
+          "likely_misconceptions": [
+            "Root inside a container is automatically unprivileged on the host",
+            "A user namespace makes running as root inside entirely risk-free"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Build Isolation by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Creating namespaces with unshare",
+            "Mounting a fresh /proc",
+            "Control group (cgroup) resource limit"
+          ],
+          "target_mental_model": "Writes from memory the commands that start a shell in new namespaces under a process or memory cap, then tests each separation with a probe.",
+          "likely_misconceptions": [
+            "A new PID namespace alone makes ps show only its own processes",
+            "Resource limits hide other processes and files from a container"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "One Kernel: Why a Container Is Not a VM",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Shared-kernel attack surface",
+            "Virtual machine with its own guest kernel",
+            "Sandboxed runtime"
+          ],
+          "target_mental_model": "Compares kernel version output across host, container, and VM, and predicts how far a kernel bug reaches in each, including under a sandboxed runtime.",
+          "likely_misconceptions": [
+            "Containers provide VM-grade kernel isolation",
+            "With every namespace in place, a kernel vulnerability stays inside the container"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Taking Privilege Apart: Capabilities, Seccomp, and Mandatory Access Control",
+      "summary": "Root is decomposed into capabilities, system calls, and access profiles, each read from real output and then constrained by the learner.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Capabilities: Root in Pieces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Linux capability",
+            "Capability check on a privileged operation",
+            "Dropping and adding capabilities"
+          ],
+          "target_mental_model": "Given a capability list and an operation such as changing file ownership or mounting a filesystem, predicts success or failure.",
+          "likely_misconceptions": [
+            "A non-root process can never hold a capability",
+            "UID 0 always holds every capability"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Decoding a Capability Mask",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "Basic whole-number arithmetic"
+          ],
+          "concepts_introduced": [
+            "Hexadecimal digit as four bits",
+            "Bit position as capability number",
+            "Capability lines in process status"
+          ],
+          "target_mental_model": "Derives digit by digit which capabilities a hex mask from /proc/<pid>/status contains, without a decoder tool.",
+          "likely_misconceptions": [
+            "The hex value counts how many capabilities are held",
+            "Bit positions are numbered from the left"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Five Capability Sets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Permitted set",
+            "Effective set",
+            "Bounding set",
+            "Inheritable and ambient sets"
+          ],
+          "target_mental_model": "Reads the five mask lines and predicts what a process can use now, can switch on, and could still receive at a later program launch.",
+          "likely_misconceptions": [
+            "Only the effective set matters for risk",
+            "Lowering a capability from the effective set removes it permanently"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Gaining Privilege at Program Launch",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Set-user-ID root binary",
+            "File capabilities",
+            "no_new_privs flag"
+          ],
+          "target_mental_model": "Derives step by step what a launched program can hold, given the file's privileges and the bounding set, with and without no_new_privs.",
+          "likely_misconceptions": [
+            "Running as non-root guarantees there is no way back to root",
+            "no_new_privs strips privileges the process already holds"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Reading a Seccomp Profile",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "System-call filter (seccomp)",
+            "Default action",
+            "Per-call rule",
+            "Argument condition"
+          ],
+          "target_mental_model": "Given a JSON profile and a system call with arguments, predicts whether it passes the filter, returns an error, or kills the process.",
+          "likely_misconceptions": [
+            "Seccomp can restrict which file paths a program opens",
+            "A call the filter allows is thereby guaranteed to be permitted"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Writing a Deny-by-Default Profile From a Trace",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "System-call tracing",
+            "Allowlist construction",
+            "Code-path coverage gap"
+          ],
+          "target_mental_model": "Traces a small program, writes its allowlist from a blank file, and shows that a needed call works while a forbidden one fails.",
+          "likely_misconceptions": [
+            "One successful run reveals every call a program needs",
+            "Blocking known dangerous calls is equivalent to allowing only needed ones"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Mandatory Access Control Profiles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Linux Security Module policy",
+            "Path-based and label-based rules",
+            "Denial audit log"
+          ],
+          "target_mental_model": "Reads a short path profile or label pair and predicts which accesses are refused even to root with matching file permissions.",
+          "likely_misconceptions": [
+            "A file's owner can relax a mandatory policy",
+            "A mandatory access profile replaces capability and permission checks"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Which Layer Said No?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Layered refusal: every check must pass",
+            "Error code as a partial clue",
+            "Isolation boundary inventory"
+          ],
+          "target_mental_model": "For a failed operation, checks the call filter, permissions and capabilities, access profile, and mount options, names the blocker, and writes a confirming probe.",
+          "likely_misconceptions": [
+            "'Operation not permitted' identifies which control blocked the call",
+            "Loosening one layer is safe because the other layers are redundant"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Breaking Out, and Building Images That Resist",
+      "summary": "Each breakout path is traced from a concrete setting to host control, then severed by images and run settings the learner writes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Tracing a Breakout Path",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it08",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Precondition-action-gain notation",
+            "Evidence for each step",
+            "Cut point"
+          ],
+          "target_mental_model": "Writes a path from code execution inside a container to an effect on the host, justifying each step with an observed setting and marking where to cut it.",
+          "likely_misconceptions": [
+            "Breakout always requires a software vulnerability",
+            "Removing a tool the attacker might use removes the path"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Host Mounts and Control Sockets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Writable host path",
+            "Sensitive host locations",
+            "Runtime control socket"
+          ],
+          "target_mental_model": "From mount output, traces how a bound host directory or runtime socket yields host control and states which mount must go.",
+          "likely_misconceptions": [
+            "Mounting the runtime socket read-only stops requests to its API",
+            "A read-only host mount is harmless"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Dangerous Capabilities and Shared Host Namespaces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Administration and kernel-module capabilities",
+            "Process tracing across shared host PIDs",
+            "Capability-namespace combination"
+          ],
+          "target_mental_model": "For each capability and namespace combination, predicts the concrete effect a compromised process can have on the host and by what mechanism.",
+          "likely_misconceptions": [
+            "Each setting can be judged on its own",
+            "Adding one capability is always a small, contained change"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Privileged Mode: Many Guards Off at Once",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch02.it07",
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Privileged container",
+            "Host device access",
+            "Writable kernel interface"
+          ],
+          "target_mental_model": "Compares inspect output of a default and a privileged container and traces one complete host-takeover path from the differences.",
+          "likely_misconceptions": [
+            "Privileged only means running as root",
+            "Default seccomp and access profiles still confine a privileged container"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Containerfiles, Layers, and Build Context",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Build instruction",
+            "Image layer",
+            "Build context",
+            "Runtime user instruction (USER)"
+          ],
+          "target_mental_model": "Writes a working containerfile from a blank file and predicts which files land in which layer and which UID the process starts as.",
+          "likely_misconceptions": [
+            "Copying the whole build context picks up only source code",
+            "A container runs as an unprivileged user unless told otherwise"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Secrets That Survive in Layers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Layer history",
+            "Build-argument exposure",
+            "Build-time secret mount"
+          ],
+          "target_mental_model": "Recovers a 'deleted' secret from an image and rewrites the build so the secret never enters a layer or image metadata.",
+          "likely_misconceptions": [
+            "Deleting a file in a later instruction removes it from the image",
+            "Build arguments are private to the build"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Tags Move, Digests Do Not",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Cryptographic hash",
+            "Content digest",
+            "Mutable tag"
+          ],
+          "target_mental_model": "Predicts what a rebuild pulls under a tag versus a digest and writes a pinned base-image reference.",
+          "likely_misconceptions": [
+            "The same tag always names the same image",
+            "Pinning a digest shows that the image is safe"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Build and Run a Hardened Container",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it06",
+            "ch03.it04",
+            "ch03.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Multi-stage build",
+            "Minimal non-root runtime image",
+            "Runtime restriction flags"
+          ],
+          "target_mental_model": "Writes a containerfile and run settings from blank that drop capabilities, block privilege gain, filter calls, and keep the root filesystem read-only, then tests each.",
+          "likely_misconceptions": [
+            "A minimal image prevents breakout",
+            "A non-root user set in the image cannot be overridden at run time"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it08",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Orchestrator Manifests: From PodSpec to Cluster Blast Radius",
+      "summary": "Manifests are read as kernel settings, identities, and network reach, then hardened and enforced at admission.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Reading a PodSpec",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Cluster, node, and pod",
+            "Declarative manifest",
+            "Cluster API server",
+            "Cluster namespace, distinct from kernel namespaces"
+          ],
+          "target_mental_model": "Given a manifest, states what will run, where, and which API request creates it.",
+          "likely_misconceptions": [
+            "A cluster namespace isolates workloads the way kernel namespaces do",
+            "A pod and a container are the same thing"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "securityContext as Kernel Controls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Pod-level and container-level securityContext",
+            "Non-root and UID fields",
+            "Capability and privilege-escalation fields",
+            "Read-only root filesystem field"
+          ],
+          "target_mental_model": "Translates each field into the capability, identity, or launch behavior it causes and writes the block from memory.",
+          "likely_misconceptions": [
+            "runAsNonRoot converts a root image into a non-root one",
+            "allowPrivilegeEscalation: false drops all capabilities"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Seccomp and Access Profiles in Manifests",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch02.it07",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Runtime default profile",
+            "Node-local custom profile",
+            "Behavior when the profile field is absent"
+          ],
+          "target_mental_model": "Predicts which system-call filter a pod receives under each setting, including none, and writes the reference to a custom profile.",
+          "likely_misconceptions": [
+            "Every pod gets a default seccomp profile without any configuration",
+            "A custom profile named in a manifest is copied to nodes automatically"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Fields That Reach Into the Node",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "hostPath volume",
+            "Host PID, network, and IPC flags",
+            "Privileged field"
+          ],
+          "target_mental_model": "Reads a manifest unaided and traces a node-takeover or node-data path from each host-reaching field.",
+          "likely_misconceptions": [
+            "Pod boundaries still hold when a host namespace is shared",
+            "A non-root pod can safely mount any host path"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Service Accounts and Mounted Tokens",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Service account identity",
+            "Token file inside the pod",
+            "Token automount setting"
+          ],
+          "target_mental_model": "Locates the credential in a running pod, predicts what stealing it allows, and writes the setting that withholds it.",
+          "likely_misconceptions": [
+            "A pod with no service account listed has no identity",
+            "Only software written to call the cluster API can use the token"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "RBAC as a Permission Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Role and ClusterRole",
+            "Binding and its scope",
+            "Verb-resource rule"
+          ],
+          "target_mental_model": "Computes by hand what a service account may do in each cluster namespace and writes the narrowest role and binding for a stated need.",
+          "likely_misconceptions": [
+            "One RBAC rule can deny what another binding grants",
+            "A ClusterRole always grants access across the whole cluster"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Escalation Inside Ordinary Cluster Permissions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it04",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Workload creation as indirect access",
+            "Secret reading as credential theft",
+            "Bind, escalate, and impersonate verbs"
+          ],
+          "target_mental_model": "Traces how a principal with only pod-create or secret-read rights reaches a stronger identity or the node.",
+          "likely_misconceptions": [
+            "A role without wildcards cannot lead to escalation",
+            "Permission to create pods only lets you run code with your own rights"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Admission Control and Pod Security Levels",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Admission check before an object is stored",
+            "Privileged, baseline, and restricted levels",
+            "Policy rule as a true-or-false test on a manifest"
+          ],
+          "target_mental_model": "Predicts whether a manifest is admitted at each level and writes one custom rule that rejects a forbidden field.",
+          "likely_misconceptions": [
+            "Tightening admission repairs workloads already running",
+            "The restricted level also vets RBAC and image origin"
+          ],
+          "spiral_links": [
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it09",
+          "item_index": 9,
+          "title": "Network Policy and the Metadata Endpoint",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Default-deny network policy",
+            "Explicit ingress and egress allows",
+            "Instance metadata endpoint"
+          ],
+          "target_mental_model": "Predicts which connections succeed under a set of policies and writes egress rules that keep pods from the node's credentials.",
+          "likely_misconceptions": [
+            "Pods are isolated from each other by default",
+            "Creating a network policy guarantees that something enforces it"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch04.it10",
+          "item_index": 10,
+          "title": "Harden a Workload End to End",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it08",
+            "ch04.it07",
+            "ch04.it08",
+            "ch04.it09"
+          ],
+          "concepts_introduced": [
+            "Least-privilege manifest set",
+            "Permission query for a given identity",
+            "In-pod negative probe"
+          ],
+          "target_mental_model": "From blank files, writes the pod, identity, RBAC, and network manifests for a described service and shows that each forbidden action fails.",
+          "likely_misconceptions": [
+            "A manifest that applies cleanly is hardened",
+            "Confirming the app still works verifies the hardening"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "IAM Evaluation: A Policy Engine You Run by Hand",
+      "summary": "A vendor-neutral evaluator is assembled one request at a time from JSON statements until every allow or deny can be derived by hand.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Anatomy of an Authorization Request",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Cloud provider API",
+            "Principal",
+            "Action and resource",
+            "Request context"
+          ],
+          "target_mental_model": "Rewrites a described cloud operation as principal, action, resource, and context values.",
+          "likely_misconceptions": [
+            "Permissions attach to a console or tool rather than to API requests",
+            "The machine making a call and the principal are the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Writing a Policy Statement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Policy statement",
+            "Effect field",
+            "Action and resource lists"
+          ],
+          "target_mental_model": "Writes valid JSON statements from an access requirement and reads each back as one plain sentence.",
+          "likely_misconceptions": [
+            "A policy describes a person rather than a set of matching requests",
+            "Every action can be narrowed to a specific resource"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Default Deny, Allow, and Explicit Deny",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Implicit deny",
+            "Explicit allow",
+            "Explicit deny precedence"
+          ],
+          "target_mental_model": "Given several statements and a request, derives the decision and names the statement that settles it.",
+          "likely_misconceptions": [
+            "The last or most specific statement wins",
+            "A request with no matching deny is allowed"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Wildcards and Negated Matches",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Pattern matching on names",
+            "Negated element (NotAction style)",
+            "Match-set drift as services add actions"
+          ],
+          "target_mental_model": "Expands a pattern against an action list by hand and finds unintended matches, including those created by negation.",
+          "likely_misconceptions": [
+            "An allow-everything-except statement denies the excluded actions",
+            "A wildcard covers only the actions that existed when it was written"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Conditions and Missing Context",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Condition operator",
+            "Context key",
+            "Behavior when a key is absent"
+          ],
+          "target_mental_model": "Evaluates conditional allows and denies for requests whose context matches, differs, or is missing.",
+          "likely_misconceptions": [
+            "A condition on one allow also restricts the other allows",
+            "A condition on a missing key is simply ignored"
+          ],
+          "spiral_links": [
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Identity, Resource, and Trust Policies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Identity-attached policy",
+            "Resource-attached policy",
+            "Role trust policy",
+            "Temporary role session"
+          ],
+          "target_mental_model": "Determines which documents are consulted for a direct call and for assuming a role, and whose consent each requires.",
+          "likely_misconceptions": [
+            "A principal's own policies reveal everything it can access",
+            "Permission to assume a role works even if the role does not trust the caller"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Ceilings That Never Grant",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Permission boundary",
+            "Organization guardrail",
+            "Session restriction",
+            "Effective set: grants within ceilings, minus denies"
+          ],
+          "target_mental_model": "Derives the effective permission set step by step by limiting grants with each applicable ceiling and removing explicit denies.",
+          "likely_misconceptions": [
+            "A boundary or organization policy that lists an action grants it",
+            "Each ceiling limits every grant path identically on every provider"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Full Decision Traces by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Ordered evaluation checklist",
+            "Decision test table",
+            "Expected-deny case"
+          ],
+          "target_mental_model": "Produces a decision table for an unseen policy set unaided, then edits the policies until every expected allow and deny holds.",
+          "likely_misconceptions": [
+            "A policy is correct once the intended action succeeds",
+            "A policy's name tells you what it permits"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "IAM Policy Graphs and Transitive Escalation",
+      "summary": "Individual decisions become a reachability graph showing how narrow-looking grants compose into administrator access and where to cut them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Drawing the Policy Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Identity and resource nodes",
+            "Can-become edge",
+            "Can-control edge"
+          ],
+          "target_mental_model": "Converts policies and trust documents into a labeled directed graph, citing the statement behind every edge.",
+          "likely_misconceptions": [
+            "A principal's risk equals its directly listed permissions",
+            "Access follows the organization chart rather than the documents"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Role Chains and Reachability",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Transitive reachability",
+            "Worklist search",
+            "High-value target nodes"
+          ],
+          "target_mental_model": "Derives every node reachable from a starting principal by running the worklist search by hand until nothing new appears.",
+          "likely_misconceptions": [
+            "A role two hops away is out of reach",
+            "Finding one path completes the search"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Edges Through Compute",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Passing a role to a service",
+            "Launching compute that runs as that role",
+            "Replacing code that already runs as a role"
+          ],
+          "target_mental_model": "Traces how permission to launch or modify a workload yields that workload's authority without assuming its role directly.",
+          "likely_misconceptions": [
+            "A role's trust policy must name you before you can wield its permissions",
+            "Deployment permissions are harmless operational access"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Edges That Rewrite the Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Policy creation, versioning, or attachment",
+            "Trust policy modification",
+            "Credential creation for another principal"
+          ],
+          "target_mental_model": "Finds every statement that lets a principal change authority, its own or another's, and adds the resulting edges.",
+          "likely_misconceptions": [
+            "Write access limited to one named policy is always safe",
+            "Creating a credential for another user gives no new power"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Cross-Account Trust and the Confused Deputy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "External principal trust",
+            "Confused deputy",
+            "Caller-binding condition"
+          ],
+          "target_mental_model": "Predicts who else can use a broad trust statement and writes the condition that ties it to the one intended caller.",
+          "likely_misconceptions": [
+            "Trusting a vendor's account admits only the vendor's intended use",
+            "A hard-to-guess role name is access control"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "From Pod and Node to Cloud Role",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch04.it09",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Node instance role",
+            "Credentials served by the metadata endpoint",
+            "Per-workload cloud identity mapping"
+          ],
+          "target_mental_model": "Extends the graph from a compromised pod into cloud IAM and writes the changes that stop pods inheriting node authority.",
+          "likely_misconceptions": [
+            "Cluster RBAC limits what stolen cloud credentials can do",
+            "A pod can use only the cloud permissions assigned to it"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it09"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "No Wildcards, Still Administrator",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Composite escalation",
+            "Harmful permission combination",
+            "Conditional edge"
+          ],
+          "target_mental_model": "Finds a complete route to administrator in a wildcard-free policy set and explains which combination of grants creates it.",
+          "likely_misconceptions": [
+            "Removing wildcards eliminates transitive escalation",
+            "Reviewing permissions one at a time is enough"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Cut Paths and State the Invariant",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Permission set derived from required calls",
+            "Edge cut by scoping or guardrail",
+            "Non-reachability invariant"
+          ],
+          "target_mental_model": "Rewrites policies so required calls still succeed, reruns the reachability search, and records denied requests showing each route is cut.",
+          "likely_misconceptions": [
+            "One explicit deny on the final action closes every route",
+            "Least privilege means deleting permissions until something breaks"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it07",
+            "ch05.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "CI/CD Workflows: How Pipelines Get Compromised",
+      "summary": "GitHub-style workflow files are read as programs that can mix untrusted input, borrowed code, and credentials, which hardening must keep apart.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Commits, Pull Requests, and Forks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Commit and commit hash",
+            "Branch and branch protection",
+            "Pull request from a fork"
+          ],
+          "target_mental_model": "States who can change which code and what review stands between a stranger's commit and the main branch.",
+          "likely_misconceptions": [
+            "Only people with write access can put code in front of the pipeline",
+            "Nothing from a contribution can run until it is merged"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Anatomy of a Workflow File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Event trigger",
+            "Job and step",
+            "Runner",
+            "Reusable action"
+          ],
+          "target_mental_model": "Writes a minimal build workflow from a blank file and predicts what runs, on which machine, for a given event.",
+          "likely_misconceptions": [
+            "All jobs share one filesystem and environment",
+            "A workflow runs only the commands visibly written in it"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Pipeline Tokens and Secrets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Automatic repository token",
+            "Permissions block",
+            "Secrets passed as environment variables"
+          ],
+          "target_mental_model": "Lists which steps can reach each credential and writes per-job permissions granting only what the job uses.",
+          "likely_misconceptions": [
+            "Log masking stops a malicious step from sending a secret elsewhere",
+            "A secret given to one step is safe from all other steps in the job"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Privileged Triggers Meet Untrusted Code",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Restricted pull-request run",
+            "Trigger that runs with base-repository authority",
+            "Checkout of contributor-controlled code"
+          ],
+          "target_mental_model": "Traces how a fork's pull request can obtain secrets or write access through a privileged trigger and describes the job split that prevents it.",
+          "likely_misconceptions": [
+            "A trusted workflow file means only trusted code executes",
+            "Fork pull requests can never reach secrets"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Script Injection Through Event Fields",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Expression substitution before the shell runs",
+            "Attacker-controlled event field",
+            "Quoted environment-variable pass-through"
+          ],
+          "target_mental_model": "Shows how a crafted title or branch name becomes shell commands and rewrites the step so the value remains data.",
+          "likely_misconceptions": [
+            "Putting quotes around the substituted expression makes it safe",
+            "Titles and branch names are harmless metadata"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Borrowed Code: Actions and Dependencies",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Full commit-hash pinning",
+            "Dependency lockfile with hashes",
+            "Install-time script",
+            "Transitive third-party code"
+          ],
+          "target_mental_model": "Inventories every outside code source in a build, predicts which can change without a commit to this repository, and pins them.",
+          "likely_misconceptions": [
+            "A version tag on a third-party action never moves",
+            "Pinning the top-level action fixes everything it fetches"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 4
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Channels Between Trust Levels",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Shared build cache",
+            "Artifact handed between jobs",
+            "Persistent self-hosted runner"
+          ],
+          "target_mental_model": "Traces how an untrusted job plants data that a later privileged job consumes and places a separation or check on each channel.",
+          "likely_misconceptions": [
+            "Fresh machines mean nothing carries over between runs",
+            "Files produced by our own pipeline are automatically trustworthy"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Harden a Workflow From Blank",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Split of untrusted build and privileged release",
+            "Protected deployment environment",
+            "Hostile-input test"
+          ],
+          "target_mental_model": "Writes a hardened multi-job workflow unaided and shows with hostile inputs that no untrusted route reaches a credential.",
+          "likely_misconceptions": [
+            "A manual approval guarantees that what executes was reviewed",
+            "A passing pipeline run shows the pipeline is secure"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Pipeline Identity and Artifact Provenance",
+      "summary": "One artifact is followed from source commit to running pod, asking who vouches for each link and what a vulnerability scan cannot see.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Signatures and Signed Claims",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Private and public key pair",
+            "Signature verification",
+            "Signed claims token"
+          ],
+          "target_mental_model": "Predicts which tampering a signature check detects and what it still cannot reveal about the signer's honesty.",
+          "likely_misconceptions": [
+            "Signing something hides its contents",
+            "A valid signature means the content is safe"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Federated Pipeline Identity With OIDC",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch07.it03",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Identity provider and issuer",
+            "Subject and audience claims",
+            "Exchange for short-lived credentials"
+          ],
+          "target_mental_model": "Traces a token from pipeline job to cloud role session and states what is verified at each hop.",
+          "likely_misconceptions": [
+            "Any token signed by the right issuer belongs to our repository",
+            "Short-lived credentials cannot do real damage"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Writing OIDC Trust Conditions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch07.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Exact subject match",
+            "Audience restriction",
+            "Branch or environment binding"
+          ],
+          "target_mental_model": "Writes a trust policy from memory and predicts whether validly signed tokens from other repositories, branches, or pull requests are accepted.",
+          "likely_misconceptions": [
+            "Replacing stored keys with OIDC is secure by default",
+            "A trailing wildcard in the subject condition widens access only slightly"
+          ],
+          "spiral_links": [
+            "ch06.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "What a Vulnerability Scan Compares",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Software bill of materials (SBOM)",
+            "Matching against a known-vulnerability database",
+            "Vulnerability identifier (CVE)"
+          ],
+          "target_mental_model": "Reproduces a scanner's matching by hand on a short component list and states which kinds of problem can never appear in the output.",
+          "likely_misconceptions": [
+            "Zero reported CVEs means the image has no vulnerabilities",
+            "A bill of materials shows where the software came from"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Clean Scan, Compromised Build",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it07",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Payload injected by a build step",
+            "Source-to-artifact gap",
+            "Dependency substitution"
+          ],
+          "target_mental_model": "Given an image that passes scanning, traces how a tampered step or substituted package placed attacker code in it and names the control that would catch it.",
+          "likely_misconceptions": [
+            "Base-image CVE scanning secures the build supply chain",
+            "A clean source repository means a clean artifact"
+          ],
+          "spiral_links": [
+            "ch03.it08",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Signing an Artifact by Digest",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Signature bound to a digest",
+            "Expected-signer policy",
+            "Keyless signing with a workflow identity"
+          ],
+          "target_mental_model": "Writes the sign and verify steps for a built image and predicts verification results after a retag, a rebuild, or a change of signer.",
+          "likely_misconceptions": [
+            "Signing a tag protects the image behind it",
+            "Any valid signature is good enough to deploy"
+          ],
+          "spiral_links": [
+            "ch03.it07",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Provenance Attestations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Provenance statement",
+            "Builder identity",
+            "Source and build-input references"
+          ],
+          "target_mental_model": "Reads an attestation, decides whether the artifact came from the expected source, workflow, and builder, and flags claims that build steps could have falsified.",
+          "likely_misconceptions": [
+            "Provenance written by the build script is as trustworthy as provenance from an isolated builder",
+            "Provenance shows the source code is free of flaws"
+          ],
+          "spiral_links": [
+            "ch07.it07",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Verify at Deploy: Closing the Chain",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it08",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Admission-time signature and provenance rule",
+            "Chain of custody from commit to pod",
+            "Fail-closed verification"
+          ],
+          "target_mental_model": "Writes the deploy rule that admits only expected artifacts and shows it rejects unsigned, wrong-signer, and wrong-source images.",
+          "likely_misconceptions": [
+            "Verifying inside the pipeline is enough because only the pipeline deploys",
+            "Letting deployments through when the verifier is down is a safe default"
+          ],
+          "spiral_links": [
+            "ch04.it08",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Frameworks and the Unseen Bundle",
+      "summary": "Zero-trust and SLSA abstractions are named only after the mechanics are familiar, then every layer is integrated in unaided tracing, hardening, and verification.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Zero Trust, Named After the Fact",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it09",
+            "ch06.it08",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Explicit verification of every request",
+            "Assume breach and limit blast radius",
+            "Identity rather than network location as the boundary"
+          ],
+          "target_mental_model": "Maps controls already built onto each principle and finds where a design still trusts network location.",
+          "likely_misconceptions": [
+            "Zero trust is a product you install",
+            "Traffic inside a cluster or private network is trustworthy"
+          ],
+          "spiral_links": [
+            "ch04.it09",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "SLSA as Graded Build Guarantees",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Supply-chain integrity framework",
+            "Build level",
+            "Threats outside a level's scope"
+          ],
+          "target_mental_model": "Places a concrete pipeline at a build level from its evidence and lists attacks that level does not address.",
+          "likely_misconceptions": [
+            "A higher level certifies that the code is secure",
+            "Producing any provenance reaches the highest level"
+          ],
+          "spiral_links": [
+            "ch08.it05",
+            "ch08.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Inventory an Unseen Bundle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it10",
+            "ch06.it08",
+            "ch07.it08",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Identity and credential inventory",
+            "Cross-file trust reference",
+            "Translating an unfamiliar dialect into reference terms"
+          ],
+          "target_mental_model": "From new containerfiles, manifests, policies, and workflows, lists entry points, identities, credentials, and targets, including syntax not seen before.",
+          "likely_misconceptions": [
+            "Each file can be reviewed on its own",
+            "Unfamiliar syntax implies an entirely different security model"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Chaining Paths Across Layers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03"
+          ],
+          "concepts_introduced": [
+            "Unified attack graph",
+            "Layer-crossing edge",
+            "Path ranking by effort and damage"
+          ],
+          "target_mental_model": "Traces routes end to end, such as from a fork pull request to node root or cloud administrator, citing a specific line for every step.",
+          "likely_misconceptions": [
+            "Pipeline, cluster, and cloud findings are separate problems",
+            "A chain of individually minor settings is low risk"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch06.it02",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Choose the Cuts and Test Them",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it01",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "Small cut set covering all paths",
+            "Second barrier on severe paths",
+            "Invariant-to-probe traceability"
+          ],
+          "target_mental_model": "Selects a small set of changes that severs every traced path, adds a backup barrier on the worst, and ties each invariant to a probe that fails on regression.",
+          "likely_misconceptions": [
+            "Fixing the first link of a chain is always sufficient",
+            "An added control counts even if it was never tested"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Capstone: Trace an Unseen Deployment",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it02",
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Unaided end-to-end review procedure",
+            "Residual-risk statement"
+          ],
+          "target_mental_model": "Without scanners or hints, reports the breakout, escalation, and pipeline paths in a new bundle with evidence for each and states what remains uncertain.",
+          "likely_misconceptions": [
+            "Finding one critical path completes the review",
+            "Finding no path shows that none exists"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch06.it07",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 2
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Capstone: Harden and Verify the Bundle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it06"
+          ],
+          "concepts_introduced": [
+            "Coordinated least-privilege rewrite",
+            "Function-preserving change",
+            "Verification evidence record"
+          ],
+          "target_mental_model": "Writes hardened containerfiles, manifests, policies, and workflows unaided and shows that required behavior succeeds while every traced path fails.",
+          "likely_misconceptions": [
+            "Hardening is done when attacks fail, even if the service breaks",
+            "Invariants checked once stay true without rechecking"
+          ],
+          "spiral_links": [
+            "ch03.it08",
+            "ch04.it10",
+            "ch07.it08",
+            "ch08.it08"
+          ],
+          "estimated_wm_chunks": 3
+        }
+      ]
+    }
+  ]
+}

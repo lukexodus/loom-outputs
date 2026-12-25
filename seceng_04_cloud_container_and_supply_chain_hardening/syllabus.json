@@ -1,0 +1,386 @@
+{
+  "topic": "seceng_04_cloud_container_and_supply_chain_hardening",
+  "label": "SecEng 04 — Cloud Container and Supply Chain Hardening",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: The Machine, Its Config Files, and the Security Questions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Processes, the Kernel, and System Calls"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Users, Groups, and Permission Checks"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Filesystem Tree and Mounts"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing JSON and YAML by Hand"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Addresses, Ports, and API Requests"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Identity, Permission, and Credentials"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Attack Paths and Testable Invariants"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "A Container Is a Process: Namespaces and the Shared Kernel",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Process, Two Views"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading Namespace Identifiers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "PID Namespaces and One-Way Visibility"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Mount Namespaces and the Container Root"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Network, IPC, and Hostname Namespaces"
+        },
+        {
+          "item_index": 6,
+          "item_title": "User Namespaces and UID Mapping"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Build Isolation by Hand"
+        },
+        {
+          "item_index": 8,
+          "item_title": "One Kernel: Why a Container Is Not a VM"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Taking Privilege Apart: Capabilities, Seccomp, and Mandatory Access Control",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Capabilities: Root in Pieces"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Decoding a Capability Mask"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Five Capability Sets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Gaining Privilege at Program Launch"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reading a Seccomp Profile"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Writing a Deny-by-Default Profile From a Trace"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Mandatory Access Control Profiles"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Which Layer Said No?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Breaking Out, and Building Images That Resist",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Tracing a Breakout Path"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Host Mounts and Control Sockets"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dangerous Capabilities and Shared Host Namespaces"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Privileged Mode: Many Guards Off at Once"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Containerfiles, Layers, and Build Context"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Secrets That Survive in Layers"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Tags Move, Digests Do Not"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Build and Run a Hardened Container"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Orchestrator Manifests: From PodSpec to Cluster Blast Radius",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading a PodSpec"
+        },
+        {
+          "item_index": 2,
+          "item_title": "securityContext as Kernel Controls"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Seccomp and Access Profiles in Manifests"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fields That Reach Into the Node"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Service Accounts and Mounted Tokens"
+        },
+        {
+          "item_index": 6,
+          "item_title": "RBAC as a Permission Graph"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Escalation Inside Ordinary Cluster Permissions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Admission Control and Pod Security Levels"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Network Policy and the Metadata Endpoint"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Harden a Workload End to End"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "IAM Evaluation: A Policy Engine You Run by Hand",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of an Authorization Request"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Writing a Policy Statement"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Default Deny, Allow, and Explicit Deny"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Wildcards and Negated Matches"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Conditions and Missing Context"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Identity, Resource, and Trust Policies"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Ceilings That Never Grant"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Full Decision Traces by Hand"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "IAM Policy Graphs and Transitive Escalation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Drawing the Policy Graph"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Role Chains and Reachability"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Edges Through Compute"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Edges That Rewrite the Rules"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cross-Account Trust and the Confused Deputy"
+        },
+        {
+          "item_index": 6,
+          "item_title": "From Pod and Node to Cloud Role"
+        },
+        {
+          "item_index": 7,
+          "item_title": "No Wildcards, Still Administrator"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Cut Paths and State the Invariant"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "CI/CD Workflows: How Pipelines Get Compromised",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Commits, Pull Requests, and Forks"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Anatomy of a Workflow File"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Pipeline Tokens and Secrets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Privileged Triggers Meet Untrusted Code"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Script Injection Through Event Fields"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Borrowed Code: Actions and Dependencies"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Channels Between Trust Levels"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Harden a Workflow From Blank"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Pipeline Identity and Artifact Provenance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Signatures and Signed Claims"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Federated Pipeline Identity With OIDC"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Writing OIDC Trust Conditions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What a Vulnerability Scan Compares"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Clean Scan, Compromised Build"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Signing an Artifact by Digest"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Provenance Attestations"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Verify at Deploy: Closing the Chain"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Frameworks and the Unseen Bundle",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Zero Trust, Named After the Fact"
+        },
+        {
+          "item_index": 2,
+          "item_title": "SLSA as Graded Build Guarantees"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Inventory an Unseen Bundle"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Chaining Paths Across Layers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Choose the Cuts and Test Them"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Trace an Unseen Deployment"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Harden and Verify the Bundle"
+        }
+      ]
+    }
+  ]
+}
