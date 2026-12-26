@@ -4,8 +4,8 @@
   "topic_slug": "aieng_03_structured_outputs_tool_use_and_agent_architectures",
   "topic_label": "AIEng 03 — Structured Outputs Tool Use and Agent Architectures",
   "visual_style_mode": "auto",
-  "image_provider": "gemini",
-  "image_routing": "fallback",
+  "image_provider": "kimi",
+  "image_routing": "pinned",
   "visuals": [
     {
       "visual_id": "ch01.it01.v1",
@@ -198,12 +198,12 @@
       "compiled_prompt": "Two paper documents side by side on a plain desk. Left: a cheque that already carries a handwritten signature, with its payee line and amount box completely empty, and another person's hand holding a pen about to write in them. Right: a signed invoice whose payee and amount areas are filled and covered by a transparent tamper-evident security strip; at one end of the strip a hand has tried to alter the amount, and the strip is visibly torn and discoloured there.. Equal-sized halves with a clear vertical divide. Short leader lines point to the empty fields on the left, and to the intact and broken parts of the strip on the right. Document text is shown as simple unreadable lines, with no real names, numbers, bank logos or account details.\n\nStyle and Medium:\n- Medium: Flat 2D editorial vector illustration with schematic clarity; simple geometric people and objects\n- Palette: `#FAF7F0`, `#1F2A37`, `#A7ADB5`, `#2B6CB0`, `#E9A93A`, `#C8472D`, `#2E7D5B`\n- Lighting and Mood: Even, shadowless light with a calm, neutral, explanatory tone\n- Composition: One idea per image on an off-white ground with generous negative space. Read left to right unless the subject specifies otherwise. Place each label touching or directly beside its referent, with no legends or keys. Give contrasted cases identical framing, scale and viewpoint so that only the meaningful difference varies. Include only objects that carry part of the explanation. Keep critical details legible at phone width.\n- Linework and Texture: Uniform medium-weight ink outlines and solid flat fills, with no gradients or grain. Dashed outlines mean absent or missing. A few short motion ticks show movement.\n- Recurring visual motifs: Warm amber paper slip: a written request, Blue keys, locks, seals and control box: enforcement that holds the power to act, Vermillion: damage, tampering, harm or an unwanted duplicate, always paired with a visible shape cue, Green stamp or check: one specific check passed, not overall correctness, Gray: inactive, masked or background elements, The same simple human figure construction throughout, with roles told apart by posture and props\n\nTypography & Text:\n- Text in image: Short labels only (<=5 words, English), at most 4 explanatory labels per image, in a clean sans-serif, sentence case, ink on light ground. Identifiers and numbers named in the subject (such as slip numbers) appear exactly as written and do not count toward the limit. No titles, captions or paragraphs inside the image; other writing is shown as plain ruled lines.. Render ONLY these exact labels: \"Signed blank cheque\", \"Payee and amount empty\", \"Sealed invoice\", \"Payee and amount sealed\", \"Edit breaks the seal\".\n\nAspect ratio: 16:9\n\nAvoid:\n- Do NOT include: Robots, glowing brains, circuit boards or other AI cliches, Decorative backgrounds, scenery or ornamental props, 3D rendering, photorealism, gradients or drop shadows, Meaning carried by color alone, Arrows, halos or highlights that give away what the learner should discover, such as the newer address slip or the first domino, Real brands, logos, bank names or realistic personal data, Gibberish or pseudo-text.",
       "prompt_sha256": "c7cce6facf0a36dc3d32d1baebdefa379e0ac00b588b21771958dfd478f9c518",
       "status": "failed",
-      "attempts": 5,
+      "attempts": 9,
       "refusal_rewrites": 0,
-      "profile_used": "Profile 23",
-      "provider_used": "chatgpt",
+      "profile_used": "Profile 35",
+      "provider_used": "kimi",
       "model_observed": null,
-      "error": "ok"
+      "error": "Visual render timed out after 240.0s"
     },
     {
       "visual_id": "ch05.it04.v1",

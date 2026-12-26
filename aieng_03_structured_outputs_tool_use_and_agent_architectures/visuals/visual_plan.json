@@ -4,7 +4,7 @@
   "topic_slug": "aieng_03_structured_outputs_tool_use_and_agent_architectures",
   "topic_label": "AIEng 03 — Structured Outputs Tool Use and Agent Architectures",
   "visual_style_mode": "auto",
-  "image_routing": "fallback",
+  "image_routing": "pinned",
   "style_hint": null,
   "art_direction": {
     "strategy": {

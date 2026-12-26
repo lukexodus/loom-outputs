@@ -84,7 +84,7 @@ The flag in the entry prediction is like a **signed blank cheque**: the signatur
 <!-- tapestry-visual:start id=ch04.it08.v1 -->
 > [!info]- Visual Pending (`ch04.it08.v1` — failed)
 > *A blank cheque approves whatever is written later; a sealed invoice approves only what was there at signing.*
-> Run `loom weave visuals aieng_03_structured_outputs_tool_use_and_agent_architectures` to retry rendering. (ok)
+> Run `loom weave visuals aieng_03_structured_outputs_tool_use_and_agent_architectures` to retry rendering. (Visual render timed out after 240.0s)
 <!-- tapestry-visual:end id=ch04.it08.v1 -->
 
 **Where the picture stops working:** a paper seal tears by itself. Software does not. An edit is caught only if your commit code recomputes the fingerprint and compares it.
