@@ -1,0 +1,2052 @@
+{
+  "schema_version": 2,
+  "topic": "DataEng 01 — Production Data Pipelines, CDC and Data Reliability",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen transactional OLTP database feeding analytical and ML/AI consumers, design and implement a fault-tolerant ingestion and transformation pipeline—including log-based CDC, backward/forward-compatible schema evolution, idempotent late-arriving event handling, automated data-quality contracts, and safe backfill procedures—unaided, without managed ETL magic.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Everyday computer use: installing applications and creating, editing and saving text files",
+    "Integer and decimal arithmetic",
+    "Rearranging a single equation",
+    "Reading calendar dates and clock times"
+  ],
+  "pretraining_gaps": [
+    "Relational tables, primary keys and foreign keys",
+    "Writing SQL to filter, join and aggregate",
+    "Data changes, transactions and atomicity",
+    "Basic Python: variables, collections, loops, functions and exceptions",
+    "Running scripts from a terminal",
+    "Database access and JSON serialization from code",
+    "UTC timestamps and event time versus processing time",
+    "Tumbling windows and the arithmetic that assigns events to them",
+    "Schemas, nullability and default values in Avro and JSON Schema",
+    "Writer versus reader schema, and backward versus forward compatibility"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Rows, Code, Clocks and Schemas",
+      "summary": "Build the minimum vocabulary and hand skills (SQL, Python, two clocks, two compatibility directions) that every later incident depends on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Tables, Rows and Keys",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday computer use: installing applications and creating, editing and saving text files"
+          ],
+          "concepts_introduced": [
+            "Table, row and column",
+            "Primary key",
+            "Foreign key"
+          ],
+          "target_mental_model": "Given a small shop schema, predict which single row a key value identifies and which rows in other tables point to it.",
+          "likely_misconceptions": [
+            "A row is identified by its position in the table",
+            "Rows with identical visible values must be the same real-world thing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Asking Questions in SQL: Filter and Aggregate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Integer and decimal arithmetic"
+          ],
+          "concepts_introduced": [
+            "SELECT with WHERE",
+            "GROUP BY",
+            "Aggregate functions (COUNT, SUM, MAX)"
+          ],
+          "target_mental_model": "Write queries from a blank editor and compute their output by hand, such as revenue per day from an orders table.",
+          "likely_misconceptions": [
+            "Rows come back in insertion order without ORDER BY",
+            "NULL behaves like zero or an empty string"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Joins and the Row-Multiplication Trap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Inner and left join",
+            "One-to-many fan-out"
+          ],
+          "target_mental_model": "Predict how many rows a join returns before running it and spot a SUM inflated by fan-out.",
+          "likely_misconceptions": [
+            "A join never changes how many rows there are",
+            "DISTINCT is a safe universal fix for inflated totals"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Changing Data Inside Transactions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "INSERT, UPDATE and DELETE",
+            "COMMIT and ROLLBACK",
+            "Atomicity"
+          ],
+          "target_mental_model": "Write a multi-statement transaction and predict what another session sees before commit, after commit and after rollback.",
+          "likely_misconceptions": [
+            "Others see each statement as soon as it runs inside a transaction",
+            "A crash mid-transaction leaves half the changes behind"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Python from Zero: Values, Collections and Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Everyday computer use: installing applications and creating, editing and saving text files",
+            "Integer and decimal arithmetic"
+          ],
+          "concepts_introduced": [
+            "Variables and types",
+            "Lists and dictionaries",
+            "Loops and conditionals"
+          ],
+          "target_mental_model": "Trace a short program line by line and write a loop that totals amounts per day into a dictionary.",
+          "likely_misconceptions": [
+            "Assigning a list to a second name makes a copy",
+            "A variable updates itself when the values used to compute it change"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Functions, Errors and Running a Script",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Functions and return values",
+            "Exceptions with try/except",
+            "Running a script from a terminal"
+          ],
+          "target_mental_model": "Write a function from a blank file, run it, and predict what had already executed when an exception stopped it midway.",
+          "likely_misconceptions": [
+            "Catching every exception and continuing makes code reliable",
+            "An error undoes the work the program already did"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Python Meets the Database: Parameters and JSON",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Database connection and cursor",
+            "Parameterized query",
+            "JSON serialization and parsing"
+          ],
+          "target_mental_model": "Write a script that reads rows inside a transaction, writes one JSON object per line, and loads them back.",
+          "likely_misconceptions": [
+            "Gluing strings together to build SQL is fine for internal tools",
+            "JSON preserves every database type, including exact decimals and timestamps"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Two Clocks: Event Time and Processing Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "Reading calendar dates and clock times"
+          ],
+          "concepts_introduced": [
+            "UTC instant and time zone",
+            "Event time",
+            "Processing time"
+          ],
+          "target_mental_model": "For records carrying both timestamps, state when each thing happened, when the system saw it, and the delay between them.",
+          "likely_misconceptions": [
+            "Records arrive in the order the events happened",
+            "A local clock reading without a zone identifies one unique instant"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Tumbling Windows and Daily Buckets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it08",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Tumbling window",
+            "Half-open interval [start, end)",
+            "Window-assignment arithmetic"
+          ],
+          "target_mental_model": "Derive window_start = t - (t mod size) from division with remainder, then place any event in exactly one window under either clock.",
+          "likely_misconceptions": [
+            "An event exactly at midnight belongs to both days",
+            "Daily totals come out the same whichever clock is used"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Schemas: Types, Optional Fields and Defaults",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Schema as a promise about record shape",
+            "Required, optional and nullable",
+            "Default value",
+            "Avro and JSON Schema notation"
+          ],
+          "target_mental_model": "Write a small Avro schema and a JSON Schema for an order and decide by hand whether a record conforms.",
+          "likely_misconceptions": [
+            "Optional, nullable and having a default all mean the same thing",
+            "Any JSON that parses is valid data"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Backward and Forward Compatibility",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Writer schema versus reader schema",
+            "Backward compatibility",
+            "Forward compatibility"
+          ],
+          "target_mental_model": "For an old and new schema pair, name who writes and who reads, then label the change backward, forward, both or neither.",
+          "likely_misconceptions": [
+            "Backward compatible means old readers can read new data",
+            "Adding a field is always safe"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Naive Pipeline and the Source It Hurts",
+      "summary": "Build the obvious copy-and-poll pipeline, then turn its failures against a live shop database into invariants every later design must keep.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "One Shop Database, Many Consumers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Transactional (OLTP) versus analytical workload",
+            "Source, pipeline and sink",
+            "Consumers: dashboards, ML features, embedding retrieval"
+          ],
+          "target_mental_model": "Predict which system should serve a given request and what each consumer needs to be fresh, complete and correct.",
+          "likely_misconceptions": [
+            "Analytics can safely run straight against the production database",
+            "Models and search indexes will average out bad records"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Build the Full-Copy Pipeline by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Extract and load",
+            "Full refresh",
+            "Atomic publish"
+          ],
+          "target_mental_model": "Write a reload in which readers see either the whole old copy or the whole new one, and derive run time = rows / rows-per-second.",
+          "likely_misconceptions": [
+            "Truncate-then-insert is harmless because the job is quick",
+            "A script that exits without error produced a correct copy"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Incident: The Poller That Stalled Checkout",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Row lock and blocked writer",
+            "Long-running transaction",
+            "Index lookup versus full scan"
+          ],
+          "target_mental_model": "Predict which checkout writes wait when a poller takes locking reads in a long transaction, and which source costs remain when no lock is taken.",
+          "likely_misconceptions": [
+            "Reading data can never slow down writes",
+            "Adding an index removes all the cost of polling"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A shop with one order ledger: a slow stock-taker holds a hand on several lines while cashiers who need those lines queue, and another cashier writes freely on an untouched line.",
+            "why_not_mermaid": "Blocking is felt as a physical queue behind something held. Boxes and arrows do not show who is stuck or why others are not."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Incremental Polling with a Cursor",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Polling cursor on updated_at",
+            "Keyset pagination with a tie-breaker",
+            "Small indexed batches"
+          ],
+          "target_mental_model": "Write a resumable poller that reads changed rows in (updated_at, id) order and trace its cursor across batches.",
+          "likely_misconceptions": [
+            "A timestamp-only cursor never skips rows that share a timestamp",
+            "OFFSET pagination stays stable while rows are changing"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Incident: Deleted at the Source, Alive in the Warehouse",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Hard delete versus soft delete",
+            "Ghost row",
+            "Collapsed intermediate states"
+          ],
+          "target_mental_model": "Given a history of inserts, updates and deletes, predict exactly what a polled copy contains and what it can never learn.",
+          "likely_misconceptions": [
+            "Polling updated_at captures deletes safely",
+            "Polling more often is enough to see every state a row passed through"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Matching source and warehouse shelves: an item removed from the source leaves a bare gap with no note, while the warehouse shelf still displays its ghost.",
+            "why_not_mermaid": "The failure is an absence. Side-by-side shelves make a silent empty slot and its lingering twin visible at once."
+          }
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Incident: The Commit That Landed Behind the Cursor",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Timestamp assigned before commit",
+            "Commit visibility order",
+            "Overlap (lookback) window"
+          ],
+          "target_mental_model": "Interleave two transactions on a timeline, show which row the poller misses forever, and explain why a lookback only shrinks the risk and causes re-reads.",
+          "likely_misconceptions": [
+            "A larger updated_at always means the row committed later",
+            "A few minutes of lookback guarantees completeness"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "From Incidents to Pipeline Invariants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch01.it06",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Pipeline invariant",
+            "Completeness and uniqueness",
+            "Convergence to source state",
+            "Key-set reconciliation"
+          ],
+          "target_mental_model": "Write SQL that lists missing, extra and duplicated keys, and name the invariant each observed failure violates.",
+          "likely_misconceptions": [
+            "Matching row counts prove the copy matches",
+            "A pipeline is correct if today's run looks right"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Doubled Revenue: Retries and Idempotent Sinks",
+      "summary": "A retried load inflates revenue, showing that delivery can repeat and that the sink's design is what makes repetition harmless.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Incident: The Retry That Inflated Revenue",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Retry after partial failure",
+            "Duplicate delivery",
+            "Append-only load"
+          ],
+          "target_mental_model": "Trace a load that crashes midway and is rerun, and compute exactly how much revenue is counted twice.",
+          "likely_misconceptions": [
+            "A failed job wrote nothing",
+            "Duplicates are rare enough to clean up by hand"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it06",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Why the Sender Can Never Be Sure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Request-acknowledgement ambiguity",
+            "At-most-once delivery",
+            "At-least-once delivery"
+          ],
+          "target_mental_model": "Given a missing acknowledgement, list every situation consistent with it and predict the outcome of retrying versus giving up.",
+          "likely_misconceptions": [
+            "A reliable enough network or messaging product delivers each message exactly once",
+            "A timeout means the request did not happen"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Idempotency: Twice Has the Same Effect as Once",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Idempotent operation",
+            "Assignment versus increment",
+            "Replay safety"
+          ],
+          "target_mental_model": "Apply any write twice by hand, decide whether the final state changes, and rewrite a non-idempotent one.",
+          "likely_misconceptions": [
+            "Idempotent means the code is guaranteed to run only once",
+            "Every UPDATE statement is idempotent"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An elevator call button pressed repeatedly still summons one elevator, beside a vending button that drops one more can with every paid press.",
+            "why_not_mermaid": "Everyday objects anchor 'same end state' versus 'accumulating effect' before any code or notation appears."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Deterministic Identity for Rows and Events",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Business key versus event identity",
+            "Deterministic event ID",
+            "Hash function"
+          ],
+          "target_mental_model": "Construct an ID that is identical on every replay of one event and different for two genuinely separate events.",
+          "likely_misconceptions": [
+            "A fresh random UUID assigned at load time allows later deduplication",
+            "Hashing row values alone always distinguishes real events"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Build an Upsert Sink",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Unique constraint",
+            "Upsert (INSERT ON CONFLICT or MERGE)"
+          ],
+          "target_mental_model": "Write a loader that can run any number of times on the same batch and leave the same table.",
+          "likely_misconceptions": [
+            "Checking with SELECT and then inserting is safe under concurrency",
+            "An upsert protects against duplicates without a unique constraint"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Version Guards and Tombstones",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Per-key version",
+            "Conditional upsert",
+            "Tombstone"
+          ],
+          "target_mental_model": "Write an upsert that rejects stale versions and predict the final state for any arrival order of create, update and delete.",
+          "likely_misconceptions": [
+            "The last message to arrive is the newest one",
+            "Physically removing a deleted sink row is safe under replay"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Commit Data and Progress Together",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Atomic data-and-cursor commit",
+            "Crash-point analysis"
+          ],
+          "target_mental_model": "Walk every crash point of a loader, predict loss or duplication at each, and close the gap with one transaction.",
+          "likely_misconceptions": [
+            "Saving the cursor before writing the data is a safe order",
+            "Two commits run back to back behave like one"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Effectively-Once Is an End-to-End Property",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Effectively-once processing",
+            "Deduplication ledger",
+            "Non-idempotent side effect"
+          ],
+          "target_mental_model": "Trace a path from source to consumer, locate every place a repeat could change an outcome, and argue how each one is absorbed.",
+          "likely_misconceptions": [
+            "Exactly-once delivery happens on its own, without an idempotent sink",
+            "A messaging system's exactly-once setting also protects external databases and services"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Log-Based CDC: Following the Database's Diary",
+      "summary": "Stop guessing changes from current state and read the database's own ordered record of committed changes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Write-Ahead Log in One Sitting",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Log-based change data capture (CDC)",
+            "Write-ahead log",
+            "Log sequence number and commit order"
+          ],
+          "target_mental_model": "Predict what survives a crash and in what order committed transactions are reported from the log.",
+          "likely_misconceptions": [
+            "The log is an optional debugging trace",
+            "Changes are reported in the order their transactions started"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bound ledger that only gains new numbered lines, beside a chalkboard of current balances that is wiped and redrawn from those lines.",
+            "why_not_mermaid": "Permanent ordered history versus overwritable current state is a material, spatial contrast."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Rebuild a Table by Replaying Changes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it06",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Log replay: changes applied in order produce state",
+            "Table-stream duality"
+          ],
+          "target_mental_model": "Write a function that turns ordered inserts, updates and deletes into current state, and predict the damage from a skipped or reordered entry.",
+          "likely_misconceptions": [
+            "Replay can start anywhere and still give the right table",
+            "Only the most recent log entries matter"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Logical Decoding: From Log Records to Row Changes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Logical decoding",
+            "Captured table set (publication)",
+            "Replica identity"
+          ],
+          "target_mental_model": "Predict which row changes and which old column values a given table configuration will emit.",
+          "likely_misconceptions": [
+            "The log stores the SQL statements that ran",
+            "Update and delete events always carry the full previous row"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Anatomy of a Change Event",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch00.it08",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Operation type",
+            "Before and after images",
+            "Source position and transaction metadata"
+          ],
+          "target_mental_model": "Read any change event and reconstruct what happened, to which key, in which transaction and at what source time.",
+          "likely_misconceptions": [
+            "An event's arrival time is when the change happened",
+            "A delete event carries a new version of the row"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Replication Slots: The Bookmark That Pins the Log",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Replication slot",
+            "Confirmed position",
+            "Log retention pressure"
+          ],
+          "target_mental_model": "Derive log disk growth = write rate x outage time for a stopped consumer, and predict what the server may resend on reconnect.",
+          "likely_misconceptions": [
+            "A stopped consumer has no effect on the source database",
+            "The server never resends a change after a restart"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An absent reader's bookmark clamps a logbook so nothing after it may be shredded, while new pages pile toward the ceiling of a small archive room.",
+            "why_not_mermaid": "Accumulation against a fixed space is intuitive as a physical pile and invisible in a flowchart."
+          }
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Build a CDC Reader",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it05",
+            "ch02.it07",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Replication stream consumption loop",
+            "Persist, then acknowledge",
+            "Raw change table"
+          ],
+          "target_mental_model": "Write a reader that streams decoded changes into an append-only raw table and acknowledges only what is durably stored.",
+          "likely_misconceptions": [
+            "Acknowledging on receipt is as safe as acknowledging after storage",
+            "Events can be cleaned on the way in, so originals need not be kept"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Apply Changes Transactionally and Idempotently",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch03.it02",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Position-guarded apply",
+            "Source-transaction boundary",
+            "Key change as delete plus insert"
+          ],
+          "target_mental_model": "Write an apply step that converges to source state under replays and never exposes half of a source transaction.",
+          "likely_misconceptions": [
+            "Commit timestamps are a unique and safe ordering key",
+            "Each row change can be published independently of its transaction"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch02.it07",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "CDC That Survives Crashes: Snapshots, Offsets and Recovery",
+      "summary": "Join a snapshot to the live stream without gaps, fan changes out through a durable log, and restart from a position that is safe.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Incident: Half the Customers Are Missing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Initial snapshot",
+            "Consistent handoff position",
+            "Overlap versus gap"
+          ],
+          "target_mental_model": "Order slot creation, snapshot and streaming so every change is covered, and show why overlap can be absorbed while a gap is permanent.",
+          "likely_misconceptions": [
+            "Starting the stream will eventually deliver all existing rows",
+            "Taking the snapshot first and starting capture afterwards loses nothing"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it05",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A security camera already recording when a group photo is taken catches every later movement, contrasted with a camera switched on late that leaves an unrecorded stretch.",
+            "why_not_mermaid": "Overlap versus gap between a still picture and a continuous recording is grasped spatially before log positions are introduced."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "A Durable Partitioned Log",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Topic and offset",
+            "Partition key and per-partition order",
+            "Independent consumers"
+          ],
+          "target_mental_model": "Predict the order and repetition each consumer can observe for events spread across several partitions.",
+          "likely_misconceptions": [
+            "The log preserves one global order across partitions",
+            "A message disappears once one consumer has read it"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Several checkout lanes where each household always joins the same lane: order holds inside a lane while lanes move at visibly different speeds.",
+            "why_not_mermaid": "Unequal queue progress makes the lack of global order obvious in a way static boxes cannot."
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Build a Tiny Partitioned Log",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Append and read by offset",
+            "Hash partitioning",
+            "Committed consumer offset"
+          ],
+          "target_mental_model": "Write a file-backed log with partitions and offsets, restart a consumer midway, and predict which records repeat.",
+          "likely_misconceptions": [
+            "Changing the partition count leaves every key in its old partition",
+            "Committing offsets makes processing exactly-once by itself"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Recovery Watermarks: What Is Safe to Acknowledge?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Recovery watermark across source, log and sink",
+            "Contiguous completed prefix",
+            "Restart position"
+          ],
+          "target_mental_model": "Given the positions recorded at each stage before a crash, work out where each stage resumes and which events it sees again.",
+          "likely_misconceptions": [
+            "Acknowledge the highest finished position even if earlier work is still in flight",
+            "One saved position is enough for every stage of the pipeline"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Crash Drills: Kill It at Every Step",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Fault injection",
+            "Crash-point matrix",
+            "Convergence test"
+          ],
+          "target_mental_model": "Write a harness that kills the pipeline between any two durable writes and checks the invariants after restart.",
+          "likely_misconceptions": [
+            "A clean restart proves nothing was lost",
+            "Testing the success path also covers recovery"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Incident: The Slot Is Gone",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Unrecoverable gap detection",
+            "Re-snapshot",
+            "Removing rows deleted during the gap"
+          ],
+          "target_mental_model": "Recognize a lost stretch of log and run a resynchronization that also removes rows deleted while nobody was listening.",
+          "likely_misconceptions": [
+            "A recreated slot resumes where the old one stopped",
+            "Upserting a fresh snapshot fully repairs the sink"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Lag, Heartbeats and Freshness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "End-to-end lag",
+            "Heartbeat event",
+            "Freshness objective"
+          ],
+          "target_mental_model": "Derive lag from source and sink timestamps and tell a quiet source apart from a stuck pipeline.",
+          "likely_misconceptions": [
+            "No errors and no new events mean the pipeline is healthy",
+            "Backlog measured in messages equals staleness measured in time"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Late and Out-of-Order Events: Aggregates That Stay True",
+      "summary": "Fix daily numbers corrupted by delayed events by using the right clock, estimating when a day is done, and correcting it when the estimate fails.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Incident: Yesterday's Sales Counted Today",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Late and out-of-order events",
+            "Business time, commit time and ingestion time"
+          ],
+          "target_mental_model": "Recompute a corrupted daily total under each clock and state which clock the business question needs.",
+          "likely_misconceptions": [
+            "Database commit time is when the business event happened",
+            "Partition ordering means events arrive in event-time order"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A mailroom where letters with older postmarks keep landing in today's tray, as one clerk files by tray and another by postmark.",
+            "why_not_mermaid": "Postmark and arrival tray attach the two clocks to one physical object."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Event-Time Watermarks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Event-time watermark",
+            "Delay bound",
+            "Window finalization"
+          ],
+          "target_mental_model": "Derive watermark = latest event time seen - delay bound, advance it event by event, and predict when each window closes.",
+          "likely_misconceptions": [
+            "A watermark guarantees that nothing older can still arrive",
+            "An event-time watermark is the same thing as a CDC recovery position"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Watermarks Across Partitions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Per-partition watermark",
+            "Minimum combination",
+            "Idle partition"
+          ],
+          "target_mental_model": "Compute the combined watermark for several partitions and explain why one silent partition can freeze every window.",
+          "likely_misconceptions": [
+            "The fastest partition should drive the watermark",
+            "Ignoring an idle partition carries no risk of late data"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Choosing the Delay from Observed Lateness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Lateness per event",
+            "Percentile by sorting and counting",
+            "Completeness-latency trade-off"
+          ],
+          "target_mental_model": "Build a lateness table from records and pick a delay bound, stating the fraction of those events it would have missed.",
+          "likely_misconceptions": [
+            "The average delay is a safe bound",
+            "A large enough finite delay guarantees completeness"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Late Anyway: Drop, Divert or Correct",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Allowed lateness",
+            "Late-event side output",
+            "Provisional versus restated result"
+          ],
+          "target_mental_model": "Choose a late-data policy for a metric and predict the number its consumer sees before and after a straggler arrives.",
+          "likely_misconceptions": [
+            "Dropping rare late events is harmless",
+            "A published daily number must never change"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Aggregates Under Updates and Deletes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch03.it04",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Retract the old contribution and add the new",
+            "Recompute the affected window"
+          ],
+          "target_mental_model": "Derive new_total = old_total - old_value + new_value, then code incremental and recompute versions, including a row that moves between days.",
+          "likely_misconceptions": [
+            "Aggregates only ever need to add newly arrived rows",
+            "Incremental addition stays correct when a change is delivered twice"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Build an Idempotent Daily Aggregator",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch05.it03",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Dirty-window tracking",
+            "Idempotent window overwrite"
+          ],
+          "target_mental_model": "Write an aggregator whose final totals are identical under any arrival order and any number of replays, and verify this by shuffling and repeating events.",
+          "likely_misconceptions": [
+            "Rerunning is safe however the results are written",
+            "Correct results on in-order test data show the aggregator is correct"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch02.it06",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Silent Drift: Schema Evolution and the Registry",
+      "summary": "A harmless-looking source migration silently empties downstream fields, motivating machine-checked compatibility between every writer and reader.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Incident: The Rename Nobody Heard",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch03.it07",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Schema drift",
+            "Silent null substitution",
+            "Strict decoding that fails loudly"
+          ],
+          "target_mental_model": "Trace a renamed column through reader, tables and aggregates and show where a tolerant lookup hid the break.",
+          "likely_misconceptions": [
+            "A breaking schema change raises an error immediately",
+            "Filling any missing field with NULL makes code more robust"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "How a Reader Resolves a Writer's Record",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Avro schema resolution by field name",
+            "Reader defaults and ignored fields",
+            "Open versus closed JSON Schema content model"
+          ],
+          "target_mental_model": "Resolve a writer and reader pair by hand and predict the decoded record or the error.",
+          "likely_misconceptions": [
+            "The writer's default fills a field the reader expects but the data lacks",
+            "Avro compatibility rules carry over unchanged to JSON Schema"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Classifying Changes: Add, Remove, Rename, Retype",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Two-direction compatibility test",
+            "Type promotion",
+            "Field alias"
+          ],
+          "target_mental_model": "Derive the verdict for a proposed change by testing both reader-writer directions instead of memorizing a table.",
+          "likely_misconceptions": [
+            "A rename is safe if the values are unchanged",
+            "Widening a numeric type is safe in both directions"
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two paper-form scenes: a clerk with the new rulebook fills a box missing from an old form using a default, and a clerk with the old rulebook skips an unfamiliar box on a new form.",
+            "why_not_mermaid": "Seeing who holds which version of the form keeps the two compatibility directions from being swapped."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Upgrade Order and Transitive Compatibility",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Consumer-first versus producer-first rollout",
+            "Full compatibility",
+            "Transitive compatibility"
+          ],
+          "target_mental_model": "Given a compatibility mode and retained history, choose who deploys first and find an old record a latest-only check would fail to protect.",
+          "likely_misconceptions": [
+            "Checking only the previous version protects a full replay",
+            "Producers can always deploy first"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Write a Compatibility Checker",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Schema difference",
+            "Directional compatibility function"
+          ],
+          "target_mental_model": "Write a checker for flat record schemas that explains each rejection, with tests for every class of change.",
+          "likely_misconceptions": [
+            "Comparing schema text for equality is a compatibility check",
+            "Checking one direction covers both"
+          ],
+          "spiral_links": [
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Build a Tiny Schema Registry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Subject and version",
+            "Schema ID carried with each message",
+            "Registration gate"
+          ],
+          "target_mental_model": "Write a registry that rejects incompatible registrations and a decoder that fetches the exact writer schema for each record.",
+          "likely_misconceptions": [
+            "A registry automatically validates the meaning of every message",
+            "The latest schema alone can decode any stored record"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "When the Source Table Changes Under CDC",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it06",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Schema changes (DDL) are not row events",
+            "Table-metadata change detection",
+            "Pre-deploy migration gate"
+          ],
+          "target_mental_model": "Predict what the CDC stream shows after each kind of ALTER TABLE and block unsafe changes before they reach production.",
+          "likely_misconceptions": [
+            "CDC propagates source schema changes safely on its own",
+            "Adding a column with a default emits an update event for every existing row"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Breaking Changes: Expand, Migrate, Contract",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it07",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Expand-contract migration",
+            "Versioned stream",
+            "Deprecation window"
+          ],
+          "target_mental_model": "Plan a column rename as a sequence of individually compatible releases with a way back at each step.",
+          "likely_misconceptions": [
+            "One coordinated deploy is the simplest safe route",
+            "The old field can go as soon as the new consumers are live"
+          ],
+          "spiral_links": [
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Right Count, Wrong Data: Contracts and Layered Trust",
+      "summary": "Data can arrive completely and parse cleanly yet be wrong, so trust must be earned through value-level checks enforced at layer boundaries.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Incident: Every Row Arrived, Every Price Was Wrong",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it08",
+            "ch01.it07",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Structural versus semantic validity",
+            "Semantic corruption",
+            "Check blind spot"
+          ],
+          "target_mental_model": "Construct corruptions, such as cents silently becoming dollars, that pass count, schema and type checks, and name what each check cannot see.",
+          "likely_misconceptions": [
+            "Downstream row-count checks catch semantic data corruption",
+            "A schema-compatible change cannot alter meaning"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two pallets with equal numbers of sealed, correctly labelled boxes: a cutaway shows one holds wrong contents while a counting clerk approves both.",
+            "why_not_mermaid": "Identical outsides with different insides directly refutes counting as verification."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Expectations as Executable Queries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Violation query",
+            "Column domain rule",
+            "Referential check"
+          ],
+          "target_mental_model": "Write checks that return the offending rows for nulls, duplicates, ranges, allowed values and orphaned references.",
+          "likely_misconceptions": [
+            "Source constraints make sink checks unnecessary",
+            "A bare pass or fail result is enough to act on"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Reconciliation and Business Invariants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch04.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Totals and checksums at one source position",
+            "Cross-table business invariant",
+            "Trailing-baseline comparison"
+          ],
+          "target_mental_model": "Choose the check that exposes a given corruption, derive its threshold from past values, and predict its false alarms and misses.",
+          "likely_misconceptions": [
+            "Matching totals prove every row is right",
+            "Source-to-sink reconciliation detects an error that began at the source"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Writing the Data Contract",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it08",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Data contract: shape, meaning, quality and freshness",
+            "Producer ownership",
+            "Change and violation policy"
+          ],
+          "target_mental_model": "Write a machine-readable contract for one dataset and derive an automated check from each of its clauses.",
+          "likely_misconceptions": [
+            "A data contract is just the schema",
+            "Writing a contract down enforces it"
+          ],
+          "spiral_links": [
+            "ch06.it06",
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Bronze, Silver and Gold as Trust Boundaries",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Immutable raw layer (bronze)",
+            "Cleaned and conformed layer (silver)",
+            "Consumer-ready layer (gold)"
+          ],
+          "target_mental_model": "Place each operation in a layer and predict what can be rebuilt if any downstream table is lost.",
+          "likely_misconceptions": [
+            "The three layers are just three copies of the same data",
+            "Raw data should be corrected in place once a bug is found"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three adjoining rooms (sealed archive, cleaning workshop, public showroom) with inspection points at the doorways and a side bay for rejected items.",
+            "why_not_mermaid": "Trust boundaries read best as enclosed spaces with guarded doors rather than a left-to-right flow."
+          }
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Turn Raw Changes into Clean Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch03.it07",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Latest-per-key with ROW_NUMBER",
+            "History table with validity intervals",
+            "Deterministic tie-break"
+          ],
+          "target_mental_model": "Write SQL that turns raw change events into both a current-state table and a versioned history.",
+          "likely_misconceptions": [
+            "DISTINCT correctly removes replayed change events",
+            "A current-state table can answer what was true last month"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Gates, Quarantine and Circuit Breakers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Write-audit-publish",
+            "Quarantine table",
+            "Circuit breaker: halt or continue"
+          ],
+          "target_mental_model": "Write a promotion gate that publishes only audited data, isolates bad records and stops the line on a serious contract breach.",
+          "likely_misconceptions": [
+            "Silently dropping bad rows keeps the pipeline healthy",
+            "Alerting after publishing is as good as blocking before it"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Serving ML and AI Consumers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it07",
+            "ch07.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Point-in-time correct feature join",
+            "Future-data leakage",
+            "Update and delete propagation to a retrieval index"
+          ],
+          "target_mental_model": "Predict which feature values were knowable at a past moment, and trace a source delete all the way into a retrieval index.",
+          "likely_misconceptions": [
+            "The latest values are fine for building training data",
+            "Deleting a source row automatically removes its embedding from the search index"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Safe Backfills and the Unaided Build",
+      "summary": "Reprocess history deterministically despite drift and duplicates, then design, build and attack a pipeline for an unfamiliar database.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Incident: The Backfill That Rewrote History",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it07",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Backfill",
+            "Sources of nondeterminism",
+            "Stale overwrite of live data"
+          ],
+          "target_mental_model": "Compare a rerun with the original output and attribute each difference to clock reads, current lookups, ordering ties, appends or stale writes.",
+          "likely_misconceptions": [
+            "A backfill is just the normal job run on old dates",
+            "The same code always produces the same output"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Deterministic Reprocessing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Pinned input range",
+            "Pinned code and as-of reference data",
+            "Output depends only on declared inputs"
+          ],
+          "target_mental_model": "List every input a transformation actually reads and show that fixing all of them fixes the output.",
+          "likely_misconceptions": [
+            "Re-querying the live source reproduces history",
+            "The message log always retains everything a replay needs"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Backfill Across Schema Versions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Version-aware decoding",
+            "Upcasting old records",
+            "Unknown versus zero"
+          ],
+          "target_mental_model": "Write converters that lift every historical version to the current shape without inventing values.",
+          "likely_misconceptions": [
+            "Missing historical fields can be filled with zero or an empty string",
+            "If the latest change was compatible, the current decoder can read all history"
+          ],
+          "spiral_links": [
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Resumable Backfill Under Duplicate Delivery",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Chunked partition overwrite",
+            "Backfill checkpoint",
+            "Deduplicate before aggregating"
+          ],
+          "target_mental_model": "Write a backfill that can be killed, resumed and run twice with identical resulting rows and totals.",
+          "likely_misconceptions": [
+            "Resume by appending from roughly where it failed",
+            "Duplicates in raw history were already dealt with the first time"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Shadow Build, Validate, Swap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Shadow table",
+            "Old-versus-new difference report",
+            "Atomic cutover and rollback"
+          ],
+          "target_mental_model": "Build a corrected table beside the live one, accept it only when every difference is explained, and switch back in one step if needed.",
+          "likely_misconceptions": [
+            "Fixing rows in place with UPDATE is the safest repair",
+            "Matching row counts are enough to approve the swap"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch07.it01",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A replacement bridge finished and load-tested beside the one still carrying traffic, with a switchable junction that can send vehicles back.",
+            "why_not_mermaid": "Build-beside-then-switch depends on both structures coexisting in space, including the retained way back."
+          }
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Backfill While Changes Keep Arriving",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05",
+            "ch04.it01",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Low and high log markers around each chunk",
+            "Live change wins over chunk read",
+            "Catch-up before cutover"
+          ],
+          "target_mental_model": "Interleave chunk reads with live changes and show that no newer value is overwritten and no deleted row returns.",
+          "likely_misconceptions": [
+            "Source writes must be stopped to backfill safely",
+            "A backfill chunk can simply overwrite what live processing wrote"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch04.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone Design: A Database You Have Never Seen",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch07.it08",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Source profiling",
+            "Per-table capture choice",
+            "Design decision record"
+          ],
+          "target_mental_model": "Unaided, profile an unfamiliar schema and justify capture method, keys, ordering, late-data policy, contracts and backfill plan for each table.",
+          "likely_misconceptions": [
+            "One pipeline pattern fits every table",
+            "Polling is never acceptable once log-based CDC is available"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch03.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone Build: End to End by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it07",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "End-to-end position tracing",
+            "Acceptance tests derived from invariants"
+          ],
+          "target_mental_model": "Unaided, implement capture, log, layered transforms, registry checks and contract gates from blank files and pass the invariant tests.",
+          "likely_misconceptions": [
+            "Components that pass alone will be correct together",
+            "A demo on clean data shows the pipeline is ready"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it03",
+            "ch06.it06",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Capstone Chaos Test and Incident Runbook",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Combined failure scenario",
+            "Symptom-to-invariant triage",
+            "Recovery runbook"
+          ],
+          "target_mental_model": "Face injected duplicates, late events, schema drift, a unit change and a crash, then diagnose, contain, backfill and show evidence the invariants hold again.",
+          "likely_misconceptions": [
+            "Surviving each failure separately means surviving them together",
+            "Patching the dashboard number resolves the incident"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch05.it01",
+            "ch06.it01",
+            "ch07.it01",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

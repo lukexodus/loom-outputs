@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-dataeng_01_production_data_pipelines_cdc_and_data_reliability",
+  "topic_slug": "dataeng_01_production_data_pipelines_cdc_and_data_reliability",
+  "topic_label": "DataEng 01 — Production Data Pipelines, CDC and Data Reliability",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch01": "base",
+        "ch02": "paired_contrast",
+        "ch03": "base",
+        "ch04": "base",
+        "ch05": "base",
+        "ch06": "paired_contrast",
+        "ch07": "cutaway_reveal",
+        "ch08": "base"
+      },
+      "rationale": "Novices are already learning unfamiliar data concepts, so they should not also have to learn a new visual language in each chapter. One flat schematic-illustration world carries the whole course: the same line weight, figure design, objects and colour logic. Everyday metaphors stay concrete but are drawn with diagram-like discipline, so every object in a frame helps explain the mechanism.\n\nTwo narrow overrides change composition only. 'paired_contrast' (ch02, ch06) locks two matched panels so the learner's eye goes straight to the one difference. 'cutaway_reveal' (ch07) covers hidden contents and enclosed layers, where seeing inside is the lesson. Contrasting items in other chapters, such as ch01.it05 and ch04.it01, follow the matched-case rule in the base profile."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear-Line Working Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector editorial illustration with the precision of an instructional schematic: simplified real objects and figures, solid fills, no photorealism",
+        "palette": [
+          "`#FAF7F0`",
+          "`#243038`",
+          "`#C9CED3`",
+          "`#0072B2`",
+          "`#E69F00`",
+          "`#009E73`",
+          "`#F0E442`",
+          "`#8C6D52`"
+        ],
+        "lighting_mood": "Even, neutral, calm daylight. No dramatic light or colour grading. At most a small flat contact shadow to anchor objects.",
+        "composition": "One idea per image, read left to right. Slightly elevated three-quarter view for spatial scenes and straight front elevation for side-by-side cases. The causal element (holding hand, bookmark, postmark, junction) is the focal point, with the strongest contrast and clear space around it. Cause and effect sit close together and are visibly connected by touch, alignment or a single path. Contrasted cases use the same scale, viewpoint and object positions, so only the meaningful variable changes. A true absence is plain empty space. A physical limit, such as a ceiling, is a clear solid line. Leave generous margins and keep backgrounds to a floor line or minimal room outline. Shapes stay legible at small mobile size.",
+        "linework_texture": "Uniform medium-weight dark ink outlines, rounded joins, flat fills, no paper grain. Hatching is reserved for a meaningful gap or unobserved interval. Translucency is reserved for a leftover or stale copy.",
+        "typography_policy": "Short labels only (<=4 words, English), at most 4 per image, in one plain sans-serif, placed directly beside what they name. No titles, captions or legends. Numerals only where the subject calls for them. Ledger entries, chalkboard values, forms, postmarks and shipping labels use blank shapes or simple strokes, never pseudo-text.",
+        "recurring_elements": [
+          "The same simple clerk figure design: minimal face, clearly drawn hands, plain apron, varied skin tones",
+          "The same open bound ledger with a blue cover and evenly ruled lines wherever a record book appears",
+          "The same plain shop-counter and desk furniture",
+          "Yellow highlight only for the specific records under attention",
+          "Orange for the element that holds, blocks or needs attention, unless the subject assigns it as a category",
+          "Every colour-coded category also differs by shape, pattern or position"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative props, plants, posters or wall ornaments",
+          "Gradients, glossy 3D rendering, heavy shadows or textured backgrounds",
+          "Gibberish text, watermarks, logos or brand marks",
+          "Computer screens, database cylinders, cloud icons or code inside metaphor scenes",
+          "Ornamental arrows, thought bubbles, sparkles or mascot-style exaggeration",
+          "Extra people or objects that change a count or queue the lesson depends on",
+          "Colour as the only way to tell cases apart",
+          "Placeholders, outlines, crosses or question marks where something should be truly absent"
+        ],
+        "rationale": "Colour roles: `#FAF7F0` background, `#243038` ink, `#C9CED3` neutral structure, `#0072B2` and `#E69F00` as the main colour-blind-safe contrast pair, `#009E73` as a third category, `#F0E442` for highlighting and `#8C6D52` for wood and worn objects. Spatial contiguity and a restrained accent budget keep working memory on the mechanism."
+      },
+      {
+        "id": "paired_contrast",
+        "name": "Matched Two-Panel Contrast",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Two equal panels separated by one thin vertical rule, with identical viewpoint, scale, horizon and placement of corresponding hands, desks and objects. The differing element sits at the same height in both panels so the eye can compare directly. Both cases get equal visual weight, without a good-versus-bad colour frame or tick-and-cross verdict. One short label sits above or beside each case.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Unequal panel sizes or differing camera angles",
+          "Incidental differences between panels that could be mistaken for the lesson"
+        ],
+        "rationale": "Contrasting cases teach when the learner can isolate the critical feature. For ch02, the matched press marks make the differing outcome stand out. For ch06, each panel must show clearly who holds which version of the rulebook and which version of the form."
+      },
+      {
+        "id": "cutaway_reveal",
+        "name": "Cutaway Reveal",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Front-on sectional view with a level floor line. Closed exteriors stay uniform and only deliberate cutaways expose contents or interiors. Adjoining spaces read left to right with clear walls and doorways, and each checkpoint sits exactly at its threshold. Paired objects are mirrored in size and position. Anything that stays behind remains visibly in place while its copy moves on.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Exploded views or steep isometric angles that hide thresholds",
+          "Exterior clues that let identical cartons be told apart",
+          "Movement that suggests the originals leave the archive"
+        ],
+        "rationale": "Chapter 7 depends on the difference between what can be checked from outside and what is inside, and on layers being bounded spaces. A consistent section view shows both without extra explanatory text."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_the_naive_pipeline_and_the_source_it_hurts/03_incident_the_poller_that_stalled_checkout.md",
+      "attachment_rel_base": "chapters/01_the_naive_pipeline_and_the_source_it_hurts/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that only people who need a held line wait, while others keep writing, until the holder lets go.",
+        "subject": "One large open order ledger on a shop counter. A slow stock-taker on the phone presses one spread hand across two highlighted lines. Two cashiers with pens stand in a queue behind, both reaching toward the held lines. A third cashier at the other side of the ledger writes freely on a separate, untouched line.",
+        "composition_notes": "Top-down three-quarter view. Ledger central and large. Stock-taker on the left with hand clearly covering the held lines. Queue of two cashiers clearly behind one another. Free cashier on the right, unobstructed. Direct leader lines to each label. No other objects.",
+        "labels": [
+          "Order ledger",
+          "Slow stock-taker",
+          "Held lines",
+          "Waiting cashiers",
+          "Free cashier",
+          "Untouched line"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A held line stops only those who need to change it, and it stays held until the stock-taker lets go.",
+        "alt": "A stock-taker on the phone holds a hand on two ledger lines while two cashiers queue to change them. A third cashier writes on a different line without waiting.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it05.v1",
+      "unit_id": "ch01.it05",
+      "chapter_index": 1,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_the_naive_pipeline_and_the_source_it_hurts/05_incident_deleted_at_the_source_alive_in_the_warehouse.md",
+      "attachment_rel_base": "chapters/01_the_naive_pipeline_and_the_source_it_hurts/Attachments/ch01_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a hard delete leaves only an absence at the source while the copy keeps the old item.",
+        "subject": "Two identical two-slot shelves side by side. The left shelf holds a solid box numbered 101 in the first slot and a completely empty second slot with no tag or marker. The right shelf holds a solid box numbered 101 in the first slot and a pale, translucent box numbered 102 in the second slot.",
+        "composition_notes": "Shelves aligned at the same height so matching slots line up horizontally. Direct leader lines to each label. No arrows between the shelves, to show that nothing carries the removal across. Plain background.",
+        "labels": [
+          "Source shelf",
+          "Warehouse shelf",
+          "Order 101",
+          "Bare gap, no note",
+          "Ghost of order 102"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The source shows only a gap; the warehouse still holds order 102.",
+        "alt": "Two shelves side by side. The source shelf has order 101 and an empty slot. The warehouse shelf has order 101 and a translucent order 102 in the matching slot.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_doubled_revenue_retries_and_idempotent_sinks/03_idempotency_twice_has_the_same_effect_as_once.md",
+      "attachment_rel_base": "chapters/02_doubled_revenue_retries_and_idempotent_sinks/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast repeated actions that keep the same end state with repeated actions whose effects pile up.",
+        "subject": "Left: a hand pressing a lit elevator call button, three small press marks, and a single elevator car arriving. Right: a hand pressing a paid vending machine button, three small press marks, and three cans in the collection tray.",
+        "composition_notes": "Two equal side-by-side panels with matching layout so only the outcome differs. Direct leader lines from each label to its object. No decorative background.",
+        "labels": [
+          "Pressed three times",
+          "Still one elevator",
+          "Three paid presses",
+          "Three cans"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Repeating a call keeps one result; repeating a purchase piles up results.",
+        "alt": "Side-by-side drawing: three presses of an elevator call button bring one elevator, while three paid presses of a vending button produce three cans.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_logbased_cdc_following_the_databases_diary/01_the_writeahead_log_in_one_sitting.md",
+      "attachment_rel_base": "chapters/03_logbased_cdc_following_the_databases_diary/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast a permanent ordered history with overwritable current state, and show that the history is written first.",
+        "subject": "A shop counter with an open bound ledger whose ruled lines are filled in order, next to a small chalkboard of current order values with one value partly wiped and being rewritten",
+        "composition_notes": "Ledger on the left, chalkboard on the right. One hand adds a new line at the bottom of the ledger. A single arrow runs from that new line to the wiped spot on the chalkboard. Direct leader lines to each label. No decorative scenery.",
+        "labels": [
+          "Ledger: only gains lines",
+          "New line written first",
+          "Chalkboard: current values",
+          "Old value wiped"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "History is added to; current state is overwritten. The history line comes first.",
+        "alt": "An open ledger receiving a new line beside a chalkboard where an old order value is wiped and rewritten, with an arrow from the new ledger line to the chalkboard.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it05.v1",
+      "unit_id": "ch03.it05",
+      "chapter_index": 3,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_logbased_cdc_following_the_databases_diary/05_replication_slots_the_bookmark_that_pins_the_log.md",
+      "attachment_rel_base": "chapters/03_logbased_cdc_following_the_databases_diary/Attachments/ch03_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an absent reader's bookmark stops old pages being removed, so new pages accumulate against a fixed room capacity.",
+        "subject": "A small archive room with a low ceiling. An open logbook on a desk has a heavy clamp-style bookmark on an early page. The reader's chair is empty. Pages written after the bookmark form tall stacks rising toward the ceiling, while a paper shredder beside them stands idle. A clerk is still writing new pages.",
+        "composition_notes": "Side view. Empty chair and clamped bookmark at left, idle shredder in the middle, growing stacks at right nearly touching the ceiling, clerk adding a page at the far right. Short direct leader lines to each label. No decorative detail.",
+        "labels": [
+          "Bookmark = replication slot",
+          "Reader absent",
+          "Pages that must stay",
+          "Shredder blocked",
+          "Ceiling = disk capacity"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The writers never pause, so an unmoved bookmark turns elapsed time into stacked pages.",
+        "alt": "An archive room where a clamped bookmark in a logbook, left by an absent reader, keeps later pages from being shredded, and stacks of pages rise toward the ceiling while a clerk keeps writing.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_cdc_that_survives_crashes_snapshots_offsets_and_recovery/01_incident_half_the_customers_are_missing.md",
+      "attachment_rel_base": "chapters/04_cdc_that_survives_crashes_snapshots_offsets_and_recovery/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a recording which starts before the still photo covers every later movement, while one that starts after it leaves an unseen stretch.",
+        "subject": "Two parallel left-to-right scenes of the same room. Top scene: a security camera is visibly recording before a photographer takes a group photo, and its recording strip runs unbroken past the photo moment, showing a person walking out afterwards. Bottom scene: the group photo is taken first, a person walks out while the camera is still off, and the camera's recording strip begins only later, leaving an empty hatched stretch between photo and recording.",
+        "composition_notes": "Two stacked horizontal timelines with time flowing left to right and the photo moment vertically aligned in both. Direct leader lines from each label to its part. The unrecorded stretch is a clearly hatched empty segment in the bottom row only.",
+        "labels": [
+          "Camera already recording",
+          "Group photo taken",
+          "Later movement recorded",
+          "Camera switched on late",
+          "Unrecorded stretch"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Start recording before the photo: seeing a moment twice is manageable, never seeing it is not.",
+        "alt": "Two timelines. In the top one a camera records before and after a group photo, catching a person leaving. In the bottom one the camera starts after the photo, and the person leaves during a hatched unrecorded stretch.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_cdc_that_survives_crashes_snapshots_offsets_and_recovery/02_a_durable_partitioned_log.md",
+      "attachment_rel_base": "chapters/04_cdc_that_survives_crashes_snapshots_offsets_and_recovery/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that order holds within each lane while unequal progress between lanes removes any single store-wide order.",
+        "subject": "A supermarket with three checkout lanes. Members of each household wear the same shirt color and all stand in the same lane. One lane is moving quickly and is nearly empty, one is moderately full, and one is stalled with a long queue.",
+        "composition_notes": "Elevated front view with three parallel lanes clearly separated. Forward motion marks show different speeds. Direct leader lines connect each label to a lane or a same-colored household group. No tables, numbers or formulas.",
+        "labels": [
+          "Store = topic",
+          "Lane = partition",
+          "Household = key",
+          "Same household, same lane",
+          "Fast lane",
+          "Slow lane"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each lane keeps its own order; no order is promised between lanes.",
+        "alt": "Three checkout lanes moving at different speeds. People in matching shirts, representing one household, stand in the same lane in sequence.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it01.v1",
+      "unit_id": "ch05.it01",
+      "chapter_index": 5,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_late_and_outoforder_events_aggregates_that_stay_true/01_incident_yesterdays_sales_counted_today.md",
+      "attachment_rel_base": "chapters/05_late_and_outoforder_events_aggregates_that_stay_true/Attachments/ch05_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same late letter is filed under different days depending on whether a clerk reads the arrival tray or the postmark.",
+        "subject": "A simple mailroom scene. A single arrival tray holds a mix of envelopes, some with round blue postmarks (yesterday) and some with square orange postmarks (today). A logbook on a front desk has a stamp beside it. One clerk drops the whole tray into one day's pigeonhole. A second clerk inspects each postmark and sorts envelopes into two separate day pigeonholes.",
+        "composition_notes": "Left to right: front desk logbook, central arrival tray, then two clerks side by side with their pigeonholes. Direct leader lines from each label to its object. Postmarks differ by both shape and color. No dates, numbers or other text beyond the labels.",
+        "labels": [
+          "Old postmark",
+          "Front-desk log stamp",
+          "Today's arrival tray",
+          "Files by tray",
+          "Files by postmark"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One tray, two filing rules: only the postmark rule puts yesterday's letter under yesterday.",
+        "alt": "A mailroom where a tray holds envelopes with two kinds of postmark. One clerk files the whole tray under a single day, while another separates the envelopes by postmark into two day slots.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_silent_drift_schema_evolution_and_the_registry/03_classifying_changes_add_remove_rename_retype.md",
+      "attachment_rel_base": "chapters/06_silent_drift_schema_evolution_and_the_registry/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show who holds which version in each compatibility direction, so backward and forward are not swapped.",
+        "subject": "Two side-by-side office desk scenes. Left: a clerk holds a new, crisp blue rulebook and processes an old yellowed paper form that lacks one box; the clerk writes a standard fill-in value on a separate record sheet for the missing box. Right: a clerk holds an old worn brown rulebook and processes a new white paper form that has one extra box; the clerk's pen passes over the extra box without copying it.",
+        "composition_notes": "Equal-width panels split by a clear vertical divider. Rulebook on the left side of each desk, form on the right. Direct leader lines from each label to the rulebook, the form, and the affected box. The missing box appears as a dashed outline on the left; the extra box is highlighted on the right. No other text.",
+        "labels": [
+          "New rulebook (reader)",
+          "Old form (writer)",
+          "Missing box: fill default",
+          "Old rulebook (reader)",
+          "New form (writer)",
+          "Unknown box: skip"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left is the backward test (new reads old). Right is the forward test (old reads new).",
+        "alt": "Two clerks. One with a new rulebook fills a default for a box missing from an old form. One with an old rulebook skips an unfamiliar box on a new form.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_right_count_wrong_data_contracts_and_layered_trust/01_incident_every_row_arrived_every_price_was_wrong.md",
+      "attachment_rel_base": "chapters/07_right_count_wrong_data_contracts_and_layered_trust/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that equal counts and identical labels cannot reveal different contents.",
+        "subject": "Two pallets side by side, each stacked with the same number of identical sealed cartons bearing identical blank shipping labels. One carton on each pallet is shown in cutaway: the left holds small coins, the right holds the same number of paper banknotes. A clerk with a clipboard stands between them, marking both pallets with a check mark while looking only at the carton exteriors.",
+        "composition_notes": "Mirror-symmetric pallets with exactly matching carton stacks. Cutaways at the same position on both sides. Direct leader lines to labels. No currency symbols, numerals or printed text on cartons, coins or notes.",
+        "labels": [
+          "Expected: coins",
+          "Arrived: banknotes",
+          "Same box count",
+          "Same outside label",
+          "Clerk approves both"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The clerk counts and reads labels; neither action looks at what is inside.",
+        "alt": "Two identical-looking pallets of sealed boxes. Cutaways show coins in one and banknotes in the other, while a clerk approves both.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.ch07-it05-v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_right_count_wrong_data_contracts_and_layered_trust/05_bronze_silver_and_gold_as_trust_boundaries.md",
+      "attachment_rel_base": "chapters/07_right_count_wrong_data_contracts_and_layered_trust/Attachments/ch07_it05_ch07_it05_v1",
+      "placeholder": {
+        "id": "ch07-it05-v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each data layer is an enclosed space whose entrance has its own checks, with the original records staying in the first room.",
+        "subject": "Cutaway view of three adjoining rooms in a row: a sealed archive with stacked sealed boxes, a cleaning workshop with workbenches, and a bright public showroom with a few finished displays. A parcel chute feeds the archive. Each doorway has an inspection desk. A small side bay off the workshop doorway holds rejected items. Copies travel from the archive into the workshop while the sealed originals stay on the shelves.",
+        "composition_notes": "Three equal rooms left to right, seen from slightly above. Direct leader lines to each room, one doorway desk, the side bay and the incoming chute. Show a duplicate copy leaving the archive so originals visibly remain. No decorative detail.",
+        "labels": [
+          "Change feed",
+          "Bronze: sealed archive",
+          "Silver: cleaning workshop",
+          "Gold: public showroom",
+          "Doorway inspection",
+          "Rejected items"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Originals stay in the archive; checked, derived copies move forward through guarded doors.",
+        "alt": "Three rooms in a row. A change feed delivers records into a sealed archive labeled bronze. Copies pass an inspection desk into a cleaning workshop labeled silver, with a side bay for rejected items, then pass another inspection into a public showroom labeled gold.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it05.v1",
+      "unit_id": "ch08.it05",
+      "chapter_index": 8,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_safe_backfills_and_the_unaided_build/05_shadow_build_validate_swap.md",
+      "attachment_rel_base": "chapters/08_safe_backfills_and_the_unaided_build/Attachments/ch08_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the replacement is built and tested beside the working original, and that the way back is kept after switching.",
+        "subject": "Two parallel road bridges over one river. The old bridge carries moving traffic. A finished new bridge beside it is being load-tested with weighted trucks. Where the road splits before both bridges, a switchable junction can send vehicles to either one, and the old bridge remains intact.",
+        "composition_notes": "Elevated three-quarter view. Old bridge in the foreground with cars, new bridge behind with test trucks, junction clearly visible at the left approach. Direct leader lines to each label. No decorative scenery.",
+        "labels": [
+          "Old bridge: live table",
+          "New bridge: shadow table",
+          "Load test: difference report",
+          "Junction: atomic cutover",
+          "Old bridge kept: rollback"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Build beside, test, switch, and keep the old route.",
+        "alt": "A working bridge with traffic stands next to a new bridge under load test, with a junction that can direct vehicles onto either bridge.",
+        "style_ref": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "topic": "dataeng_01_production_data_pipelines_cdc_and_data_reliability",
+  "label": "DataEng 01 — Production Data Pipelines, CDC and Data Reliability",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Rows, Code, Clocks and Schemas",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Tables, Rows and Keys"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Asking Questions in SQL: Filter and Aggregate"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Joins and the Row-Multiplication Trap"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Changing Data Inside Transactions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Python from Zero: Values, Collections and Loops"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Functions, Errors and Running a Script"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Python Meets the Database: Parameters and JSON"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Two Clocks: Event Time and Processing Time"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Tumbling Windows and Daily Buckets"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Schemas: Types, Optional Fields and Defaults"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Backward and Forward Compatibility"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Naive Pipeline and the Source It Hurts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Shop Database, Many Consumers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Build the Full-Copy Pipeline by Hand"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Incident: The Poller That Stalled Checkout"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Incremental Polling with a Cursor"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Incident: Deleted at the Source, Alive in the Warehouse"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Incident: The Commit That Landed Behind the Cursor"
+        },
+        {
+          "item_index": 7,
+          "item_title": "From Incidents to Pipeline Invariants"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Doubled Revenue: Retries and Idempotent Sinks",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: The Retry That Inflated Revenue"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why the Sender Can Never Be Sure"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Idempotency: Twice Has the Same Effect as Once"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deterministic Identity for Rows and Events"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Build an Upsert Sink"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Version Guards and Tombstones"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Commit Data and Progress Together"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Effectively-Once Is an End-to-End Property"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Log-Based CDC: Following the Database's Diary",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Write-Ahead Log in One Sitting"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rebuild a Table by Replaying Changes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Logical Decoding: From Log Records to Row Changes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Anatomy of a Change Event"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Replication Slots: The Bookmark That Pins the Log"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Build a CDC Reader"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Apply Changes Transactionally and Idempotently"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "CDC That Survives Crashes: Snapshots, Offsets and Recovery",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: Half the Customers Are Missing"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Durable Partitioned Log"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Build a Tiny Partitioned Log"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Recovery Watermarks: What Is Safe to Acknowledge?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Crash Drills: Kill It at Every Step"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Incident: The Slot Is Gone"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Lag, Heartbeats and Freshness"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Late and Out-of-Order Events: Aggregates That Stay True",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: Yesterday's Sales Counted Today"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Event-Time Watermarks"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Watermarks Across Partitions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Choosing the Delay from Observed Lateness"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Late Anyway: Drop, Divert or Correct"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Aggregates Under Updates and Deletes"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Build an Idempotent Daily Aggregator"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Silent Drift: Schema Evolution and the Registry",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: The Rename Nobody Heard"
+        },
+        {
+          "item_index": 2,
+          "item_title": "How a Reader Resolves a Writer's Record"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Classifying Changes: Add, Remove, Rename, Retype"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Upgrade Order and Transitive Compatibility"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Write a Compatibility Checker"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Build a Tiny Schema Registry"
+        },
+        {
+          "item_index": 7,
+          "item_title": "When the Source Table Changes Under CDC"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Breaking Changes: Expand, Migrate, Contract"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Right Count, Wrong Data: Contracts and Layered Trust",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: Every Row Arrived, Every Price Was Wrong"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Expectations as Executable Queries"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reconciliation and Business Invariants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing the Data Contract"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Bronze, Silver and Gold as Trust Boundaries"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Turn Raw Changes into Clean Tables"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Gates, Quarantine and Circuit Breakers"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Serving ML and AI Consumers"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Safe Backfills and the Unaided Build",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Incident: The Backfill That Rewrote History"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deterministic Reprocessing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Backfill Across Schema Versions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Resumable Backfill Under Duplicate Delivery"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shadow Build, Validate, Swap"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Backfill While Changes Keep Arriving"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone Design: A Database You Have Never Seen"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone Build: End to End by Hand"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone Chaos Test and Incident Runbook"
+        }
+      ]
+    }
+  ]
+}
