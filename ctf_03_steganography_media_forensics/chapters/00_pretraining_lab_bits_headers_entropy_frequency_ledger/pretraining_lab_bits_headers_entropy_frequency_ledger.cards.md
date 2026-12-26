@@ -52,7 +52,7 @@ Extra: The shift moves bit k into position 0, and `& 1` discards everything else
 
 ---
 
-Q: [Ch00 / Bit Masks] Contrast `(x >> k) & 1` with `x & (1 \<\< k)`. What values can each return?
+Q: [Ch00 / Bit Masks] Contrast `(x >> k) & 1` with `x & (1 << k)`. What values can each return?
 A: The first returns 0 or 1. The second returns 0 or 2^k.
 Extra: Reading a 4, 16, or 128 from the masked form is normal and does not signal an error. It just means you forgot the shift.
 
@@ -65,7 +65,7 @@ Extra: Counting from the left, or starting at 1, is the standard off-by-one trap
 ---
 
 Q: [Ch00 / Bit Masks] Worked: x = 0b10110100 (180). What is bit 2 via shift-and-mask, and what does `x & (1 << 2)` return?
-A: `(x \>\> 2) & 1` = 1, and `x & (1 << 2)` = 4.
+A: `(x >> 2) & 1` = 1, and `x & (1 << 2)` = 4.
 Extra: 180 = 128+32+16+4, so bit 2 is set. The masked form returns the weight 4, not 1.
 
 ---

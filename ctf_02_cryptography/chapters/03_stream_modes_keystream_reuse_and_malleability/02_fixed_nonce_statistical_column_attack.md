@@ -72,12 +72,12 @@ So column $j$ of the ciphertext table is the column of plaintext bytes $\oplus$ 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t1 d1">  
 <title id="t1">(svg_diagram) Ciphertext table: rows are messages, shaded block is the common-length region, one column is highlighted</title>  
 <desc id="d1">Five horizontal bars of different lengths stand for ciphertexts. A vertical dashed line marks the shortest length L. Left of it every row is present, so a column has all rows. Right of it the rows thin out.</desc>  
-\<style\>  
+<style>  
 text{font-family:monospace;font-size:12px;fill:#222}  
-.row{fill:`#dbe8f7`;stroke:`#4a78b0`}  
-.tail{fill:`#f3e3c7`;stroke:`#b0813f`}  
-.col{fill:`#ffd9d9`;stroke:`#c0392b`}  
-\</style\>  
+.row{fill:#dbe8f7;stroke:#4a78b0}  
+.tail{fill:#f3e3c7;stroke:#b0813f}  
+.col{fill:#ffd9d9;stroke:#c0392b}  
+</style>  
 <text x="10" y="18">message 0 (86 B)</text><text x="10" y="58">message 1 (91 B)</text>  
 <text x="10" y="98">message 2 (97 B)</text><text x="10" y="138">...</text>  
 <text x="10" y="178">message 59 (53 B = L)</text>  
@@ -89,7 +89,7 @@ text{font-family:monospace;font-size:12px;fill:#222}
 <line x1="362" y1="0" x2="362" y2="200" stroke="#222" stroke-dasharray="5,4" />  
 <text x="150" y="222">columns 0 .. L-1: every message has them (the usable table)</text>  
 <text x="372" y="222">tail: fewer rows per column</text>  
-<text x="228" y="246" style="fill:`#c0392b`">red column j = one keystream byte K_j, 60 ciphertext bytes</text>  
+<text x="228" y="246" style="fill:#c0392b">red column j = one keystream byte K_j, 60 ciphertext bytes</text>  
 <text x="150" y="272">truncate each row at the dashed line, then solve each red column on its own</text>  
 </svg>
 

@@ -95,7 +95,7 @@ Extra: Any transformation after tempering (truncation, modulo reduction, float c
 ---
 
 Q: [Ch6 / Untempering and Cloning] What is the correct order of operations to undo MT19937's tempering?
-A: Reverse of the forward temper: undo `>>18`, then `\<\<15`, then `<<7`, then `\>\>11` (right-shifts/left-shifts inverted in reverse application order).
+A: Reverse of the forward temper: undo `>>18`, then `<<15`, then `<<7`, then `>>11` (right-shifts/left-shifts inverted in reverse application order).
 Extra: Tempering is a fixed sequence of shift-XOR-mask steps; untempering must invert each step in reverse sequence, not just reapply them.
 
 ---
