@@ -1,0 +1,1630 @@
+{
+  "schema_version": 2,
+  "topic": "Biblical Homiletics & Apologetics",
+  "expertise_level": "novice",
+  "learning_goal": "Construct an expository, text-driven sermon or teaching outline faithful to a passage's structure, and defend core Christian truth claims against philosophical, historical, and ethical objections with clarity and intellectual honesty — unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Adult-level reading and writing in English",
+    "Access to a Bible in two English translations (print or free online)"
+  ],
+  "pretraining_gaps": [
+    "Finding passages and comparing translations",
+    "The Bible's storyline and how the two Testaments relate",
+    "Literary genre",
+    "Hermeneutics: authorial intent, context, and observe–interpret–apply",
+    "Doctrine of God and of Scripture",
+    "Christ, salvation, and theological triage",
+    "Sentence grammar: clauses, main verbs, and connector words",
+    "Hierarchical outlining",
+    "Argument structure: premises, conclusions, validity, and soundness",
+    "Common reasoning errors",
+    "Historical reasoning and degrees of confidence"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Tools for Reading, Believing, and Reasoning",
+      "summary": "Before preaching or defending anything, learn to find a text, read it in context, state what Christians claim, and test a line of reasoning.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Finding Your Way: Testaments, References, and Translations",
+          "knowledge_type": "factual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Two Testaments as a library of books",
+            "Book–chapter–verse reference",
+            "Word-for-word vs. thought-for-thought translation"
+          ],
+          "target_mental_model": "Given a reference such as Ephesians 2:8–10, can locate it unaided in two translations and predict which wording differences likely come from translation approach.",
+          "likely_misconceptions": [
+            "Chapter and verse numbers were written by the biblical authors.",
+            "The most word-for-word translation is always the most accurate."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "One Story: Creation, Fall, Redemption, New Creation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Four-movement storyline",
+            "Covenant",
+            "Promise and fulfillment"
+          ],
+          "target_mental_model": "Can place a passage on the storyline and say what has already happened, what is still awaited, and who is being addressed.",
+          "likely_misconceptions": [
+            "The Old Testament is about law and an angry God, while the New Testament is about grace and a loving one."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Genre: Why a Psalm Is Not Read Like a Letter",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Genre as a reading expectation",
+            "Narrative",
+            "Letter",
+            "Poetry"
+          ],
+          "target_mental_model": "From an unlabeled excerpt, can name the genre from textual signals and predict whether to look for a plot, an argument, or paired lines. Boundary: genres mix, and law, prophecy, and apocalyptic need further tools.",
+          "likely_misconceptions": [
+            "Taking the Bible seriously means reading every sentence in the same literal way."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Meaning in Context: Observe, Interpret, Apply",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Authorial intent",
+            "Literary and historical context",
+            "Observe–interpret–apply sequence"
+          ],
+          "target_mental_model": "Given a verse often lifted from its setting (Jeremiah 29:11), can reconstruct who was addressed and what surrounds it, then predict which applications the context allows.",
+          "likely_misconceptions": [
+            "A verse means whatever it means to me.",
+            "Application can come before interpretation."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Who God Is and How God Speaks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "God's attributes (all-powerful, all-knowing, perfectly good)",
+            "Trinity",
+            "Revelation and the authority of Scripture"
+          ],
+          "target_mental_model": "Can state each claim in plain words with a supporting passage and predict which later objections target which claim. Boundary: traditions describe Scripture's authority in differing ways.",
+          "likely_misconceptions": [
+            "The Trinity means three gods, or one person wearing three masks.",
+            "All-powerful means able to make a contradiction true."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Christ, Grace, and Theological Triage",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Incarnation",
+            "Atonement and resurrection",
+            "Salvation by grace through faith",
+            "Theological triage"
+          ],
+          "target_mental_model": "Can sort claims into creed-level or gospel-central, important but disputed, and open, and predict which ones a defense of Christianity must carry. Boundary: traditions draw some of these lines differently.",
+          "likely_misconceptions": [
+            "Defending Christianity means defending every position my own church holds."
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Sentences Have Skeletons: Clauses and Connectors",
+          "knowledge_type": "procedural",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Subject and main verb",
+            "Independent vs. dependent clause",
+            "Connector words"
+          ],
+          "target_mental_model": "Can split any English sentence into the part that stands alone and the parts that lean on it.",
+          "likely_misconceptions": [
+            "Whatever comes first in a sentence is its main point.",
+            "The longest clause is the most important one."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Ranking Ideas: How an Outline Works",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Main idea",
+            "Supporting points",
+            "Subordination by indentation"
+          ],
+          "target_mental_model": "Can turn a short everyday paragraph into a nested outline in which every indented line supports the line above it.",
+          "likely_misconceptions": [
+            "An outline is just a list of topics in the order they appear."
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Anatomy of an Argument",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Premise",
+            "Conclusion",
+            "Validity",
+            "Soundness"
+          ],
+          "target_mental_model": "Can rewrite an opinion as numbered premises and a conclusion, then test separately whether the conclusion follows and whether each premise is true.",
+          "likely_misconceptions": [
+            "A valid argument must have a true conclusion.",
+            "Defeating an argument proves its conclusion false."
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Reasoning Traps",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Straw man",
+            "Genetic fallacy",
+            "Circular reasoning",
+            "False dilemma"
+          ],
+          "target_mental_model": "Given a short everyday exchange, can locate where the reasoning fails and repair it. Boundary: a source's track record can fairly lower trust in its unchecked claims without committing the genetic fallacy.",
+          "likely_misconceptions": [
+            "When offered two options, one of them has to be right."
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "How Historians Weigh the Past",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Source proximity",
+            "Independent attestation",
+            "Bias and motive",
+            "Degrees of confidence"
+          ],
+          "target_mental_model": "Given conflicting accounts of an everyday event, can say what is highly probable, merely possible, or unknown, and why, before applying the method to Scripture.",
+          "likely_misconceptions": [
+            "Nothing counts as known unless it is proven with mathematical certainty.",
+            "A biased source is a worthless source."
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Charter: Listening to the Text and to the Question",
+      "summary": "Starting from 1 Peter 3:13–17, both crafts begin with disciplined listening, first to the passage's shape and then to the objector's actual question.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Two Outlines of One Passage: Text-Driven or Imposed?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Expository preaching",
+            "Text-driven vs. imposed outline",
+            "Fidelity to substance, structure, and spirit"
+          ],
+          "target_mental_model": "Comparing two outlines of 1 Peter 3:13–17, can predict which one would have to change if the passage changed, and point to the verses governing each point. Boundary: topical teaching can be faithful when every text it uses is read in context.",
+          "likely_misconceptions": [
+            "Quoting many verses makes a sermon biblical.",
+            "Expository preaching is a running commentary that needs no unifying idea."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One length of tent canvas pitched twice: over the passage's own poles, so its rises follow the text's movements, and over a borrowed ready-made frame that leaves parts sagging and parts cut off.",
+            "why_not_mermaid": "The lesson is physical fit versus distortion of shape, which two box outlines would render as equally tidy."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Where the Passage Begins and Ends",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Preaching unit",
+            "Boundary signals"
+          ],
+          "target_mental_model": "Given 1 Peter 3:8–22 with headings and verse numbers removed, can propose the breaks and defend each with a textual signal. Boundary: some passages allow more than one defensible cut.",
+          "likely_misconceptions": [
+            "Section headings in my Bible are part of the biblical text.",
+            "A single memorable verse is a complete unit of thought."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "A Reason for the Hope: What Apologetics Can and Cannot Do",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Apologetics as reasoned defense",
+            "Manner as part of the task",
+            "Limits of argument"
+          ],
+          "target_mental_model": "Reading 1 Peter 3:15–16 in context, can predict whether a reply offers a real reason in a gentle, respectful manner. Boundary: arguments can clear obstacles but cannot compel faith, many believe reasonably without having studied arguments, and Christians differ on method.",
+          "likely_misconceptions": [
+            "1 Peter 3:15 is a free-standing call to debate, unrelated to suffering and fear.",
+            "The goal is to win the argument."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Diagnosing the Objection",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Philosophical, historical, and ethical objections",
+            "The question behind the question",
+            "Evidence matched to question type"
+          ],
+          "target_mental_model": "Given a remark such as 'How can you trust such a violent book?', can separate its strands, ask one clarifying question, and predict what kind of answer each strand needs.",
+          "likely_misconceptions": [
+            "Every objection is a cover for avoiding God.",
+            "One strong argument answers every kind of doubt."
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An iceberg with the spoken objection above the waterline and, beneath it, several possible concerns (grief, a church injury, a real intellectual puzzle) that only a question can reveal. Sometimes there is little below.",
+            "why_not_mermaid": "Being hidden below a waterline is the model itself; a tree of categories would show them as already known."
+          }
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Steel-Manning: State It So the Objector Agrees",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Steel-man restatement",
+            "Premise reconstruction",
+            "Objector-approval test"
+          ],
+          "target_mental_model": "Can turn 'You only believe because you were raised that way' into premises a thoughtful skeptic would sign, then find the premise that carries the weight.",
+          "likely_misconceptions": [
+            "Stating an objection at full strength concedes it.",
+            "Steel-manning means rephrasing it into a question I already know how to answer."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Calibrated Answers: Defense, Case, and 'I Don't Know Yet'",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Defense vs. positive case",
+            "Burden of proof",
+            "Calibrated confidence",
+            "Honest concession"
+          ],
+          "target_mental_model": "Can predict what a reply must show from what was claimed: a defense shows only that the objection fails, while a positive case gives reasons to believe.",
+          "likely_misconceptions": [
+            "Answering an objection proves Christianity true.",
+            "Admitting uncertainty forfeits credibility."
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Letters: Trace the Argument, Then Test Arguments for God",
+      "summary": "Letters reason step by step, so mapping an apostle's logic builds the same skill needed to test arguments about God.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Find the Load-Bearing Statement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Sentence-flow diagram",
+            "Main assertion",
+            "Dependence shown by indentation"
+          ],
+          "target_mental_model": "Working Ephesians 2:1–10 and then Colossians 3:1–4 unaided, can predict which lines lose their footing if a given line is removed. Boundary: translations divide long Greek sentences differently, so compare two.",
+          "likely_misconceptions": [
+            "A dependent clause is unimportant.",
+            "The first verse of a paragraph states its main point."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A hanging mobile whose pieces are clauses from Ephesians 2: cut a support and everything under it falls, yet a low-hanging piece can still be the most precious thing on it.",
+            "why_not_mermaid": "A node tree shows links but not support; gravity makes 'what falls if I cut this' immediate."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Hinge Words: For, Therefore, So That, But",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Ground",
+            "Inference",
+            "Purpose or result",
+            "Contrast"
+          ],
+          "target_mental_model": "Can predict what kind of statement a connector introduces and read Romans 1:16–20 as a chain of reasons.",
+          "likely_misconceptions": [
+            "Connectors are filler that can be skipped when summarizing.",
+            "Every English 'for' introduces a reason."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Big Idea: Subject Plus Complement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Subject (what the author is discussing)",
+            "Complement (what the author says about it)",
+            "Exegetical idea"
+          ],
+          "target_mental_model": "Can state a passage's idea as one full sentence and test it by checking that each major line of the flow diagram serves it.",
+          "likely_misconceptions": [
+            "A one-word topic such as 'grace' is a main idea.",
+            "The most quotable verse is automatically the main idea."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "From Flow Diagram to Exegetical Outline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Exegetical outline",
+            "Points that mirror main assertions",
+            "Order and proportion check"
+          ],
+          "target_mental_model": "Can predict the distortion caused by promoting a minor idea, dropping a movement, or reversing the author's logic, and outline an unseen paragraph that avoids all three.",
+          "likely_misconceptions": [
+            "A good outline always has three points.",
+            "Neat alliteration shows the structure came from the text."
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "'Science Explains It Now': Layers of Explanation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Mechanism vs. purpose explanation",
+            "God-of-the-gaps reasoning",
+            "Scientism"
+          ],
+          "target_mental_model": "Can give two compatible explanations of a boiling kettle and predict when a religious claim competes with science and when it does not. Boundary: some religious claims concern physical events and are open to evidence.",
+          "likely_misconceptions": [
+            "Explaining how something happens rules out anyone intending it.",
+            "Whatever science cannot yet explain is evidence for God."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One boiling kettle carrying two separate annotation layers, one for flame, heat transfer, and steam and one for a person wanting tea, each complete on its own terms.",
+            "why_not_mermaid": "Both explanations must sit on the same physical object to read as layers rather than rival causal chains."
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "The Cosmological Argument and Its Critics",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch01.it06",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Kalam cosmological argument",
+            "Premise-by-premise testing",
+            "Scope of the conclusion"
+          ],
+          "target_mental_model": "Can reconstruct the argument, locate what each major objection presses on (including 'What caused God?'), and say what even a successful version leaves unshown. Boundary: the physics of cosmic origins remains unsettled.",
+          "likely_misconceptions": [
+            "The argument's first premise says that everything has a cause.",
+            "The Big Bang proves the Christian God."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "The Moral Argument and the Euthyphro Dilemma",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06",
+            "ch00.it05",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Objective moral values and duties",
+            "Grounding vs. knowing morality",
+            "Euthyphro dilemma",
+            "God's nature as a third option"
+          ],
+          "target_mental_model": "Can predict which premise a relativist and a secular moral realist would each reject, and test the third-option reply against its strongest follow-up.",
+          "likely_misconceptions": [
+            "The argument claims unbelievers cannot behave well.",
+            "Moral disagreement shows there are no moral facts."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Narrative: Follow the Plot, Test the Sources",
+      "summary": "Stories make their point through plot, and the Gospel stories also raise the question of whether they can be trusted.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Plot: Setting, Tension, Turn, Resolution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Setting",
+            "Rising tension",
+            "Turning point",
+            "Resolution"
+          ],
+          "target_mental_model": "Working Mark 4:35–41 and then Mark 2:1–12 unaided, can mark where pressure peaks and what the ending leaves open. Boundary: some episodes resolve only within a longer plot.",
+          "likely_misconceptions": [
+            "Every detail in a story hides a separate spiritual meaning."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "What the Narrator Wants You to See",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Narrator's cues (dialogue, repetition, comment)",
+            "God-centered narrative point",
+            "Moralizing and allegorizing"
+          ],
+          "target_mental_model": "Can explain why 'Jesus will calm your storms' misses Mark's question, 'Who then is this?', and find the governing cue in an unseen story. Boundary: characters do serve as examples when Scripture treats them so (1 Corinthians 10:6).",
+          "likely_misconceptions": [
+            "The hero of a Bible story is mainly there for me to imitate.",
+            "Whatever a biblical character does, the Bible approves."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same disciples in the same boat at two moments, terror at the waves and then a deeper awe on flat water, showing fear moving from the storm to the one who stilled it (Jesus need not be shown face-on).",
+            "why_not_mermaid": "The reversal lives in faces, posture, and water, which a plot-arc diagram flattens into labels."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "The Bridge: From Then to Now",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Theological principle",
+            "Homiletical idea",
+            "Purpose statement"
+          ],
+          "target_mental_model": "Can carry one idea through three sentences (what it meant then, what remains true, what these hearers need to hear) and spot where meaning drifts. Boundary: commands tied to a unique person or moment do not transfer directly.",
+          "likely_misconceptions": [
+            "The sermon's idea may say something the passage does not, as long as it is memorable.",
+            "Every command given to a biblical figure is given to me."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "'The Text Has Been Changed': Copies and Variants",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Manuscripts and textual variants",
+            "Textual criticism",
+            "Transmission vs. truth"
+          ],
+          "target_mental_model": "Can reconstruct a hand-copied recipe from flawed copies, apply the same logic to manuscripts, and state what this shows about wording but not about events. Boundary: a few passages have disputed originality (Mark 16:9–20; John 7:53–8:11).",
+          "likely_misconceptions": [
+            "The text passed down a single chain like a game of telephone.",
+            "Having many manuscripts proves the events happened."
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "'Constantine Chose the Books': Recognizing the Canon",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Canon",
+            "Marks of recognition (apostolic link, consistent teaching, wide use)",
+            "Gradual recognition and disputed books"
+          ],
+          "target_mental_model": "Can order the key evidence on a timeline and explain why the Council of Nicaea did not select the books. Boundary: some books were debated for centuries, and Christian traditions differ on the Old Testament canon.",
+          "likely_misconceptions": [
+            "A church council created the New Testament by vote in 325.",
+            "Every book was accepted everywhere as soon as it was written."
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "'Legends Written Too Late': Dates, Genre, and Witnesses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Gospels as ancient biography",
+            "Dating ranges and living memory",
+            "Eyewitness sources (Luke 1:1–4)"
+          ],
+          "target_mental_model": "Can state what each proposed dating does and does not imply and what Luke claims about his method. Boundary: authorship and dates are debated, so a case should not rest on the most favorable view alone.",
+          "likely_misconceptions": [
+            "An account written decades later must be legend.",
+            "An early date guarantees accuracy."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "'The Gospels Contradict Each Other'",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Difference vs. contradiction",
+            "Selection, compression, and paraphrase",
+            "Honest residual difficulty"
+          ],
+          "target_mental_model": "Given parallel accounts (the centurion in Matthew 8 and Luke 7), can classify each difference and label a proposed explanation as reasonable, strained, or unresolved.",
+          "likely_misconceptions": [
+            "Any difference in detail is a contradiction.",
+            "Any harmonization, however strained, settles the matter."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two witnesses on different street corners whose sketches of one incident differ without conflicting, beside a second pair whose claims cannot both be true.",
+            "why_not_mermaid": "Vantage point, obstruction, and omission are spatial facts about who could see what."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Resurrection: Preach It and Weigh It",
+      "summary": "The resurrection sits at the center of both the sermon and the historical case, so the outline and the argument are built side by side.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Roads to Christ Without Shortcuts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Redemptive-historical context",
+            "Warranted links (promise, pattern, theme, need)",
+            "Forced allegory"
+          ],
+          "target_mental_model": "Using Luke 24:13–35, can trace a route from a passage to Christ that the wider canon supports and reject one it does not. Boundary: preaching traditions differ on how explicit the link must be.",
+          "likely_misconceptions": [
+            "Any incidental object in a story can be read as a symbol of Christ.",
+            "Adding Jesus in the last sentence makes a sermon Christian."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A village (the passage) and a city (Christ) joined by existing roads labeled promise, pattern, theme, and need, beside a bulldozed shortcut across fields labeled forced allegory.",
+            "why_not_mermaid": "Following a road that exists versus cutting one through terrain is a spatial contrast that arrows erase."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Grace Before Duty: Application That Grows from the Text",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Fallen condition focus",
+            "Indicative and imperative",
+            "Concrete application"
+          ],
+          "target_mental_model": "Reading 1 Corinthians 15:58 in light of its 'therefore', can predict whether an application lands as moralism, vagueness, or grace-grounded response, and rewrite it for a specific hearer.",
+          "likely_misconceptions": [
+            "Application means giving people more to do.",
+            "'Trust God more' is specific enough."
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Building the Sermon Outline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Sermon points as full sentences",
+            "Transitions",
+            "Explain-then-apply development"
+          ],
+          "target_mental_model": "With Luke 24:13–35 as a faded example and 1 Corinthians 15:1–11 unaided, can turn structural analysis into points that follow the text's movement and serve one homiletical idea.",
+          "likely_misconceptions": [
+            "One-word labels make adequate sermon points.",
+            "The sermon outline must copy the exegetical outline word for word."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "'Dead People Don't Rise': Miracles and Prior Assumptions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Miracle",
+            "Hume's argument from uniform experience",
+            "Background assumptions about God"
+          ],
+          "target_mental_model": "Can steel-man the case against believing miracle reports and show how far its force depends on prior assumptions. Boundary: openness to God's existence does not make every miracle story credible.",
+          "likely_misconceptions": [
+            "Science has proven miracles impossible.",
+            "Hume can be dismissed in one line."
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The Data: What Is Widely Granted and What Is Disputed",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Early tradition in 1 Corinthians 15:3–8",
+            "Widely granted data",
+            "Contested data (including the empty tomb)"
+          ],
+          "target_mental_model": "Can sort each claim by strength of support and keep 'the disciples believed they saw him' separate from 'he rose'.",
+          "likely_misconceptions": [
+            "Historians generally agree that the resurrection happened.",
+            "The case rests only on 'the Bible says so'."
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch01.it06",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Weighing Rival Explanations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch00.it09",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Inference to the best explanation",
+            "Explanatory scope and power",
+            "Ad hoc patching",
+            "Prior plausibility"
+          ],
+          "target_mental_model": "Can run theft, swoon, vision, legend, and resurrection against the same data, name which criterion each strains, and explain why an informed skeptic may still weigh prior plausibility differently.",
+          "likely_misconceptions": [
+            "Refuting the rivals I know of proves my explanation.",
+            "The word 'hallucination' explains any report."
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A driveway at dawn with wet pavement, wet neighboring roofs, a dry rectangle where a car stood, and a coiled dry hose, so rain, sprinkler, and hose explanations must compete before the method is applied to history, where prior plausibility is far more disputed.",
+            "why_not_mermaid": "Learners must notice clues in a physical scene; a flowchart would hand them the data already sorted."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Lament: Preaching Pain and Facing the Problem of Evil",
+      "summary": "Biblical lament teaches a sermon to hold complaint and trust together, which is also an honest place to begin on suffering.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Parallel Lines and Stanzas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Parallelism (echo, contrast, build)",
+            "Strophe",
+            "Poetic outline"
+          ],
+          "target_mental_model": "Working Psalm 13 and then Psalm 1 unaided, can tell whether a second line repeats, contrasts with, or intensifies the first and mark where the poem turns.",
+          "likely_misconceptions": [
+            "Each paired line is a separate fact needing its own sermon point."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Image, Mood, and Movement",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Function of imagery",
+            "Movement of a lament",
+            "Tone-faithful preaching"
+          ],
+          "target_mental_model": "Can predict what a sermon loses by jumping from 'How long?' to 'I will sing' and outline Psalm 13 so hearers travel the whole path. Boundary: not every lament resolves (Psalm 88).",
+          "likely_misconceptions": [
+            "Every painful text must be preached to a cheerful ending.",
+            "Complaining to God is a failure of faith."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Illustrations That Serve the Text",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Job of an illustration",
+            "Illustration takeover",
+            "Truthfulness and consent in stories"
+          ],
+          "target_mental_model": "Can predict what hearers will remember from an illustration and revise one that would outshine or bend the passage.",
+          "likely_misconceptions": [
+            "A more dramatic story is always a better illustration.",
+            "An invented story may be told as true if its point is true."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Logical Problem of Evil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it09",
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Alleged contradiction",
+            "Free will defense",
+            "Defense vs. theodicy"
+          ],
+          "target_mental_model": "Can show why one possible morally sufficient reason defeats a claimed contradiction without claiming it is God's actual reason. Boundary: extending the reply to earthquakes and disease needs further argument.",
+          "likely_misconceptions": [
+            "The free will defense explains why this particular tragedy happened.",
+            "Believers must deny that evil is real."
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "The Evidential Problem: Suffering That Seems Pointless",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Apparently gratuitous suffering",
+            "Limits of the human vantage point",
+            "Remaining force of the objection"
+          ],
+          "target_mental_model": "Can predict when 'I see no reason' is good evidence that there is none, then state what force the objection keeps. Boundary: pushed too far, 'we cannot see God's reasons' undercuts our ability to judge good at all.",
+          "likely_misconceptions": [
+            "Seeing no reason proves there is none.",
+            "Appealing to mystery makes the objection disappear."
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two looks into a tent: not seeing a large dog is good evidence that none is there, while not seeing a tiny midge is not, leaving open which case God's reasons resemble.",
+            "why_not_mermaid": "The inference turns on size and visibility, which must be seen to be felt."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "'Why Doesn't God Show Himself?'",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Argument from divine hiddenness",
+            "Nonresistant nonbelief",
+            "Relationship-based replies"
+          ],
+          "target_mental_model": "Can reconstruct the argument from a perfectly loving God and sincere unbelief, identify the premise each reply contests, and name that reply's cost.",
+          "likely_misconceptions": [
+            "Everyone who doubts is secretly resisting God."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "When the Question Is a Wound",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Intellectual vs. personal problem of suffering",
+            "Presence and lament before argument",
+            "Harmful comforts"
+          ],
+          "target_mental_model": "Can predict how the same true sentence lands in a discussion and beside a hospital bed, and choose what to ask, say, or leave unsaid. Boundary: disclosed danger or abuse calls for appropriate help, not only conversation.",
+          "likely_misconceptions": [
+            "A grieving person mainly needs an explanation.",
+            "'Everything happens for a reason' is a safe comfort."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Hard Texts, Hard Questions: Ethical Objections",
+      "summary": "The passages and doctrines that trouble people most demand careful exposition and answers that admit what remains difficult.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Reading Hard Old Testament Texts in Their Place",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Description vs. prescription",
+            "Covenant setting",
+            "Whole-canon reading"
+          ],
+          "target_mental_model": "Given a disturbing story or law, can sort what is reported, what bound Israel specifically, and what carries forward, without sanitizing it. Boundary: 'that was then' does not by itself show it was good.",
+          "likely_misconceptions": [
+            "Christians must either keep every Old Testament law or pick among them arbitrarily."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "'God Commanded Genocide': The Conquest Texts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Devotion to destruction (herem)",
+            "Judgment framing",
+            "War-hyperbole proposal",
+            "Unresolved moral weight"
+          ],
+          "target_mental_model": "Can state the objection at full strength, test each reply against the wording (Deuteronomy 9:4–5; 20:16–18; Joshua 6), and say which difficulties survive.",
+          "likely_misconceptions": [
+            "These texts license religious violence today.",
+            "Calling the language hyperbole removes every moral difficulty."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "'The Bible Endorses Slavery'",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Biblical servitude laws compared with race-based chattel slavery",
+            "Regulation vs. endorsement",
+            "Direction of the canon (Philemon)"
+          ],
+          "target_mental_model": "Can compare specific texts, concede what they permit (including Leviticus 25:44–46), and weigh the claim that Scripture's direction undermines slavery, weak points included. Boundary: Christians argued both for and against slavery from the same Bible.",
+          "likely_misconceptions": [
+            "Biblical servitude was always mild and voluntary.",
+            "Every biblical servitude law matches American chattel slavery."
+          ],
+          "spiral_links": [
+            "ch00.it11",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Judgment and Hell",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Final judgment",
+            "Proportionality objection",
+            "Views of hell (eternal punishment, conditional immortality, universal reconciliation)"
+          ],
+          "target_mental_model": "Can separate the shared claim that Christ will judge justly from disputed accounts of hell, and show what each account gains and struggles with. Boundary: universal reconciliation is a minority view that many traditions reject.",
+          "likely_misconceptions": [
+            "Christians have only ever held one view of hell.",
+            "Defending judgment requires sounding glad about it."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "'All Paths Lead to God': The Exclusivity of Christ",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch02.it02",
+            "ch00.it10"
+          ],
+          "concepts_introduced": [
+            "Exclusivism, inclusivism, pluralism",
+            "Self-inclusion test",
+            "Tolerance vs. agreement"
+          ],
+          "target_mental_model": "Expounding John 14:1–7, can identify the claim that a 'no one sees the whole truth' position makes for itself. Boundary: exposing that claim does not show Christianity is true.",
+          "likely_misconceptions": [
+            "Holding that one religion is true is intolerant by definition.",
+            "All religions teach essentially the same thing."
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Blindfolded people each touching one part of an elephant, with the storyteller drawn into the scene as the only figure who sees the whole animal.",
+            "why_not_mermaid": "The unnoticed observer's vantage point is the crux, and only a picture can place that viewer in the frame."
+          }
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "'The Church Has Done Terrible Harm'",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it10",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Confession of real wrongs",
+            "Christ's teaching vs. its betrayal",
+            "No-true-Scotsman evasion"
+          ],
+          "target_mental_model": "Can concede documented wrongs without deflecting and predict when 'they weren't real Christians' becomes an escape hatch. Boundary: when harm is personal, listen and support before arguing.",
+          "likely_misconceptions": [
+            "Defending the faith means minimizing the church's failures.",
+            "Atrocities by non-Christians cancel out those by Christians."
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "The Teaching Outline: Leading a Room Through a Hard Text",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Teaching outline vs. sermon outline",
+            "Text-driven discussion questions",
+            "Facilitating open objections"
+          ],
+          "target_mental_model": "Can convert a sermon outline into a lesson plan whose questions send learners back to the passage, and anticipate the two hardest questions the room will raise.",
+          "likely_misconceptions": [
+            "'What does this verse mean to you?' is a good opening question.",
+            "The teacher must resolve every tension before time ends."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Unaided: The Whole Sermon and the Open Floor",
+      "summary": "Assemble everything on unseen passages and objections, then audit your own work for fidelity and honesty.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Openings and Endings",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Introduction that raises the need the text addresses",
+            "Conclusion that lands the idea"
+          ],
+          "target_mental_model": "Can draft an introduction and conclusion for an existing outline and predict whether each serves the passage or competes with it.",
+          "likely_misconceptions": [
+            "The introduction's job is to entertain before the Bible starts.",
+            "The conclusion is the place for one more point."
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Apologetics Inside the Sermon",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it06",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Defeater belief",
+            "Placement and proportion",
+            "Brief answer with a follow-up path"
+          ],
+          "target_mental_model": "Can predict which objection a passage will trigger in particular hearers and address it where the text raises it, without letting it take over.",
+          "likely_misconceptions": [
+            "Every sermon needs an apologetics detour.",
+            "If I skip a difficulty, hearers will not notice."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Self-Audit: Fidelity and Honesty",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Fidelity audit",
+            "Overclaim audit",
+            "Revision from findings"
+          ],
+          "target_mental_model": "Can find planted faults in a flawed outline and a flawed defense, name the standard each breaks, repair them, and then audit their own work the same way.",
+          "likely_misconceptions": [
+            "If the doctrine is sound, the sermon is faithful to this passage."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Cumulative Case",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06",
+            "ch02.it07",
+            "ch04.it06",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Cumulative case",
+            "What each strand can and cannot carry",
+            "Counter-evidence in the balance"
+          ],
+          "target_mental_model": "Can show how arguments for God, the resurrection, and the claims of Christ reinforce one another, predict which conclusions weaken if a strand is removed, and weigh evil and hiddenness on the other side.",
+          "likely_misconceptions": [
+            "Enough worthless arguments add up to a good one.",
+            "If one argument fails, the whole case collapses."
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch04.it06",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A rope whose sound strands share a load, beside a chain that fails at one weak link and a bundle of already snapped threads that holds nothing however many are added.",
+            "why_not_mermaid": "Load sharing versus single-point failure is a physical intuition that a node graph cannot convey."
+          }
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "The Open Floor: Answering Unseen Objections",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch01.it05",
+            "ch01.it06",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Listen, clarify, steel-man, respond, invite routine",
+            "'I don't know' with follow-through"
+          ],
+          "target_mental_model": "Facing an unpracticed objection, can run the routine aloud, choose the right kind of evidence, and close with an honest statement of confidence.",
+          "likely_misconceptions": [
+            "A faster answer is a better answer.",
+            "The routine is a script that works the same way on everyone."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Capstone: Unseen Passage, Unseen Challenge",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it05",
+            "ch06.it07",
+            "ch05.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Genre-matched tool selection",
+            "Integrated unaided production"
+          ],
+          "target_mental_model": "Without hints, can take a fresh letter, story, or psalm through structural analysis, big idea, sermon outline, and teaching variant, then answer two related objections and pass their own audit.",
+          "likely_misconceptions": [
+            "One structural method fits every genre."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
