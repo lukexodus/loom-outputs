@@ -1,0 +1,352 @@
+{
+  "topic": "plateng_01_platform_engineering_observability_and_sre",
+  "label": "PlatEng 01 — Platform Engineering, Observability and SRE",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Operational Prerequisites from Worked Cases",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Worked Cases: Latency Percentiles and the Slow Tail"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Worked Cases: Error Budgets and Burn-Rate Arithmetic"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Worked Cases: Message-Queue Buffering and Backpressure"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Worked Cases: Liveness and Readiness Probe Contracts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Worked Cases: Expand/Contract Schema Migrations"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Failure Traces First: Watching Distributed Services Break",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Checkout Request, Many Places to Fail"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Trace 1: The Retry Storm"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Trace 2: The Thundering Herd"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Trace 3: The Memory-Pressure OOM Loop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Trace 4: The Bad Canary"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Trace 5: The Missing Span"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Worked → Faded: Rebuilding a Fault Timeline"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Name the Failure Mechanism from Raw Lines"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Structured Logs: High-Cardinality Events Built to Be Queried",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Printed Sentences to Structured Events"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Request IDs: Stitching One Request Together"
+        },
+        {
+          "item_index": 3,
+          "item_title": "High Cardinality: The Fields That Find the Needle"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Logging Everything Backfires"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Levels, Sampling and What Never to Record"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Worked → Faded: One Canonical Event per Request"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: Instrument a Blind Service and Answer the Question"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Metrics and Golden Signals: RED for Users, USE for Resources",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Counters, Gauges and Rates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Latency Histograms and Why Percentiles Cannot Be Averaged"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Labels and the Cardinality Explosion"
+        },
+        {
+          "item_index": 4,
+          "item_title": "RED: Rate, Errors and Duration"
+        },
+        {
+          "item_index": 5,
+          "item_title": "USE: Utilization, Saturation and Errors"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why CPU Utilization Does Not Predict Tail Latency"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Golden Signals and a Dashboard That Answers Questions"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Worked → Faded: RED and USE for a Queue Worker"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Find the Saturated Resource"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Distributed Traces and Context Propagation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Spans and Traces: A Request as a Tree of Timed Work"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading a Waterfall: Critical Path and Gaps"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Context Propagation: Carrying the Trace Across the Wire"
+        },
+        {
+          "item_index": 4,
+          "item_title": "OpenTelemetry Semantics: Spans, Attributes and the Collector"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Propagation Through Queues, Threads and Async Work"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Sampling and Joining Logs, Metrics and Traces"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Worked → Faded: Wiring Trace Context Between Services"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Repair a Broken Trace and Account for the Latency"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "SLOs, Error Budgets and Burn-Rate Alerts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Choosing Indicators from User Journeys"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Setting a Target: What Each Extra Nine Costs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dependency Chains and Achievable Targets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Error-Budget Policy: Agreeing in Advance"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Deriving Burn-Rate Alert Thresholds"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Multiwindow, Multi-Burn-Rate Alerts"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Taming Noisy Alerts: Page on Symptoms"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Low Traffic, Silence and Other Alert Traps"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Worked → Faded: From User Journey to Alert Code"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Unaided: Replace a Noisy Alert Set with SLOs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Overload and Cascading Failure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Timeouts and Deadline Propagation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Retry Amplification Across Layers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Backoff, Jitter and Retry Budgets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Finding the Knee: Load Tests and Headroom"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Backpressure, Load Shedding and Bounded Queues"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Circuit Breakers, Bulkheads and Graceful Degradation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Cascades Driven by Probes and Memory"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Metastable Failure: When Removing the Trigger Is Not Enough"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Worked → Faded: Defusing a Retry Storm from Telemetry"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Unaided: Stop a Saturation Cascade"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Progressive Delivery and the Platform Paved Road",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Rolling Updates and Graceful Shutdown"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Blue-Green, Canary and Feature Flags"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Judging a Canary Against a Live Baseline"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Automated Rollback Gates"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Schema and Message Changes Under Progressive Delivery"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Desired State and Reconciliation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Platform Golden Paths and Toil"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Worked → Faded: Building a Canary Controller"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Make a Brittle Deployment Safe"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Incident Response and the Cascading-Outage Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Running an Incident: Roles and Mitigate First"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Search Method from Symptom to Cause"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Change Events and Misleading Correlations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Handing Off: Reliability Fault or Security Incident"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Postmortems That Change the System"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Worked → Faded: A Full Cascading Outage"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Capstone: Rescue an Unseen Service"
+        }
+      ]
+    }
+  ]
+}

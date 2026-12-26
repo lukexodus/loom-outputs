@@ -1,0 +1,1978 @@
+{
+  "schema_version": 2,
+  "topic": "PlatEng 01 — Platform Engineering, Observability and SRE",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen distributed production service with failing SLOs, noisy alerts, and brittle deployments, instrument structured observability (traces, RED/USE metrics, high-cardinality logs), design error-budget policies and safe progressive rollouts (canary/blue-green with automated rollback), and diagnose a cascading outage from telemetry unaided, without vendor-specific APM playbooks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nTopic-Specific Background: Reinforce from first principles any operational prerequisites needed for production SRE work: basic message-queue buffering and backpressure, liveness/readiness probe contracts, and zero-downtime expand/contract database schema migrations.\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "percentage and ratio arithmetic",
+    "rearranging a single equation",
+    "basic program logic (variables, conditionals, loops, functions, lists, maps)",
+    "running a program from a terminal"
+  ],
+  "pretraining_gaps": [
+    "Request latency percentiles (p50/p95/p99) versus the mean",
+    "Error-budget and burn-rate arithmetic",
+    "Message-queue buffering and backpressure",
+    "Liveness and readiness probe contracts",
+    "Zero-downtime expand/contract database schema migration"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Operational Prerequisites from Worked Cases",
+      "summary": "Five small, concrete mechanisms from which every later failure trace, alert and rollout is built.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Worked Cases: Latency Percentiles and the Slow Tail",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "percentage and ratio arithmetic",
+            "basic program logic (variables, conditionals, loops, functions, lists, maps)",
+            "running a program from a terminal"
+          ],
+          "concepts_introduced": [
+            "Request, response and latency",
+            "Percentile as a position in a sorted list (p50/p95/p99)",
+            "Mean versus tail"
+          ],
+          "target_mental_model": "From a raw list of request durations, derives each percentile's rank, writes a function returning mean, p50, p95 and p99, and predicts which of these a few very slow requests will move.",
+          "likely_misconceptions": [
+            "The mean latency describes what a typical user experiences",
+            "p99 is a rare edge case that few users ever meet"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Worked Cases: Error Budgets and Burn-Rate Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Success ratio against a target",
+            "Error budget = (1 - target) × total requests",
+            "Burn rate",
+            "Time to exhaustion"
+          ],
+          "target_mental_model": "Derives the budget and burn rate from raw good and bad counts, and computes when a bad hour would exhaust a 30-day budget if it continued.",
+          "likely_misconceptions": [
+            "A 1% error rate is small whatever the target",
+            "The error budget resets every day"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Worked Cases: Message-Queue Buffering and Backpressure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "basic program logic (variables, conditionals, loops, functions, lists, maps)"
+          ],
+          "concepts_introduced": [
+            "Producer, queue and consumer",
+            "Arrival rate versus service rate",
+            "Bounded queue and backpressure"
+          ],
+          "target_mental_model": "Writes a tick-by-tick queue simulation and predicts depth, waiting time, overflow and what a full queue does to the producer.",
+          "likely_misconceptions": [
+            "A bigger queue fixes a consumer that is too slow"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Worked Cases: Liveness and Readiness Probe Contracts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Service instance and health endpoint",
+            "Liveness failure means restart",
+            "Readiness failure means stop sending traffic",
+            "Probe period, timeout and failure threshold"
+          ],
+          "target_mental_model": "Writes both probe handlers for a small service and predicts, probe by probe, when an instance is restarted or removed from traffic.",
+          "likely_misconceptions": [
+            "Liveness and readiness can safely share one check",
+            "A liveness probe should fail when the database is down"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Worked Cases: Expand/Contract Schema Migrations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Table schema that running code depends on",
+            "Old and new code versions running together",
+            "Expand, backfill, contract order"
+          ],
+          "target_mental_model": "Steps a column rename through old and new instances, writes each migration statement and code change, and states at every step whether rollback is still safe.",
+          "likely_misconceptions": [
+            "A deploy replaces every instance at the same instant",
+            "Rolling back the code also rolls back the data"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Failure Traces First: Watching Distributed Services Break",
+      "summary": "Read raw traces of five failure shapes and learn to separate symptom, trigger and amplifier before any theory.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "One Checkout Request, Many Places to Fail",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Service call chain and dependency",
+            "Timeout and error response",
+            "Reliability fault versus security incident (IAM and breakout belong to SecEng 04, attacker timelines to SecEng 05)"
+          ],
+          "target_mental_model": "Follows one request through gateway, service, database and third-party API and predicts what the user sees when any hop is slow, erroring or silent.",
+          "likely_misconceptions": [
+            "If every service is running, every request succeeds",
+            "Hardening a service against attackers is the same job as keeping it reliable"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Trace 1: The Retry Storm",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Client retry",
+            "Load amplification",
+            "Self-feeding failure loop"
+          ],
+          "target_mental_model": "Counts attempts line by line in raw logs and predicts how retries turn a brief slowdown into sustained overload.",
+          "likely_misconceptions": [
+            "Retries can only help, because they hide temporary errors"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Trace 2: The Thundering Herd",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Synchronized clients",
+            "Cache and cache expiry",
+            "Stampede on expiry or recovery"
+          ],
+          "target_mental_model": "Predicts the arrival spike at a database when a popular cache entry expires or a dead service comes back.",
+          "likely_misconceptions": [
+            "If average traffic fits capacity, the backend is safe"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A crowd released at once through one shop door to a single cashier: the door opening is cache expiry or service recovery, the crowd is synchronized clients, the cashier is the database. A second panel shows the same crowd arriving in staggered groups.",
+            "why_not_mermaid": "The point is simultaneity and crushing at one narrow place, which boxes and arrows show as ordinary fan-in."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Trace 3: The Memory-Pressure OOM Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Process memory and memory limit",
+            "Out-of-memory kill",
+            "Crash-restart loop"
+          ],
+          "target_mental_model": "Reads memory samples and restart events to predict when an instance is killed and why the restarted copy walks into the same backlog.",
+          "likely_misconceptions": [
+            "A restart fixes a memory problem",
+            "Every OOM kill means there is a memory leak"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Trace 4: The Bad Canary",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Deployment as a change event",
+            "Canary instance",
+            "Aggregate hiding a failing subset"
+          ],
+          "target_mental_model": "Finds from per-version log lines that a small slice of traffic is failing badly while the service-wide error ratio still looks healthy.",
+          "likely_misconceptions": [
+            "A healthy overall error rate proves the new version is healthy",
+            "Passing readiness means the release is good"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Trace 5: The Missing Span",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Timed record of one operation",
+            "Unaccounted gap in a request",
+            "Silent failure"
+          ],
+          "target_mental_model": "Lines up timed records from three services, finds time that no record explains, and lists what could be hiding there.",
+          "likely_misconceptions": [
+            "No logged error means nothing went wrong there"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Worked → Faded: Rebuilding a Fault Timeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Merged cross-service timeline",
+            "Symptom, trigger and amplifier labels",
+            "Evidence line citation"
+          ],
+          "target_mental_model": "Studies one reconstructed fault timeline, then completes a second by writing the merge-and-sort script and labelling causes with cited lines.",
+          "likely_misconceptions": [
+            "The first error in the logs is the root cause"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Unaided: Name the Failure Mechanism from Raw Lines",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Mechanism hypothesis",
+            "Disconfirming observation"
+          ],
+          "target_mental_model": "Writes parsing code over unseen logs, counts attempts and restarts, names the mechanism and states what observation would prove the diagnosis wrong.",
+          "likely_misconceptions": [
+            "One matching symptom confirms a diagnosis"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Structured Logs: High-Cardinality Events Built to Be Queried",
+      "summary": "Replace prose log lines with wide structured events that answer named questions, and see why more volume is not more insight.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "From Printed Sentences to Structured Events",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Event as a key-value record",
+            "Stable field names and types",
+            "Filtering and grouping by field"
+          ],
+          "target_mental_model": "Predicts which questions field filtering can answer and which need fragile text matching, and rewrites print statements as structured events.",
+          "likely_misconceptions": [
+            "A readable sentence is the best log format"
+          ],
+          "spiral_links": [
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Request IDs: Stitching One Request Together",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Request ID",
+            "Forwarding the ID in request headers",
+            "Request-scoped context"
+          ],
+          "target_mental_model": "Writes code that creates or accepts a request ID, attaches it to every event and forwards it downstream.",
+          "likely_misconceptions": [
+            "Timestamps are enough to match lines across services"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "High Cardinality: The Fields That Find the Needle",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Cardinality of a field",
+            "High-cardinality identifiers (user, request, build)",
+            "Wide event"
+          ],
+          "target_mental_model": "Predicts which fields would isolate a failure that affects one customer on one build.",
+          "likely_misconceptions": [
+            "A field with millions of distinct values is too costly to record anywhere"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same incident recorded two ways: a heap of thousands of near-identical thin paper slips beside a small set of wide, labelled record cards from which one customer and build can be pulled at once.",
+            "why_not_mermaid": "The contrast is between the volume and the richness of records, which a node diagram cannot convey."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Why Logging Everything Backfires",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Signal versus noise",
+            "Log volume, cost and pipeline backlog",
+            "Question-driven instrumentation"
+          ],
+          "target_mental_model": "Derives bytes per day from request rate and lines per request, and predicts when the log pipeline delays or drops the very evidence an incident needs.",
+          "likely_misconceptions": [
+            "Logging everything improves debuggability",
+            "Adding log lines has no effect on the service itself"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Levels, Sampling and What Never to Record",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Severity levels",
+            "Keep every error and sample successes",
+            "Sensitive-field exclusion (hardening deferred to SecEng 04)"
+          ],
+          "target_mental_model": "Writes a sampling rule, predicts which events survive it, and scales sampled counts back to totals.",
+          "likely_misconceptions": [
+            "Any sampling loses the errors that matter",
+            "Debug logging should stay on in production just in case"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Worked → Faded: One Canonical Event per Request",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Canonical request event",
+            "Duration and outcome fields",
+            "Capturing failures and exceptions"
+          ],
+          "target_mental_model": "Studies a worked request wrapper, then writes the missing parts of a second so exactly one complete event is emitted on success, error and timeout.",
+          "likely_misconceptions": [
+            "Logging at the start of a request is enough"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Unaided: Instrument a Blind Service and Answer the Question",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Question-to-field design",
+            "Query-based verification"
+          ],
+          "target_mental_model": "Instruments an uninstrumented service from a blank file, then writes queries that isolate which customers and which build are failing.",
+          "likely_misconceptions": [
+            "Instrumentation is finished once lines appear in the output"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Metrics and Golden Signals: RED for Users, USE for Resources",
+      "summary": "Compress millions of requests into a few honest numbers that show what users feel and which resource is full.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Counters, Gauges and Rates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Counter",
+            "Gauge",
+            "Rate from two counter readings"
+          ],
+          "target_mental_model": "Derives request and error rates from raw counter samples, including across a restart, and predicts what a sampled gauge misses.",
+          "likely_misconceptions": [
+            "A counter's current value is the current request rate",
+            "A gauge read every 15 seconds shows every spike"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Latency Histograms and Why Percentiles Cannot Be Averaged",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Histogram buckets",
+            "Percentile estimate from cumulative counts",
+            "Merging counts across instances"
+          ],
+          "target_mental_model": "Derives a p99 estimate from bucket counts in code and shows with numbers why averaging two instances' p99 values is wrong.",
+          "likely_misconceptions": [
+            "Averaging each instance's p99 gives the fleet p99",
+            "A histogram percentile is an exact value"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Labels and the Cardinality Explosion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Metric label",
+            "One time series per label combination",
+            "Division of labour between metrics and events"
+          ],
+          "target_mental_model": "Multiplies label value counts to predict series count and decides whether a field belongs on a metric or in an event.",
+          "likely_misconceptions": [
+            "Since high cardinality helps debugging, the user ID belongs in a metric label"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cabinet with one drawer per label combination: adding a status label doubles the drawers, adding route multiplies them again, and adding user ID turns the cabinet into an endless warehouse.",
+            "why_not_mermaid": "Multiplicative growth is felt as space filling up, while a tree diagram becomes unreadable exactly where the point matters."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "RED: Rate, Errors and Duration",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Request rate",
+            "Error ratio",
+            "Duration split by success and failure"
+          ],
+          "target_mental_model": "Reads RED panels for a chain of services and predicts which hop the user's slowness comes from.",
+          "likely_misconceptions": [
+            "Fast error responses lower latency, so they are good news"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "USE: Utilization, Saturation and Errors",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Resource utilization",
+            "Saturation as work waiting",
+            "Resource errors"
+          ],
+          "target_mental_model": "Lists an instance's resources (CPU, memory, connection pool, worker threads, queue) and states which measurement shows each one full.",
+          "likely_misconceptions": [
+            "CPU and memory are the only resources that can run out"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Why CPU Utilization Does Not Predict Tail Latency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Queueing delay",
+            "Little's law: in-flight work = arrival rate × time in system",
+            "Hidden bottleneck resource"
+          ],
+          "target_mental_model": "Derives Little's law by counting a short timeline and predicts a p99 spike from an exhausted connection pool while CPU stays low.",
+          "likely_misconceptions": [
+            "CPU utilization predicts request tail latency",
+            "Low CPU means there is plenty of spare capacity"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two kitchens whose cooks look equally unhurried: in one, orders flow out; in the other, cooks wait on a single shared oven while order tickets pile to the door. Cooks map to CPU, the oven to a connection pool, tickets to waiting requests.",
+            "why_not_mermaid": "The learner must see the same apparent busyness beside very different waiting, which needs a side-by-side spatial contrast."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Golden Signals and a Dashboard That Answers Questions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Four golden signals (latency, traffic, errors, saturation)",
+            "Overview-to-detail layout",
+            "Deploy markers on graphs"
+          ],
+          "target_mental_model": "Lays out a dashboard as a sequence of questions and predicts which of the five earlier failures appear on it and which stay invisible.",
+          "likely_misconceptions": [
+            "More panels give better visibility"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Worked → Faded: RED and USE for a Queue Worker",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it07",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Instrumentation points",
+            "Queue depth and oldest-message age",
+            "Bounded label choice"
+          ],
+          "target_mental_model": "Studies an instrumented HTTP handler, then writes the metrics code for a queue worker and its connection pool.",
+          "likely_misconceptions": [
+            "Queue depth alone shows how late the work is"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it09",
+          "item_index": 9,
+          "title": "Unaided: Find the Saturated Resource",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it08"
+          ],
+          "concepts_introduced": [
+            "Saturation localization",
+            "Metric-backed claim"
+          ],
+          "target_mental_model": "Writes instrumentation and queries for an unseen service, then names the saturated resource and defends that claim despite a calm CPU graph.",
+          "likely_misconceptions": [
+            "The busiest-looking graph marks the bottleneck"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Distributed Traces and Context Propagation",
+      "summary": "Give every request an identity that survives each hop so that all of its time can be accounted for.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Spans and Traces: A Request as a Tree of Timed Work",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Span",
+            "Trace ID and parent span ID",
+            "Span tree"
+          ],
+          "target_mental_model": "Assembles a span tree from raw span records, first by hand and then in code.",
+          "likely_misconceptions": [
+            "A trace is just the logs sorted by time"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Reading a Waterfall: Critical Path and Gaps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Critical path",
+            "Self time versus child time",
+            "Sequential versus parallel calls"
+          ],
+          "target_mental_model": "Computes where a request's time went and predicts how much total latency falls if one span is made faster.",
+          "likely_misconceptions": [
+            "Speeding up the longest span always speeds up the request"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Context Propagation: Carrying the Trace Across the Wire",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Inject and extract",
+            "W3C traceparent header",
+            "Sampled flag"
+          ],
+          "target_mental_model": "Follows the header through each hop and predicts how the trace splits when one service drops it or starts a new one.",
+          "likely_misconceptions": [
+            "The tracing backend works out parentage from timestamps",
+            "Every service should create its own trace ID"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A parcel passed between couriers: each copies the same tracking number onto a new slip and notes who handed it over. One courier who starts a fresh number leaves a visible break in the delivery history.",
+            "why_not_mermaid": "The analogy makes the baton that must be carried tangible, while the actual header exchange stays in a sequence diagram."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "OpenTelemetry Semantics: Spans, Attributes and the Collector",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Tracer and span lifecycle",
+            "Semantic-convention attributes",
+            "Span kind and status",
+            "Exporter and collector"
+          ],
+          "target_mental_model": "Writes instrumentation for one endpoint with the vendor-neutral API and predicts what leaves the process and where it goes.",
+          "likely_misconceptions": [
+            "OpenTelemetry is a backend that stores and graphs telemetry"
+          ],
+          "spiral_links": [
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Propagation Through Queues, Threads and Async Work",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Context carried in message metadata",
+            "Context loss at async boundaries",
+            "Span links for batched work"
+          ],
+          "target_mental_model": "Predicts where spans become orphans and writes the code that carries context through a queue.",
+          "likely_misconceptions": [
+            "Auto-instrumentation propagates context everywhere"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Sampling and Joining Logs, Metrics and Traces",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch03.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Head sampling",
+            "Tail sampling",
+            "Trace ID in logs and metric exemplars"
+          ],
+          "target_mental_model": "Predicts whether a failing request survives each sampling rule and walks from a latency bucket to one trace to its logs.",
+          "likely_misconceptions": [
+            "A 1% head sample will contain the failing request you need"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Worked → Faded: Wiring Trace Context Between Services",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Manual inject and extract code",
+            "Child span creation",
+            "Propagation test"
+          ],
+          "target_mental_model": "Studies a worked HTTP hop, then writes the receiving side and a queue hop, with a test asserting one connected tree.",
+          "likely_misconceptions": [
+            "If both services emit spans, they are automatically in one trace"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Unaided: Repair a Broken Trace and Account for the Latency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Broken-link localization",
+            "End-to-end latency accounting"
+          ],
+          "target_mental_model": "Finds where context is dropped in an unseen three-service system, writes the fix and accounts for the missing time.",
+          "likely_misconceptions": [
+            "A gap in a waterfall is always network delay"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "SLOs, Error Budgets and Burn-Rate Alerts",
+      "summary": "Turn user pain into a target, spend the gap deliberately and page only when the budget burns fast enough to matter.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Choosing Indicators from User Journeys",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Service level indicator",
+            "Good events over valid events",
+            "Latency-threshold indicator"
+          ],
+          "target_mental_model": "Converts a user journey into a countable ratio and decides which requests count as valid.",
+          "likely_misconceptions": [
+            "Server uptime measures user experience"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Setting a Target: What Each Extra Nine Costs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Service level objective and window",
+            "Allowed bad time per window",
+            "Cost of reliability versus benefit users can notice"
+          ],
+          "target_mental_model": "Derives the minutes of budget per 30 days for 99%, 99.9% and 99.99% and argues which target a given product should pay for.",
+          "likely_misconceptions": [
+            "A 99.99% uptime target is always optimal",
+            "The only good target is 100%"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Side by side: a modest 99.9% setup with one site and a paged human (about 43 minutes of monthly budget) and a 99.99% setup with duplicated sites and automatic failover (about 4 minutes), both reached by users over the same patchy phone signal.",
+            "why_not_mermaid": "The learner needs to see physical and staffing cost balloon while the user's view barely changes, which a chart of nines does not show."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Dependency Chains and Achievable Targets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Serial dependencies multiply",
+            "Redundancy and shared failure causes",
+            "Fan-out tail amplification"
+          ],
+          "target_mental_model": "Derives by counting requests the best availability and tail a chain or fan-out can deliver, and rejects targets it cannot meet.",
+          "likely_misconceptions": [
+            "A chain is as reliable as its weakest link",
+            "Two copies never fail at the same time"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Error-Budget Policy: Agreeing in Advance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Budget consumption tracking",
+            "Release slowdown and reliability-work triggers",
+            "Named owners and exceptions"
+          ],
+          "target_mental_model": "Writes a policy and predicts what each team does when 50%, 90% and 100% of the budget is spent.",
+          "likely_misconceptions": [
+            "The goal is to end every window with the budget untouched",
+            "An error-budget policy is a punishment for developers"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A shared fuel tank for a month-long journey: risky releases and outages both drain it, and marked gauge levels trigger agreed changes in how the crew drives.",
+            "why_not_mermaid": "The core intuition is a finite shared reserve being spent; a flowchart shows the rules but not the thing they protect."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Deriving Burn-Rate Alert Thresholds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Budget share spent within an alert window",
+            "Burn-rate threshold = budget share × SLO window / alert window",
+            "Detection time"
+          ],
+          "target_mental_model": "Derives why spending 2% of a 30-day budget in one hour means a burn rate of 14.4, converts it to an error ratio and computes how long detection takes.",
+          "likely_misconceptions": [
+            "The alert threshold should equal the SLO's allowed error ratio"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Multiwindow, Multi-Burn-Rate Alerts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Long window to confirm real spend",
+            "Short window to confirm it is still happening",
+            "Page tier versus ticket tier"
+          ],
+          "target_mental_model": "Simulates an error spike and a slow leak and predicts which rule fires, when it fires and when it clears.",
+          "likely_misconceptions": [
+            "One short window catches every problem without noise"
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Taming Noisy Alerts: Page on Symptoms",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Symptom alert versus cause alert",
+            "Actionability",
+            "Alert fatigue"
+          ],
+          "target_mental_model": "Sorts a noisy alert list into page, ticket, dashboard or delete, and predicts which incidents each choice would catch or miss.",
+          "likely_misconceptions": [
+            "Paging on high CPU catches problems before users notice",
+            "More alerts mean fewer missed incidents"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Low Traffic, Silence and Other Alert Traps",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Small-count noise",
+            "Missing-data blindness",
+            "Minimum event count"
+          ],
+          "target_mental_model": "Predicts when one failure in ten requests would page someone, and when a dead service produces no errors at all.",
+          "likely_misconceptions": [
+            "No errors reported means the service is healthy"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it09",
+          "item_index": 9,
+          "title": "Worked → Faded: From User Journey to Alert Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it07",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Written SLO specification",
+            "Alert rule as code",
+            "Replay against recorded history"
+          ],
+          "target_mental_model": "Studies a worked SLO and evaluator, then writes the indicator query, burn-rate evaluator and policy for a second journey and replays past data through them.",
+          "likely_misconceptions": [
+            "An alert rule is correct once it loads without errors"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it10",
+          "item_index": 10,
+          "title": "Unaided: Replace a Noisy Alert Set with SLOs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it09"
+          ],
+          "concepts_introduced": [
+            "Target justification",
+            "Alert-set redesign"
+          ],
+          "target_mental_model": "For an unseen service, derives justified SLOs, writes a budget policy and burn-rate code, and shows the new alerts fire on real incidents and otherwise stay quiet.",
+          "likely_misconceptions": [
+            "Copying another team's targets is a safe default"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Overload and Cascading Failure",
+      "summary": "See how one slow dependency spreads through timeouts, retries, queues and restarts, and build the brakes that stop it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Timeouts and Deadline Propagation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Timeout budget",
+            "Deadline passed downstream",
+            "Wasted work after the caller gave up"
+          ],
+          "target_mental_model": "Assigns timeouts along a call chain and predicts which services keep working on abandoned requests.",
+          "likely_misconceptions": [
+            "Longer timeouts make a system more resilient"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Retry Amplification Across Layers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Attempts multiply per layer",
+            "Retryable versus final errors",
+            "Idempotency"
+          ],
+          "target_mental_model": "Derives that three attempts at each of three layers can mean 27 database calls, and writes code that decides whether a failed call may be retried.",
+          "likely_misconceptions": [
+            "Three attempts per layer adds only a few extra calls",
+            "Any failed request is safe to send again"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Backoff, Jitter and Retry Budgets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Exponential backoff",
+            "Jitter",
+            "Retry budget as a share of traffic"
+          ],
+          "target_mental_model": "Writes a retry wrapper and predicts arrival bursts with and without jitter and a budget.",
+          "likely_misconceptions": [
+            "Exponential backoff alone spreads synchronized clients apart"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Finding the Knee: Load Tests and Headroom",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Offered load versus completed throughput",
+            "Latency knee near capacity",
+            "Headroom after losing an instance"
+          ],
+          "target_mental_model": "Writes a simple load generator, locates where latency bends upward and computes whether the fleet survives losing one instance.",
+          "likely_misconceptions": [
+            "Latency grows in a straight line until utilization reaches 100%",
+            "A tester that waits for each reply before sending the next reveals true overload"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Backpressure, Load Shedding and Bounded Queues",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Admission control",
+            "Load shedding",
+            "Queue-age limit",
+            "Goodput"
+          ],
+          "target_mental_model": "Predicts goodput under overload with unbounded versus bounded queues, and writes an admission check.",
+          "likely_misconceptions": [
+            "Rejecting any request always makes an outage worse"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Circuit Breakers, Bulkheads and Graceful Degradation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Circuit breaker states",
+            "Bulkhead isolation",
+            "Fallback response"
+          ],
+          "target_mental_model": "Predicts which user features survive when one dependency stalls, with and without separate connection pools.",
+          "likely_misconceptions": [
+            "A circuit breaker repairs the failing dependency"
+          ],
+          "spiral_links": [
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ship's hull cut away into watertight compartments, each labelled as one dependency's connection pool, beside an open hull where a single leak floods everything.",
+            "why_not_mermaid": "Containment is spatial: walls that stop flooding are far more intuitive than separate boxes in a graph."
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Cascades Driven by Probes and Memory",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Shrinking-capacity spiral",
+            "Dependency-checking probe ejecting every instance",
+            "In-flight work growing until OOM"
+          ],
+          "target_mental_model": "Predicts instance by instance how survivors fare as probes eject, or OOM kills remove, their peers.",
+          "likely_misconceptions": [
+            "Removing unhealthy instances always helps the remaining ones"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Metastable Failure: When Removing the Trigger Is Not Enough",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Trigger versus sustaining loop",
+            "Stable bad state",
+            "Breaking the loop"
+          ],
+          "target_mental_model": "Predicts whether a system recovers on its own once the original fault clears, and what must be removed if it does not.",
+          "likely_misconceptions": [
+            "Fixing the original trigger ends the outage"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ball knocked from a shallow healthy hollow into a deeper one: the knock is the trigger, the deep hollow is the retry loop holding it, and shedding load is the lift needed to get it back.",
+            "why_not_mermaid": "Staying stuck after the push has stopped is a landscape intuition that a causal-loop diagram does not make felt."
+          }
+        },
+        {
+          "id": "ch06.it09",
+          "item_index": 9,
+          "title": "Worked → Faded: Defusing a Retry Storm from Telemetry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch06.it08",
+            "ch03.it07",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Amplification measured from telemetry",
+            "Choosing the brake",
+            "Load-test verification"
+          ],
+          "target_mental_model": "Follows a worked diagnosis from attempt counts, queue depth and spans, then writes the retry budget and shedding code for a second storm and verifies recovery under load.",
+          "likely_misconceptions": [
+            "Adding instances is the first fix for any overload"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it10",
+          "item_index": 10,
+          "title": "Unaided: Stop a Saturation Cascade",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it09"
+          ],
+          "concepts_introduced": [
+            "Cascade path reconstruction",
+            "Mitigation ordering"
+          ],
+          "target_mental_model": "Diagnoses an unseen cascade from raw metrics, logs and spans, writes protective code and shows in simulation that the system returns to health.",
+          "likely_misconceptions": [
+            "The service that raises the alert is the one at fault"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it09",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Progressive Delivery and the Platform Paved Road",
+      "summary": "Make change a safe routine by exposing it gradually, judging it automatically and packaging that path for every team.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Rolling Updates and Graceful Shutdown",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Rolling replacement",
+            "Connection draining on shutdown",
+            "Readiness gating",
+            "Version skew"
+          ],
+          "target_mental_model": "Writes shutdown and readiness code and predicts which requests fail during a rollout without it.",
+          "likely_misconceptions": [
+            "Stopping an old instance is harmless once a new one has started"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Blue-Green, Canary and Feature Flags",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Blue-green traffic switch",
+            "Canary traffic share",
+            "Deploy versus release with a flag"
+          ],
+          "target_mental_model": "Predicts blast radius, spare capacity needed and rollback speed for each strategy.",
+          "likely_misconceptions": [
+            "Blue-green limits how many users a bad release reaches",
+            "Rollback is instant for any change, including data changes"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Three road scenes side by side: a second complete bridge with one switch that moves all traffic (blue-green), one narrow side lane carrying a few cars (canary), and the same road with a closed new exit that can be opened (flag).",
+            "why_not_mermaid": "Duplicated capacity and the size of the exposed share are visible quantities that three near-identical flowcharts would blur."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Judging a Canary Against a Live Baseline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch03.it04",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "Concurrent baseline comparison",
+            "Per-version metrics",
+            "Minimum traffic before a verdict"
+          ],
+          "target_mental_model": "Writes code that compares canary and baseline errors and latency and returns pass, fail or not enough data.",
+          "likely_misconceptions": [
+            "Comparing the canary with yesterday's numbers is a fair test",
+            "A few clean minutes prove a release safe"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Automated Rollback Gates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Promotion steps",
+            "Burn-rate abort condition",
+            "Halt when telemetry is missing"
+          ],
+          "target_mental_model": "Writes the gate that promotes, holds or rolls back each step, and computes how many requests are exposed before an abort.",
+          "likely_misconceptions": [
+            "Rollback should wait for a human to confirm",
+            "No data from the canary means it passed"
+          ],
+          "spiral_links": [
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Schema and Message Changes Under Progressive Delivery",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Rollback safety window",
+            "Dual write and batched backfill",
+            "Old and new message formats"
+          ],
+          "target_mental_model": "Plans and writes a migration that stays safe while canary and stable versions share one database and one queue.",
+          "likely_misconceptions": [
+            "Automated rollback makes every release reversible",
+            "A backfill can run as one large update"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Desired State and Reconciliation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Declarative configuration",
+            "Reconciliation loop",
+            "Configuration change as a deployment"
+          ],
+          "target_mental_model": "Predicts what a reconciler does after a manual change, a crash or a bad configuration value.",
+          "likely_misconceptions": [
+            "Configuration changes are safer than code changes"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Platform Golden Paths and Toil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it06",
+            "ch05.it09"
+          ],
+          "concepts_introduced": [
+            "Toil",
+            "Golden-path service template",
+            "Safe defaults with escape hatches"
+          ],
+          "target_mental_model": "Decides which probes, telemetry, SLOs and rollout gates a template should give a new service for free, and writes that template's configuration.",
+          "likely_misconceptions": [
+            "A platform is a mandatory tool list every team must use unchanged",
+            "Platform engineering is operations under a new name"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it06",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A paved road with guard rails, signs and service stations beside open rough ground: the road is the template, the rails are automated gates, and marked exits are supported ways to leave it.",
+            "why_not_mermaid": "An easy, safe default with freedom to leave it is an experiential contrast rather than a process flow."
+          }
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Worked → Faded: Building a Canary Controller",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Step-and-observe loop",
+            "Rollback action",
+            "Rollout decision record"
+          ],
+          "target_mental_model": "Studies a worked controller for a stateless change, then writes and tests the gate and rollback logic for a release that also changes the schema.",
+          "likely_misconceptions": [
+            "A rollback path needs no testing until it is needed"
+          ],
+          "spiral_links": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Unaided: Make a Brittle Deployment Safe",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Rollout risk analysis",
+            "Strategy selection"
+          ],
+          "target_mental_model": "Redesigns an unseen brittle pipeline, writes the controller and migration plan and demonstrates that a bad build is reverted without human action.",
+          "likely_misconceptions": [
+            "One rollout strategy suits every kind of change"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Incident Response and the Cascading-Outage Capstone",
+      "summary": "Combine every signal and safeguard to mitigate first, then explain an unfamiliar cascading outage from evidence alone.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Running an Incident: Roles and Mitigate First",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Incident commander and roles",
+            "Mitigation before full explanation",
+            "Live incident log"
+          ],
+          "target_mental_model": "Predicts how an incident unfolds with and without one coordinator, and chooses the first safe mitigation from partial evidence.",
+          "likely_misconceptions": [
+            "The root cause must be found before anything is changed",
+            "Everyone should investigate and change things at once"
+          ],
+          "spiral_links": [
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A small on-call team mid-incident: one person coordinating, one making changes, one writing updates, with a shared timeline and one symptom graph visible to all.",
+            "why_not_mermaid": "A scene grounds who is doing what with shared awareness, while an org chart shows titles without the working situation."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "A Search Method from Symptom to Cause",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch03.it07",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "SLO symptom as the entry point",
+            "Narrowing by service, version and resource",
+            "Hypothesis and disproof"
+          ],
+          "target_mental_model": "Walks from a burning SLO through RED metrics, traces, logs and USE metrics, stating what each step rules out.",
+          "likely_misconceptions": [
+            "Experts find causes by scrolling through all the logs"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Change Events and Misleading Correlations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "Change correlation",
+            "Cause versus downstream effect",
+            "Trigger and sustaining loop in telemetry"
+          ],
+          "target_mental_model": "Separates coincidental changes and downstream victims from the mechanism that is keeping the outage alive.",
+          "likely_misconceptions": [
+            "Whatever changed most recently must be the cause"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Handing Off: Reliability Fault or Security Incident",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Escalation signals",
+            "Evidence preservation",
+            "SecEng 04 and SecEng 05 handoff boundary"
+          ],
+          "target_mental_model": "Decides when evidence warrants a security handoff and what to preserve, without attempting the attacker investigation.",
+          "likely_misconceptions": [
+            "An SRE should reconstruct attacker behaviour alone",
+            "Any sudden traffic spike is an attack"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Postmortems That Change the System",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Blameless narrative",
+            "Contributing factors",
+            "Verifiable action items"
+          ],
+          "target_mental_model": "Turns an incident log into a postmortem whose actions can each be checked by a test, alert or rollout gate.",
+          "likely_misconceptions": [
+            "A postmortem should name one root cause and the person at fault"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Worked → Faded: A Full Cascading Outage",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04",
+            "ch08.it05",
+            "ch06.it10",
+            "ch07.it09"
+          ],
+          "concepts_introduced": [
+            "Cross-signal evidence chain",
+            "Cascade map",
+            "Recovery verification"
+          ],
+          "target_mental_model": "Studies a worked diagnosis up to the first mitigation, then completes it by writing the queries, the remaining mitigation and the recovery check.",
+          "likely_misconceptions": [
+            "The incident is over as soon as the error rate first drops"
+          ],
+          "spiral_links": [
+            "ch06.it08",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Unaided Capstone: Rescue an Unseen Service",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it06",
+            "ch05.it10",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Integrated reliability plan",
+            "Evidence-defended diagnosis"
+          ],
+          "target_mental_model": "On an unseen distributed service, instruments logs, metrics and traces, replaces noisy alerts with an error-budget policy, writes an automated progressive rollout and diagnoses an injected cascade from raw telemetry.",
+          "likely_misconceptions": [
+            "An unfamiliar system cannot be diagnosed without a vendor playbook"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it09",
+            "ch04.it08",
+            "ch05.it10",
+            "ch06.it10",
+            "ch07.it09"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

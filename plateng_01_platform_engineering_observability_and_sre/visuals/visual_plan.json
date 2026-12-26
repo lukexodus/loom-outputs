@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-plateng_01_platform_engineering_observability_and_sre",
+  "topic_slug": "plateng_01_platform_engineering_observability_and_sre",
+  "topic_label": "PlatEng 01 — Platform Engineering, Observability and SRE",
+  "visual_style_mode": "auto",
+  "image_routing": "pinned",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch01": "people_scene",
+        "ch02": "contrast_panels",
+        "ch03": "base",
+        "ch04": "system_schematic",
+        "ch05": "base",
+        "ch06": "system_schematic",
+        "ch07": "base",
+        "ch08": "people_scene"
+      },
+      "rationale": "Novices meet many unfamiliar ideas (queues, telemetry, cardinality, error budgets, isolation, control loops), so one shared visual grammar spares them from relearning how to read a picture in each chapter. Colour, line style and figure design keep the same meaning throughout. Three child profiles change composition only, according to the reading task: comparing matched cases, tracing a structure or mechanism, or reading what people are doing. Set item-level style_ref as follows, overriding the chapter default: contrast_panels for ch01.it03, ch03.it06, ch05.it02, ch06.it06, ch07.it02 and ch07.it06; system_schematic for ch03.it03; people_scene for ch03.it05. All other items use their chapter profile. Where exact counts or identical repeats carry the lesson, build the image as hand-authored or programmatic vector art, or check it element by element, because free image generation often gets these wrong."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Systems Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector illustration, halfway between a technical schematic and a simple textbook drawing",
+        "palette": [
+          "`#1F2A37`",
+          "`#FFFFFF`",
+          "`#E5E7EB`",
+          "`#6B7280`",
+          "`#0072B2`",
+          "`#E69F00`",
+          "`#D55E00`"
+        ],
+        "lighting_mood": "Even, neutral and shadowless. Calm and matter-of-fact, including in incident scenes.",
+        "composition": "One teaching idea per image on a plain white ground with generous negative space. Read left to right. Front or side view with minimal perspective. Place each label directly beside its object, with no legends or keys. The element that changes or causes the outcome has the strongest contrast; context stays light grey.",
+        "linework_texture": "Uniform medium-weight dark outlines, rounded joins and solid flat fills. No gradients or surface texture. Dashed lines mean past, abandoned or ghosted. Diagonal hatching marks failure or damage.",
+        "typography_policy": "Short labels only (<=5 words, English), at most 4 per image unless the subject needs more. Sentence case, one sans-serif face, dark ink, added as a vector overlay. No titles, captions, paragraphs or invented numbers. Writing on tickets, cards and screens appears as abstract bars or symbols.",
+        "recurring_elements": [
+          "Blue (`#0072B2`) means active capacity or useful work",
+          "Amber (`#E69F00`), always dark-outlined, means waiting work or added load",
+          "Vermilion (`#D55E00`) with hatching or a break mark is reserved for failure, loss or a wrong setting",
+          "Grey with a dashed outline means abandoned, idle or former state",
+          "Every colour meaning is repeated by shape, line style or position, so it survives greyscale and colour-vision deficiency",
+          "Simple adult figures with consistent proportions and minimal faces; posture and gesture show their state",
+          "Solid arrows for current movement, dashed arrows for a past path"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Decorative backgrounds, scenery or props that carry no teaching information",
+          "Isometric or 3D rendering, photorealism, glows and drop shadows",
+          "Vendor logos, product interfaces and brand marks",
+          "Mascots, robots, hooded hackers, floating clouds and circuit-board motifs",
+          "Gibberish or pseudo-text",
+          "Colour as the only way to tell two things apart",
+          "Flames, explosions or panicked caricatures"
+        ],
+        "rationale": "A restrained flat style keeps working memory on relationships such as who waits, what is shared and what breaks. Physical metaphors stay concrete enough for novices and clean enough to connect to later system diagrams. This profile applies directly to ch05.it04 and ch07.it07. In ch05.it04, both outflows are the same blue fuel leaving one tank, so a planned release does not read as a failure; only the breakdown carries the vermilion break mark. In ch07.it07, the paved road is visibly the easiest route and the exit ramp is open and clearly marked, so the golden path does not read as compulsory."
+      },
+      {
+        "id": "contrast_panels",
+        "name": "Matched Contrast Panels",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Equal-sized panels with the same viewpoint, scale, baseline and object placement, separated by a thin divider or white gutter. Reuse the same drawn assets for everything that is meant to be unchanged. Only the variable being taught differs, and it receives the accent colour. Give each panel one short heading of at most 3 words.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Differences in mood, detail or framing that are unrelated to the lesson",
+          "Winner or loser icons such as large ticks and crosses",
+          "Unequal headcounts or resources where the subject calls for equal ones"
+        ],
+        "rationale": "Contrasting cases work when the learner can spot the one meaningful difference at once. Invariants to verify: ch01.it03 has the same headcount and shop on both sides. ch02.it03 shows one incident both ways, with fields in the same position on every wide card. ch03.it06 has the same number of equally calm cooks and the same oven. ch05.it02 repeats an identical user, phone and weak signal. ch06.it06 has identical hulls and leaks, with two full-height walls in the divided hull. ch07.it02 uses three panels, keeps the old bridge intact and shows the barrier lowered. ch07.it06 shares one room design, with only the second dial marked as a wrong setting."
+      },
+      {
+        "id": "system_schematic",
+        "name": "Mechanism and Structure Schematic",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Strict side or front view on a single baseline. Show sequence or growth as evenly spaced left-to-right stages. Cutaways expose the inside directly. Keep repeated units identical in size and shape, and draw paths as uncrossed arrows next to the objects they describe.",
+        "linework_texture": "Crisp geometric outlines with flat section fills. Cut surfaces use a darker solid fill, kept distinct from failure hatching.",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Character detail that competes with the mechanism",
+          "Perspective that hides or distorts countable units"
+        ],
+        "rationale": "These images teach through count, containment, continuity and position, so geometry must be exact. ch03.it03 needs exactly 1, 2 and 10 drawers (five rows by two columns) before the receding warehouse, the one place where perspective is wanted. ch04.it03 keeps the circle identical across the first hops and tears the history ribbon exactly where the triangle appears. ch06.it08 makes the right hollow clearly deeper, points the dashed arrow from left to right, and shows the sling lifting upward."
+      },
+      {
+        "id": "people_scene",
+        "name": "Readable Role Scene",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Eye-level view with full or three-quarter figures, clearly separated so each silhouette and action reads on its own. Use only the furniture needed for the action. Arrange queues and roles in a clear left-to-right or triangular order.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Overlapping figures that hide who is doing what",
+          "Office clutter, room decoration and detailed faces"
+        ],
+        "rationale": "Here the learner reads responsibility and waiting from position and posture. In ch01.it02, faded tickets keep their full-size places in the row and the clerk is working on one of them. ch03.it05 has exactly four occupied windows, a roped queue and one person leaving, shown as three distinct states. In ch08.it01, only one laptop shows a terminal, the coordinator's hands are empty, and all three share one unnumbered screen."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_failure_traces_first_watching_distributed_services_break/02_trace_1_the_retry_storm.md",
+      "attachment_rel_base": "chapters/01_failure_traces_first_watching_distributed_services_break/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that abandoned attempts stay in line and consume the server's capacity while the same customers add new ones.",
+        "subject": "A service counter with one clerk working through a long row of paper tickets, many of them faded to show their owners stopped waiting, while a few impatient customers add new tickets to the back of the row.",
+        "composition_notes": "Side view. Clerk at left, ticket row running rightward, customers at right. Direct leader lines to the clerk, a faded ticket, a new ticket and the row. Faded tickets must be clearly distinct from fresh ones.",
+        "labels": [
+          "Payment (clerk)",
+          "Abandoned attempt",
+          "New retry",
+          "Line keeps growing"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Giving up on a ticket does not remove it from the line.",
+        "alt": "A clerk processes a long row of tickets. Many are faded because nobody is waiting for them, and customers keep adding new tickets at the far end.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_failure_traces_first_watching_distributed_services_break/03_trace_2_the_thundering_herd.md",
+      "attachment_rel_base": "chapters/01_failure_traces_first_watching_distributed_services_break/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same number of clients crushes a single server when released at one moment but not when arrivals are staggered.",
+        "subject": "Two side-by-side scenes of the same small shop with one door and one cashier. Left: a large crowd released at once squeezes through the just-opened door and piles up in front of the single cashier. Right: the same number of people arrive in small, well-separated groups, and the cashier serves them with almost no line.",
+        "composition_notes": "Equal panels with identical shop layout and viewpoint so only the arrival pattern differs. Left panel shows visible crushing at the narrow doorway and counter. Right panel shows clear gaps between groups. Direct leader lines from labels to the door, the crowd, the cashier and the spaced groups. No numbers, charts or extra text.",
+        "labels": [
+          "Door opens: expiry or recovery",
+          "Synchronized clients",
+          "Cashier: database",
+          "All at once",
+          "Staggered groups"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same customers, same cashier: the timing of arrival decides whether a crush forms.",
+        "alt": "Left, a crowd bursts through a shop door all at once and jams in front of one cashier. Right, the same people arrive in spaced small groups and the cashier keeps up.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_structured_logs_highcardinality_events_built_to_be_queried/03_high_cardinality_the_fields_that_find_the_needle.md",
+      "attachment_rel_base": "chapters/02_structured_logs_highcardinality_events_built_to_be_queried/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that records carrying customer and build together can be selected directly, while fragmented records must first be reassembled.",
+        "subject": "The same incident recorded two ways on a desk: on the left, a large loose heap of near-identical narrow paper slips, each bearing a single short mark; on the right, a small neat set of wide record cards, each divided into several fields, with one card lifted out of the set.",
+        "composition_notes": "Two equal halves with a clear divider. Left: tangled heap of thin slips. Right: orderly wide cards with matching field layout; one card raised, with direct leader lines to its customer field and its build field, highlighted in two distinct colors. No other text inside the cards or slips.",
+        "labels": [
+          "Thin slips",
+          "Wide cards",
+          "Customer",
+          "Build",
+          "One pulled card"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Fields that sit on the same record can be filtered together.",
+        "alt": "Left, a heap of thin paper slips with one mark each. Right, a few wide record cards with several fields, one lifted out with its customer and build fields highlighted.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/03_labels_and_the_cardinality_explosion.md",
+      "attachment_rel_base": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Make multiplicative growth of time series felt as physical space filling up as each label is added.",
+        "subject": "Four stages of a filing cabinet, left to right: a cabinet with exactly one drawer; a cabinet with exactly two drawers side by side; a cabinet with exactly ten drawers arranged as five rows by two columns; a vast warehouse of identical drawer cabinets receding to the horizon.",
+        "composition_notes": "Horizontal progression with consistent drawer size so growth reads as occupied space. A short leader line from each label to its stage, and one leader line to a single open drawer holding a strip of time-stamped tally marks. Plain background, no decoration, no other text.",
+        "labels": [
+          "No labels: 1 drawer",
+          "Add status: 2 drawers",
+          "Add route: 10 drawers",
+          "Add user ID: warehouse",
+          "One drawer = one series"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each new label multiplies the drawers. A user ID turns one cabinet into a warehouse.",
+        "alt": "A one-drawer cabinet, then a two-drawer cabinet, then a ten-drawer cabinet, then an endless warehouse of cabinets, showing how labels multiply the number of time series.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it05.v1",
+      "unit_id": "ch03.it05",
+      "chapter_index": 3,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/05_use_utilization_saturation_and_errors.md",
+      "attachment_rel_base": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/Attachments/ch03_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Separate how full a resource is, who is waiting for it, and who was turned away.",
+        "subject": "A service hall with four service windows all occupied by customers, an orderly line of people waiting behind a rope, and one person walking out the exit after giving up.",
+        "composition_notes": "Side view. Windows on the right, waiting line in the middle, departing person at the left exit. A direct leader line from each label to its part.",
+        "labels": [
+          "Four windows: capacity",
+          "All busy: utilization",
+          "Waiting line: saturation",
+          "Gave up: errors"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Busy windows, the waiting line and the people who give up are three separate readings.",
+        "alt": "Four occupied service windows, a line of waiting customers, and one customer leaving without being served.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it06.v1",
+      "unit_id": "ch03.it06",
+      "chapter_index": 3,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/06_why_cpu_utilization_does_not_predict_tail_latency.md",
+      "attachment_rel_base": "chapters/03_metrics_and_golden_signals_red_for_users_use_for_resources/Attachments/ch03_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that equally unhurried workers can coexist with very different waiting when a shared limited resource is full.",
+        "subject": "Two side-by-side restaurant kitchens with identical layouts, the same number of calm cooks standing at ease, and one shared oven with three shelves. Left kitchen: one oven shelf is visibly empty, only a single order ticket hangs on the rail, and finished plates leave through the serving hatch. Right kitchen: all three oven shelves are full, a long trail of order tickets runs from the rail to the door, and the serving hatch has only one plate.",
+        "composition_notes": "Flat, clean instructional drawing split into equal left and right halves with matching viewpoint. Cooks have identical relaxed posture and count on both sides. Direct leader lines from labels to cooks, oven shelves and tickets. No decorative detail.",
+        "labels": [
+          "Cooks: CPU",
+          "Oven shelves: connection pool",
+          "Tickets: waiting requests",
+          "Orders flow out",
+          "Tickets pile up"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Equally calm cooks, very different waits: the limit is the full oven, not the cooks.",
+        "alt": "Two kitchens with equally relaxed cooks. The left has a free oven shelf, one ticket and plates leaving. The right has every oven shelf full and a long line of tickets reaching the door.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_distributed_traces_and_context_propagation/03_context_propagation_carrying_the_trace_across_the_wire.md",
+      "attachment_rel_base": "chapters/04_distributed_traces_and_context_propagation/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one unchanged tracking number joins the hops, while a fresh number splits the delivery history.",
+        "subject": "Four couriers in a left-to-right relay passing one parcel. Courier 1 hands to courier 2 with a slip bearing a circle symbol and a sender mark. Courier 2 hands to courier 3 with a new slip bearing the same circle symbol and a different sender mark. Courier 3 writes a slip with a triangle symbol instead and hands to courier 4, who keeps the triangle. A delivery history ribbon below is visibly torn into a circle section and a triangle section at courier 3.",
+        "composition_notes": "Flat clean style, plain background. Couriers evenly spaced, slips enlarged enough to compare symbols. Direct leader lines from labels to the slip, the sender mark, the triangle slip and the tear.",
+        "labels": [
+          "Same tracking number",
+          "Who handed it over",
+          "Fresh number",
+          "History splits here"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The number stays the same across hops; the 'handed over by' note changes every time.",
+        "alt": "Four couriers relay a parcel. The first slips share one tracking symbol with changing sender marks. The third courier starts a new symbol, and the delivery history below tears into two parts.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_slos_error_budgets_and_burnrate_alerts/02_setting_a_target_what_each_extra_nine_costs.md",
+      "attachment_rel_base": "chapters/05_slos_error_budgets_and_burnrate_alerts/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that equipment and staffing effort grow sharply for the tighter target while the user's connection stays exactly the same.",
+        "subject": "Two side-by-side service setups. Left: a single modest server building with one on-call engineer whose phone is ringing beside a laptop. Right: two separate server buildings, each with more equipment, joined by an automatic traffic switch, with a team maintaining them. Below each side, an identical person holding an identical phone with the same weak, flickering signal.",
+        "composition_notes": "Two equal panels with matching viewpoint and scale. Infrastructure and people at top, the identical phone user at bottom, connected upward by the same broken-looking signal line in both panels. Direct leader lines from labels to parts. The right panel is visibly more crowded and costly; the bottom strip is visually identical on both sides. No charts, formulas, or currency figures.",
+        "labels": [
+          "99.9%: one site",
+          "Paged human",
+          "About 43 minutes",
+          "99.99%: duplicated sites",
+          "Automatic failover",
+          "About 4 minutes",
+          "Same patchy phone signal"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The tighter target needs far more machinery and effort, but users arrive over the same unreliable connection. Minutes are allowed total-failure time per 30 days.",
+        "alt": "Left: one server site with a paged engineer and a 43-minute allowance. Right: two server sites with automatic failover and a 4-minute allowance. Both serve users on the same weak phone signal.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_slos_error_budgets_and_burnrate_alerts/04_errorbudget_policy_agreeing_in_advance.md",
+      "attachment_rel_base": "chapters/05_slos_error_budgets_and_burnrate_alerts/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that releases and outages drain one finite shared reserve, and that agreed levels of spending change how the whole crew behaves.",
+        "subject": "A delivery truck on a month-long road journey with one large transparent fuel tank shared by a two-person crew. Two separate outflows drain the same tank: one from a new, untested part being fitted to the truck, one from a sudden breakdown leak. Three clear marks on the tank show half spent, almost all spent, and empty.",
+        "composition_notes": "Side view with the oversized tank in the center. Two outflows on the left, each with a direct leader line. Three level marks on the right side of the tank, ordered top to bottom: half spent at mid-height, 90% spent near the bottom, 100% spent at the base. No numbers or text beyond the labels.",
+        "labels": [
+          "Shared error budget tank",
+          "Risky releases drain",
+          "Outages drain",
+          "50% spent: slow down",
+          "90% spent: essentials only",
+          "100% spent: repairs only"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One tank, several drains: the level decides how the crew drives, whoever used the fuel.",
+        "alt": "A truck with a single shared fuel tank drained by both a risky new part and a breakdown leak. Marks at half spent, 90% spent and empty show increasingly cautious driving rules.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it06.v1",
+      "unit_id": "ch06.it06",
+      "chapter_index": 6,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_overload_and_cascading_failure/06_circuit_breakers_bulkheads_and_graceful_degradation.md",
+      "attachment_rel_base": "chapters/06_overload_and_cascading_failure/Attachments/ch06_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that internal walls confine one leak to one compartment, as per-dependency pools confine one stalled dependency to its own slots.",
+        "subject": "Two identical ship hulls shown in side-view cutaway, side by side. The first has one open interior with a single leak, and water fills the entire hull. The second is divided by two full-height watertight walls into three compartments; the same leak floods only its own compartment while the other two stay dry.",
+        "composition_notes": "Two equal panels, open hull on the left and divided hull on the right. Same hull shape and leak size in both. In the right panel the leak is in the first compartment. Walls reach the deck so no water crosses. Direct leader lines to each labeled part. No people, weather or ornament.",
+        "labels": [
+          "One shared pool",
+          "Recommendations stall",
+          "Recommendations pool",
+          "Catalog pool",
+          "Payment pool",
+          "Bulkhead wall"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One open hull floods completely; walls keep the same leak in one compartment.",
+        "alt": "Left: a ship hull with no internal walls, completely flooded from one leak. Right: the same hull split into Recommendations, Catalog and Payment compartments, with only the Recommendations compartment flooded.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it08.v1",
+      "unit_id": "ch06.it08",
+      "chapter_index": 6,
+      "item_index": 8,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_overload_and_cascading_failure/08_metastable_failure_when_removing_the_trigger_is_not_enough.md",
+      "attachment_rel_base": "chapters/06_overload_and_cascading_failure/Attachments/ch06_it08_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Make felt that a system pushed into a bad state stays there after the push ends and needs a deliberate intervention to return.",
+        "subject": "Side-on cross-section of a simple landscape with two hollows separated by a low ridge. The left hollow is shallow, the right hollow is clearly deeper. A solid ball rests at the bottom of the deep right hollow. A faint outline of the same ball sits in the left hollow, with a curved dashed arrow showing its path over the ridge. A sling lifts upward under the solid ball to suggest the effort needed to get it out.",
+        "composition_notes": "Wide horizontal layout, healthy hollow on the left, stuck hollow on the right. Short direct leader lines to each labelled part. The knock arrow starts left of the faint ball and clearly ends before the deep hollow, showing the push is over. Plain background, no scenery or decoration.",
+        "labels": [
+          "Healthy hollow",
+          "Trigger knock",
+          "Ridge",
+          "Stuck hollow",
+          "Lift: shed load"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The knock is over, but the ball stays in the deeper hollow until something lifts it back across the ridge.",
+        "alt": "A ball rests in a deep right-hand hollow after being knocked over a ridge from a shallower left-hand hollow; an upward sling labelled shed load shows the lift needed to return it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_progressive_delivery_and_the_platform_paved_road/02_bluegreen_canary_and_feature_flags.md",
+      "attachment_rel_base": "chapters/07_progressive_delivery_and_the_platform_paved_road/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show how blue-green, canary and feature flags differ in duplicated capacity and in how much traffic meets the new behaviour.",
+        "subject": "Three road scenes side by side. Scene one: two complete bridges of identical width over the same river, with a single track-style switch that sends all approaching cars onto the new bridge while the old bridge stands empty and intact. Scene two: one wide road on the old route carrying many cars, plus one narrow new side lane carrying only a few cars. Scene three: a single road with a fully built new exit ramp closed by a lowered barrier, all cars continuing on the old route, and a visible control that could raise the barrier.",
+        "composition_notes": "Three equal panels read left to right, same viewpoint, scale and car style. Old infrastructure in blue-grey, new infrastructure in green. Direct short leader lines from each label to its part. No numbers, formulas or extra text.",
+        "labels": [
+          "Blue-green: one switch",
+          "Canary: narrow lane",
+          "Flag: closed exit",
+          "Old route",
+          "New route"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Blue-green duplicates the whole crossing and moves everyone; a canary adds a narrow lane for a few; a flag builds the exit and keeps it closed until opened.",
+        "alt": "Three road panels. The first has two full-size bridges and one switch moving all cars to the new one. The second has a wide old road with many cars and a narrow new lane with a few. The third has one road with a new exit built but closed by a barrier.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it06.v1",
+      "unit_id": "ch07.it06",
+      "chapter_index": 7,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_progressive_delivery_and_the_platform_paved_road/06_desired_state_and_reconciliation.md",
+      "attachment_rel_base": "chapters/07_progressive_delivery_and_the_platform_paved_road/Attachments/ch07_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a control loop undoes outside disturbances but faithfully pursues a wrong setting.",
+        "subject": "Two side-by-side rooms with wall thermostats. Left room: thermostat set to a comfortable value, an open window letting cold air in, heater switching on to restore warmth. Right room: thermostat dial set far too high, heater running hard, room visibly overheating while the thermostat reads as satisfied once the target is reached.",
+        "composition_notes": "Two equal panels, direct leader lines to each labeled part, arrows showing measure then act, no numbers.",
+        "labels": [
+          "Setting: desired state",
+          "Thermometer: observe",
+          "Heater: act",
+          "Open window: disturbance",
+          "Wrong setting: bad config"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The loop corrects disturbances to the room, not mistakes in the setting.",
+        "alt": "Left, a heater compensates for an open window. Right, a heater overheats a room because the thermostat is set too high.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it07.v1",
+      "unit_id": "ch07.it07",
+      "chapter_index": 7,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_progressive_delivery_and_the_platform_paved_road/07_platform_golden_paths_and_toil.md",
+      "attachment_rel_base": "chapters/07_progressive_delivery_and_the_platform_paved_road/Attachments/ch07_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a golden path is the easiest supported route, protected by automated gates, with deliberate marked ways to leave it.",
+        "subject": "A smooth paved road crossing open rough ground, with guard rails along its sides, a small service station beside it, and a clearly signposted exit ramp leading off onto a side track; one vehicle drives easily on the road while another struggles across the rough ground.",
+        "composition_notes": "Wide view from slightly above. Road runs left to right through the centre; rough ground fills the foreground; exit ramp branches upward with a visible signpost. Direct leader lines from each label to its part. No other text, logos or decoration.",
+        "labels": [
+          "Road: template defaults",
+          "Rail: automated gate",
+          "Station: shared tooling",
+          "Exit: recorded override",
+          "Rough ground: hand-built"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The paved road is the easy default. Rails catch some mistakes, and marked exits are supported ways to differ.",
+        "alt": "A paved road with guard rails, a service station and a signposted exit crosses rough open ground; a vehicle on the road moves easily while one off it struggles.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_incident_response_and_the_cascadingoutage_capstone/01_running_an_incident_roles_and_mitigate_first.md",
+      "attachment_rel_base": "chapters/08_incident_response_and_the_cascadingoutage_capstone/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one person coordinates, one changes production, and one communicates, all sharing the same log and symptom graph.",
+        "subject": "A small three-person on-call team in the middle of a software service incident, around one table with a large shared wall screen. One person stands, hands free, looking at the other two and the screen (coordinator). A second sits at a laptop with a terminal, the only one making changes. A third types a status update on another laptop. The wall screen shows a timestamped list of short entries beside a single simple line graph whose line rises sharply and has no numbers.",
+        "composition_notes": "Wide view with the wall screen centered and fully visible to all three people. Coordinator standing in the middle foreground, operator on the left, communicator on the right. Direct leader lines from each label to its person or screen area. Calm, focused mood. Screen text is illegible line shapes, with no logos, numbers or alarm effects.",
+        "labels": [
+          "Incident commander",
+          "Operations: makes changes",
+          "Communications: writes updates",
+          "Shared incident log",
+          "Symptom graph"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One coordinator, one path for changes, one voice outward, and one shared picture.",
+        "alt": "Three engineers respond to an incident. A standing incident commander coordinates, a seated colleague makes changes at a terminal, another writes a status update, and a shared screen shows the incident log next to a rising graph.",
+        "style_ref": null
+      }
+    }
+  ]
+}
