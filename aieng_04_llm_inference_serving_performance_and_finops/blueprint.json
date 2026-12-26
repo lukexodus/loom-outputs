@@ -1,0 +1,1894 @@
+{
+  "schema_version": 2,
+  "topic": "AIEng 04 — LLM Inference Serving Performance and FinOps",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen LLM serving workload (prompt/output length distributions, concurrency spikes, TTFT/TPOT SLOs, cost budget), compute KV-cache and hardware memory budgets, design gateway routing/fallback and prefix-caching strategies, diagnose tail-latency bottlenecks from telemetry, and produce a capacity and per-workflow cost circuit-breaker plan unaided, without sizing calculators.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic and percentages",
+    "Rearranging a single equation for one unknown",
+    "Creating and saving a text file on a computer"
+  ],
+  "pretraining_gaps": [
+    "Bytes per element for FP32, FP16, BF16, INT8 and INT4, and GB versus GiB",
+    "Tensor shapes, model weights, and footprint arithmetic",
+    "Writing small Python functions, loops, and JSON Lines parsing",
+    "Matrix–vector multiplication and FLOP counting",
+    "Compute throughput versus memory bandwidth versus VRAM capacity, and which limit binds",
+    "Tokens and autoregressive generation",
+    "HTTP status codes, timeouts, token streaming, and server replicas",
+    "Little's Law linking arrival rate, latency, and concurrency"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Bytes, Rates, Tokens, Queues, and First Code",
+      "summary": "Build the byte, rate, queue, and code fluency that every later memory, latency, and cost calculation reuses.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Bytes per Number: FP32, FP16, BF16, INT8, INT4",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "Basic arithmetic and percentages"
+          ],
+          "concepts_introduced": [
+            "Bits and bytes",
+            "Bytes per element by numeric format",
+            "Decimal GB vs binary GiB"
+          ],
+          "target_mental_model": "Converts a count of values in any of the five formats into bytes, GB, and GiB by hand, e.g. one billion BF16 values = 2 GB ≈ 1.86 GiB.",
+          "likely_misconceptions": [
+            "BF16 takes a different amount of memory than FP16",
+            "GB and GiB are interchangeable when checking whether something fits"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "From Tensor Shapes to Model Footprints",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Tensor shape and element count",
+            "Model weights as tensors",
+            "Footprint = element count × bytes per element"
+          ],
+          "target_mental_model": "Derives the size of a [32000, 4096] tensor step by step, and estimates an 8-billion-parameter BF16 model at about 16 GB before ever loading it.",
+          "likely_misconceptions": [
+            "An 8B model needs 8 GB of memory"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Write Your First Sizing Function in Python",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "Creating and saving a text file on a computer"
+          ],
+          "concepts_introduced": [
+            "Variables and expressions",
+            "Functions with parameters and return values",
+            "Dictionaries as lookup tables"
+          ],
+          "target_mental_model": "From a blank file, writes footprint_bytes(shape, dtype) with a dtype-size dictionary, predicts its output by hand, then runs it to check.",
+          "likely_misconceptions": [
+            "Printing a value is the same as returning it",
+            "Code that runs without errors must be using the right units"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Matrix–Vector Products: What a Model Layer Computes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Vectors and matrices",
+            "Matrix–vector product as one model layer",
+            "Two FLOPs per weight"
+          ],
+          "target_mental_model": "Multiplies a 2×3 matrix by a vector by hand and derives that a dense layer uses every weight once, for one multiply and one add each.",
+          "likely_misconceptions": [
+            "A layer reads only the weights relevant to the current input"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Speed Limits and Capacity: Compute, Bandwidth, and VRAM",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Time = amount ÷ rate",
+            "Compute throughput (FLOP/s)",
+            "Memory bandwidth (bytes/s)",
+            "VRAM capacity"
+          ],
+          "target_mental_model": "Reads a GPU spec sheet and separately computes how long moving 16 GB takes and how long 1 TFLOP of arithmetic takes, keeping capacity distinct from speed.",
+          "likely_misconceptions": [
+            "A GPU's speed is a single number",
+            "More VRAM means faster data movement"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Which Limit Binds? Compute-Bound vs Memory-Bound",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Arithmetic intensity (FLOPs per byte moved)",
+            "Machine balance (peak FLOP/s ÷ bandwidth)",
+            "The slower limit sets the runtime"
+          ],
+          "target_mental_model": "Compares a job's FLOPs per byte with a chip's balance (e.g. 150 FLOPs per byte) to predict the binding limit, then confirms by computing both times and taking the larger.",
+          "likely_misconceptions": [
+            "Raising FLOP/s speeds up every job",
+            "The job with more FLOPs always takes longer"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Tokens and the One-Token-at-a-Time Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Tokens and tokenizers",
+            "Autoregressive generation loop",
+            "Prompt tokens vs output tokens"
+          ],
+          "target_mental_model": "Traces how text becomes token IDs, and how each model pass yields one new token that is appended and fed back until a stop condition.",
+          "likely_misconceptions": [
+            "One token equals one word",
+            "The model writes the whole answer in one step"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Requests on the Wire: Status Codes, Timeouts, Streaming, and Replicas",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "HTTP requests and status codes (200, 429, 503)",
+            "Timeouts",
+            "Token streaming",
+            "Server replicas behind one address"
+          ],
+          "target_mental_model": "Predicts what a client sees on success, rate limiting, or timeout, and when the first streamed token arrives relative to the full answer.",
+          "likely_misconceptions": [
+            "A streamed reply arrives all at once when generation finishes",
+            "A client giving up always stops the server from generating"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Loops and Log Files: Reading JSON Lines",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Loops over lists",
+            "Reading a file line by line",
+            "Parsing JSON records into dictionaries"
+          ],
+          "target_mental_model": "Writes from scratch a script that reads a request log and totals prompt and output tokens per customer.",
+          "likely_misconceptions": [
+            "Every line of a real log contains every field"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Little's Law by Hand: Arrival Rate, Latency, and Requests in Flight",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it09",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Arrival rate",
+            "Time in system",
+            "Requests in flight (concurrency)",
+            "Little's Law L = λ × W"
+          ],
+          "target_mental_model": "Derives L = λW by counting a small timeline, solves for any one term (20 requests/s × 6 s = 120 in flight), and checks it against a tiny log with their own loop.",
+          "likely_misconceptions": [
+            "Requests per second and concurrent requests are the same number",
+            "Little's Law only holds for evenly spaced arrivals"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Reading the Serving Trace: Latency, Histograms, and SLOs",
+      "summary": "Start from raw gateway and server telemetry and learn which numbers describe what users actually feel.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Anatomy of One Request: From Arrival to Last Token",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Request lifecycle timestamps",
+            "Queue wait",
+            "Prefill and decode as visible intervals"
+          ],
+          "target_mental_model": "Reads gateway and server log lines for one request and marks where it waited, where the prompt was processed, and where tokens streamed out.",
+          "likely_misconceptions": [
+            "The GPU starts on a request the instant it arrives",
+            "All latency is model computation"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A food counter: customers waiting in line (queue wait), the cook reading a whole order at once (prefill), then plates handed over one at a time (decode).",
+            "why_not_mermaid": "A timeline shows event order but not why prompt processing is one gulp and generation a drip; the scene anchors that contrast before any notation."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "TTFT, TPOT, and End-to-End Latency",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Time to first token (TTFT)",
+            "Time per output token (TPOT)",
+            "E2E = TTFT + (output tokens − 1) × TPOT"
+          ],
+          "target_mental_model": "Derives the identity from one trace, predicts E2E for a 500-token reply (0.8 s + 499 × 25 ms ≈ 13.3 s), and solves it for the largest TPOT that meets a deadline.",
+          "likely_misconceptions": [
+            "TPOT includes the wait for the first token",
+            "Fast token generation means the user sees text quickly"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Write a Trace Parser for Latency Metrics",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Per-request metric extraction",
+            "Incomplete and cancelled requests",
+            "Single-clock timestamp differences"
+          ],
+          "target_mental_model": "From a blank file, computes queue wait, TTFT, TPOT, and E2E per request, and reports requests with missing events instead of silently dropping them.",
+          "likely_misconceptions": [
+            "Dropping timed-out requests does not change the latency picture",
+            "Client and server timestamps can be subtracted directly"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Latency Histograms: Seeing the Shape of Waiting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Histogram buckets and counts",
+            "Long tail",
+            "Two humps as two hidden populations"
+          ],
+          "target_mental_model": "Buckets queue-wait and TTFT values by hand and in code, and reads a long tail or two humps as evidence that different kinds of requests are mixed together.",
+          "likely_misconceptions": [
+            "Latencies spread evenly around the average"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Percentiles by Sorting: p50, p95, p99",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Nearest-rank percentile",
+            "Tail percentiles",
+            "Merging histogram buckets across replicas"
+          ],
+          "target_mental_model": "Computes percentiles by sorting and picking a rank, estimates them from summed buckets, and shows numerically why averaging per-replica p99s misleads.",
+          "likely_misconceptions": [
+            "p99 means 99% of the maximum latency",
+            "The fleet p99 is the average of the replicas' p99s"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Why Average Tokens/sec Hides the User's Wait",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Aggregate throughput (tokens/sec)",
+            "System throughput vs per-request experience"
+          ],
+          "target_mental_model": "Constructs two traces with identical average tokens/sec but a tenfold difference in p95 TTFT, and says which users each system fails.",
+          "likely_misconceptions": [
+            "Average tokens/sec captures user-perceived TTFT"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two counters serving the same number of plates per hour: one gives every customer a first bite quickly, the other finishes one enormous order while a line waits.",
+            "why_not_mermaid": "The lesson is how different the waiting feels at equal output, which side-by-side scenes show and boxes-and-arrows flatten."
+          }
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Server and GPU Metrics: Gauges, Counters, and Blind Spots",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Gauges vs counters",
+            "Running vs waiting requests",
+            "GPU utilization vs achieved work"
+          ],
+          "target_mental_model": "Turns two counter samples into a per-second rate, reads queue depth from gauges, and explains how 100% GPU utilization can coexist with idle compute and bandwidth.",
+          "likely_misconceptions": [
+            "100% GPU utilization means the GPU is saturated"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "SLOs: Turning User Expectations into Testable Targets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "SLO as percentile, threshold, and window",
+            "Attainment and goodput",
+            "Workflow classes (interactive, multi-step agent, batch)"
+          ],
+          "target_mental_model": "Writes separate TTFT and TPOT SLOs for each workflow class, and checks attainment and goodput from a trace with their own code.",
+          "likely_misconceptions": [
+            "An average-latency target protects users",
+            "One latency SLO fits every workflow"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "Workload Profiles: Length Distributions, Spikes, and Concurrency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Prompt and output length distributions",
+            "Arrival rate over time",
+            "Concurrency over time"
+          ],
+          "target_mental_model": "From a day of logs, computes token-length percentiles, per-minute arrival rates, and peak requests in flight, and states which of these a capacity plan must use.",
+          "likely_misconceptions": [
+            "The daily average arrival rate is enough to size capacity",
+            "One typical length describes a workload"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Prefill vs Decode: Two Phases, Two Bottlenecks",
+      "summary": "Reading a prompt is mostly a compute problem, while writing one token at a time is mostly a memory-bandwidth problem.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "One Forward Pass: Layers, Weights, and Work per Token",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Transformer as a stack of layers",
+            "Forward pass",
+            "Weight bytes and FLOPs per token"
+          ],
+          "target_mental_model": "Estimates that one new token from an 8B-parameter BF16 model reads about 16 GB of weights and performs about 16 GFLOP of arithmetic.",
+          "likely_misconceptions": [
+            "Each new token needs only a small part of the model"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Prefill: Processing the Whole Prompt at Once",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Prefill phase",
+            "Prompt tokens processed in parallel",
+            "Compute-bound time estimate (FLOPs ÷ FLOP/s)"
+          ],
+          "target_mental_model": "Derives why prompt tokens share one pass over the weights, so a 2,000-token prefill is limited mainly by arithmetic and grows with prompt length.",
+          "likely_misconceptions": [
+            "Prompt tokens are processed one at a time, like output tokens"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Decode: Why One Token at a Time Is a Bandwidth Problem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Decode phase",
+            "Per-token floor = weight bytes ÷ bandwidth",
+            "Single-stream tokens/sec ceiling"
+          ],
+          "target_mental_model": "Computes that 16 GB of weights on a single 2,000 GB/s GPU limits plain one-stream decoding to at best about 8 ms per token (about 125 tokens/s), however many TFLOPs the chip has.",
+          "likely_misconceptions": [
+            "GPU FLOPS govern single-stream decode latency"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A very fast worker idle at a bench while an entire library must be carried through one narrow doorway for every single word written: compute starves while weights stream from memory.",
+            "why_not_mermaid": "A flowchart draws memory and compute as equal boxes; the scene makes the narrow path and the idle processor unmistakable."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Choosing Hardware by Bottleneck: More FLOPS or More Bandwidth?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it09",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Prefill-heavy vs decode-heavy workloads",
+            "Bottleneck-driven hardware comparison"
+          ],
+          "target_mental_model": "Given two spec sheets and a workload's length distributions, computes prefill and decode time on each and picks the better GPU for that workload.",
+          "likely_misconceptions": [
+            "The GPU with more TFLOPS is faster for every LLM workload"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Batched Decode: Sharing One Weight Read Across Requests",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Batched decode step",
+            "Amortized weight reads",
+            "Throughput vs TPOT trade-off"
+          ],
+          "target_mental_model": "Shows numerically how 32 requests can share one weight read, multiplying total tokens/sec while each request's TPOT rises modestly, until compute becomes the limit.",
+          "likely_misconceptions": [
+            "Batching makes each request finish faster",
+            "Throughput grows in proportion to batch size forever"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Continuous Batching and Prefill–Decode Interference",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Continuous (per-step) batching",
+            "Long prefills stalling decode",
+            "Chunked prefill as a setting"
+          ],
+          "target_mental_model": "Predicts how a 30,000-token prompt joining a running batch stretches other users' token gaps, and what splitting that prefill into chunks trades away.",
+          "likely_misconceptions": [
+            "New requests always wait for the current batch to finish",
+            "A long prompt slows only the request that sent it"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Separating Queue, Prefill, and Decode in Telemetry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "TTFT = queue wait + prefill + first token step",
+            "Effective prefill speed from traces",
+            "Phase-level attribution"
+          ],
+          "target_mental_model": "Writes code that splits TTFT into queue and prefill parts, estimates prefill tokens/sec from TTFT against prompt length, and names the phase that owns the p99.",
+          "likely_misconceptions": [
+            "A high TTFT always means prefill is slow"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Latency Budgets: Predicting a Request Before Serving It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Latency budget equation",
+            "SLO-driven caps on prompt and output length (max_tokens)"
+          ],
+          "target_mental_model": "Predicts TTFT and E2E for a new request shape, then rearranges the same equations to find the longest prompt and output caps that still meet the SLOs.",
+          "likely_misconceptions": [
+            "Output length is known before generation starts"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "KV-Cache Arithmetic and the GPU Memory Budget",
+      "summary": "Derive byte by byte, on one real model config, what each request occupies and how many requests fit on a GPU.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Attention's Look-Back: Why Each Token Reads the Past",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Attention over earlier tokens",
+            "Query, key, and value vectors"
+          ],
+          "target_mental_model": "Works a tiny made-up example in which a new token's query scores earlier keys and blends their values, showing why every step needs the past.",
+          "likely_misconceptions": [
+            "The model stores the conversation inside its weights"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The KV Cache: Trading Memory for Not Recomputing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "KV cache",
+            "Recompute vs reuse",
+            "Growth with every prompt and output token"
+          ],
+          "target_mental_model": "Predicts what decode step 1,000 would cost without a cache, and sketches the cache gaining one slice per token in every layer.",
+          "likely_misconceptions": [
+            "The KV cache stores answers to repeated questions",
+            "Only prompt tokens occupy cache, not generated ones"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A per-request cabinet with one drawer per layer, each drawer receiving a new key card and value card for every prompt and generated token.",
+            "why_not_mermaid": "The cache grows across two spatial directions (layers and token positions) that a node graph cannot show filling up."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Reading a Real Model Config: Layers, Heads, and Grouped-Query Attention",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Layer count and head dimension",
+            "Query heads vs key/value heads",
+            "Grouped-query attention"
+          ],
+          "target_mental_model": "Pulls 32 layers, 32 attention heads, 8 key/value heads, head dimension 128, and bfloat16 from a Llama-3.1-8B config and says which fields size the cache.",
+          "likely_misconceptions": [
+            "KV-cache size is computed from the number of attention (query) heads"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Derive the Per-Token KV Footprint",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Key and value tensors per layer",
+            "Per-token bytes = 2 × layers × KV heads × head dim × bytes per element"
+          ],
+          "target_mental_model": "Derives 2 × 32 × 8 × 128 × 2 bytes = 128 KiB per token, then re-derives the figure for a config they have not seen.",
+          "likely_misconceptions": [
+            "The KV cache is negligible next to the weights"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Per-Request and Per-Batch Cache: Write kv_bytes()",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Tokens held per sequence (prompt + output)",
+            "Concurrent sequences",
+            "Total KV footprint"
+          ],
+          "target_mental_model": "Writes kv_bytes(config, tokens, sequences) from scratch and confirms by hand that 8,192 tokens cost 1 GiB per sequence and a full 131,072-token context costs 16 GiB.",
+          "likely_misconceptions": [
+            "Every concurrent request can use the model's full context length for free"
+          ],
+          "spiral_links": [
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "The GPU Memory Budget: Weights, Cache, Overhead, Headroom",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "VRAM budget equation",
+            "Runtime and activation overhead",
+            "Cache capacity in tokens"
+          ],
+          "target_mental_model": "Subtracts about 15 GiB of BF16 weights, stated overhead, and headroom from a GPU's VRAM, and solves for how many tokens of KV cache fit.",
+          "likely_misconceptions": [
+            "All memory left after loading weights is usable as KV cache",
+            "A model that loads can serve its full context length"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "GPU memory as a fixed container divided into a large weights slab, per-request cache slices, runtime overhead, and headroom.",
+            "why_not_mermaid": "The point is competition for finite space; a spatial container shows how one long request crowds out the others."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Memory-Limited Concurrency Under Real Length Distributions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it09",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Memory-limited concurrency",
+            "Planning-length percentile",
+            "Worst-case vs typical reservation"
+          ],
+          "target_mental_model": "Computes how many requests fit at p50, p95, and maximum length, and defends which figure to plan around for a given workload tail.",
+          "likely_misconceptions": [
+            "Sizing for the average length is safe",
+            "Maximum concurrency depends only on the model"
+          ],
+          "spiral_links": [
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Fitting More per GPU: Paged KV Memory and Quantization",
+      "summary": "Generalize from byte arithmetic to two levers: waste less cache memory, and spend fewer bytes per number only where the task tolerates it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Contiguous Reservation and Fragmentation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Maximum-length contiguous reservation",
+            "Internal fragmentation",
+            "External fragmentation"
+          ],
+          "target_mental_model": "Simulates a small memory where each request reserves its maximum length up front, and counts space that is reserved but unused or free but unusable.",
+          "likely_misconceptions": [
+            "Free memory is always usable memory"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "PagedAttention: Fixed Blocks and a Block Table",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Fixed-size KV blocks",
+            "Block table (logical to physical)",
+            "On-demand allocation"
+          ],
+          "target_mental_model": "Writes a toy block allocator, serves three requests token by token, and shows that per-request waste shrinks to the partly filled last block.",
+          "likely_misconceptions": [
+            "PagedAttention compresses the cache so each token takes fewer bytes"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same three requests stored as contiguous maximum-length reservations with large empty gaps, versus scattered fixed-size blocks tracked by a block table.",
+            "why_not_mermaid": "The contrast is physical occupancy and gaps, which side-by-side memory layouts show and a flowchart cannot."
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Running Out of Blocks: Preemption and Admission Limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Preemption by swapping or recomputing",
+            "Limit on running sequences",
+            "Preemption count as a tail-latency signal"
+          ],
+          "target_mental_model": "Predicts which request is paused when the block pool empties, how its latency jumps, and which limit setting would have prevented it.",
+          "likely_misconceptions": [
+            "Running out of KV blocks always crashes the server with out-of-memory"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Quantization: Fewer Bytes per Weight",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Scale-and-round quantization",
+            "Weight-only vs weight-and-activation quantization",
+            "Overhead beyond nominal bits"
+          ],
+          "target_mental_model": "Quantizes a few numbers to INT8 and INT4 by hand with one scale factor, measures the rounding error, and recomputes the weight footprint and memory budget.",
+          "likely_misconceptions": [
+            "A 4-bit model takes exactly one quarter of the BF16 memory"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "What Quantization Speeds Up, and What It Doesn't",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Faster decode from fewer weight bytes",
+            "KV-cache precision as a separate setting",
+            "Smaller gains in compute-bound phases"
+          ],
+          "target_mental_model": "Predicts separately how INT4 weights change decode TPOT, prefill time, and KV footprint.",
+          "likely_misconceptions": [
+            "Quantizing the weights also shrinks the KV cache",
+            "INT4 makes every phase four times faster"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Quality Loss Is Task-Specific: Measure It per Task",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Per-task evaluation slices",
+            "Paired comparison on identical inputs",
+            "Inspecting answers that flip"
+          ],
+          "target_mental_model": "Runs the same inputs through BF16 and INT4 models, tabulates pass rates per task, and locates where quality drops and where it barely moves.",
+          "likely_misconceptions": [
+            "4-bit quantization degrades all tasks uniformly",
+            "One benchmark average shows whether quantization is safe"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One picture compressed uniformly: the broad sky looks unchanged while the small lettering in the same image becomes unreadable.",
+            "why_not_mermaid": "Uniform compression causing non-uniform damage is a visual phenomenon that a diagram can only assert, not show."
+          }
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Choosing a Precision: Memory, Speed, and Quality Together",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Precision decision record",
+            "Quality gate and rollback condition"
+          ],
+          "target_mental_model": "For a given workload, computes capacity and TPOT at BF16, INT8, and INT4, applies per-task quality gates, and writes the choice with its rollback trigger.",
+          "likely_misconceptions": [
+            "The smallest format that fits is the right choice"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Prefix Caching: Reusing Prompt Work Across Requests",
+      "summary": "Requests that begin with identical tokens can share prompt work, if prompts, routing, and isolation are designed for it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Shared Prefixes: The Same Prompt Work Done Again and Again",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Shared prompt prefix (e.g. a system prompt)",
+            "Reuse of cached KV blocks",
+            "Prefill skipped for cached tokens"
+          ],
+          "target_mental_model": "For ten requests sharing a 3,000-token system prompt, counts prefill tokens and KV blocks with and without reuse.",
+          "likely_misconceptions": [
+            "Prefix caching returns a saved answer to a similar question"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Several request ledgers that physically share one stack of opening pages, each continuing with its own distinct pages.",
+            "why_not_mermaid": "One stored copy referenced by many requests is spatial sharing; a node diagram reads like a pipeline instead."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Exact Token Matching and Block Boundaries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Exact token-sequence match",
+            "Chained block hashes",
+            "Only full blocks are reusable"
+          ],
+          "target_mental_model": "Writes a function that hashes token blocks in order and predicts exactly how many tokens of a new request will be cache hits.",
+          "likely_misconceptions": [
+            "Prompts with the same meaning share cache entries",
+            "Any change anywhere in a prompt discards the whole cached prefix"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Restructuring Prompts for Cache Hits",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Stable-first, variable-last ordering",
+            "Cache-busting content (timestamps, IDs, unstable ordering)"
+          ],
+          "target_mental_model": "Audits a prompt template, moves volatile content to the end, and predicts the change in cached tokens before testing it.",
+          "likely_misconceptions": [
+            "Where a timestamp sits in the prompt does not matter"
+          ],
+          "spiral_links": [
+            "ch01.it09"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Hit Rate, TTFT, and the Arithmetic of Savings",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Token-weighted hit rate",
+            "TTFT saved by cached tokens",
+            "Freed prefill capacity"
+          ],
+          "target_mental_model": "Computes token-weighted hit rate from logs, predicts the new TTFT and prefill load, and shows why request-level hit rate can overstate savings.",
+          "likely_misconceptions": [
+            "Prefix caching speeds up token generation",
+            "A 90% request hit rate saves 90% of prompt work"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Cache Lifetime: Eviction, Expiry, and Memory Pressure",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Least-recently-used eviction",
+            "Time-to-live",
+            "Hit-rate collapse under memory pressure"
+          ],
+          "target_mental_model": "Steps an LRU block pool through a request sequence and predicts when a traffic burst flushes a popular prefix.",
+          "likely_misconceptions": [
+            "Once cached, a system prompt stays cached"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Cache Affinity: Routing Requests to Where Their Prefix Lives",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Separate cache per replica",
+            "Prefix-hash affinity routing",
+            "Affinity vs load balance"
+          ],
+          "target_mental_model": "Writes a prefix-hash router, spots when one popular customer overloads a single replica, and adds a spill-over rule.",
+          "likely_misconceptions": [
+            "Round-robin routing keeps cache hits high across replicas",
+            "Always routing to the cached replica is optimal"
+          ],
+          "spiral_links": [
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Provider Prompt Caches, Pricing, and Tenant Isolation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Per-million-token pricing",
+            "Cache write premium and read discount",
+            "Tenant isolation with cache salts"
+          ],
+          "target_mental_model": "Derives how many reuses repay a cache-write premium, and decides which prefixes may be shared across tenants without leaking information through timing.",
+          "likely_misconceptions": [
+            "Provider prompt caching always lowers the bill",
+            "A shared prefix cache cannot reveal anything across tenants"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "The LLM Gateway: Routing, Limits, and Fallback Cascades",
+      "summary": "Put one controlled front door before every model so requests are routed, limited, retried, and degraded on purpose.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Gateway as the Control Point",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "LLM gateway",
+            "Routing table of models and backends",
+            "Unified usage log"
+          ],
+          "target_mental_model": "Traces a request through authentication, routing, and logging, and names the fields every log line needs for latency and cost analysis.",
+          "likely_misconceptions": [
+            "A gateway is just a pass-through proxy"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Rate Limits: Token Buckets for Requests and Model Tokens",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Requests-per-minute and tokens-per-minute limits",
+            "Token bucket refill",
+            "429 with retry-after"
+          ],
+          "target_mental_model": "Implements a token bucket from scratch and predicts which requests in a burst are rejected and when they may retry.",
+          "likely_misconceptions": [
+            "Limiting request count controls load regardless of request size",
+            "The tokens in a token bucket are always language-model tokens"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Timeouts That Match the Phases",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it08",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "First-token timeout",
+            "Inter-token idle timeout",
+            "Overall deadline",
+            "Cancellation propagation"
+          ],
+          "target_mental_model": "Derives separate timeouts from TTFT and TPOT percentiles, and makes sure a timed-out request is actually cancelled at the model server.",
+          "likely_misconceptions": [
+            "One total timeout is enough for streaming requests"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Retries Without Retry Storms",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Retryable vs non-retryable errors",
+            "Exponential backoff with jitter",
+            "Retry budget"
+          ],
+          "target_mental_model": "Writes retry logic from scratch and computes how load multiplies during an outage when several layers each retry, with and without a budget.",
+          "likely_misconceptions": [
+            "Retrying immediately recovers fastest",
+            "Retries at every layer are harmless"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A shop door after a brief closure: everyone turned away returns at the same instant and jams it, versus returning at staggered times.",
+            "why_not_mermaid": "Retry synchronization is a crowd effect; seeing the pile-up makes the purpose of jitter obvious."
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Load Balancing by Outstanding Work",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Round-robin vs least-outstanding-requests",
+            "Token-weighted outstanding work"
+          ],
+          "target_mental_model": "Simulates balancing policies on mixed short and very long requests, and shows why counting pending tokens avoids piling work behind giant prompts.",
+          "likely_misconceptions": [
+            "Equal request counts mean equal load"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Model Routing: Matching Requests to Model Tiers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Model tiers by capability and price",
+            "Task-based routing rules",
+            "Escalation when a check fails"
+          ],
+          "target_mental_model": "Routes simple extraction to a small model and multi-step reasoning to a large one, escalates only on a failed automatic check, and computes the blended price.",
+          "likely_misconceptions": [
+            "The largest model is the safe default for every request",
+            "A small-model-first cascade always saves money"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Fallback Cascades and Graceful Degradation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Ordered fallback chain",
+            "Degraded-mode response",
+            "Failure after streaming has started"
+          ],
+          "target_mental_model": "Designs and codes a chain (same model elsewhere, then a smaller model, then a cached or honest failure reply) with an explicit rule for partial streams.",
+          "likely_misconceptions": [
+            "Any model can silently stand in as a fallback",
+            "A half-streamed answer can be swapped to a backup invisibly"
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Circuit Breakers for Failing Backends",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Closed, open, and half-open states",
+            "Failure-rate trip threshold",
+            "Probe requests"
+          ],
+          "target_mental_model": "Implements the three-state breaker and steps through a backend outage, showing when traffic stops, probes, and returns.",
+          "likely_misconceptions": [
+            "Retries alone protect users from a broken backend"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Queues, Spikes, and Tail-Latency Diagnosis",
+      "summary": "Waiting explodes near capacity, so size for spikes and work backwards from a bad p99 to its cause.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Why Queues Explode Near Capacity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch00.it10",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Utilization (arrival rate ÷ service rate)",
+            "Queues from uneven arrivals",
+            "Tail wait near saturation"
+          ],
+          "target_mental_model": "Writes a tiny queue simulation, predicts and then observes p99 wait climbing steeply as utilization goes from 50% to 95%.",
+          "likely_misconceptions": [
+            "An average load below capacity means no queue",
+            "A server at 90% utilization has a comfortable 10% margin"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A highway that flows freely at moderate traffic and locks into a jam when only a few more cars arrive near capacity.",
+            "why_not_mermaid": "A familiar scene makes the sudden breakdown near capacity intuitive; the exact wait curve is plotted separately as SVG."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "A Replica's Safe Throughput from a Load Sweep",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch02.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Load sweep",
+            "Throughput–latency knee",
+            "Maximum SLO-compliant rate per replica"
+          ],
+          "target_mental_model": "Reads a table of offered rate against p95 TTFT, TPOT, and goodput, and picks the highest rate that still meets every SLO.",
+          "likely_misconceptions": [
+            "Peak throughput is the capacity to plan around"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Sizing Replicas for a Concurrency Spike",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Binding constraint (memory vs throughput)",
+            "Replica count at peak",
+            "Headroom for a lost replica"
+          ],
+          "target_mental_model": "Computes replicas needed at peak from memory-limited concurrency and from the SLO-compliant rate, takes the larger, and adds failure headroom.",
+          "likely_misconceptions": [
+            "Replicas can be sized from average load",
+            "If the KV cache fits the concurrency, latency SLOs will be met"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Spikes Faster Than Autoscaling: Cold Starts and Load Shedding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it07",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Autoscaling and cold-start delay",
+            "Admission control and load shedding",
+            "Priority classes"
+          ],
+          "target_mental_model": "Computes the backlog that builds while a new replica loads its weights, and decides which workflows to queue, degrade, or reject.",
+          "likely_misconceptions": [
+            "Autoscaling absorbs sudden spikes",
+            "Queueing every request is kinder than rejecting some"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Slicing the Tail: Which Requests Are Slow?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Percentiles segmented by dimension",
+            "Tail attribution by phase"
+          ],
+          "target_mental_model": "Writes code that splits p99 by prompt-length bucket, replica, model, and phase, narrowing a vague 'it is slow' report to one slice.",
+          "likely_misconceptions": [
+            "The global p99 shows where the problem is"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Signatures of the Usual Suspects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it05",
+            "ch07.it01",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Queueing signature",
+            "Prefill-interference signature",
+            "Preemption signature",
+            "Cache-miss signature"
+          ],
+          "target_mental_model": "Matches patterns in queue wait, TTFT, TPOT, preemption count, and cache hit rate to their most likely cause.",
+          "likely_misconceptions": [
+            "Every latency spike means more GPUs are needed"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same food counter in four failure states: a line out the door (queueing), one giant order blocking the pass (prefill interference), a half-made dish shoved aside to be restarted (preemption), and prepared ingredients thrown out and chopped again (cache miss).",
+            "why_not_mermaid": "Each fault has a distinct physical cause behind its waiting pattern; a decision tree teaches the lookup but not the causal picture."
+          }
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Diagnosis Drill: Hypothesis, Evidence, Fix",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Competing hypotheses",
+            "Discriminating evidence",
+            "Verification after the change"
+          ],
+          "target_mental_model": "From an unseen incident trace, states two hypotheses, finds the metric that separates them, proposes a fix, and defines how to confirm it worked.",
+          "likely_misconceptions": [
+            "The first metric that moves with latency is the cause",
+            "A retry surge is only ever a symptom"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Token Economics, Cost Circuit Breakers, and the Serving Plan",
+      "summary": "Convert capacity into money, attribute spend per workflow, stop runaway cost automatically, and assemble the whole plan unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Cost per Token from GPU Price and Real Throughput",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "GPU hourly price",
+            "Tokens per hour at SLO-compliant load",
+            "Cost per million tokens"
+          ],
+          "target_mental_model": "Derives cost per million tokens as hourly price ÷ tokens per hour × 1,000,000, and shows how low utilization inflates it.",
+          "likely_misconceptions": [
+            "Peak benchmark throughput sets your cost per token",
+            "Idle capacity is free"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Input vs Output Tokens: Splitting GPU Cost by Phase",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it08",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "GPU-seconds per input and per output token",
+            "Phase-based cost attribution"
+          ],
+          "target_mental_model": "Splits a replica's busy time into prefill and decode seconds, and derives why an output token usually costs more to serve than an input token.",
+          "likely_misconceptions": [
+            "Input and output tokens cost the same to produce"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Self-Host or API: The Break-Even Calculation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it07",
+            "ch07.it03",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Fixed monthly fleet cost",
+            "Variable per-token API cost",
+            "Break-even token volume"
+          ],
+          "target_mental_model": "Finds the monthly token volume where a provisioned fleet beats per-token pricing, checks that the fleet can serve it, and accounts for headroom, cache discounts, and operating effort.",
+          "likely_misconceptions": [
+            "Self-hosting is always cheaper at scale"
+          ],
+          "spiral_links": [
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Per-Workflow Cost Attribution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch06.it07",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Workflow and tenant tags",
+            "Usage-based cost per call",
+            "Cost per successful task"
+          ],
+          "target_mental_model": "Writes code that rolls gateway logs into cost per workflow and per successful outcome, counting retries, fallbacks, and escalations.",
+          "likely_misconceptions": [
+            "Only successful first attempts cost money"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Cost Circuit Breakers with Reserve-and-Settle Budgets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it08",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Per-run and per-window budgets",
+            "Reserve, then settle",
+            "Concurrent overspend race"
+          ],
+          "target_mental_model": "Implements a budget guard that reserves an estimated cost before each call and settles actual usage afterwards, so parallel calls cannot jointly overshoot.",
+          "likely_misconceptions": [
+            "Checking the remaining budget before each call is enough"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Stopping Runaway Agent Workflows",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it08",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Context growth across agent steps",
+            "Step and spend caps",
+            "Repeated-call loop detection",
+            "Trip actions (block, degrade, ask a human)"
+          ],
+          "target_mental_model": "Tabulates how resending a growing history makes total input tokens climb far faster than the step count, then sets caps and trip actions that stop a looping run.",
+          "likely_misconceptions": [
+            "A per-call max_tokens limit bounds the cost of an agent run",
+            "A monthly bill alert prevents overspend"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An agent walking a loop, its backpack of history heavier on every lap and the meter beside the path climbing faster each time.",
+            "why_not_mermaid": "A loop diagram shows repetition but not that each lap carries more context and costs more than the last."
+          }
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "The Capacity Plan: From Workload to Fleet",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch04.it07",
+            "ch05.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Assumption log",
+            "Sensitivity check (what breaks the plan)"
+          ],
+          "target_mental_model": "Unaided and without sizing calculators, turns an unseen workload into a memory budget, precision choice, caching and routing design, replica count, and SLO check.",
+          "likely_misconceptions": [
+            "Precise-looking numbers need no stated assumptions"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone: Serving and FinOps Plan for an Unseen Workload",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it08",
+            "ch07.it07",
+            "ch08.it03",
+            "ch08.it06",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Integrated serving and cost plan",
+            "Failure-scenario walkthrough"
+          ],
+          "target_mental_model": "For a new workload with spikes, SLOs, and a budget, produces the capacity plan, gateway and fallback design, cost circuit breakers, and incident checks, then defends them against injected failures.",
+          "likely_misconceptions": [
+            "Latency plans and cost plans can be designed independently"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

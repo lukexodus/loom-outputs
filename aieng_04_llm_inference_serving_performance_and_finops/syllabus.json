@@ -1,0 +1,344 @@
+{
+  "topic": "aieng_04_llm_inference_serving_performance_and_finops",
+  "label": "AIEng 04 — LLM Inference Serving Performance and FinOps",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Bytes, Rates, Tokens, Queues, and First Code",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bytes per Number: FP32, FP16, BF16, INT8, INT4"
+        },
+        {
+          "item_index": 2,
+          "item_title": "From Tensor Shapes to Model Footprints"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Write Your First Sizing Function in Python"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Matrix–Vector Products: What a Model Layer Computes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Speed Limits and Capacity: Compute, Bandwidth, and VRAM"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Which Limit Binds? Compute-Bound vs Memory-Bound"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Tokens and the One-Token-at-a-Time Loop"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Requests on the Wire: Status Codes, Timeouts, Streaming, and Replicas"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Loops and Log Files: Reading JSON Lines"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Little's Law by Hand: Arrival Rate, Latency, and Requests in Flight"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Reading the Serving Trace: Latency, Histograms, and SLOs",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of One Request: From Arrival to Last Token"
+        },
+        {
+          "item_index": 2,
+          "item_title": "TTFT, TPOT, and End-to-End Latency"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Write a Trace Parser for Latency Metrics"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Latency Histograms: Seeing the Shape of Waiting"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Percentiles by Sorting: p50, p95, p99"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Average Tokens/sec Hides the User's Wait"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Server and GPU Metrics: Gauges, Counters, and Blind Spots"
+        },
+        {
+          "item_index": 8,
+          "item_title": "SLOs: Turning User Expectations into Testable Targets"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Workload Profiles: Length Distributions, Spikes, and Concurrency"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Prefill vs Decode: Two Phases, Two Bottlenecks",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Forward Pass: Layers, Weights, and Work per Token"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Prefill: Processing the Whole Prompt at Once"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Decode: Why One Token at a Time Is a Bandwidth Problem"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Choosing Hardware by Bottleneck: More FLOPS or More Bandwidth?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Batched Decode: Sharing One Weight Read Across Requests"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Continuous Batching and Prefill–Decode Interference"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Separating Queue, Prefill, and Decode in Telemetry"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Latency Budgets: Predicting a Request Before Serving It"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "KV-Cache Arithmetic and the GPU Memory Budget",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Attention's Look-Back: Why Each Token Reads the Past"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The KV Cache: Trading Memory for Not Recomputing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading a Real Model Config: Layers, Heads, and Grouped-Query Attention"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Derive the Per-Token KV Footprint"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Per-Request and Per-Batch Cache: Write kv_bytes()"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The GPU Memory Budget: Weights, Cache, Overhead, Headroom"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Memory-Limited Concurrency Under Real Length Distributions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Fitting More per GPU: Paged KV Memory and Quantization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Contiguous Reservation and Fragmentation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "PagedAttention: Fixed Blocks and a Block Table"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Running Out of Blocks: Preemption and Admission Limits"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Quantization: Fewer Bytes per Weight"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What Quantization Speeds Up, and What It Doesn't"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Quality Loss Is Task-Specific: Measure It per Task"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Choosing a Precision: Memory, Speed, and Quality Together"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Prefix Caching: Reusing Prompt Work Across Requests",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Shared Prefixes: The Same Prompt Work Done Again and Again"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Exact Token Matching and Block Boundaries"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Restructuring Prompts for Cache Hits"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Hit Rate, TTFT, and the Arithmetic of Savings"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cache Lifetime: Eviction, Expiry, and Memory Pressure"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cache Affinity: Routing Requests to Where Their Prefix Lives"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Provider Prompt Caches, Pricing, and Tenant Isolation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "The LLM Gateway: Routing, Limits, and Fallback Cascades",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Gateway as the Control Point"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rate Limits: Token Buckets for Requests and Model Tokens"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Timeouts That Match the Phases"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Retries Without Retry Storms"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Load Balancing by Outstanding Work"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Model Routing: Matching Requests to Model Tiers"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Fallback Cascades and Graceful Degradation"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Circuit Breakers for Failing Backends"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Queues, Spikes, and Tail-Latency Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Queues Explode Near Capacity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Replica's Safe Throughput from a Load Sweep"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Sizing Replicas for a Concurrency Spike"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Spikes Faster Than Autoscaling: Cold Starts and Load Shedding"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Slicing the Tail: Which Requests Are Slow?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Signatures of the Usual Suspects"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Diagnosis Drill: Hypothesis, Evidence, Fix"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Token Economics, Cost Circuit Breakers, and the Serving Plan",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cost per Token from GPU Price and Real Throughput"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Input vs Output Tokens: Splitting GPU Cost by Phase"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Self-Host or API: The Break-Even Calculation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Per-Workflow Cost Attribution"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cost Circuit Breakers with Reserve-and-Settle Budgets"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Stopping Runaway Agent Workflows"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Capacity Plan: From Workload to Fleet"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone: Serving and FinOps Plan for an Unseen Workload"
+        }
+      ]
+    }
+  ]
+}
