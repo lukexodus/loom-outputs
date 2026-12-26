@@ -1,0 +1,2062 @@
+{
+  "schema_version": 2,
+  "topic": "AIEng 03 — Structured Outputs Tool Use and Agent Architectures",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen multi-step operational workflow with external API and database side effects, architect and implement a bounded, observable agentic system from scratch—selecting workflow vs loop topology, enforcing schema/grammar-constrained outputs, idempotent tool contracts (including MCP-style tool server schemas and read/write permission tiers), structured trace instrumentation, context compaction, step/cost budgets, and trajectory replay evaluation—unaided, without agent frameworks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Reading technical English",
+    "Arithmetic with whole numbers, fractions, decimals, and percentages",
+    "Rearranging a single linear equation",
+    "Basic computer use: creating, editing, and saving plain text files"
+  ],
+  "pretraining_gaps": [
+    "Writing and running small Python programs: values, collections, functions, branches, loops, and exceptions",
+    "Request/response APIs, timeouts, database tables, and the difference between reads and writes",
+    "How an LLM call works: tokens, next-token choice, message lists, and the context window",
+    "JSON syntax and JSON Schema validation mechanics",
+    "Finite-state machine notation",
+    "Context-free grammar notation and why nested structure needs a stack",
+    "Chance arithmetic for chains of steps, reasoned by counting runs"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Code, Schemas, State Machines, Grammars, and Chance",
+      "summary": "Installs the raw materials (runnable code, side effects, model calls, JSON Schema, state machines, grammars, and chained chance) from which every later mechanism is built.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Code You Will Write: Values, Collections, and Functions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic computer use: creating, editing, and saving plain text files"
+          ],
+          "concepts_introduced": [
+            "Values and variables (text, numbers, booleans)",
+            "Dictionaries and lists",
+            "Functions with inputs and return values",
+            "Running a script and reading its output"
+          ],
+          "target_mental_model": "Predicts by hand what a short function returns, then writes and runs from a blank file a function that pulls a value out of nested dictionaries and lists.",
+          "likely_misconceptions": [
+            "Printing a value is the same as returning it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Branches, Loops, and Errors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Conditional branches",
+            "Counted and condition-controlled loops",
+            "Exceptions and try/except"
+          ],
+          "target_mental_model": "Predicts how many times a loop body runs and where control jumps when an error is raised, and writes unaided a loop that gives up after a fixed number of failed attempts.",
+          "likely_misconceptions": [
+            "A while loop stops by itself once the job is basically done",
+            "try/except also catches wrong results that raise no error"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "APIs and Databases: Requests, Rows, and Side Effects",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Request and reply with status codes and timeouts",
+            "Database tables, rows, and basic queries (read, insert, update)",
+            "Side effect: a change that persists outside the program"
+          ],
+          "target_mental_model": "Labels each step of a small order workflow as read or write, writes the queries against a local database, and states what the caller does and does not know after a timeout.",
+          "likely_misconceptions": [
+            "A timeout means the server did nothing"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "The Model Call: A Next-Token Chooser With No Memory",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "Arithmetic with whole numbers, fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Tokens",
+            "Next-token shares and sampling with temperature",
+            "Message list (system, user, assistant) as the only input",
+            "Context window limit"
+          ],
+          "target_mental_model": "Simulates a reply as one token chosen at a time from percentage shares, predicts that anything absent from the message list is unknown to that call, and sends one real call from a script.",
+          "likely_misconceptions": [
+            "The model remembers earlier calls by itself",
+            "Temperature zero guarantees identical runs"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "JSON and JSON Schema: Shapes Written as Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "JSON syntax and value types",
+            "type, properties, and required",
+            "Nested objects and arrays with items"
+          ],
+          "target_mental_model": "Writes from a blank file a schema for an order record, loads JSON into code, and separates text that is not JSON at all from JSON with the wrong shape.",
+          "likely_misconceptions": [
+            "Listing a field under properties makes it required",
+            "Any valid JSON satisfies the schema"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Validating by Hand, Then in Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "enum constraints",
+            "Closed objects (additionalProperties: false)",
+            "Recursive validation walk (a function that calls itself)",
+            "Error path to the offending value"
+          ],
+          "target_mental_model": "Walks a schema against a value, reports every violation with its path, and then writes a validator for a small keyword subset without a library.",
+          "likely_misconceptions": [
+            "Extra fields are rejected by default",
+            "A value that passes validation must be true"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Finite-State Machines: Legal Moves Only",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "States and events",
+            "Transition table",
+            "Terminal and rejecting outcomes"
+          ],
+          "target_mental_model": "Traces an event sequence through a transition table, names the first illegal event, and implements the table as a dictionary-driven loop.",
+          "likely_misconceptions": [
+            "A state machine is just a flowchart, so any step may follow any step"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Context-Free Grammar Notation: Rules That Nest",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Production rules with alternatives",
+            "Recursive rules",
+            "Stack for matching nested brackets"
+          ],
+          "target_mental_model": "Builds a small JSON value by expanding production rules and shows on a concrete input why a fixed set of states cannot track unlimited nesting without a stack.",
+          "likely_misconceptions": [
+            "A fixed pattern or state table can check JSON of any depth"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Chances in a Chain: Counting Runs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "Arithmetic with whole numbers, fractions, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Chance as a share of many runs, simulated with random draws",
+            "Multiplying shares for steps that do not affect each other",
+            "Chance of at least one failure"
+          ],
+          "target_mental_model": "Derives how many of 1,000 imagined runs survive a three-step chain and checks the arithmetic with a self-written simulation.",
+          "likely_misconceptions": [
+            "A chain is as reliable as its weakest single step"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Watching Agents Fail: Traces Before Theory",
+      "summary": "Build the smallest model-and-tool loop by hand, then dissect failing runs so that every later mechanism answers a failure the learner has already seen.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Bare Tool Loop: The Model Proposes, Your Code Acts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Tool call as model-written text",
+            "Harness that parses and dispatches",
+            "Observation appended to the message list"
+          ],
+          "target_mental_model": "Predicts the full message list after each turn and writes from a blank file a loop that asks the model, runs the requested function, appends the result, and stops on a final answer.",
+          "likely_misconceptions": [
+            "The model itself runs the tool or reaches into the database"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A sealed booth (the model) that can only pass paper slips through a slot to a clerk (the harness), who alone holds the keys to the database cabinet and the outside phone line.",
+            "why_not_mermaid": "The lesson is physical separation and possession of keys; arrows between boxes suggest the model reaches through to the database."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Reading a Trace: Where Did It First Go Wrong?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Execution trace",
+            "Step boundary",
+            "First divergence versus later symptom"
+          ],
+          "target_mental_model": "Reconstructs a run from a raw log and marks the first step where the actual state departed from the intended state.",
+          "likely_misconceptions": [
+            "The step that shows the error is the step that caused it"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Failure Trace 1: Malformed and Misleading Tool JSON",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Parse failure",
+            "Shape failure",
+            "Well-formed but wrong arguments"
+          ],
+          "target_mental_model": "Sorts broken calls into the three failure kinds and predicts what the naive loop does with each.",
+          "likely_misconceptions": [
+            "Writing 'reply only in JSON' in the prompt guarantees parseable output"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Failure Trace 2: The Infinite Retry Loop",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Blind retry",
+            "An unchanged request tends to repeat the mistake",
+            "Missing stop condition"
+          ],
+          "target_mental_model": "Predicts that resending an unchanged request often reproduces the error, and patches the bare loop with an attempt cap that ends in an explicit failure.",
+          "likely_misconceptions": [
+            "The model will notice it is repeating itself and stop"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Failure Trace 3: The Silent Duplicate Write",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Lost reply after a successful write",
+            "Retried write",
+            "Silent failure with no error raised"
+          ],
+          "target_mental_model": "Replays a charge that times out and is retried, writing down the database contents after every step.",
+          "likely_misconceptions": [
+            "No exception means the run was correct"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A courier has delivered a parcel, but the signed receipt blows away; the sender, seeing no receipt, dispatches an identical second parcel while the first already sits on the recipient's table.",
+            "why_not_mermaid": "One concrete scene shows that the effect exists even though the sender's evidence is missing; the step-by-step sequence belongs to the worked trace."
+          }
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Failure Trace 4: The Unpermissioned Tool-Server Call",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Tool server: a separate program that runs actions on request",
+            "Instructions hidden in fetched content (prompt injection)",
+            "Missing permission check on a write"
+          ],
+          "target_mental_model": "Traces how text inside a retrieved document steers the next request to a tool server and points to the missing check that let a read-only task write.",
+          "likely_misconceptions": [
+            "A system-prompt rule is an access control"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Failure Trace 5: Context-Window Rot",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "History growth per step",
+            "Diluted or truncated constraints",
+            "Stale observations"
+          ],
+          "target_mental_model": "Estimates how large the message list is after twenty steps and predicts which early instruction gets drowned out or cut.",
+          "likely_misconceptions": [
+            "A larger context window removes forgetting problems"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Failure Trace 6: Compounding Step Errors",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Per-step success rate",
+            "End-to-end success as a repeated product",
+            "Step count as a design choice"
+          ],
+          "target_mental_model": "Derives from counting runs why ten 95%-reliable steps succeed only about 60% of the time, and finds by repeated multiplication the longest chain that still meets a target.",
+          "likely_misconceptions": [
+            "Ten 95%-reliable steps give a roughly 95%-reliable task",
+            "Step failures never influence one another, so the product is exact"
+          ],
+          "spiral_links": [
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it09",
+          "item_index": 9,
+          "title": "Mixed Triage: Name the Failure and the Missing Mechanism",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06",
+            "ch01.it07",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Failure taxonomy",
+            "Failure-to-mechanism mapping"
+          ],
+          "target_mental_model": "Given shuffled, unlabeled traces, names each failure, cites the evidence step, and states which control (validation, budget, idempotency, permission, compaction, or a shorter chain) would have prevented it.",
+          "likely_misconceptions": [
+            "One better prompt can fix all six failures"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Output Contracts: Validate, Repair, Constrain",
+      "summary": "Turn model text into a contract that is checked after generation, enforced during generation by token masking, and still verified against ground truth.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The Parse–Validate–Act Boundary",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Trust boundary between model text and code",
+            "Parse, then validate, then act",
+            "Typed result: accepted object or structured error"
+          ],
+          "target_mental_model": "Writes unaided a single gateway function so that no unvalidated model value can reach a tool.",
+          "likely_misconceptions": [
+            "If the text parses as JSON it is safe to use"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Bounded Repair Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Feeding the validation error back",
+            "Attempt cap",
+            "Fallback or human escalation"
+          ],
+          "target_mental_model": "Builds a repair loop whose next request includes the error path and that ends after k attempts, and predicts why a request that just failed is more likely than average to fail again.",
+          "likely_misconceptions": [
+            "Each retry is a fresh chance at the average success rate",
+            "Retrying enough times is sure to succeed"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "CFG Token Masking: Making Illegal Tokens Impossible",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it08",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Token mask",
+            "Allowed set determined by the position in the grammar",
+            "Rescaling the surviving shares"
+          ],
+          "target_mental_model": "Given a tiny vocabulary with percentage shares and a half-written object, crosses out illegal tokens, derives the rescaled shares of the survivors, and predicts which token can now be chosen.",
+          "likely_misconceptions": [
+            "Constrained decoding means regenerating until the output happens to be valid",
+            "Masking teaches the model the format"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A board of token tiles, each marked with its share, covered by a punched stencil so only grammar-legal tiles show through; the highest-share tile sits hidden under the stencil.",
+            "why_not_mermaid": "Masking is a simultaneous spatial filter over a set of candidates, not a sequence of steps."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Build a Grammar-Guided Generator",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Grammar state",
+            "Push and pop for nesting",
+            "Tokens that span several grammar symbols"
+          ],
+          "target_mental_model": "Writes from a blank file a masked generator for a small JSON grammar, driven by random shares, that can never emit an invalid prefix.",
+          "likely_misconceptions": [
+            "Each token corresponds to exactly one JSON symbol"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it07",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "From Schema to Grammar: What the Mask Can and Cannot Enforce",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Schema-to-grammar compilation (state table if non-recursive, stack if recursive)",
+            "Provider strict-mode keyword subsets",
+            "Constraints left for post-validation"
+          ],
+          "target_mental_model": "Predicts for each schema rule whether it is guaranteed during generation or must still be checked afterwards, and configures a real model call accordingly.",
+          "likely_misconceptions": [
+            "Strict mode enforces every JSON Schema keyword"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "When Constraints Still Fail: Truncation, Refusal, and Forced Guesses",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Stop reason and truncated output",
+            "Refusal replies outside the schema",
+            "Explicit abstain option"
+          ],
+          "target_mental_model": "Predicts what arrives when the token limit hits mid-object and adds a 'cannot determine' variant so the model is not forced to invent a value.",
+          "likely_misconceptions": [
+            "Schema-constrained output is always complete",
+            "A required enum makes the model's choice trustworthy"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Valid but Wrong: Semantic Checks Against Ground Truth",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Shape validity versus factual validity",
+            "Existence and ownership checks against the database",
+            "Business-rule invariants"
+          ],
+          "target_mental_model": "Writes checks that reject a perfectly shaped refund aimed at a nonexistent order or for more money than was paid.",
+          "likely_misconceptions": [
+            "Schema-valid output is correct output"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two identical-looking refund forms, every box neatly filled and stamped as correctly formatted; laid beside the order ledger, one matches a real paid order and the other points at a different customer's order.",
+            "why_not_mermaid": "The contrast is perceptual: the forms look equally right until each is set against the ledger."
+          }
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Designing Decision Schemas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Tagged union of actions",
+            "Closed choices with descriptions",
+            "Field order: evidence before verdict"
+          ],
+          "target_mental_model": "Designs from a prose policy an action schema in which each legal next move is one variant and illegal combinations cannot be written.",
+          "likely_misconceptions": [
+            "One large object with many optional fields is flexible and therefore safer"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Control Topology: Workflows, State Machines, and Bounded Loops",
+      "summary": "Decide who chooses the next step, code or model, then guarantee that every path terminates and is checked against real evidence.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Who Picks the Next Step?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Code-defined workflow",
+            "Model-driven loop",
+            "Set of reachable paths"
+          ],
+          "target_mental_model": "Classifies designs by who owns control flow and lists the paths each one can take, including the bad ones.",
+          "likely_misconceptions": [
+            "Giving the model more freedom makes a system better in every way"
+          ],
+          "spiral_links": [
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "On one side a train on fixed track passing labeled inspection stations; on the other a hiker in open terrain with many possible trails, a cliff edge, and a water bottle running low.",
+            "why_not_mermaid": "The felt difference between a bounded track and open ground with a finite supply is the intuition; two flowcharts would look equally tidy."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Chains, Gates, and Routers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Prompt chain",
+            "Programmatic gate between stages",
+            "Router over a closed set with a default branch"
+          ],
+          "target_mental_model": "Implements a staged chain and a router unaided, derives how a trustworthy gate plus one retry raises per-step success, and states why that arithmetic is optimistic for unusually hard inputs.",
+          "likely_misconceptions": [
+            "Adding stages always lowers end-to-end reliability"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Finite-State Orchestration",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Orchestrator state held in code",
+            "Validated events proposed by the model",
+            "Success, failure, and needs-human terminal states"
+          ],
+          "target_mental_model": "Writes an orchestrator in which the model can only propose events that the transition table allows from the current state.",
+          "likely_misconceptions": [
+            "The model should name the next state and the code should simply obey"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Budgets: Steps, Tokens, Money, and Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it04",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Step budget",
+            "Token and cost budget",
+            "Wall-clock deadline",
+            "Budget-exhausted terminal state"
+          ],
+          "target_mental_model": "Derives term by term the total input tokens when a growing history is re-sent each step, computes a worst-case bill, and enforces every limit before each call.",
+          "likely_misconceptions": [
+            "Cost grows in simple proportion to the number of steps"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Detecting No Progress",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Action fingerprint (hash of tool name and consistently ordered arguments)",
+            "Repeated and alternating action detection",
+            "Explicit progress measure"
+          ],
+          "target_mental_model": "Implements a stall detector and predicts which cycles it catches and which slip through to the budget.",
+          "likely_misconceptions": [
+            "A step limit alone is adequate loop control"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "ReAct Versus a Fixed Workflow: Run Both",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Reason–act–observe (ReAct) loop",
+            "Path variance across runs",
+            "Side-by-side scoring on success, cost, and latency"
+          ],
+          "target_mental_model": "Builds both designs for the same task sets and predicts that a known path favors the workflow, while an unpredictable but checkable task may justify a bounded loop.",
+          "likely_misconceptions": [
+            "An open-ended ReAct loop beats a deterministic workflow because it can adapt"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Parallel Steps and Orchestrator–Worker Splits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Independent subtasks run in parallel",
+            "Merge step with its own checks",
+            "Write conflicts between branches"
+          ],
+          "target_mental_model": "Predicts serial versus parallel latency and identifies which branches may safely run together.",
+          "likely_misconceptions": [
+            "Separate calls can always run at the same time safely"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Self-Reflection Versus Grounded Verification",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Ungrounded self-critique",
+            "External evidence check (test, query, rule)",
+            "Verification as its own state"
+          ],
+          "target_mental_model": "Predicts that a critic with no new information can approve a wrong answer or overturn a right one, and wires in a check that consults the outside world.",
+          "likely_misconceptions": [
+            "Asking the model to double-check reliably catches its errors"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it09",
+          "item_index": 9,
+          "title": "Role-Playing Agents Versus One Modular State Machine",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it07",
+            "ch03.it08"
+          ],
+          "concepts_introduced": [
+            "Information loss at handoffs",
+            "Coordination surface",
+            "Per-state prompts and tool sets"
+          ],
+          "target_mental_model": "Counts the messages and failure points in a manager–worker–critic team and refactors it into one machine whose states have their own instructions and permissions.",
+          "likely_misconceptions": [
+            "Splitting work into role-playing agents reduces complexity"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A crowded room of costumed 'Manager', 'Researcher', and 'Critic' figures passing sticky notes that pile up and fall to the floor, beside one clerk with a labeled station board and a single shared case folder.",
+            "why_not_mermaid": "Dropped notes and crowding make coordination cost visible; box diagrams would make the team look tidier than it is."
+          }
+        },
+        {
+          "id": "ch03.it10",
+          "item_index": 10,
+          "title": "Choosing the Simplest Sufficient Topology",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it09"
+          ],
+          "concepts_introduced": [
+            "Path predictability",
+            "Availability of verification and reversibility",
+            "Escalation ladder from single call to loop"
+          ],
+          "target_mental_model": "Given an unseen workflow, picks and defends the least flexible design that can still do the job.",
+          "likely_misconceptions": [
+            "Start with the most flexible agent and tighten it later"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch03.it01",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Tool Contracts Under Side Effects",
+      "summary": "Make every tool a precise promise about inputs, effects, and failure, so that writes survive retries, crashes, and doubt.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Tool Contract",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Input and output schemas",
+            "Declared side effect and preconditions",
+            "Narrow, task-shaped tools"
+          ],
+          "target_mental_model": "Writes a full contract from a prose requirement and splits an over-broad tool into safe, specific ones.",
+          "likely_misconceptions": [
+            "A general run-any-query tool is the most useful tool to give a model"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Errors as Data",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Structured error result",
+            "Transient, caller-fixable, and permanent classes",
+            "Actionable error message"
+          ],
+          "target_mental_model": "Assigns each failure of an API to a class and states the orchestrator's next move: wait and retry, correct the arguments, or stop.",
+          "likely_misconceptions": [
+            "Every error deserves a retry",
+            "A raw stack trace is the best feedback for the model"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Timeouts, Backoff, and Retry Budgets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Per-call timeout",
+            "Exponential backoff with random jitter",
+            "Retry budget"
+          ],
+          "target_mental_model": "Derives the doubling wait schedule and its worst-case total, and writes a retry wrapper that refuses to repeat operations not known to be safe.",
+          "likely_misconceptions": [
+            "Immediate retries are harmless"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Idempotency Keys: Writes That Are Safe to Repeat",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch03.it05",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Idempotent operation",
+            "Key derived from the intent and stable across retries",
+            "Stored key-to-result record",
+            "Same key with different arguments is rejected"
+          ],
+          "target_mental_model": "Predicts the database state after any number of repeats and implements deduplication that returns the original result.",
+          "likely_misconceptions": [
+            "A fresh random key on every retry protects the write"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A deli counter: handing over order slip number 47 a second time gets the already-made sandwich pointed out, while scribbling a new slip for the same order produces a second sandwich.",
+            "why_not_mermaid": "The everyday slip makes key reuse versus key regeneration intuitive before any server-side record is introduced."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Closing the Check-Then-Write Gap",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Race between two workers",
+            "Database transaction",
+            "Unique constraint"
+          ],
+          "target_mental_model": "Interleaves two workers line by line to produce a duplicate, then closes the gap so that the database itself refuses it.",
+          "likely_misconceptions": [
+            "Checking that a record is absent before inserting prevents duplicates"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Partial Failure: Journals and Compensation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Durable action journal of intent and outcome",
+            "Compensating action",
+            "Resume after a crash"
+          ],
+          "target_mental_model": "Given a crash between two external writes, reads the journal and decides whether to resume, compensate, or escalate.",
+          "likely_misconceptions": [
+            "A database rollback also undoes emails, payments, and other external calls"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Unknown Outcomes and Failing Closed",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Three outcomes: success, failure, unknown",
+            "Reconcile by reading before writing again",
+            "Fail closed and escalate"
+          ],
+          "target_mental_model": "On an ambiguous reply, queries the real state before acting and halts when that state cannot be determined.",
+          "likely_misconceptions": [
+            "An unknown outcome can be treated as a failure"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Preview, Approve, Commit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Proposal with no effect (dry run)",
+            "Approval bound to the exact arguments",
+            "Reversible versus irreversible actions"
+          ],
+          "target_mental_model": "Implements a two-phase write in which altering any argument after approval voids the approval.",
+          "likely_misconceptions": [
+            "One 'yes' from a user covers whatever the agent does next"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A signed blank cheque that anyone can later fill in, beside a signed invoice whose payee and amount are sealed so that any edit visibly breaks the seal.",
+            "why_not_mermaid": "Open-ended versus tamper-evident consent is a tangible contrast between objects, not a process."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Tool Servers and Permission Tiers (MCP-Style)",
+      "summary": "Put tools behind a protocol boundary that advertises what exists and enforces, on the server, who may read or write.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Why a Tool Protocol: Host, Client, Server",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Host, client, and server roles",
+            "Process boundary that keeps credentials away from the model",
+            "JSON-RPC request, result, and error messages over standard input and output"
+          ],
+          "target_mental_model": "Follows one tool call across the process boundary and states which side holds credentials and which side talks to the model.",
+          "likely_misconceptions": [
+            "The protocol is an agent framework that runs the loop",
+            "The model talks to the tool server directly"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Advertising Capabilities and Schemas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Capability discovery (server/discover)",
+            "tools/list entries with name, description, inputSchema, outputSchema",
+            "Stateless requests that each carry version and capabilities",
+            "Cache lifetime of the tool list"
+          ],
+          "target_mental_model": "Writes from a blank file the discovery and tool-list replies for a two-tool server following the 2026-07-28 MCP revision, assuming no opening handshake or session.",
+          "likely_misconceptions": [
+            "The server remembers each client from an opening handshake (older revisions did; the stateless revision does not)",
+            "Advertising a schema by itself forces the model to obey it"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Calls, Results, and Two Error Channels",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "tools/call handler",
+            "structuredContent checked against outputSchema",
+            "Protocol error versus tool execution error (isError)"
+          ],
+          "target_mental_model": "Writes the handler and routes an unknown tool name to a protocol error, but a bad date or a failed API to a tool result the model can act on.",
+          "likely_misconceptions": [
+            "Every failure should be a protocol-level error",
+            "structuredContent is the same thing as LLM structured output"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "State Handles and Pausing for Input",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it08",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Explicit state handle passed as an argument",
+            "A handle names something but grants no permission",
+            "input_required result followed by a retried call"
+          ],
+          "target_mental_model": "Simulates a confirmation round trip on a server with no session: the call returns a request for input, and the client retries with the answer and the echoed state.",
+          "likely_misconceptions": [
+            "Holding a valid handle proves the caller may use it",
+            "State echoed back by the client can be trusted as the server wrote it"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Read and Write Permission Tiers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Tiers: read, write, destructive",
+            "Least privilege per task",
+            "Server-side deny-by-default check on every call"
+          ],
+          "target_mental_model": "Builds a policy table and gate so that a read-only caller's write is refused no matter what the model or the prompt says.",
+          "likely_misconceptions": [
+            "Telling the model not to write is enough",
+            "Leaving a tool out of the list stops it from being called"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Nested rooms for read, write, and destructive actions, each door with its own lock checked by the building (the server), while a visitor's spoken explanation (the prompt) opens nothing.",
+            "why_not_mermaid": "Containment and boundary crossing are spatial relations that nested zones show directly."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Annotations Are Claims, Not Guarantees",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Behavior hints (readOnlyHint, destructiveHint, idempotentHint)",
+            "Server metadata as untrusted input",
+            "Cautious client policy when hints are absent or unverified"
+          ],
+          "target_mental_model": "Decides how to treat a third-party tool that labels itself read-only, relying on the client's own allow-list instead of the label.",
+          "likely_misconceptions": [
+            "A readOnlyHint of true prevents the tool from writing"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Prompt Injection and the Confused Deputy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Tool results and descriptions as untrusted text",
+            "Confused deputy: borrowed authority",
+            "Private data, untrusted content, and an outbound channel in combination"
+          ],
+          "target_mental_model": "Audits a tool set for a path that could leak data and breaks that path by removing a capability or requiring approval.",
+          "likely_misconceptions": [
+            "A sufficiently firm system prompt stops injection"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A trusted assistant holding the office keys opens the morning mail; one letter hidden among the invoices says to send the client file to an outside address, and the assistant is reaching for the outbox.",
+            "why_not_mermaid": "The threat is a document borrowing a person's authority; a scene conveys that deception better than arrows."
+          }
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Build and Attack Your Own Tool Server",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Server-side input validation",
+            "Rate limiting",
+            "Audit log of every call"
+          ],
+          "target_mental_model": "Implements a minimal tool server unaided, then writes hostile requests that it must reject and record.",
+          "likely_misconceptions": [
+            "Arguments already validated by the client need no server check"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Observability: Traces You Can Interrogate",
+      "summary": "Record every model call, tool call, and decision as structured spans so that failures can be located, measured, and attributed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "From Print Statements to Spans",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Span with start, end, and status",
+            "Trace identifier",
+            "Parent and child spans"
+          ],
+          "target_mental_model": "Arranges the events of one run into a tree and reads off what happened inside what.",
+          "likely_misconceptions": [
+            "Logging the final answer is enough to debug a run"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Instrument the Harness",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch05.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Wrapper around every model and tool call",
+            "Required attributes (model, tool, argument fingerprint, tokens, outcome)",
+            "Append-only log with one record per line",
+            "Trace context passed to the tool server"
+          ],
+          "target_mental_model": "Writes unaided an instrumentation layer that records rejected, failed, and crashed calls as faithfully as successful ones.",
+          "likely_misconceptions": [
+            "Only successful calls need to be recorded"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "What to Keep, Fingerprint, or Redact",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Redaction of secrets and personal data",
+            "Capturing enough to replay",
+            "Linking spans to idempotency keys and journal entries"
+          ],
+          "target_mental_model": "Decides field by field what to store in full, fingerprint, or drop, and checks that the run could still be reconstructed.",
+          "likely_misconceptions": [
+            "Logging everything verbatim is the safest choice"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Per-Tool Latency: Where the Time Goes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it07",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Per-tool latency",
+            "Median and 95th percentile found by sorting",
+            "Critical path through parallel spans"
+          ],
+          "target_mental_model": "Derives typical and slow-case latency from raw span times and finds the chain that actually determines total duration.",
+          "likely_misconceptions": [
+            "The average latency describes what users experience"
+          ],
+          "spiral_links": [
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Token Efficiency and Cost per Success",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Input and output tokens by step",
+            "Share of re-sent history",
+            "Prompt-cache reuse of a stable prefix",
+            "Cost per successful task"
+          ],
+          "target_mental_model": "Derives cost per success from total spend and successful runs, and locates the largest source of repeated tokens.",
+          "likely_misconceptions": [
+            "The cheapest single call gives the cheapest system"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Failure Attribution",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it09",
+            "ch06.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Component categories (model, contract, tool, orchestrator, environment)",
+            "First span that broke its contract",
+            "Evidence for a root-cause claim"
+          ],
+          "target_mental_model": "From a span tree alone, names the first violating span, the responsible component, and the proof.",
+          "likely_misconceptions": [
+            "The last failing span is the cause",
+            "Agent failures are almost always the model's fault"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A long row of dominoes: a small first tile has been quietly nudged at one end, while every onlooker stares at the loud crash of the final tile knocking over a vase.",
+            "why_not_mermaid": "The contrast between a quiet origin and a loud symptom is a physical cue that an abstract span tree lacks."
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Run-Level Metrics and Alerts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it08",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Task success rate across many runs",
+            "Budget-exhaustion and escalation rates",
+            "Alert thresholds"
+          ],
+          "target_mental_model": "Predicts how a small per-step decline shows up in run-level numbers and sets alerts that fire early.",
+          "likely_misconceptions": [
+            "One successful demo shows the agent works"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Working Memory: Budgets, Compaction, and External State",
+      "summary": "Treat the context window as a small, costly workspace to curate, and keep the truth outside it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Budgeting the Context Window",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Allocation across instructions, tool list, history, and results",
+            "Reserved room for the reply",
+            "Overflow threshold"
+          ],
+          "target_mental_model": "Builds a token budget table and derives the step at which history will exceed its share.",
+          "likely_misconceptions": [
+            "Everything inside the window is used equally well"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A small workbench marked into labeled zones (instructions, tool manuals, running notes, latest results, clear space for the answer), with the notes pile starting to slide over the instructions.",
+            "why_not_mermaid": "Competition for a fixed area, and one pile burying another, is a spatial idea."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Anatomy of Context Rot",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Dilution by irrelevant text",
+            "Stale facts",
+            "Contradicting records"
+          ],
+          "target_mental_model": "Predicts the wrong action likely to follow when an outdated record and a current one sit in the same prompt.",
+          "likely_misconceptions": [
+            "Keeping more history always helps the model"
+          ],
+          "spiral_links": [
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Shrink Results at the Source",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch05.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Returning only the needed fields",
+            "Paging and visible truncation markers",
+            "Handle that fetches full data on demand"
+          ],
+          "target_mental_model": "Redesigns a tool that dumps 500 rows so that it returns a compact answer and a way to get more.",
+          "likely_misconceptions": [
+            "Silently cutting a long result is harmless"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "State Lives Outside the Prompt",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Structured task state (facts, done, pending)",
+            "Rendering the prompt from state at each step",
+            "Journal as the source of truth for writes"
+          ],
+          "target_mental_model": "Wipes the conversation mid-task and rebuilds a correct next request from stored state alone.",
+          "likely_misconceptions": [
+            "The chat history is the agent's memory"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Compaction That Preserves Commitments",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Compaction trigger",
+            "Must-keep list (constraints, identifiers, completed writes, open questions)",
+            "Clearing old results versus summarizing"
+          ],
+          "target_mental_model": "Writes a compaction step and predicts which lost detail would cause a repeated or forbidden action.",
+          "likely_misconceptions": [
+            "A model-written summary keeps everything that matters"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A towering pile of transcript pages beside a one-page case card with pinned items, and a second card missing the pin 'refund already sent' while a hand reaches to send it again.",
+            "why_not_mermaid": "What survives compression, and what one missing pin causes, reads best as physical artifacts side by side."
+          }
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Testing Compaction With Probes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Probe questions with known answers",
+            "Invariants that must survive",
+            "Behavior comparison before and after compaction"
+          ],
+          "target_mental_model": "Builds a probe set that catches a dropped constraint before any user does.",
+          "likely_misconceptions": [
+            "A summary that reads well is faithful"
+          ],
+          "spiral_links": [
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Isolating Context With Scoped Calls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it09",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Fresh call with only task-relevant context",
+            "Narrow return contract",
+            "Information lost at the boundary"
+          ],
+          "target_mental_model": "Decides when a scoped sub-call beats carrying all history, and states what must be passed in and returned.",
+          "likely_misconceptions": [
+            "A sub-call automatically knows what the caller knows"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Trajectory Replay, Evaluation, and the Unaided Build",
+      "summary": "Turn recorded runs into repeatable tests, then design, build, break, and defend an agent for an unseen workflow.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Trajectories as Test Cases",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Trajectory",
+            "Outcome checks versus path checks",
+            "Run-to-run nondeterminism"
+          ],
+          "target_mental_model": "Explains why a run with a correct final message must still fail if its path double-charged or skipped approval.",
+          "likely_misconceptions": [
+            "Only the final answer needs grading"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Replay and Simulation Harnesses",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Full replay of recorded model and tool replies",
+            "Simulation with a live model and stateful fake tools",
+            "Divergence point"
+          ],
+          "target_mental_model": "Builds a harness that re-runs a failure with no real side effects, and knows that replay tests the code while simulation tests prompt and model behavior.",
+          "likely_misconceptions": [
+            "Replaying old model outputs shows whether a new prompt works",
+            "Re-running against live systems reliably reproduces the bug"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A rehearsal stage where a real actor (the agent) performs its moves on a set: the bank is a painted prop with a ledger clipboard behind it, and a stagehand can hold up a card that cuts the phone line.",
+            "why_not_mermaid": "A theatre set makes it instantly clear that the actor is real while the world is staged."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Assertions Over Trajectories",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it08",
+            "ch05.it05",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Final-state invariants",
+            "Forbidden and required actions",
+            "Ordering constraints",
+            "Budget limits"
+          ],
+          "target_mental_model": "Writes unaided checks such as 'every irreversible write follows a matching approval span' and runs them over recorded traces.",
+          "likely_misconceptions": [
+            "Comparing transcripts word for word is a good test"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch04.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Fault Injection",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it07",
+            "ch05.it07",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Timeout after a committed write",
+            "Malformed or truncated model output",
+            "Hostile tool result",
+            "Crash and resume"
+          ],
+          "target_mental_model": "Predicts behavior under each injected fault, runs it, and explains any surprise using the trace.",
+          "likely_misconceptions": [
+            "Passing the happy path shows that failure handling works"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it06",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Trials, Pass Rates, and Luck",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Repeated trials per case",
+            "Spread of pass rates from chance alone",
+            "Comparison against a frozen baseline"
+          ],
+          "target_mental_model": "Simulates a fixed-quality agent many times to see how far small samples swing, then judges whether an observed change is a real improvement.",
+          "likely_misconceptions": [
+            "Going from 8 of 10 to 9 of 10 proves the change helped"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Model Judges and Their Limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it08",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Code checks before judged checks",
+            "Rubric-based model judge",
+            "Agreement with human labels, counted by error type"
+          ],
+          "target_mental_model": "Uses a judge only for what code cannot check, and counts its false passes and false fails against hand-labeled cases.",
+          "likely_misconceptions": [
+            "A model judge provides objective ground truth"
+          ],
+          "spiral_links": [
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone I: Architect for an Unseen Workflow",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it10",
+            "ch04.it08",
+            "ch05.it06",
+            "ch07.it04",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Side-effect and permission inventory",
+            "Architecture decision record"
+          ],
+          "target_mental_model": "Produces unaided a design that justifies topology, contracts, permission tiers, budgets, context plan, and failure handling for a workflow never seen in the course.",
+          "likely_misconceptions": [
+            "Design decisions can wait until the code works"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch03.it10"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone II: Build From a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch05.it08",
+            "ch06.it03",
+            "ch07.it05",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Thin end-to-end slice first",
+            "Build order: contracts, state machine, traces, budgets, tests"
+          ],
+          "target_mental_model": "Implements the whole agent and its tool server with no agent framework or supplied code, keeping it runnable at every stage.",
+          "likely_misconceptions": [
+            "Tracing and budgets are polish to add after the agent works"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it03",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Capstone III: Break, Attribute, Fix, Defend",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it06",
+            "ch07.it06",
+            "ch08.it04",
+            "ch08.it06",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "Fault campaign against your own system",
+            "Trace-backed attribution report",
+            "Each fix frozen as a regression case"
+          ],
+          "target_mental_model": "Runs faults and repeated trials, attributes every failure with span evidence, fixes it, and defends the risks that remain.",
+          "likely_misconceptions": [
+            "A system that passed once is finished"
+          ],
+          "spiral_links": [
+            "ch01.it09",
+            "ch06.it06",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

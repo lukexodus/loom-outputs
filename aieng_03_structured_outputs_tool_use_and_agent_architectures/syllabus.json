@@ -1,0 +1,360 @@
+{
+  "topic": "aieng_03_structured_outputs_tool_use_and_agent_architectures",
+  "label": "AIEng 03 — Structured Outputs Tool Use and Agent Architectures",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Code, Schemas, State Machines, Grammars, and Chance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Code You Will Write: Values, Collections, and Functions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Branches, Loops, and Errors"
+        },
+        {
+          "item_index": 3,
+          "item_title": "APIs and Databases: Requests, Rows, and Side Effects"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Model Call: A Next-Token Chooser With No Memory"
+        },
+        {
+          "item_index": 5,
+          "item_title": "JSON and JSON Schema: Shapes Written as Rules"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Validating by Hand, Then in Code"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Finite-State Machines: Legal Moves Only"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Context-Free Grammar Notation: Rules That Nest"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Chances in a Chain: Counting Runs"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Watching Agents Fail: Traces Before Theory",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Bare Tool Loop: The Model Proposes, Your Code Acts"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading a Trace: Where Did It First Go Wrong?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Failure Trace 1: Malformed and Misleading Tool JSON"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Failure Trace 2: The Infinite Retry Loop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Failure Trace 3: The Silent Duplicate Write"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Failure Trace 4: The Unpermissioned Tool-Server Call"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Failure Trace 5: Context-Window Rot"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Failure Trace 6: Compounding Step Errors"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Mixed Triage: Name the Failure and the Missing Mechanism"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Output Contracts: Validate, Repair, Constrain",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Parse–Validate–Act Boundary"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Bounded Repair Loops"
+        },
+        {
+          "item_index": 3,
+          "item_title": "CFG Token Masking: Making Illegal Tokens Impossible"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Build a Grammar-Guided Generator"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From Schema to Grammar: What the Mask Can and Cannot Enforce"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Constraints Still Fail: Truncation, Refusal, and Forced Guesses"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Valid but Wrong: Semantic Checks Against Ground Truth"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Designing Decision Schemas"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Control Topology: Workflows, State Machines, and Bounded Loops",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Who Picks the Next Step?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Chains, Gates, and Routers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Finite-State Orchestration"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Budgets: Steps, Tokens, Money, and Time"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Detecting No Progress"
+        },
+        {
+          "item_index": 6,
+          "item_title": "ReAct Versus a Fixed Workflow: Run Both"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Parallel Steps and Orchestrator–Worker Splits"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Self-Reflection Versus Grounded Verification"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Role-Playing Agents Versus One Modular State Machine"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Choosing the Simplest Sufficient Topology"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Tool Contracts Under Side Effects",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Tool Contract"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Errors as Data"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Timeouts, Backoff, and Retry Budgets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Idempotency Keys: Writes That Are Safe to Repeat"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Closing the Check-Then-Write Gap"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Partial Failure: Journals and Compensation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unknown Outcomes and Failing Closed"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Preview, Approve, Commit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Tool Servers and Permission Tiers (MCP-Style)",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why a Tool Protocol: Host, Client, Server"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Advertising Capabilities and Schemas"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Calls, Results, and Two Error Channels"
+        },
+        {
+          "item_index": 4,
+          "item_title": "State Handles and Pausing for Input"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Read and Write Permission Tiers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Annotations Are Claims, Not Guarantees"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Prompt Injection and the Confused Deputy"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Build and Attack Your Own Tool Server"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Observability: Traces You Can Interrogate",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Print Statements to Spans"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Instrument the Harness"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What to Keep, Fingerprint, or Redact"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Per-Tool Latency: Where the Time Goes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Token Efficiency and Cost per Success"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Failure Attribution"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Run-Level Metrics and Alerts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Working Memory: Budgets, Compaction, and External State",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Budgeting the Context Window"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Anatomy of Context Rot"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Shrink Results at the Source"
+        },
+        {
+          "item_index": 4,
+          "item_title": "State Lives Outside the Prompt"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Compaction That Preserves Commitments"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Testing Compaction With Probes"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Isolating Context With Scoped Calls"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Trajectory Replay, Evaluation, and the Unaided Build",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Trajectories as Test Cases"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Replay and Simulation Harnesses"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Assertions Over Trajectories"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fault Injection"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Trials, Pass Rates, and Luck"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Model Judges and Their Limits"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone I: Architect for an Unseen Workflow"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone II: Build From a Blank File"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone III: Break, Attribute, Fix, Defend"
+        }
+      ]
+    }
+  ]
+}

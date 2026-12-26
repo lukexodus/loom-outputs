@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-aieng_03_structured_outputs_tool_use_and_agent_architectures",
+  "topic_slug": "aieng_03_structured_outputs_tool_use_and_agent_architectures",
+  "topic_label": "AIEng 03 — Structured Outputs Tool Use and Agent Architectures",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch02": "documents",
+        "ch07": "overhead"
+      },
+      "rationale": "Novices must map physical analogies onto abstract system roles, so one shared flat schematic language keeps the mapping stable and spends working memory on relationships rather than on new styles. Two overrides serve different reading tasks. ch02 depends on exact strings, punctuation, percentages and record matching, so it needs front-on, text-faithful document layouts. ch07 is about competition for limited space and items buried among others, so it needs a strict overhead view where area and overlap read directly. Two items outside those chapters should set style_ref downstream: ch04.it08 to 'documents' and ch05.it05 to 'overhead'. Because 'clerk' stands for different system roles across items, color attaches to function (request, enforcement, harm), not to a recurring clerk character."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Flat Schematic Vignette",
+        "extends": null,
+        "medium": "Flat 2D editorial vector illustration with schematic clarity; simple geometric people and objects",
+        "palette": [
+          "`#FAF7F0`",
+          "`#1F2A37`",
+          "`#A7ADB5`",
+          "`#2B6CB0`",
+          "`#E9A93A`",
+          "`#C8472D`",
+          "`#2E7D5B`"
+        ],
+        "lighting_mood": "Even, shadowless light with a calm, neutral, explanatory tone",
+        "composition": "One idea per image on an off-white ground with generous negative space. Read left to right unless the subject specifies otherwise. Place each label touching or directly beside its referent, with no legends or keys. Give contrasted cases identical framing, scale and viewpoint so that only the meaningful difference varies. Include only objects that carry part of the explanation. Keep critical details legible at phone width.",
+        "linework_texture": "Uniform medium-weight ink outlines and solid flat fills, with no gradients or grain. Dashed outlines mean absent or missing. A few short motion ticks show movement.",
+        "typography_policy": "Short labels only (<=5 words, English), at most 4 explanatory labels per image, in a clean sans-serif, sentence case, ink on light ground. Identifiers and numbers named in the subject (such as slip numbers) appear exactly as written and do not count toward the limit. No titles, captions or paragraphs inside the image; other writing is shown as plain ruled lines.",
+        "recurring_elements": [
+          "Warm amber paper slip: a written request",
+          "Blue keys, locks, seals and control box: enforcement that holds the power to act",
+          "Vermillion: damage, tampering, harm or an unwanted duplicate, always paired with a visible shape cue",
+          "Green stamp or check: one specific check passed, not overall correctness",
+          "Gray: inactive, masked or background elements",
+          "The same simple human figure construction throughout, with roles told apart by posture and props"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Robots, glowing brains, circuit boards or other AI cliches",
+          "Decorative backgrounds, scenery or ornamental props",
+          "3D rendering, photorealism, gradients or drop shadows",
+          "Meaning carried by color alone",
+          "Arrows, halos or highlights that give away what the learner should discover, such as the newer address slip or the first domino",
+          "Real brands, logos, bank names or realistic personal data",
+          "Gibberish or pseudo-text"
+        ],
+        "rationale": "Dual coding works best when each visual element maps to one part of the mechanism and its short label sits next to it. A fixed color-to-function scheme lets a learner carry the request-versus-power distinction from chapter to chapter, while shape cues keep it readable for color-vision deficiency and grayscale printing."
+      },
+      {
+        "id": "documents",
+        "name": "Front-On Document Evidence",
+        "extends": "base",
+        "medium": "Flat vector paper forms, tiles, ledgers and stencils drawn as precise schematic objects",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Front-on or straight top-down view with no perspective skew. Align paired documents on one grid with matching fields in matching positions, so the eye can compare row by row. Put reference records next to the documents they check. In comparisons, give both highlighted ledger rows equal visual weight. A masking layer must dim blocked items while keeping them readable.",
+        "linework_texture": "Crisp thin rules, clear tick boxes and flat paper shapes. A frosted stencil is a single semi-transparent flat layer with clean-edged windows.",
+        "typography_policy": "Render every string, identifier and percentage named in the subject verbatim, preserving underscores, case and the presence or absence of straight double quotes. Use a large monospace face for tokens and identifiers and a sans-serif for labels of <=5 words. Set exact text as vector overlay, not generated image lettering. Show non-essential writing as ruled lines.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Curly or missing quotation marks on tokens",
+          "Tilted, overlapping or curled pages that hide fields",
+          "Visual differences between forms that the subject defines as identical",
+          "Invented extra rows, fields or values"
+        ],
+        "rationale": "In these items the lesson lives in small textual differences, such as quoted versus unquoted tokens or which customer owns an order. Legibility and strict alignment matter more than scene-setting, and one wrong character would teach the wrong thing."
+      },
+      {
+        "id": "overhead",
+        "name": "Overhead Spatial Plan",
+        "extends": "base",
+        "medium": "Flat top-down schematic in the manner of a tabletop map or floor plan",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Strict 90-degree overhead view. Show zones, rooms and panels with clear boundary lines so that area, containment and overlap are read at a glance. Spillover must visibly cross a boundary. Any unrelated clutter is uniform and gray. In multi-panel images, use equal panel frames and keep repeated elements in identical positions so that an omission stands out.",
+        "linework_texture": "Bold boundary lines, thinner object outlines and solid fills. Stacked paper is shown by a few offset edges, not by texture.",
+        "typography_policy": "Short labels only (<=5 words, English), placed inside or against the zone or object they name. No legends.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Isometric or angled perspective",
+          "Wood grain or other surface texture",
+          "Clutter that obscures zone boundaries or the items being compared"
+        ],
+        "rationale": "Limited context, buried information, missing commitments and nested permissions are spatial relationships. An overhead view maps them onto area and containment without perspective distorting relative size."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_watching_agents_fail_traces_before_theory/01_the_bare_tool_loop_the_model_proposes_your_code_acts.md",
+      "attachment_rel_base": "chapters/01_watching_agents_fail_traces_before_theory/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the model can only pass written slips, while the harness alone holds the means to act.",
+        "subject": "A fully sealed booth with one narrow slot. Inside, a figure who has only a pen and paper. Outside, a clerk holding a ring of keys, standing beside a locked database cabinet and a telephone with a line leading out of the room. The clerk pushes a whole stack of slips into the slot, and one single new slip comes out.",
+        "composition_notes": "Booth on the left, clerk in the centre, cabinet and phone on the right, within the clerk's reach only. Solid booth walls with no door, wire or opening except the slot. A thick stack goes in and one slip comes out. Direct leader lines to each labeled part.",
+        "labels": [
+          "Model in sealed booth",
+          "Whole stack goes in",
+          "One slip comes out",
+          "Harness holds the keys",
+          "Database cabinet",
+          "Outside phone line"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The model writes requests. Only the harness can open the cabinet or use the phone.",
+        "alt": "A figure sealed in a booth passes a slip through a slot to a clerk. The clerk holds the keys and stands next to a locked database cabinet and a telephone, neither of which the figure can reach.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it05.v1",
+      "unit_id": "ch01.it05",
+      "chapter_index": 1,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_watching_agents_fail_traces_before_theory/05_failure_trace_3_the_silent_duplicate_write.md",
+      "attachment_rel_base": "chapters/01_watching_agents_fail_traces_before_theory/Attachments/ch01_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an action can be complete even though the sender's only evidence of it is missing, which leads to a duplicate.",
+        "subject": "On the right, a recipient's room with a delivered parcel already sitting on a table. In the middle, a signed paper receipt blowing away in the wind, never reaching the sender. On the left, a sender beside an empty receipt tray, handing an identical second parcel to a courier.",
+        "composition_notes": "Sender on the left, recipient on the right, lost receipt drifting between them. The two parcels look exactly alike. One short leader line per label. No other text.",
+        "labels": [
+          "First parcel already delivered",
+          "Signed receipt blown away",
+          "Sender sees no receipt",
+          "Identical second parcel"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The delivery happened. Only the proof of it went missing.",
+        "alt": "A delivered parcel sits on a recipient's table while its signed receipt blows away. The sender, seeing an empty receipt tray, hands an identical second parcel to a courier.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_output_contracts_validate_repair_constrain/03_cfg_token_masking_making_illegal_tokens_impossible.md",
+      "attachment_rel_base": "chapters/02_output_contracts_validate_repair_constrain/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a mask filters all candidate tokens at once by grammar legality, even hiding the one with the highest share.",
+        "subject": "A flat board holding five token tiles: refund_order without quotes marked 40%, \"get_order\" with quotes marked 30%, \"refund_order\" with quotes marked 20%, Sure marked 6%, and a closing brace marked 4%. A frosted translucent stencil covers the board with exactly two punched windows, over the quoted get_order and quoted refund_order tiles. The other three tiles are dimmed but faintly readable under the stencil.",
+        "composition_notes": "Top-down view. Tiles in one row ordered by share, largest at left. The largest tile is clearly covered. Two clean windows reveal the legal tiles. Direct leader lines to labels. No decorative elements.",
+        "labels": [
+          "Stencil = token mask",
+          "Favorite, but hidden: 40%",
+          "Legal: 30%",
+          "Legal: 20%",
+          "Hidden: illegal here"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The stencil hides every illegal tile, however large its share. Only the windows can be drawn from.",
+        "alt": "Five token tiles under a translucent stencil. Only the quoted get_order (30%) and quoted refund_order (20%) tiles show through. The unquoted refund_order tile (40%), Sure (6%) and a closing brace (4%) are covered.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it06.v1",
+      "unit_id": "ch02.it06",
+      "chapter_index": 2,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_output_contracts_validate_repair_constrain/06_when_constraints_still_fail_truncation_refusal_and_forced_guesses.md",
+      "attachment_rel_base": "chapters/02_output_contracts_validate_repair_constrain/Attachments/ch02_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a form with no 'cannot tell' box forces a clerk to tick an unsupported reason.",
+        "subject": "Two paper refund forms side by side, each beside the same short note that gives no reason. The left form has three tick boxes and one is forcibly ticked. The right form has a fourth box for cannot tell, and that one is ticked.",
+        "composition_notes": "Equal-sized forms, left and right, with the same note above both. Direct leader lines from labels to the note, the ticked box on each form, and the added box.",
+        "labels": [
+          "Note: no reason",
+          "Forced tick",
+          "Added box",
+          "Honest tick"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Without an abstain box, a tick on the form says nothing about whether the note supported it.",
+        "alt": "Two refund forms. The one with only three reasons has an unsupported box ticked. The one with a fourth cannot-tell box has that box ticked.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it07.v1",
+      "unit_id": "ch02.it07",
+      "chapter_index": 2,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_output_contracts_validate_repair_constrain/07_valid_but_wrong_semantic_checks_against_ground_truth.md",
+      "attachment_rel_base": "chapters/02_output_contracts_validate_repair_constrain/Attachments/ch02_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that two correctly formatted refund requests differ only when each is compared with the order ledger.",
+        "subject": "Two visually identical paper refund forms, every box neatly filled and each carrying the same green format-approved stamp. An open order ledger lies beside them with two highlighted rows. The first form names order A-1042, whose ledger row belongs to customer C-7, the logged-in customer. The second form names order A-1043, whose ledger row belongs to a different customer, C-9.",
+        "composition_notes": "Two forms stacked on the left, ledger on the right. A solid leader line runs from each form to its matching ledger row. The first link ends in a check mark, the second in a cross at the owner name. Keep the forms identical apart from the order number. No amounts, no dense table text, no people or scenery.",
+        "labels": [
+          "Order A-1042",
+          "Order A-1043",
+          "Format OK",
+          "Order ledger",
+          "Customer C-7",
+          "Customer C-9"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Both forms pass the format check. Only the ledger shows that the second points at another customer's order.",
+        "alt": "Two identical stamped refund forms next to an order ledger. The form for order A-1042 links to a row owned by customer C-7 and is marked correct. The form for order A-1043 links to a row owned by customer C-9 and is marked wrong.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_control_topology_workflows_state_machines_and_bounded_loops/01_who_picks_the_next_step.md",
+      "attachment_rel_base": "chapters/03_control_topology_workflows_state_machines_and_bounded_loops/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast a route fixed in advance with open ground where the traveler chooses each step, including dangerous ones, on a limited supply.",
+        "subject": "Split scene. Left: a train on a single fixed railway track with one clearly built fork, passing through small inspection stations. Right: a lone hiker in open terrain with many faint trails branching in all directions, one trail ending at a sheer cliff edge, and a nearly empty water bottle on the hiker's pack.",
+        "composition_notes": "Two equal halves divided by a thin vertical line, same horizon height. Short leader lines from each label to its object. The cliff edge and the low water level must be easy to see. No other text.",
+        "labels": [
+          "Fixed track",
+          "Inspection station",
+          "Open trails",
+          "Cliff edge",
+          "Water running low"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: the route is laid before the trip. Right: the route is chosen step by step, and some steps go over the edge.",
+        "alt": "On the left, a train follows fixed track through inspection stations. On the right, a hiker faces many trails, one leading off a cliff, with a water bottle almost empty.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it09.v1",
+      "unit_id": "ch03.it09",
+      "chapter_index": 3,
+      "item_index": 9,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_control_topology_workflows_state_machines_and_bounded_loops/09_roleplaying_agents_versus_one_modular_state_machine.md",
+      "attachment_rel_base": "chapters/03_control_topology_workflows_state_machines_and_bounded_loops/Attachments/ch03_it09_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that relayed notes lose facts and add failure places, while one shared record keeps facts as the active state changes.",
+        "subject": "Left: a crowded office with three costumed people (a manager, a worker and a critic) passing progressively smaller sticky notes, several fallen on the floor. Right: one calm clerk moving between labeled stations on a single board, carrying one case folder.",
+        "composition_notes": "Two equal panels side by side. On the left, arrange the three people in a chain with notes shrinking in size and one fallen note highlighted. On the right, show five stations in order with only one lit, the folder in the clerk's hand, and a cash drawer only at the pay station. Use short leader lines for labels.",
+        "labels": [
+          "Manager's shortened note",
+          "Dropped detail: mug only",
+          "Critic sees report only",
+          "One active station",
+          "One shared case folder",
+          "Only PAY station pays"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A relay of retold notes versus one record moving through controlled states.",
+        "alt": "Left panel: three office roles pass shrinking notes, and a note reading that only the mug should be refunded lies on the floor. Right panel: one clerk carries a single folder across labeled stations, with money handled only at the pay station.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_tool_contracts_under_side_effects/04_idempotency_keys_writes_that_are_safe_to_repeat.md",
+      "attachment_rel_base": "chapters/04_tool_contracts_under_side_effects/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that reusing one order slip yields one sandwich, while writing a new slip for the same order yields a second sandwich.",
+        "subject": "A deli counter shown in two side-by-side scenes. Left scene: a customer hands over order slip number 47 again, and the clerk points to the single wrapped sandwich already on the pickup shelf. Right scene: the same customer hands over a freshly scribbled slip number 48 for the same order, and the clerk is making a second sandwich beside the first one.",
+        "composition_notes": "Two equal panels with identical counter and characters so that only the slip and the sandwich count differ. Large readable slip numbers. Short leader lines from each label to its slip or sandwich.",
+        "labels": [
+          "Same slip: 47",
+          "One sandwich",
+          "New slip: 48",
+          "Same order",
+          "Second sandwich"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Reuse the slip and you get the sandwich already made; write a new slip and you get another one.",
+        "alt": "Two deli counter scenes. In the first, a customer presents slip 47 again and the clerk points to the one sandwich already made. In the second, the customer presents a new slip 48 for the same order and a second sandwich is being made.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it08.v1",
+      "unit_id": "ch04.it08",
+      "chapter_index": 4,
+      "item_index": 8,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_tool_contracts_under_side_effects/08_preview_approve_commit.md",
+      "attachment_rel_base": "chapters/04_tool_contracts_under_side_effects/Attachments/ch04_it08_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast open-ended consent, which can be filled in later, with consent sealed to one payee and amount, where any edit is detectable.",
+        "subject": "Two paper documents side by side on a plain desk. Left: a cheque that already carries a handwritten signature, with its payee line and amount box completely empty, and another person's hand holding a pen about to write in them. Right: a signed invoice whose payee and amount areas are filled and covered by a transparent tamper-evident security strip; at one end of the strip a hand has tried to alter the amount, and the strip is visibly torn and discoloured there.",
+        "composition_notes": "Equal-sized halves with a clear vertical divide. Short leader lines point to the empty fields on the left, and to the intact and broken parts of the strip on the right. Document text is shown as simple unreadable lines, with no real names, numbers, bank logos or account details.",
+        "labels": [
+          "Signed blank cheque",
+          "Payee and amount empty",
+          "Sealed invoice",
+          "Payee and amount sealed",
+          "Edit breaks the seal"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A blank cheque approves whatever is written later; a sealed invoice approves only what was there at signing.",
+        "alt": "On the left, a signed cheque with empty payee and amount fields being filled in by another hand. On the right, a signed invoice with payee and amount under a security strip that tears where someone tries to change the amount.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/04_state_handles_and_pausing_for_input.md",
+      "attachment_rel_base": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that signed state is readable by the carrier but cannot be altered without detection.",
+        "subject": "A courier carrying a transparent tamper-evident bag with a paper note inside, moving from a service counter and back to it, where a clerk inspects the seal.",
+        "composition_notes": "Left to right loop: counter hands bag to courier, courier returns it. Direct leader lines to the courier, the visible note, the seal and the clerk.",
+        "labels": [
+          "Client carries it",
+          "Contents stay readable",
+          "Tamper-evident seal",
+          "Server checks seal"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Signed requestState is like a clear evidence bag: visible to the carrier, and alteration shows.",
+        "alt": "A courier holds a see-through sealed bag with a readable note, while a clerk at a counter checks whether the seal is intact.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/05_read_and_write_permission_tiers.md",
+      "attachment_rel_base": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the building's own door checks, not a visitor's words, decide which actions can be reached.",
+        "subject": "Top-down floor plan of three nested rooms. The outer room holds an open book (reading), the middle room holds a pencil and ledger (writing), the innermost room holds a paper shredder (destructive). Each room has its own door with its own lock, each lock wired to one control box belonging to the building. A visitor outside speaks into a speech bubble that stops short of the doors and connects to nothing.",
+        "composition_notes": "Flat, clean floor plan with generous spacing. Three concentric rectangles, one door each, wires from all three locks to a single control box. Visitor at the left. Direct leader lines from labels to parts. No decorative detail.",
+        "labels": [
+          "Read",
+          "Write",
+          "Destructive",
+          "Building checks every door",
+          "Words open nothing"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each level of harm has its own lock, controlled by the server rather than by anything the visitor says.",
+        "alt": "Three nested rooms labelled Read, Write and Destructive, each with a locked door wired to the building's control box, while a visitor's speech reaches none of the locks.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it07.v1",
+      "unit_id": "ch05.it07",
+      "chapter_index": 5,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/07_prompt_injection_and_the_confused_deputy.md",
+      "attachment_rel_base": "chapters/05_tool_servers_and_permission_tiers_mcpstyle/Attachments/ch05_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a stranger's document can borrow a trusted helper's authority to move private data out.",
+        "subject": "An office assistant at a desk with a ring of office keys on their belt, sorting morning mail. Among ordinary invoices lies one opened letter that the assistant is reading. One hand holds a confidential client folder and is moving it toward an outgoing mail tray. A locked filing cabinet stands open behind.",
+        "composition_notes": "Left to right causal reading: incoming mail pile with the odd letter, then the assistant with keys and open cabinet, then the folder heading into the outbox. Short direct leader lines to each labelled part. No decorative detail.",
+        "labels": [
+          "Trusted assistant",
+          "Office keys",
+          "Instruction hidden in mail",
+          "Private client file",
+          "Outbox"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The stranger holds no keys. The letter only has to persuade someone who does.",
+        "alt": "An assistant with office keys reads a letter hidden among invoices and moves a private client folder toward the outbox.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it06.v1",
+      "unit_id": "ch06.it06",
+      "chapter_index": 6,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_observability_traces_you_can_interrogate/06_failure_attribution.md",
+      "attachment_rel_base": "chapters/06_observability_traces_you_can_interrogate/Attachments/ch06_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a fault can begin quietly, far from where it becomes loud, so attribution must trace back to the first disturbance.",
+        "subject": "A long single row of dominoes on a table, read left to right. At the far left, a small first tile has just been gently nudged at its top edge and is barely tilting. The middle tiles are toppling in sequence. At the far right, a large final tile is knocking over a vase that is breaking. Three onlookers all stare at the breaking vase, and none looks at the first tile.",
+        "composition_notes": "Side view with the whole row visible. Keep the left end calm and small and the right end dramatic. Onlookers stand behind the right half with their gaze directed at the vase. Direct leader lines from each label to its part.",
+        "labels": [
+          "Quiet nudge: origin",
+          "Tiles passing it on",
+          "Loud crash: symptom",
+          "Everyone looks here"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The crash gets the attention, but the nudge started it.",
+        "alt": "A row of falling dominoes. A small first tile at the left is quietly nudged, middle tiles pass the motion along, and the last tile at the right knocks over a vase while onlookers stare at the crash.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_working_memory_budgets_compaction_and_external_state/01_budgeting_the_context_window.md",
+      "attachment_rel_base": "chapters/07_working_memory_budgets_compaction_and_external_state/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that instructions, tools, history, results and the reply compete for one fixed area, and that growing history takes space from the others.",
+        "subject": "A small rectangular wooden workbench seen from above, divided by painted lines into five zones: a single instruction sheet, a stack of thick tool manuals, a tall messy pile of running notes, one freshly delivered result sheet, and a clear empty area with a pencil for writing the answer. The notes pile has begun to slide across the painted line and partly over the instruction sheet.",
+        "composition_notes": "Top-down view, fixed bench edges clearly visible to show limited area. Five zones with direct leader lines to short labels. The sliding notes are the focal point, with a visible direction of movement toward the instruction sheet. No decorative objects, no numbers.",
+        "labels": [
+          "Instructions",
+          "Tool manuals",
+          "Running notes",
+          "Latest result",
+          "Reply space",
+          "Notes spilling over"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One fixed bench: when the running notes grow, something else loses room.",
+        "alt": "Top-down workbench with zones for instructions, tool manuals, running notes, latest result and empty reply space; the notes pile is sliding over the instruction sheet.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_working_memory_budgets_compaction_and_external_state/02_anatomy_of_context_rot.md",
+      "attachment_rel_base": "chapters/07_working_memory_budgets_compaction_and_external_state/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an outdated slip and a current slip stay side by side, buried among unrelated paper.",
+        "subject": "A shipping clerk's desk seen from above: a large pile of stock lists, three identical old address slips, and one newer address slip, with a blank shipping label waiting to be filled in",
+        "composition_notes": "Stock pile fills most of the desk. Three old slips and one new slip are all visible and none is crossed out. Direct leader lines to each labeled part.",
+        "labels": [
+          "Unrelated stock lists",
+          "Old address, three copies",
+          "Current address",
+          "Label to fill"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Nothing on the desk is thrown away, so the old address can still end up on the label.",
+        "alt": "A cluttered desk with a tall pile of stock lists, three old address slips, one current address slip and an empty shipping label.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_working_memory_budgets_compaction_and_external_state/05_compaction_that_preserves_commitments.md",
+      "attachment_rel_base": "chapters/07_working_memory_budgets_compaction_and_external_state/Attachments/ch07_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a short record is safe only if it still holds each commitment, and that one missing item can lead to a repeated write.",
+        "subject": "Three panels. Left: a tall, untidy stack of transcript pages. Middle: a one-page case card with four pinned slips shown as icons: a prohibition sign for a rule, an ID tag, a stamped refund receipt, and a question-mark note. Right: the same card with the receipt slip missing and an empty pin hole where it was, while a hand reaches for a refund button.",
+        "composition_notes": "Read left to right. Keep the middle and right cards identical except for the missing receipt, so the difference stands out. Short leader lines to labels. No body text on pages or slips.",
+        "labels": [
+          "Full transcript",
+          "Compact case card",
+          "Refund already sent",
+          "Pin missing",
+          "Refund sent again"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A tall transcript can shrink to one card, but dropping the pin 'refund already sent' invites a second refund.",
+        "alt": "A tall stack of pages beside a case card with four pinned items, and a second card missing the refund receipt as a hand reaches to send the refund again.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_trajectory_replay_evaluation_and_the_unaided_build/02_replay_and_simulation_harnesses.md",
+      "attachment_rel_base": "chapters/08_trajectory_replay_evaluation_and_the_unaided_build/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that in simulation the agent really acts while the world it acts on is staged and cannot cause real effects.",
+        "subject": "A theatre rehearsal stage. A live human actor stands center stage, handing a request slip toward a flat painted bank facade with a teller window. Behind the facade, visible from the side, hangs a ledger on a clipboard with handwritten tally marks. A stagehand in the wing holds up a card showing a severed telephone line. A clear stage edge separates the set from a dark, empty house.",
+        "composition_notes": "Actor center-left, painted bank flat center-right with its wooden braces visible so it reads as a prop, clipboard just behind the flat, stagehand in the right wing. Direct leader lines from each label to its part. No tables, formulas, or dense text.",
+        "labels": [
+          "Real actor: the agent",
+          "Painted bank: fake tool",
+          "Ledger clipboard: fake's state",
+          "Card: cut the reply",
+          "Stage edge: nothing real"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Simulation: a real performer on a staged set. The prop bank keeps a ledger, and a stagehand can cut the reply.",
+        "alt": "An actor rehearses in front of a painted bank prop. A clipboard ledger sits behind the prop, and a stagehand holds a card showing a cut phone line.",
+        "style_ref": null
+      }
+    }
+  ]
+}
