@@ -1,0 +1,258 @@
+{
+  "topic": "biblical_hermeneutics",
+  "label": "Biblical Hermeneutics",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Before Interpreting: Reading Foundations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Finding Your Way Around the Bible"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Translations Are Decisions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How a Sentence Carries a Thought"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Connector Words: The Hinges of Reasoning"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Words Mean Things in Context"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Claims, Evidence, and Levels of Generality"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Bible's Storyline in One Pass"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Task: Recover What the Author Meant",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Whose Meaning? Author, Audience, Reader"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Exegesis Versus Eisegesis"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Observe Before You Interpret"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Circles of Context"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Dismantling Proof-Texting"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Your First Defended Reading"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The Grammatical-Historical Lens",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Main Clause and Its Supports"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tracing an Argument"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Word Meanings Without Word-Study Fallacies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rebuilding the Historical Situation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cultural Background and Its Limits"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Weighing Competing Readings"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Literary Shape, Redemptive History, and the Bridge to Today",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Genre Is a Reading Contract"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Where Does the Passage Begin and End?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Structure: Frames, Sandwiches, and Mirrors"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Storyline of Promise: Covenants"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Typology Without Allegorizing"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Pathways to Fulfillment"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Bridge to Application"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Narrative and Law",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How Narrative Makes Its Point"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Descriptive or Prescriptive?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Exegeting a Story Unaided"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Law Inside the Story"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From Ancient Case to Living Principle"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Law and the New Covenant"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Poetry, Wisdom, and Prophecy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Parallelism: Thinking in Paired Lines"
+        },
+        {
+          "item_index": 2,
+          "item_title": "From Picture to Point: Imagery"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Psalms: Types and Turns"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Wisdom Is Not a Guarantee"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Prophet as Covenant Messenger"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Near and Far Horizons"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Exegeting an Oracle Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Gospel and Epistle",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Gospels as Theological Narrative"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Kingdom: Already and Not Yet"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Parables Without Allegorizing"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reading Other People's Mail"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Following a Letter's Logic"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cultural Form or Lasting Command?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Apocalyptic and Unaided Exegesis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "How Apocalyptic Symbols Work"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Old Testament Echoes as the Decoder"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading Revelation Responsibly"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Whole Method on One Passage"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fading the Supports Across Genres"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Unseen Passage Gauntlet"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-biblical_hermeneutics",
+  "topic_slug": "biblical_hermeneutics",
+  "topic_label": "Biblical Hermeneutics",
+  "visual_style_mode": "auto",
+  "image_routing": "pinned",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch00": "ladder_levels",
+        "ch03": "road_horizon",
+        "ch05": "two_viewpoints",
+        "ch06": "judean_terrain"
+      },
+      "rationale": "Three of the four visuals are spatial metaphors about viewpoint, distance and level of generality. A shared flat schematic language lets a novice learn the visual code once and reuse it. Ochre marks the focal thing, slate marks what is established or solid, and pale haze marks what is out of clear view or reach. Child profiles change layout and framing for each metaphor. ch06 departs further because its teaching point depends on physical terrain (slope, isolation, blocked sightlines), which needs depth, shadow and occlusion more than diagrammatic flatness. It keeps the base palette so it still belongs to the course."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Field Schematic",
+        "extends": null,
+        "medium": "Flat vector editorial illustration with schematic clarity",
+        "palette": [
+          "`#FAF7F0`",
+          "`#2B2B2B`",
+          "`#3E5C76`",
+          "`#C8902E`",
+          "`#8A9A7B`",
+          "`#C9CDD1`"
+        ],
+        "lighting_mood": "Even, calm daylight with minimal shading",
+        "composition": "One idea per image with a single obvious focal point and a left-to-right or bottom-to-top reading order. Generous negative space on an off-white ground. Labels sit directly beside their referents, with no legends or keys.",
+        "linework_texture": "Clean charcoal outlines of consistent weight, solid flat fills, no paper grain or decorative texture. Differences in meaning are carried by position, shape and value as well as hue.",
+        "typography_policy": "short labels only (<=5 words, English), horizontal plain sans-serif, high contrast, only where a label removes ambiguity",
+        "recurring_elements": [
+          "Simple, faceless human figure in plain clothing to mark the point of view",
+          "Ochre accent for the focal element",
+          "Pale grey haze for what is out of clear view or reach"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative borders or flourishes",
+          "Parchment or antique-manuscript styling",
+          "Halos, light rays or ornamental religious symbols",
+          "Photorealism",
+          "Paragraphs, captions or titles inside the image",
+          "Extra figures or props that carry no meaning"
+        ],
+        "rationale": "Low visual noise keeps working memory on the relationship being taught (P2, P8), and a neutral visual voice avoids implying a particular devotional or denominational reading."
+      },
+      {
+        "id": "ladder_levels",
+        "name": "Levels of Breadth",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Strict side elevation. The ladder is the central vertical axis, with the house and its loose step at the foot. Each of the lower three rungs aligns horizontally with its own scene, joined by a short thin guide line: loose step, guests at the door, neighboring houses on rising ground. Detail and saturation decrease with height, and the top rung dissolves into a blank cloud with no objects in it. Suggested labels beside the lower rungs: 'Loose step', 'Arriving guests', 'Neighbors'.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "1:1",
+        "avoid": [],
+        "rationale": "Exact rung-to-scene alignment makes rising breadth readable at a glance. The empty cloud shows the loss of any concrete action without needing an explanation in the image. The loose step is the only strong ochre accent, so the eye starts there."
+      },
+      {
+        "id": "road_horizon",
+        "name": "Known Behind, Hazy Ahead",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Wide side view of one continuous road read left (past) to right (future). Four evenly spaced, crisp slate stone markers lie behind the traveller, who turns their head back toward them. One clear signpost stands just ahead. Past the signpost the road fades into pale haze at the horizon. Markers and signpost stay blank. Suggested labels: 'Earlier covenants', 'Not yet disclosed'.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [],
+        "rationale": "A gradient from crisp to hazy maps directly onto what first hearers could and could not see. Blank markers avoid adding claims that the item does not specify."
+      },
+      {
+        "id": "two_viewpoints",
+        "name": "Paired Viewpoints",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Two equal panels separated by a thin rule, read left to right. Left panel: seen from behind the observer on the plain, the near peak and the taller far peak overlap into what reads as one ridge, with matching fill and no depth cues. Right panel: side elevation with the observer small at the left, then the near peak, a wide deep valley and the taller far peak. Peak shapes, relative heights, colors and baseline stay consistent so each peak can be traced between panels. Suggested labels: 'View from plain', 'View from side', and 'Long span of time' across the valley.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [],
+        "rationale": "Showing both views at once lets the learner compare them directly without holding one in memory. Consistent shapes make it clear that only the viewpoint has changed."
+      },
+      {
+        "id": "judean_terrain",
+        "name": "Judean Descent",
+        "extends": "base",
+        "medium": "Semi-naturalistic flat-shaded landscape illustration with simplified, layered forms",
+        "palette": [
+          "`#E9DCC3`",
+          "`#C2A57A`",
+          "`#8C6F52`",
+          "`#4A3B30`",
+          "`#A9BBC8`",
+          "`#C8902E`"
+        ],
+        "lighting_mood": "Dry, harsh, low-angle sunlight with deep shadows behind outcrops and inside ravines. Exposed and quiet, not menacing.",
+        "composition": "Elevated three-quarter view looking down the descent. The narrow dirt track winds from upper foreground into steep ravines and vanishes repeatedly behind rock outcrops and blind bends. One small traveller on foot walks downhill, set apart by an ochre garment against the rock. Large empty terrain around the figure conveys isolation.",
+        "linework_texture": "Minimal outlines, broad planes of color and restrained rock strata texture, with sharper detail near the traveller and track",
+        "typography_policy": "no text",
+        "recurring_elements": [
+          "Simple, faceless traveller in plain period-appropriate clothing",
+          "Ochre accent on the focal figure"
+        ],
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Other people or hidden figures",
+          "Attackers, weapons, injury, blood or violence",
+          "Modern objects, paved roads, fences, poles or signs",
+          "Lush vegetation, rivers or towns",
+          "Sand-dune desert or camels",
+          "Fantasy cliffs or storm-like drama",
+          "Text, labels, arrows or borders"
+        ],
+        "rationale": "Occlusion, slope and scale let the learner infer the vulnerability and the risk of stopping from the terrain itself, without depicting any harm."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it06.v1",
+      "unit_id": "ch00.it06",
+      "chapter_index": 0,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_before_interpreting_reading_foundations/06_claims_evidence_and_levels_of_generality.md",
+      "attachment_rel_base": "chapters/00_before_interpreting_reading_foundations/Attachments/ch00_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show one concern stated at rising levels of breadth, with the top level losing its grip on any concrete action.",
+        "subject": "A tall wooden ladder standing beside a small house with a visibly loose front step. The bottom rung sits level with the loose step, the second level with guests arriving at the door, the third level with neighboring houses, and the top rung fades into a featureless cloud.",
+        "composition_notes": "Ladder centered and read from bottom to top. One direct leader line from each of the four rungs to its label. The scene at each height grows wider and less detailed, ending in blank cloud at the top. No other text.",
+        "labels": [
+          "Fix the loose step",
+          "Keep guests safe",
+          "Care for neighbors",
+          "Be good: too vague"
+        ],
+        "aspect_ratio": "9:16",
+        "caption": "Higher rungs cover more cases, but the highest one no longer tells you what to do.",
+        "alt": "A ladder beside a house. From bottom to top the rungs read: fix the loose step, keep guests safe, care for neighbors, and be good, which is marked too vague and disappears into cloud.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it04.v1",
+      "unit_id": "ch03.it04",
+      "chapter_index": 3,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_literary_shape_redemptive_history_and_the_bridge_to_today/04_the_storyline_of_promise_covenants.md",
+      "attachment_rel_base": "chapters/03_literary_shape_redemptive_history_and_the_bridge_to_today/Attachments/ch03_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that first hearers can look back on earlier covenants but cannot see details disclosed later.",
+        "subject": "A traveller standing on a long road, four stone markers behind, one signpost just ahead, and a distant hazy horizon beyond it.",
+        "composition_notes": "Side view read left to right: four evenly spaced markers in order, then the traveller, then the signpost, then haze past the horizon line. Direct leader lines to each label.",
+        "labels": [
+          "Noah",
+          "Abraham",
+          "Sinai",
+          "David",
+          "First hearers",
+          "New covenant announced",
+          "Not yet disclosed"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Jeremiah's hearers could look back on four covenants and forward to an announcement, but not to its later details.",
+        "alt": "A traveller on a road with markers for Noah, Abraham, Sinai and David behind, a signpost for the new covenant ahead, and haze beyond the horizon.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it06.v1",
+      "unit_id": "ch05.it06",
+      "chapter_index": 5,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_poetry_wisdom_and_prophecy/06_near_and_far_horizons.md",
+      "attachment_rel_base": "chapters/05_poetry_wisdom_and_prophecy/Attachments/ch05_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two events can appear joined from one viewpoint while a long span of time separates them.",
+        "subject": "The same mountain landscape drawn twice. First view: an observer on a plain looks straight ahead at two peaks that overlap into what appears to be a single ridge. Second view: the landscape seen from the side, showing a near peak, a wide deep valley, and a taller far peak, with the same observer small at the left.",
+        "composition_notes": "Two equal side-by-side panels in matching colors so each peak can be tracked across both. Left panel is the front view, right panel is the side view. Direct leader lines from labels to the ridge, the near peak, the valley and the far peak. No scenery beyond what the comparison needs.",
+        "labels": [
+          "Prophet's viewpoint",
+          "Looks like one ridge",
+          "Side view",
+          "Near peak",
+          "Valley of time",
+          "Far peak"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "From the front, two peaks merge; from the side, a valley separates them.",
+        "alt": "Two panels of one landscape. In the front view two mountain peaks look like a single ridge. In the side view a wide valley lies between a near peak and a far peak.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_gospel_and_epistle/03_parables_without_allegorizing.md",
+      "attachment_rel_base": "chapters/06_gospel_and_epistle/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why the road's steep, isolated, hidden terrain made a lone traveler vulnerable and stopping to help risky.",
+        "subject": "A narrow, steep, winding dirt track descending through barren, rocky Judean desert ravines, with blind bends and rock outcrops that block the view ahead. One small solitary traveler on foot walks downhill. No other people, no attackers, no injury, no violence, no modern objects.",
+        "composition_notes": "Wide elevated view. The road enters high in the upper left and drops toward a distant low valley in the lower right. The traveler is very small in the middle distance, just before a blind bend. Short direct leader lines to each labeled part.",
+        "labels": [
+          "Uphill to Jerusalem",
+          "Downhill to Jericho",
+          "Lone traveler",
+          "Blind bend",
+          "Barren ravine"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Illustrative reconstruction of the Jerusalem-to-Jericho descent: whoever stopped here could not see who waited around the bend.",
+        "alt": "A lone small figure walks down a narrow winding track between bare rocky ravines toward a distant low valley, with a sharp bend hiding the road ahead.",
+        "style_ref": null
+      }
+    }
+  ]
+}
