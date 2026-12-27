@@ -1,0 +1,1561 @@
+{
+  "schema_version": 2,
+  "topic": "Reasoning 01 - Statistical Thinking & Causal Inference",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen empirical study, A/B test report, or regression headline, judge unaided whether the causal claim holds by diagnosing confounding, selection bias, base-rate neglect, and statistical noise without calculus or software crutches.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Whole-number arithmetic: adding, subtracting, multiplying, and dividing",
+    "Reading everyday English news headlines and short study summaries",
+    "Rearranging a single simple equation to find one unknown"
+  ],
+  "pretraining_gaps": [
+    "Shares written as fractions, decimals, percentages, and rates with a named denominator",
+    "Absolute (percentage-point) versus relative differences",
+    "Two-way tables and the direction of 'of those who…' proportions",
+    "Averages, spread, and weighted averages derived from totals",
+    "Squares and square roots",
+    "Chance as long-run frequency and combining independent chances",
+    "Units of observation, variables, scatterplots, and association"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Counting Carefully: The Arithmetic Under Every Study",
+      "summary": "Before judging any study, learn to ask 'out of how many?', 'compared with what?', and 'what could luck do?' using only hand arithmetic.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Out of How Many? Shares and Rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Whole-number arithmetic: adding, subtracting, multiplying, and dividing",
+            "Reading everyday English news headlines and short study summaries"
+          ],
+          "concepts_introduced": [
+            "Denominator (the group a count comes out of)",
+            "Share as fraction, decimal, or percentage",
+            "Rate per 1,000 or 100,000"
+          ],
+          "target_mental_model": "Turn any raw count into a share of a clearly named group, and refuse to compare two counts until both denominators are known.",
+          "likely_misconceptions": [
+            "The group with more cases must have the higher risk, even when the groups differ in size."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Gaps and Multiples: Two Ways to Report One Change",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single simple equation to find one unknown"
+          ],
+          "concepts_introduced": [
+            "Percentage-point (absolute) difference",
+            "Relative change (one rate compared with another)"
+          ],
+          "target_mental_model": "State that a move from 2% to 3% is both +1 point and 50% more, and identify which version a headline chose.",
+          "likely_misconceptions": [
+            "A 50% increase means many more people are affected.",
+            "Percent and percentage points mean the same thing."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Slicing a Two-Way Table: 'Of Those Who…'",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Two-way table",
+            "Row versus column proportion",
+            "Direction of an 'of those who…' question"
+          ],
+          "target_mental_model": "Build a 2×2 table from a short story and show that 'of those who X, how many Y' and the reverse use different denominators.",
+          "likely_misconceptions": [
+            "'Most Y are X' means the same as 'most X are Y'."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Averages, Spread, and Why Group Sizes Matter",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single simple equation to find one unknown"
+          ],
+          "concepts_introduced": [
+            "Average (mean)",
+            "Spread around the average",
+            "Weighted average derived from totals"
+          ],
+          "target_mental_model": "Derive a combined rate as total successes over total people, and predict which way it leans when group sizes are unequal.",
+          "likely_misconceptions": [
+            "The overall rate is always the midpoint of the group rates.",
+            "The average describes what happens to each typical individual."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Squares and Square Roots From Tiles",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Whole-number arithmetic: adding, subtracting, multiplying, and dividing"
+          ],
+          "concepts_introduced": [
+            "Squaring (tiles in a square)",
+            "Square root (side length from tile count)"
+          ],
+          "target_mental_model": "Estimate square roots by hand and predict that four times as many tiles only doubles the side.",
+          "likely_misconceptions": [
+            "Quadrupling a number quadruples its square root."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Chance as Long-Run Counting",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Chance as long-run frequency",
+            "Chance that something does not happen",
+            "Multiplying independent chances"
+          ],
+          "target_mental_model": "Count coin outcomes to show why independent chances multiply, then find 'at least one' as 1 minus 'none'.",
+          "likely_misconceptions": [
+            "After several heads in a row, tails is due."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Who Is Each Dot? Reading Scatterplots",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Unit of observation",
+            "Variable",
+            "Association (correlation)"
+          ],
+          "target_mental_model": "Name what each dot and axis stands for, then describe the trend without claiming that anything causes anything.",
+          "likely_misconceptions": [
+            "A trend across a group applies to every individual in it.",
+            "A trend across cities or countries must hold for individual people."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "What a Causal Claim Promises",
+      "summary": "A causal claim promises what would differ if someone acted, so judging it starts with the missing comparison and the rival stories.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "'Reminder Users Study More!' Three Kinds of Claim",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Descriptive claim",
+            "Predictive claim",
+            "Causal claim"
+          ],
+          "target_mental_model": "Sort a headline by what it promises: what is, what to expect, or what would change if we acted.",
+          "likely_misconceptions": [
+            "If two things move together, changing one will change the other (correlation implies causation)."
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "'I Took It and Got Better': The Road Not Taken",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Counterfactual (what would have happened otherwise)",
+            "Individual effect is never directly seen",
+            "Average causal effect"
+          ],
+          "target_mental_model": "Name the two worlds a causal claim compares and explain why one person only ever reveals one of them.",
+          "likely_misconceptions": [
+            "Getting better after taking something shows that it worked."
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One person at a forked path: the walked branch solid and detailed, the unwalked branch faint, with the causal effect as the unseeable gap between the two endpoints",
+            "why_not_mermaid": "A node diagram draws both branches as equally real, while the point is that one world is walked and the other can never be seen."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "'90% Recovered!' Compared to What?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Comparison (control) group",
+            "Stand-in test: would the groups have matched anyway?",
+            "Observing versus intervening"
+          ],
+          "target_mental_model": "Judge whether a comparison group is a believable stand-in for what the treated group would have done untreated.",
+          "likely_misconceptions": [
+            "A high success rate on its own shows a treatment works.",
+            "Any untreated group makes a fair comparison."
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Arrow Sketches: Drawing What Nudges What",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Causal arrow (wiggling this would shift that)",
+            "Causal diagram (DAG)",
+            "A missing arrow is itself an assumption"
+          ],
+          "target_mental_model": "Turn a study story into variables and arrows from memory, and say what each missing arrow claims.",
+          "likely_misconceptions": [
+            "An arrow just means two things are correlated."
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Breakfast and Grades: Rival Stories Behind One Link",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Reverse causation",
+            "Common cause",
+            "Coincidence and filtered data as rivals"
+          ],
+          "target_mental_model": "For an unseen association, sketch X→Y, Y→X, and a common cause, consider luck or filtering, and name evidence that would separate them.",
+          "likely_misconceptions": [
+            "Once one plausible causal story fits, the others can be dropped.",
+            "A correlation tells us nothing at all about causes."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Stress and Sleep: Loops That Unroll Over Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Feedback loop",
+            "Time-unrolled diagram",
+            "Coming first is needed but not enough"
+          ],
+          "target_mental_model": "Unroll a two-way loop into time-stamped arrows and reject 'it came first, so it caused it' when a third factor could drive both.",
+          "likely_misconceptions": [
+            "Whatever happens first must be the cause."
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Confounding: The Third Thing Behind the Pattern",
+      "summary": "When something drives both the treatment and the outcome, a raw comparison can invent, inflate, hide, or reverse an effect.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Ice Cream, Drownings, and the Summer Sun",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Confounder",
+            "Fork (one cause, two effects)",
+            "Spurious association"
+          ],
+          "target_mental_model": "Predict that comparing only days of similar temperature makes the ice-cream and drowning link largely disappear.",
+          "likely_misconceptions": [
+            "Any extra variable is a confounder, even one linked only to the outcome."
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One hot beach where the blazing sun visibly fills both the ice-cream queue and the water, so the learner finds the shared driver before seeing any arrows",
+            "why_not_mermaid": "Arrows would hand over the answer; a concrete scene lets the learner discover the common cause and then fade to a sketch."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Vitamin Fans and Sicker Patients: Which Way Is the Bias?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Healthy-user bias",
+            "Confounding by indication (sicker people get treated)",
+            "Direction of bias: inflate, mask, or flip"
+          ],
+          "target_mental_model": "Trace both arrows out of a suspected confounder and predict whether the raw comparison overstates or understates the effect.",
+          "likely_misconceptions": [
+            "Confounding only ever makes effects look bigger than they are."
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Like With Like: Splitting Into Slices",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Stratum (a slice with the confounder held fixed)",
+            "Within-slice comparison",
+            "Leftover and unmeasured confounding"
+          ],
+          "target_mental_model": "Split a table by a suspected confounder, compare inside each slice, and state what is still uncontrolled.",
+          "likely_misconceptions": [
+            "Splitting on one variable removes all confounding."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "The Kidney Stone Table That Flips",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Simpson's paradox (reversal on pooling)",
+            "Unequal case mix",
+            "Pooled versus sliced comparison"
+          ],
+          "target_mental_model": "Explain the reversal as weighted averages: the treatment that did better in each slice was given mostly to harder cases, dragging its overall rate down.",
+          "likely_misconceptions": [
+            "A reversal between slices and totals must be an arithmetic mistake."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two schematic balance beams on a success-rate axis, weights sized by patient count: each of Treatment A's weights sits right of B's matching weight, yet A's balance point sits left of B's",
+            "why_not_mermaid": "Mermaid cannot show a balance point moving as weight shifts, which is exactly the mechanism of the reversal."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Rebuilding a Fair Overall Rate by Hand",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Common (standard) case mix",
+            "Adjusted rate derived as a weighted average"
+          ],
+          "target_mental_model": "Give both treatments the same mix of easy and hard cases, derive each adjusted rate, and compare them.",
+          "likely_misconceptions": [
+            "Re-weighting can also fix confounders that were never recorded."
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Split or Pool? The Arrows Decide",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Chain and mediator",
+            "Over-adjustment (blocking the effect you want)",
+            "Choosing what to hold fixed from the diagram"
+          ],
+          "target_mental_model": "For identical numbers under two stories, split when the third variable influences treatment choice, and do not split when the treatment itself changes that variable (given no other confounding).",
+          "likely_misconceptions": [
+            "Controlling for more variables always gets closer to the truth.",
+            "In a Simpson reversal the sliced answer is always the right one."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Selection Bias: Who Made It Into the Data",
+      "summary": "Every dataset passed through filters, and a filter tied to what you are studying can manufacture or erase the pattern you see.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Planes That Came Back",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Selection filter",
+            "Survivorship bias",
+            "Missing but crucial cases"
+          ],
+          "target_mental_model": "Ask which cases never reached the data and predict how their absence tilts the visible pattern.",
+          "likely_misconceptions": [
+            "The cases we can observe fairly represent all the cases that existed."
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A schematic returning bomber with damage clustered on wings and fuselage and clean engine areas, annotated to ask where the planes that never returned were hit",
+            "why_not_mermaid": "The lesson lives in where damage is absent on a physical object, and boxes cannot show a meaningful blank."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Two Million Replies, Wrong Winner",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Target population versus the list actually sampled",
+            "Self-selection",
+            "Nonresponse bias"
+          ],
+          "target_mental_model": "Explain how a huge but tilted 1936 election poll missed badly, and predict that more replies of the same kind would not help.",
+          "likely_misconceptions": [
+            "A large enough sample cancels out bias."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Inside the Hospital Door: Colliders",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch01.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Collider (two causes, one effect)",
+            "Selecting on a shared effect",
+            "Berkson's paradox (a link made by the filter)"
+          ],
+          "target_mental_model": "Predict that two unrelated traits will appear to trade off among people let in for having either one.",
+          "likely_misconceptions": [
+            "A correlation inside a selected group reflects a link in the wider world.",
+            "Selecting or adjusting on a variable can only remove bias."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A whole street where two traits are mixed independently, beside the room behind a door that admits anyone with either trait, where having one now goes with lacking the other",
+            "why_not_mermaid": "Arrows show the structure but not how filtering changes the visible crowd; paired scenes make the induced link visible."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "The Dieters Who Quit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Attrition (dropout)",
+            "Differential dropout between groups",
+            "Completers-only analysis"
+          ],
+          "target_mental_model": "Predict how reporting only finishers flatters a diet when people who were not losing weight quit.",
+          "likely_misconceptions": [
+            "Analyzing only those who finished gives the cleanest estimate of a program's effect."
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Find the Filter: Audit a Dataset Cold",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Path from the real world to the spreadsheet",
+            "Marking selection in a causal diagram",
+            "Predicted direction of selection bias"
+          ],
+          "target_mental_model": "Unaided, map each gate a case passed through, mark gates tied to treatment or outcome, and predict the resulting tilt.",
+          "likely_misconceptions": [
+            "Selection bias only matters in surveys."
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Base Rates: Out of Which Group?",
+      "summary": "How much a test result, a match, or a risk headline should worry you depends on how common the thing was to begin with.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Positive Test That Is Probably Wrong",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Base rate",
+            "Detection rate of real cases (sensitivity)",
+            "False-alarm rate"
+          ],
+          "target_mental_model": "Picture 1,000 people, few of them sick, and see that false alarms from the large healthy group can outnumber true detections.",
+          "likely_misconceptions": [
+            "A 90% accurate test means a positive result is 90% likely to be right."
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A vast haystack holding a few needles and many scraps of foil, so that most beeps from a sensitive metal detector come from foil",
+            "why_not_mermaid": "The insight is the sheer bulk of non-cases swamping the few real ones, which equal-sized boxes in a tree hide."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Frequency Trees: Deriving Bayes by Counting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "Rearranging a single simple equation to find one unknown"
+          ],
+          "concepts_introduced": [
+            "Natural-frequency tree",
+            "Share of positives that are real",
+            "Bayes' rule derived from counts"
+          ],
+          "target_mental_model": "Build the tree unaided, derive the one-line formula from its branches, and predict how the answer moves as the base rate falls.",
+          "likely_misconceptions": [
+            "A very accurate test makes the base rate irrelevant."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Prosecutor's Flipped Question",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Flipped conditional",
+            "Prosecutor's fallacy"
+          ],
+          "target_mental_model": "Separate 'chance of a match if innocent' from 'chance of innocence given a match' by counting who else in a large city would match.",
+          "likely_misconceptions": [
+            "A one-in-a-million match means a one-in-a-million chance of innocence."
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "'Doubles Your Risk!' Of What?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Baseline risk",
+            "Absolute risk change",
+            "Number needed to treat, derived"
+          ],
+          "target_mental_model": "Translate a relative-risk headline into people affected per 1,000 and derive how many must be treated to help one, assuming the effect is causal.",
+          "likely_misconceptions": [
+            "A large relative risk means a large danger or benefit for an individual."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Noise: What Luck Alone Can Do",
+      "summary": "Chance creates gaps and extremes on its own, and more data shrinks that luck but cannot straighten a tilted design.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Deal Again: Same Deck, Different Results",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Sampling variability",
+            "True value versus one sample's estimate",
+            "Noise"
+          ],
+          "target_mental_model": "Draw repeated hand samples from one deck and expect results to scatter around the true value although nothing changed.",
+          "likely_misconceptions": [
+            "A sample result is the true value for the population.",
+            "A random sample should match the population almost exactly."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Coin Steps: Why Noise Shrinks Like a Square Root",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Coin-step (random) walk",
+            "Typical wiggle grows like √n",
+            "Rough luck margin of about 1/√n for a percentage"
+          ],
+          "target_mental_model": "Derive that each flip adds 1 on average to the squared heads-minus-tails distance, then estimate the margin for a random poll of 400 as about 5 points.",
+          "likely_misconceptions": [
+            "Doubling the sample halves the noise."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Tiny Schools at the Top and the Bottom",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Small-sample volatility",
+            "Extremes cluster in small groups",
+            "Funnel-shaped scatter"
+          ],
+          "target_mental_model": "Predict that both the best and worst rates in a ranking will come disproportionately from the smallest groups, with no special cause needed.",
+          "likely_misconceptions": [
+            "An extreme rate reveals something special about that group."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Worst Stores Improved: Regression to the Mean",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "A score as skill plus luck",
+            "Regression to the mean",
+            "Selecting on extremes"
+          ],
+          "target_mental_model": "Expect cases picked for extreme scores to drift back toward average without help, and demand a similarly extreme untreated group.",
+          "likely_misconceptions": [
+            "Improvement after helping the worst performers shows the help worked."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Tight but Wrong: Noise Versus Bias",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Random error",
+            "Systematic error (bias)",
+            "Precision versus accuracy"
+          ],
+          "target_mental_model": "Classify each flaw as scatter or tilt, and predict that a bigger biased sample only tightens the margin around the wrong answer.",
+          "likely_misconceptions": [
+            "Larger samples eliminate bias.",
+            "A narrow margin of error means the estimate is correct."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Archery targets side by side: arrows scattered around the bullseye, arrows tightly grouped off-center, and many more arrows making the off-center group denser but no closer",
+            "why_not_mermaid": "Scatter and offset are spatial properties, and boxes cannot show precision without accuracy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "p-Values Without Superstition",
+      "summary": "A p-value measures how surprising data would be if nothing were going on; alone it cannot say a claim is true or important.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Shuffle Test: Could Random Labels Do This?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "The 'nothing is going on' story (null)",
+            "Shuffle test",
+            "p-value as the share of shuffles at least as extreme"
+          ],
+          "target_mental_model": "Shuffle group labels on cards, tally how often luck alone makes a gap as large as the observed one, and read that share as the p-value.",
+          "likely_misconceptions": [
+            "The p-value is the probability that the result was due to chance.",
+            "p = 0.03 means a 3% chance the treatment does nothing."
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "What p < 0.05 Does Not Say",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Significance threshold",
+            "False positive",
+            "False share of significant findings depends on plausibility"
+          ],
+          "target_mental_model": "Push 1,000 tested ideas through a frequency tree and show that far more than 5% of significant findings can be false when true ideas are rare.",
+          "likely_misconceptions": [
+            "p < 0.05 means the claim is true, or 95% likely to be true."
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same detector swept over a gold-rich field and a nearly barren one: identical false-beep habits, very different shares of beeps that are real gold",
+            "why_not_mermaid": "The contrast is in what lies under each field, and a spatial scene shows why one test earns different levels of trust."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Twenty Subgroups, One 'Discovery'",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Multiple comparisons",
+            "Chance of at least one false alarm, derived",
+            "Fixing the test before looking (pre-registration)"
+          ],
+          "target_mental_model": "Derive that 20 independent tests of nothing give about a 64% chance of at least one hit, and ask how many tests stand behind a reported one.",
+          "likely_misconceptions": [
+            "A significant subgroup found afterward is as trustworthy as a planned main result."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A marksman painting a bullseye around the tightest cluster of holes after firing wildly at a barn wall",
+            "why_not_mermaid": "The trick is drawing the target after the shots land, a physical before-and-after act that boxes do not convey."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Peeking and Forking Paths",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Optional stopping (peeking until significant)",
+            "Forking analysis paths chosen after seeing data"
+          ],
+          "target_mental_model": "Predict that stopping at the first p below 0.05, or choosing analyses afterward, raises false alarms well above 5%.",
+          "likely_misconceptions": [
+            "Checking a running test and stopping once it turns significant is harmless."
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "How Big, and How Sure?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Effect size",
+            "Compatible range (estimate plus or minus luck margin)",
+            "Practical importance"
+          ],
+          "target_mental_model": "Report a result as a size with a rough range, and judge whether both ends of that range would matter to a decision.",
+          "likely_misconceptions": [
+            "Statistically significant means large or important."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "'No Significant Difference' Is Not 'No Difference'",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Power (chance of catching a real effect)",
+            "Underpowered study",
+            "Winner's curse (inflated small-study hits)"
+          ],
+          "target_mental_model": "Predict that a small study will often miss a modest real effect, and that when it does reach significance the size is likely inflated.",
+          "likely_misconceptions": [
+            "A non-significant result proves there is no effect."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Randomized Trials and A/B Tests: Why They Work, Where They Break",
+      "summary": "Random assignment cuts the arrows into treatment, but events after the coin flip and beyond the sample can still sink a claim.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Let a Coin Choose: Cutting the Arrows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Random assignment",
+            "Hidden traits balance on average",
+            "Cutting arrows into treatment"
+          ],
+          "target_mental_model": "Redraw a confounded sketch after randomizing, predict that hidden traits now differ only by luck, and separate this from random sampling.",
+          "likely_misconceptions": [
+            "Random assignment guarantees identical groups.",
+            "Random sampling and random assignment are the same thing."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "People choosing their own queue, with hidden traits shown as colored badges piling up on one side, beside a coin dealing the same people so the badges spread across both",
+            "why_not_mermaid": "Balance is a property of mixed crowds; a diagram shows the cut arrow but not hidden traits evening out."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Sugar Pills and Hopeful Scorers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Placebo effect",
+            "Blinding",
+            "Biased outcome measurement"
+          ],
+          "target_mental_model": "Spot when knowing one's group could change behavior or scoring even though assignment was random.",
+          "likely_misconceptions": [
+            "Randomizing alone removes every source of bias."
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "After the Coin Flip: Quitters and Rule-Breakers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Non-compliance",
+            "Analyze as assigned (intention-to-treat)",
+            "Post-assignment filtering breaks randomization"
+          ],
+          "target_mental_model": "Keep everyone in their assigned group and explain why dropping non-followers can bring back the confounding the coin removed.",
+          "likely_misconceptions": [
+            "Excluding people who did not follow instructions gives the purest test."
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "When Test Groups Touch: Spillovers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Spillover (one unit's treatment affects another)",
+            "Contamination through a shared resource",
+            "Randomizing whole clusters"
+          ],
+          "target_mental_model": "Trace how treated riders taking shared drivers changes the control group's outcome, and pick a randomization unit that limits the leak.",
+          "likely_misconceptions": [
+            "Random assignment guarantees one group cannot affect the other."
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Audit an A/B Test Report",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch06.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Sample ratio mismatch (group counts off the planned split)",
+            "Novelty effect",
+            "Guardrail metrics"
+          ],
+          "target_mental_model": "Unaided, check the split against luck, then the stopping rule, run length, and harm to other measures before believing a lift.",
+          "likely_misconceptions": [
+            "If it is labeled an A/B test, the groups must have been properly randomized."
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it02",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "True in the Trial, True for Us?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "External validity (who, where, what dose)",
+            "Surrogate outcome",
+            "Ethical and practical limits of experiments"
+          ],
+          "target_mental_model": "State the population, setting, dose, and outcome a trial actually supports, and flag where the headline stretches beyond them.",
+          "likely_misconceptions": [
+            "A randomized trial result applies to everyone everywhere.",
+            "Improving a proxy measure means improving what it stands for."
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Natural Experiments: Borrowing the World's Coin Flips",
+      "summary": "A lottery, cutoff, or rollout can stand in for randomization only if its 'as-if random' story survives attack.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Lottery Winners: When the World Flips the Coin",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Natural experiment",
+            "'As-if random' assignment",
+            "Balance check on earlier traits"
+          ],
+          "target_mental_model": "Judge whether exposure was effectively a coin flip by asking who could choose and whether groups looked alike beforehand.",
+          "likely_misconceptions": [
+            "Any policy change or real-world event counts as a natural experiment."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Just Over the Line: Cutoff Comparisons",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Cutoff comparison (regression discontinuity)",
+            "Gaming the cutoff",
+            "Effect is local to people near the line"
+          ],
+          "target_mental_model": "Compare people just above and below a scholarship score, check that nobody could push across, and limit the claim to those near the line.",
+          "likely_misconceptions": [
+            "Comparing everyone above the cutoff with everyone below is just as fair.",
+            "The effect at the cutoff applies to everyone."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two children a finger's width apart at a ride's height bar, one let on and one turned away, while much taller and shorter children stand far off",
+            "why_not_mermaid": "Nearness to a line is spatial, and the picture shows why only the close neighbors are comparable."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Before, After, and a Twin Town",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Difference-in-differences (subtracting the shared change)",
+            "Parallel-trends assumption"
+          ],
+          "target_mental_model": "Derive the estimate as the treated town's change minus the twin town's change, and explain why it fails if the two were already drifting apart.",
+          "likely_misconceptions": [
+            "Whatever changed after a policy began is the policy's effect."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Outside Nudges With Only One Door",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Instrument (an outside nudge into treatment)",
+            "One-door condition: reaches the outcome only through treatment",
+            "Effect applies to those the nudge moved"
+          ],
+          "target_mental_model": "Test whether a nudge such as a lottery offer could reach the outcome by another route, and say whose effect it measures.",
+          "likely_misconceptions": [
+            "Anything that shifts who gets treated works as a natural coin flip."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Stress-Test the 'As-If Random' Story",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "A second change arriving at the same time",
+            "Placebo test (look where no effect should appear)",
+            "Scope of the claim"
+          ],
+          "target_mental_model": "Unaided, list rival events, propose a place or period where no effect should show, and restate the claim at its true scope.",
+          "likely_misconceptions": [
+            "A natural experiment is automatically as strong as a randomized trial."
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Regression Headlines and the Unaided Verdict",
+      "summary": "Learn what a fitted line and its 'controls' can and cannot show, then combine every diagnostic into a verdict produced without help.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "The Line Through the Cloud",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Fitted line as a smoothed average of Y at each X",
+            "Slope derived as rise over run",
+            "Meaning of 'associated with'"
+          ],
+          "target_mental_model": "Sketch a rough line from group averages, derive its slope, and read it as 'people who differ in X differ in Y'.",
+          "likely_misconceptions": [
+            "The slope says what will happen to a person if you change their X."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "'Controlling for Age': What It Really Does",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Adjusted slope (compare within slices, then combine)",
+            "Omitted variable",
+            "Leftover confounding from crude measures"
+          ],
+          "target_mental_model": "Simulate adjustment by sorting people into age bands, finding the slope within each, combining them, and naming what no band captured.",
+          "likely_misconceptions": [
+            "'Controlled for' means confounding has been eliminated."
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A sorting tray with one compartment per age band, coffee drinkers and non-drinkers compared inside each, while differences in sleep and income stay jumbled within",
+            "why_not_mermaid": "Holding a variable fixed is like physical sorting, and a flowchart cannot show what stays mixed inside each compartment."
+          }
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "Where the Line Breaks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "Extrapolating beyond the data",
+            "Curved relationships forced straight",
+            "Pull of an outlier"
+          ],
+          "target_mental_model": "Predict when a far-off point, a bend, or a leap past the observed range makes a headline slope misleading.",
+          "likely_misconceptions": [
+            "A relationship seen within the data keeps going outside it."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "Bad Controls and Backward Arrows",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch09.it02",
+            "ch02.it06",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Mediator as a bad control",
+            "Collider as a bad control",
+            "Reverse causation hiding in a regression"
+          ],
+          "target_mental_model": "Sketch the diagram, decide which listed controls help and which block or create links, and check whether the arrow could run backward.",
+          "likely_misconceptions": [
+            "A regression with more controls is more causal."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it06",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "Build Your Own Verdict Checklist",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it03",
+            "ch09.it04",
+            "ch04.it04",
+            "ch06.it06",
+            "ch07.it05",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Ordered triage of failure modes",
+            "Three-way verdict: holds, fails, or cannot tell",
+            "Evidence that would change the verdict"
+          ],
+          "target_mental_model": "From memory, produce and justify an ordered check of claim, comparison, arrows, filters, base rate, noise, and design limits.",
+          "likely_misconceptions": [
+            "Every study can be settled as simply true or false."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it06",
+            "ch03.it05",
+            "ch04.it02",
+            "ch05.it05",
+            "ch06.it02",
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Cold Cases: Judge Studies You Have Never Seen",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch09.it05"
+          ],
+          "concepts_introduced": [
+            "Several flaws stacked in one study",
+            "Calibrated confidence",
+            "Best case for the claim before attacking it"
+          ],
+          "target_mental_model": "For an unhinted headline, A/B report, or regression, state the claim, the strongest rival explanation, and a justified verdict.",
+          "likely_misconceptions": [
+            "Finding one flaw proves the causal claim is false.",
+            "A tidy study with p < 0.05 settles the question."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it03",
+            "ch04.it04",
+            "ch05.it04",
+            "ch06.it04",
+            "ch07.it05",
+            "ch08.it05",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

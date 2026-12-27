@@ -1,0 +1,290 @@
+{
+  "topic": "reasoning_01_statistical_thinking_causal_inference",
+  "label": "Reasoning 01 - Statistical Thinking & Causal Inference",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Counting Carefully: The Arithmetic Under Every Study",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Out of How Many? Shares and Rates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Gaps and Multiples: Two Ways to Report One Change"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Slicing a Two-Way Table: 'Of Those Who…'"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Averages, Spread, and Why Group Sizes Matter"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Squares and Square Roots From Tiles"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chance as Long-Run Counting"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Who Is Each Dot? Reading Scatterplots"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "What a Causal Claim Promises",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "'Reminder Users Study More!' Three Kinds of Claim"
+        },
+        {
+          "item_index": 2,
+          "item_title": "'I Took It and Got Better': The Road Not Taken"
+        },
+        {
+          "item_index": 3,
+          "item_title": "'90% Recovered!' Compared to What?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Arrow Sketches: Drawing What Nudges What"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Breakfast and Grades: Rival Stories Behind One Link"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Stress and Sleep: Loops That Unroll Over Time"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Confounding: The Third Thing Behind the Pattern",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Ice Cream, Drownings, and the Summer Sun"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Vitamin Fans and Sicker Patients: Which Way Is the Bias?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Like With Like: Splitting Into Slices"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Kidney Stone Table That Flips"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Rebuilding a Fair Overall Rate by Hand"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Split or Pool? The Arrows Decide"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Selection Bias: Who Made It Into the Data",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Planes That Came Back"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Two Million Replies, Wrong Winner"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Inside the Hospital Door: Colliders"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Dieters Who Quit"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Find the Filter: Audit a Dataset Cold"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Base Rates: Out of Which Group?",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Positive Test That Is Probably Wrong"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Frequency Trees: Deriving Bayes by Counting"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Prosecutor's Flipped Question"
+        },
+        {
+          "item_index": 4,
+          "item_title": "'Doubles Your Risk!' Of What?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Noise: What Luck Alone Can Do",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Deal Again: Same Deck, Different Results"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Coin Steps: Why Noise Shrinks Like a Square Root"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tiny Schools at the Top and the Bottom"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Worst Stores Improved: Regression to the Mean"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Tight but Wrong: Noise Versus Bias"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "p-Values Without Superstition",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Shuffle Test: Could Random Labels Do This?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What p < 0.05 Does Not Say"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Twenty Subgroups, One 'Discovery'"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Peeking and Forking Paths"
+        },
+        {
+          "item_index": 5,
+          "item_title": "How Big, and How Sure?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "'No Significant Difference' Is Not 'No Difference'"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Randomized Trials and A/B Tests: Why They Work, Where They Break",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Let a Coin Choose: Cutting the Arrows"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Sugar Pills and Hopeful Scorers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "After the Coin Flip: Quitters and Rule-Breakers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "When Test Groups Touch: Spillovers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit an A/B Test Report"
+        },
+        {
+          "item_index": 6,
+          "item_title": "True in the Trial, True for Us?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Natural Experiments: Borrowing the World's Coin Flips",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Lottery Winners: When the World Flips the Coin"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Just Over the Line: Cutoff Comparisons"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Before, After, and a Twin Town"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Outside Nudges With Only One Door"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stress-Test the 'As-If Random' Story"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Regression Headlines and the Unaided Verdict",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Line Through the Cloud"
+        },
+        {
+          "item_index": 2,
+          "item_title": "'Controlling for Age': What It Really Does"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Where the Line Breaks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Bad Controls and Backward Arrows"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Build Your Own Verdict Checklist"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cold Cases: Judge Studies You Have Never Seen"
+        }
+      ]
+    }
+  ]
+}

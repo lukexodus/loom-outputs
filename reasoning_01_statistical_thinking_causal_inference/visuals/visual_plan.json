@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-reasoning_01_statistical_thinking_causal_inference",
+  "topic_slug": "reasoning_01_statistical_thinking_causal_inference",
+  "topic_label": "Reasoning 01 - Statistical Thinking & Causal Inference",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "global",
+      "default_profile": "base",
+      "chapter_profiles": {},
+      "rationale": "One visual grammar serves the whole course. Novices are already learning unfamiliar reasoning moves, so they should not also have to decode a new style in each chapter. Consistent rules let them transfer what they learn: solid means observed, dashed and faded means unobserved, matched panels change only what is being compared, and counts and positions are truthful. The briefs range from street scenes to beams, trays and targets, and one flat schematic-illustration style can carry all of them. Extra chapter profiles would add variation without teaching value."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Evidence Schematic",
+        "extends": null,
+        "medium": "Flat 2D editorial vector illustration, halfway between a textbook schematic and a simple picture book. People and objects are built from plain geometric shapes, with only the detail needed to identify them and their actions.",
+        "palette": [
+          "`#FAF7F0`",
+          "`#1F2A37`",
+          "`#A7B0BA`",
+          "`#0F8B8D`",
+          "`#E07A1F`",
+          "`#2F6FBF`",
+          "`#7B4FA3`",
+          "`#F2C14E`"
+        ],
+        "lighting_mood": "Even, neutral, shadowless light with a calm, curious tone. Where heat or weather is part of the causal story, show it with clear shapes (sun disc, rain strokes, sweat drops), not with atmospheric effects.",
+        "composition": "Straight-on, top-down or cross-section views with a single focal relationship per image and generous negative space. Comparison panels share the same scale, framing, horizon and element positions, so only the taught difference changes. When a brief states a count, draw exactly that many items, fully visible, non-overlapping and arranged in easy-to-count rows or clusters. Positions on scales, block sizes and group proportions must agree with the stated relationship. Put labels directly beside what they name, never in a separate legend. Keep essential content readable at phone width.",
+        "linework_texture": "Uniform medium-weight ink outlines and solid flat fills, with no grain or gradients. Solid, full-strength linework marks what is observed. Dashed, pale gray linework is reserved for what is unobserved or missing, and for comparisons that involve it. Fog is used only where a brief asks for it.",
+        "typography_policy": "Short labels only (<=5 words, English). Use at most four labels per image, horizontal, in one plain sans-serif, high contrast and adjacent to their referents. No titles, captions, sentences or formulas inside the art. Omit labels when the picture already reads clearly.",
+        "recurring_elements": [
+          "The same simple rounded human figure throughout, with varied hair and skin tones that carry no data meaning",
+          "Solid for observed, dashed and faded for unobserved",
+          "Color paired with a second cue (shape, badge, pattern or position) whenever it carries meaning",
+          "Color meanings stay fixed within an image and are not assumed to carry across chapters",
+          "Identical icon, size and orientation for items of the same type"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Decorative backgrounds, borders, mascots or filler props",
+          "Photorealism, 3D rendering, isometric perspective, gradients or cast shadows",
+          "Causal arrows, brackets or connectors that the brief does not ask for",
+          "Check marks, crosses or red-green coding that announces the answer",
+          "Showing any outcome on an unobserved path or for a missing case",
+          "Approximate, cropped or hidden items where an exact count is stated",
+          "Meaning carried by color alone",
+          "Dense text, legends, invented statistics or decorative numerals",
+          "Military insignia, combat damage scenes or gore"
+        ],
+        "rationale": "Flat shapes and open space keep attention on the comparison being taught, which supports dual coding and coherence. Matched framing makes contrasts visible at a glance, and labels placed on their referents reduce split attention. Strict counting and proportion rules matter because in a statistics course a wrong count or position teaches a wrong fact. Redundant coding keeps the images readable for learners with color-vision differences and in grayscale print."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_what_a_causal_claim_promises/02_i_took_it_and_got_better_the_road_not_taken.md",
+      "attachment_rel_base": "chapters/01_what_a_causal_claim_promises/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a causal effect compares a walked outcome with an outcome that can never be observed for the same person.",
+        "subject": "One person standing at a fork in a path on Monday. The branch she walks, taking a syrup, is solid and detailed and ends at a clearly drawn Thursday scene where she looks well. The other branch, no syrup, is faint and dashed and fades into fog, ending at a blank marker with a question mark. A dashed bracket spans the two endpoints.",
+        "composition_notes": "Fork at left, two branches running right. Walked branch on top in full detail, unwalked branch below, pale and incomplete. No figure walks the lower branch and no outcome is drawn at its end. Short leader lines connect each label to its part.",
+        "labels": [
+          "Monday: the choice",
+          "Walked: takes syrup",
+          "Seen: well Thursday",
+          "Unwalked: no syrup",
+          "Unseen: Thursday unknown",
+          "Gap: causal effect"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The effect for Mia is the gap between two endpoints, and only one endpoint is ever seen.",
+        "alt": "A forked path. The walked branch, taking syrup, ends with a well person on Thursday. The faint untaken branch ends in fog with a question mark. A dashed bracket marks the gap between the two endings.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it04.v1",
+      "unit_id": "ch01.it04",
+      "chapter_index": 1,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_what_a_causal_claim_promises/04_arrow_sketches_drawing_what_nudges_what.md",
+      "attachment_rel_base": "chapters/01_what_a_causal_claim_promises/Attachments/ch01_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that changing rain shifts umbrellas, while changing umbrellas leaves rain unchanged.",
+        "subject": "Two side-by-side street scenes. Left: a hand turns a dial on a cloud, rain starts, and people open umbrellas. Right: a hand opens many umbrellas under a clear sky, and the sky stays clear.",
+        "composition_notes": "Equal panels, the hand clearly marking what is being changed, short leader lines to labels.",
+        "labels": [
+          "Change the rain",
+          "Umbrellas respond",
+          "Change the umbrellas",
+          "Sky does not"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "An arrow runs from the thing you change to the thing that responds.",
+        "alt": "Turning on rain makes people open umbrellas, but opening umbrellas under a clear sky brings no rain.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_confounding_the_third_thing_behind_the_pattern/01_ice_cream_drownings_and_the_summer_sun.md",
+      "attachment_rel_base": "chapters/02_confounding_the_third_thing_behind_the_pattern/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Let the learner find one shared driver of both ice-cream buying and swimming before any causal arrows are shown.",
+        "subject": "A single hot beach afternoon: a harsh bright sun high in the sky, a long queue of sweating people at an ice-cream cart on the sand, and the sea beside it crowded with swimmers, watched by an alert lifeguard in a tower.",
+        "composition_notes": "One continuous scene. Sun large at top center, visibly casting heat and light over both halves. Ice-cream queue on the left, crowded water on the right. Direct leader lines from labels to sun, queue and swimmers. No arrows between objects, no charts, no numbers, no distress or injury shown.",
+        "labels": [
+          "Blazing sun",
+          "Long ice-cream queue",
+          "Crowded water"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One hot afternoon: what is filling both the queue and the water?",
+        "alt": "A sunny, very hot beach with a long line at an ice-cream cart on the left and many swimmers in the sea on the right, under a large blazing sun, with a lifeguard watching.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_confounding_the_third_thing_behind_the_pattern/04_the_kidney_stone_table_that_flips.md",
+      "attachment_rel_base": "chapters/02_confounding_the_third_thing_behind_the_pattern/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an overall rate is a balance point pulled toward the heavier group, so Treatment A can sit higher in each slice yet lower overall.",
+        "subject": "Two horizontal balance beams stacked one above the other on a shared left-to-right success scale. Top beam is Treatment A, bottom beam is Treatment B. Each beam carries one teal block (small stones) and one orange block (large stones), block size showing patient count, with a triangular support at its balance point.",
+        "composition_notes": "No numbers or tables. Six roughly evenly spaced horizontal positions, left to right: B orange block, A orange block, A support, B support, B teal block, A teal block. Top beam: big orange block, small teal block. Bottom beam: small orange block, big teal block. Dashed vertical lines from both supports make clear that A's support is left of B's. Direct leader lines to labels.",
+        "labels": [
+          "Treatment A",
+          "Treatment B",
+          "Small stones (easier)",
+          "Large stones (harder)",
+          "Balance point = overall",
+          "Higher success →"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each A block sits right of B's matching block, but A's weight is mostly on harder cases, so its balance point ends up left of B's.",
+        "alt": "Two balance beams. Treatment A's small-stone and large-stone blocks are each further right than Treatment B's. A's heaviest block is the large-stone one and B's heaviest is the small-stone one, so A's balance point lies left of B's.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_selection_bias_who_made_it_into_the_data/01_the_planes_that_came_back.md",
+      "attachment_rel_base": "chapters/03_selection_bias_who_made_it_into_the_data/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the holes we can inspect come only from planes that survived, so a sparsely marked area raises the question of where the lost planes were hit.",
+        "subject": "Schematic top-down view of a generic Second World War four-engine bomber that returned from a mission. Many small damage dots cluster on the outer wings and central fuselage; the four engine areas are almost entirely clean. Beside it, a faint dashed outline of a second identical bomber with no dots and a large question mark, standing for planes that never returned.",
+        "composition_notes": "Flat technical line drawing on a plain background. Returned plane large on the left, about two thirds of the width; dashed missing plane smaller on the right. Direct leader lines from labels to wings, fuselage and one engine. No national insignia, no numbers, no other text.",
+        "labels": [
+          "Wings: many holes",
+          "Fuselage: many holes",
+          "Engines: few holes",
+          "Returned: we see these",
+          "Never returned: hit where?"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Schematic, not real data: we can count holes only on planes that made it home.",
+        "alt": "A returned bomber with many damage dots on its wings and fuselage and almost none on its engines, next to a dashed empty bomber outline with a question mark for planes that never returned.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_selection_bias_who_made_it_into_the_data/03_inside_the_hospital_door_colliders.md",
+      "attachment_rel_base": "chapters/03_selection_bias_who_made_it_into_the_data/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show how letting in only people with at least one of two unrelated traits makes the traits appear to trade off.",
+        "subject": "Two paired scenes of simple cartoon people. Left, a street with exactly 16 people: 4 wear both an orange scarf and a blue back brace, 4 wear only the scarf, 4 wear only the brace, 4 wear neither. Right, a room behind a door with exactly 12 people: the same crowd with the 4 who wear neither removed.",
+        "composition_notes": "Left and right panels of equal size, with a door between them. In each panel, stand people in two clearly separated groups: scarf wearers and non-wearers. On the street, both groups of 8 are half braced. In the room, the 8 scarf wearers are half braced and all 4 people without scarves are braced. The 4 people with neither item stay outside the door. Direct leader lines from labels to items and groups. No other decoration.",
+        "labels": [
+          "Whole street",
+          "Behind the door",
+          "Orange scarf: chest illness",
+          "Blue brace: back injury",
+          "Half braced",
+          "All braced"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Removing people with neither trait leaves a room where lacking a scarf guarantees a brace.",
+        "alt": "A street where half of scarf wearers and half of non-wearers have back braces, beside a room where half of scarf wearers but all non-wearers have braces.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_base_rates_out_of_which_group/01_the_positive_test_that_is_probably_wrong.md",
+      "attachment_rel_base": "chapters/04_base_rates_out_of_which_group/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a large pool of non-cases can produce far more alerts than the few real cases.",
+        "subject": "A vast haystack containing only a few steel needles and many small crumpled foil scraps. A handheld metal detector sweeps it and beeps. Most beep markers sit over foil, a few over needles, and one needle lies undetected.",
+        "composition_notes": "Wide cutaway view of the haystack filling the frame. Foil scraps clearly outnumber needles many times over; hay vastly outnumbers both. Beep symbols mostly above foil, only a few above needles. Direct leader lines to each labeled part. No numbers, tables, or formulas.",
+        "labels": [
+          "Needle: real case",
+          "Foil: false alarm",
+          "Plain hay: correctly cleared",
+          "Missed needle",
+          "Beep: positive result"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Most beeps come from foil because there is far more foil than there are needles.",
+        "alt": "A large haystack with a few needles and many foil scraps. A metal detector beeps mostly over foil, occasionally over a needle, and misses one needle.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_noise_what_luck_alone_can_do/05_tight_but_wrong_noise_versus_bias.md",
+      "attachment_rel_base": "chapters/05_noise_what_luck_alone_can_do/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that tight grouping and being on target are separate properties, and that adding more off-center results never moves the group to the bullseye.",
+        "subject": "Three identical archery targets seen head-on, side by side. Left: a few arrows spread widely and evenly around the bullseye, so their middle sits on it. Middle: a few arrows packed tightly together well up and to the right of the bullseye. Right: many arrows packed densely in exactly the same off-center spot as the middle target, with none nearer the bullseye.",
+        "composition_notes": "Three equal panels in a row with targets the same size. The off-center cluster sits at an identical position in the middle and right panels. One leader line points to the bullseye on the left target; one short label sits under each panel. Plain background, no archer, no scenery.",
+        "labels": [
+          "Bullseye = truth",
+          "Scattered, centered",
+          "Tight, off-center",
+          "More arrows, no closer"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Tight grouping is precision. Landing near the bullseye is accuracy. Extra arrows from the same crooked aim do not fix the aim.",
+        "alt": "Three targets. The first has widely scattered arrows centered on the bullseye. The second has a tight group away from the bullseye. The third has a much denser group in the same off-center place.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_pvalues_without_superstition/02_what_p_005_does_not_say.md",
+      "attachment_rel_base": "chapters/06_pvalues_without_superstition/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a detector with identical false-beep habits yields very different shares of real gold among its beeps, depending on what lies under the field.",
+        "subject": "Two side-by-side field cross-sections, each with 20 buried objects, swept by the same metal detector, with small flags planted where it beeped.",
+        "composition_notes": "Equal-sized panels with identical detectors. Left panel: 10 gold nuggets and 10 scrap pieces; flags over 8 nuggets and 1 scrap piece. Right panel: 1 gold nugget and 19 scrap pieces; flags over the 1 nugget and 2 scrap pieces. Gold and scrap clearly distinct in shape and colour below ground. Direct leader lines to labels. No numbers or decorative scenery.",
+        "labels": [
+          "Gold-rich field",
+          "Nearly barren field",
+          "Beep flag",
+          "Gold",
+          "Scrap"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same detector habits, different ground: most flags on the left mark gold, most on the right mark scrap. Illustrative counts, not a 5% false-beep rate.",
+        "alt": "Two field cross-sections. In the gold-rich field, eight flags sit over gold and one over scrap. In the nearly barren field, one flag sits over gold and two over scrap.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_pvalues_without_superstition/03_twenty_subgroups_one_discovery.md",
+      "attachment_rel_base": "chapters/06_pvalues_without_superstition/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that choosing the target after the shots land turns ordinary scatter into an apparent success.",
+        "subject": "Two-panel before-and-after scene of a marksman and a wooden barn wall. Left panel: the marksman has fired wildly, leaving about twenty scattered bullet holes, with no target on the wall; by chance a few holes sit close together. Right panel: the same wall with holes in exactly the same positions, and the marksman now painting a bullseye around the tight cluster.",
+        "composition_notes": "Side-by-side panels read left to right, identical wall and hole positions in both. Direct leader lines from each label to the scattered holes, the close cluster, the wet painted bullseye, and the holes left outside it. Plain uncluttered background.",
+        "labels": [
+          "Shots come first",
+          "Tightest cluster",
+          "Target painted after",
+          "Other holes ignored"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The holes did not move. Only the target was added, after seeing where they landed.",
+        "alt": "Left, a barn wall with scattered bullet holes and no target. Right, the same holes, with a marksman painting a bullseye around the closest cluster and leaving the rest outside it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/01_let_a_coin_choose_cutting_the_arrows.md",
+      "attachment_rel_base": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that self-chosen queues let patient traits pile up on one side, while coin assignment spreads the same traits across both queues, roughly but not exactly.",
+        "subject": "Two side-by-side panels with the same 20 simple human figures in each. Some figures wear an orange triangle badge (severe pain), some a purple circle badge (poor sleep). Left panel: figures walk on their own into one of two queues of 10; the program queue holds 8 triangle badges and 5 circle badges, the other queue holds 2 triangle badges and 1 circle badge. Right panel: a large coin at the fork sends figures into two queues of 10; one queue holds 6 triangle badges and 3 circle badges, the other holds 4 triangle badges and 3 circle badges.",
+        "composition_notes": "Equal-sized panels split by a clear vertical divider, identical figure style and queue positions in both. Badges large and distinguishable by shape as well as color. Short direct leader lines from labels to the queues, the coin and one example of each badge. No decoration or background scenery.",
+        "labels": [
+          "Patients choose",
+          "Coin decides",
+          "Program queue",
+          "No-program queue",
+          "Triangle: severe pain",
+          "Circle: poor sleep"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Self-choice lets traits pile up on one side. A coin spreads them out, close to evenly but not exactly.",
+        "alt": "Left: people choose their own queue and most badge wearers end up in the program queue. Right: a coin sends people into two queues and both kinds of badge appear in similar, not identical, numbers.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/04_when_test_groups_touch_spillovers.md",
+      "attachment_rel_base": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that rider-level coin flips share one driver pool while town-level flips keep each pool separate.",
+        "subject": "Two panels. Left: one town where discount riders and full-price riders, in two clearly different colors, are mixed together and all draw cars from one central driver pool, with an arrow showing cars pulled toward discount riders and away from full-price riders. Right: two distant towns, one entirely discount riders and one entirely full-price riders, each with its own driver pool, separated by a clear boundary.",
+        "composition_notes": "Equal-sized panels, flat simple schematic, direct leader lines to each labeled part, no decorative scenery.",
+        "labels": [
+          "Discount riders",
+          "Full-price riders",
+          "Shared drivers",
+          "Leak",
+          "Town boundary",
+          "Separate driver pools"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Flip riders and the groups share cars. Flip whole towns and the leak has far less room to travel.",
+        "alt": "Left panel: mixed discount and full-price riders draw from one driver pool. Right panel: two separated towns, each with one rider type and its own drivers.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/05_audit_an_ab_test_report.md",
+      "attachment_rel_base": "chapters/07_randomized_trials_and_ab_tests_why_they_work_where_they_break/Attachments/ch07_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an equal split at assignment can become unequal if one path loses users before they are counted.",
+        "subject": "A water splitter divides one stream equally into two parallel pipes, each ending in a flow meter. The new-page pipe has a visible leak between the splitter and its meter, so its meter reads lower.",
+        "composition_notes": "Left-to-right layout. Two equal-width pipes leave the splitter. Old-page pipe on top is intact. New-page pipe below drips from a crack before the meter. Direct leader lines to labels. No numbers.",
+        "labels": [
+          "Coin-flip splitter",
+          "Old page path",
+          "New page path",
+          "Leak before counting",
+          "Recorded counts"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A fair split at the start does not guarantee fair groups at the meter.",
+        "alt": "A stream splits equally into two pipes. The lower pipe leaks before reaching its meter, so the two recorded amounts differ.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_natural_experiments_borrowing_the_worlds_coin_flips/02_just_over_the_line_cutoff_comparisons.md",
+      "attachment_rel_base": "chapters/08_natural_experiments_borrowing_the_worlds_coin_flips/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that only the two children closest to a cutoff are alike enough to compare, although the rule treats them differently.",
+        "subject": "A fairground ride entrance with a horizontal height bar. At the bar stand two children of almost identical height: one reaches just above the bar line and is stepping onto the ride, the other falls just short and is waiting outside. Far to one side stands a much taller child, and far to the other side a much shorter child.",
+        "composition_notes": "Flat, clear side view with all children standing on one level floor. The two near-equal children are large and central, with the height bar line running across both so the tiny difference is visible. The much taller and much shorter children are clearly separated and placed far off. Direct leader lines to labels. No extra decoration, no numbers, no tiptoes or raised shoes.",
+        "labels": [
+          "Height bar: cutoff",
+          "Just over: rides",
+          "Just under: waits",
+          "Far taller",
+          "Far shorter"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The rule splits near-twins. Compare them, not the far-apart children.",
+        "alt": "Two children of almost equal height at a ride's height bar, one let on and one kept waiting, with a much taller child and a much shorter child standing far away.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch09.it02.v1",
+      "unit_id": "ch09.it02",
+      "chapter_index": 9,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/09_regression_headlines_and_the_unaided_verdict/02_controlling_for_age_what_it_really_does.md",
+      "attachment_rel_base": "chapters/09_regression_headlines_and_the_unaided_verdict/Attachments/ch09_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that sorting by age band makes comparisons alike in age band while unsorted traits remain unevenly mixed inside each compartment.",
+        "subject": "A wooden sorting tray seen from above with three large compartments for age bands. Each compartment has a thin divider separating non-drinker tokens (plain round) from coffee-drinker tokens (round with a small cup mark). Some tokens on both sides carry a small crescent-moon tag (short sleep) or a small coin tag (higher income), jumbled in no orderly arrangement; moon tags are visibly more common on the drinker side of every compartment. Drinkers are fewer than non-drinkers in the first compartment, about equal in the second, and more numerous in the third. Token counts are illustrative, not exact.",
+        "composition_notes": "Three compartments left to right from youngest to oldest, age labels above each. Direct leader lines to one non-drinker side, one drinker side, one moon tag and one coin tag. Plain background, no extra objects.",
+        "labels": [
+          "Under 40",
+          "40 to 59",
+          "60 and over",
+          "Coffee drinkers",
+          "Short sleep",
+          "Higher income"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Sorting by age band leaves everything you did not sort on, such as sleep and income, still mixed inside each compartment.",
+        "alt": "Three-compartment tray sorted by age band. Each compartment separates non-drinkers from coffee drinkers, while moon tags for short sleep and coin tags for higher income remain scattered inside, with more moons among drinkers.",
+        "style_ref": null
+      }
+    }
+  ]
+}
