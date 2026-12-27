@@ -1,0 +1,288 @@
+{
+  "topic": "econ_01_market_incentives_strategic_choice",
+  "label": "Econ 01 - Market Incentives & Strategic Choice",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Market-Reading Tools",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Plotting Price Against Quantity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Straight-Line Rules and Where They Cross"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Percent Change and Responsiveness Ratios"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Money Totals as Areas"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Chance-Weighted Averages"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Incentives, Margins, and Mutual Gains",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Four Markets That Surprise Us"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What One More Shift Really Costs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "One More Trip: Deciding at the Margin"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Both Sides of a Trade Can Gain"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From a Line of Buyers to Demand and Supply"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Market-Clearing Price and What Moves It"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Surplus: Scoring Who Gains"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Price Controls and the Chain of Responses",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Rent Cap: Who Gets the Flat?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rationing Without Price"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Side Doors: Quality Decay and Black Markets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Elasticity: How Strongly Buyers Respond"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Does a Price Rise Pay?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Slow Burn: Supply Response and Time"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Price Floors and Unsold Surplus"
+        },
+        {
+          "item_index": 8,
+          "item_title": "The Winners-and-Losers Ledger"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Spillovers and Shared Resources",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Generator Next Door: Externalities"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Pricing or Capping the Harm"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Bargaining over Spillovers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Crowded Fishing Bay"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Public Goods and Free Riding"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Market Power and Industrial Organization",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Only Pharmacy in Town"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Monopoly Output and Markup"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Same Product, Different Prices"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Rivals Do or Don't Show Up"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Platforms and Network Effects"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Regulating Market Power"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Work, Wages, and Platform Labor",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Hire One More Worker?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Supplying Hours: The Surge-Pay Response"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Labor Shifts and Wage Gaps"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The One-Employer Town"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Minimum Wage: Diagnose Before You Predict"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Paying for Performance"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Platform Pay and Rider Flooding"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Hidden Information",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Used Motorbike Nobody Trusts"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Insurance Spiral"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Moral Hazard: Behavior After the Deal"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Signals and Screens"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Ratings, Reputation, and Certification"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Strategic Choice: Games and Auctions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Stalls, One Street"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Dominance and Nash Equilibrium"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Prisoner's Dilemma in Markets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Coordination and Standoffs"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Inspectors and Rule-Breakers"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Moving First: Threats and Commitment"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Bidding in a Second-Price Auction"
+        },
+        {
+          "item_index": 8,
+          "item_title": "First-Price Shading and the Winner's Curse"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Price Wars and Unaided Market Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Gas Stations Across the Road"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Choosing Capacity: Cournot Rivalry"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Escaping the Price War"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Repeat Rivals and Tacit Collusion"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Building Your Diagnosis Protocol"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Unseen Cases, Unaided"
+        }
+      ]
+    }
+  ]
+}

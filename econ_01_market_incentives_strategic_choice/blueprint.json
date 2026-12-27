@@ -1,0 +1,1607 @@
+{
+  "schema_version": 2,
+  "topic": "Econ 01 - Market Incentives & Strategic Choice",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen pricing policy, regulation, labor shift, or multi-firm rivalry, diagnose the equilibrium incentives, second-order effects, and market-failure failure modes unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "basic arithmetic",
+    "rearranging a single equation",
+    "reading a simple table",
+    "everyday buying and selling"
+  ],
+  "pretraining_gaps": [
+    "Price–quantity graphs and slope",
+    "Straight-line rules and their crossing points",
+    "Percent change and ratios of percent changes",
+    "Money totals as rectangle and triangle areas",
+    "Chance-weighted averages"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Market-Reading Tools",
+      "summary": "Five small tools (plots, straight-line rules, percent change, money areas and chance-weighted averages) support every later diagnosis.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Plotting Price Against Quantity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic",
+            "reading a simple table"
+          ],
+          "concepts_introduced": [
+            "Price–quantity point",
+            "Price-on-vertical-axis convention",
+            "Slope as rise over run"
+          ],
+          "target_mental_model": "Turns a price list into plotted points and states, with units, how much price changes per extra unit.",
+          "likely_misconceptions": [
+            "Price must go on the horizontal axis because it causes the quantity"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Straight-Line Rules and Where They Cross",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Linear price–quantity rule",
+            "Crossing point of two rules",
+            "Setting two expressions equal"
+          ],
+          "target_mental_model": "Derives a line's equation from two points and solves for the one price and quantity that satisfy two rules at once.",
+          "likely_misconceptions": [
+            "The equals sign means compute the answer, not that both sides must match"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Percent Change and Responsiveness Ratios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Percent change from a base",
+            "Midpoint base",
+            "Ratio of two percent changes"
+          ],
+          "target_mental_model": "Compares changes relative to their starting sizes and uses a midpoint base so a move has the same size in either direction.",
+          "likely_misconceptions": [
+            "A 20% rise followed by a 20% fall returns to the start",
+            "Equal money changes are equally big changes"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Money Totals as Areas",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Revenue rectangle",
+            "Triangle area as half a rectangle",
+            "Shaded region as money"
+          ],
+          "target_mental_model": "Derives the triangle formula from a split rectangle and reads any shaded region on a price–quantity plot as a sum of money.",
+          "likely_misconceptions": [
+            "Area on a price–quantity graph counts units, not money"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Chance-Weighted Averages",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Chance as long-run frequency",
+            "Chance-weighted average"
+          ],
+          "target_mental_model": "Finds the average worth of an uncertain item from 100 imagined repeats, then derives the weighting formula.",
+          "likely_misconceptions": [
+            "The average value is the most likely outcome and will occur on a single try"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Incentives, Margins, and Mutual Gains",
+      "summary": "Markets are people responding to payoffs one unit at a time and trading only when each side expects to come out ahead.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Four Markets That Surprise Us",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "everyday buying and selling",
+            "basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Incentive",
+            "First-order effect",
+            "Second-order effect"
+          ],
+          "target_mental_model": "Commits to written predictions for a rent freeze, a sealed-bid auction, a delivery-rider bonus and a two-shop price war by asking who changes behavior next; these are revisited later.",
+          "likely_misconceptions": [
+            "A policy's effect is whatever its designers intended",
+            "People behave the same after the rules change"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "What One More Shift Really Costs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Scarcity",
+            "Trade-off",
+            "Opportunity cost"
+          ],
+          "target_mental_model": "Prices a choice by its best forgone alternative and predicts who takes a rider shift when pay or alternatives change.",
+          "likely_misconceptions": [
+            "Cost means only the money paid out",
+            "Opportunity cost adds up every option given up"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "One More Trip: Deciding at the Margin",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "reading a simple table"
+          ],
+          "concepts_introduced": [
+            "Marginal benefit",
+            "Marginal cost",
+            "Continue while benefit covers cost",
+            "Sunk cost"
+          ],
+          "target_mental_model": "Builds a trip-by-trip table and predicts where a rider stops, including why a bonus threshold makes one particular trip far more valuable.",
+          "likely_misconceptions": [
+            "Decide by comparing average benefit with average cost",
+            "Money already spent is a reason to keep going"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Why Both Sides of a Trade Can Gain",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Willingness to pay",
+            "Willingness to accept",
+            "Gains from trade"
+          ],
+          "target_mental_model": "From two people's valuations, predicts whether a sale happens, the range of workable prices, and how each price splits the newly created value.",
+          "likely_misconceptions": [
+            "Trade is zero-sum: the seller's gain is the buyer's loss",
+            "No value is created unless something new is produced"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same phone and cash before and after a sale, each holder tagged with what the items are worth to them, showing total value held rising with no new object; beside it, a zero-sum bet where one side's win is the other's loss",
+            "why_not_mermaid": "Arrows showing money moving reinforce the transfer-only reading; people holding tagged objects show that value depends on who holds them."
+          }
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "From a Line of Buyers to Demand and Supply",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Demand as ranked willingness to pay",
+            "Supply as ranked marginal cost",
+            "Marginal buyer and seller"
+          ],
+          "target_mental_model": "Sorts individual valuations and costs into staircase plots and reads who trades at any posted price.",
+          "likely_misconceptions": [
+            "Demand means how badly people need something, whatever the price",
+            "Supply means the total stock that exists"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Individual buyers ranked by how much each would pay, shown at descending heights, with a movable price bar that admits some and turns away the rest, as the step before the staircase plot",
+            "why_not_mermaid": "Ranking distinct people by height against a threshold is spatial; boxes and arrows cannot show where a demand curve comes from."
+          }
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "The Market-Clearing Price and What Moves It",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Market-clearing price",
+            "Shortage and surplus pressure",
+            "Shift versus movement along a curve"
+          ],
+          "target_mental_model": "Predicts the direction of price and quantity after a shock by asking whose values or costs changed.",
+          "likely_misconceptions": [
+            "A higher price shifts the demand curve",
+            "Sellers in a competitive market can charge whatever they choose"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Surplus: Scoring Who Gains",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Consumer surplus",
+            "Producer surplus",
+            "Total surplus and efficiency"
+          ],
+          "target_mental_model": "Derives and computes each side's gain from a plot and checks whether any worthwhile trade is left undone.",
+          "likely_misconceptions": [
+            "Efficient means fair or equal"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Price Controls and the Chain of Responses",
+      "summary": "When a price is held away from where it would settle, the market rations some other way, so follow every response to find who really wins.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The Rent Cap: Who Gets the Flat?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Price ceiling",
+            "Binding versus non-binding cap",
+            "Shortage"
+          ],
+          "target_mental_model": "Counts flats wanted and offered at a capped rent and predicts when a cap changes nothing.",
+          "likely_misconceptions": [
+            "A price control helps every buyer it is meant to help",
+            "Any cap lowers the price, even one set above the market level"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One capped-rent flat, a single key, and a long line of eligible applicants, most of whom will leave without a home",
+            "why_not_mermaid": "A shortage graph shows only the length of a gap; the scene shows the people inside it, which challenges the belief that a cap helps all renters."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Rationing Without Price",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Non-price rationing",
+            "Search and waiting costs",
+            "Misallocation"
+          ],
+          "target_mental_model": "Traces who ends up housed when price cannot decide (queues, connections, screening) and what is burned in competing.",
+          "likely_misconceptions": [
+            "Whoever gets the cheap unit is the one who needs it most",
+            "Waiting in line costs nothing"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Side Doors: Quality Decay and Black Markets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Quality as a hidden price",
+            "Side payments and black markets",
+            "Exit to uncontrolled uses"
+          ],
+          "target_mental_model": "Predicts how owners and tenants rebuild the true price through skipped repairs, key money, extra fees or conversion.",
+          "likely_misconceptions": [
+            "The legal price is the full price people pay"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Elasticity: How Strongly Buyers Respond",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Price elasticity of demand",
+            "Elastic versus inelastic",
+            "Substitutes as a key driver"
+          ],
+          "target_mental_model": "Derives responsiveness from two price–quantity observations and predicts whose buyers will flee a price rise.",
+          "likely_misconceptions": [
+            "Elasticity is the same thing as the slope of the line",
+            "Necessities never respond to price at all"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Does a Price Rise Pay?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Total revenue",
+            "Price effect versus quantity effect",
+            "Elasticity revenue rule"
+          ],
+          "target_mental_model": "Weighs the gain rectangle against the loss rectangle to derive whether a fare, fee or rent rise increases revenue.",
+          "likely_misconceptions": [
+            "Raising the price always raises revenue"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "The Slow Burn: Supply Response and Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Price elasticity of supply",
+            "Short run versus long run",
+            "Stock adjustment"
+          ],
+          "target_mental_model": "Explains why a rent cap can look harmless in year one yet shrink rental housing by year ten.",
+          "likely_misconceptions": [
+            "What happens right after a policy is its full effect"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same capped-rent street in year one and year ten: maintained rentals versus peeling paint, units converted to owner or office use, and no new construction",
+            "why_not_mermaid": "Gradual decay and conversion are physical changes to one place; a timeline of boxes names them without letting the learner see the rental stock shrink."
+          }
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Price Floors and Unsold Surplus",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Price floor",
+            "Excess supply",
+            "Rationing the right to sell"
+          ],
+          "target_mental_model": "Mirrors the ceiling logic to predict gluts, which sellers still sell, and how they compete by other means.",
+          "likely_misconceptions": [
+            "A price floor raises every seller's income"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "The Winners-and-Losers Ledger",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it05",
+            "ch02.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Transfer versus destroyed value",
+            "Deadweight loss",
+            "Response-chain ledger"
+          ],
+          "target_mental_model": "Writes unaided, for a new price rule, the direct effect, rationing method, behavioral responses, time path, transfers and value destroyed.",
+          "likely_misconceptions": [
+            "Price controls only move money around, so one group's loss is another's equal gain"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Spillovers and Shared Resources",
+      "summary": "When costs or benefits land on people outside a decision, privately sensible choices can overshoot or undershoot what is best overall.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Generator Next Door: Externalities",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "External cost",
+            "External benefit",
+            "Private versus social margin"
+          ],
+          "target_mental_model": "Adds bystanders' costs or benefits to the decider's margin and predicts over-doing or under-doing.",
+          "likely_misconceptions": [
+            "A voluntary trade cannot harm anyone",
+            "The right amount of any harmful activity is zero"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A buyer and seller happily completing a deal at a food stall while its generator smoke drifts onto a neighbor's drying laundry; the neighbor is no part of the deal",
+            "why_not_mermaid": "The spatial separation between the deal and the damage is the concept; an arrow diagram makes the bystander look like just another participant."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Pricing or Capping the Harm",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Corrective per-unit charge",
+            "Tradable permit cap",
+            "Least-cost abatement"
+          ],
+          "target_mental_model": "Predicts who cuts, and by how much, under a per-unit charge, a uniform rule and tradable permits.",
+          "likely_misconceptions": [
+            "Requiring every firm to cut equally is the cheapest route",
+            "Permit trading lets total pollution rise above the cap"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Bargaining over Spillovers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Property-right assignment",
+            "Coase bargaining",
+            "Transaction costs"
+          ],
+          "target_mental_model": "Predicts when neighbors can bargain to the efficient level, who pays whom, and when large numbers make bargaining collapse.",
+          "likely_misconceptions": [
+            "Only a government mandate can correct a spillover",
+            "If bargaining reaches the same level, it matters to nobody who holds the right"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "The Crowded Fishing Bay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Common resource",
+            "Tragedy of the commons",
+            "Access rules and quotas"
+          ],
+          "target_mental_model": "Simulates each fisher's next-boat decision to show how individually sensible choices deplete the catch, and tests which rule stops it.",
+          "likely_misconceptions": [
+            "People will naturally conserve a resource they all depend on"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Public Goods and Free Riding",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Rivalry",
+            "Excludability",
+            "Free riding"
+          ],
+          "target_mental_model": "Classifies a good by rivalry and excludability and predicts underprovision or overuse.",
+          "likely_misconceptions": [
+            "Anything a government provides is a public good"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Market Power and Industrial Organization",
+      "summary": "A seller big enough to move the price faces a different margin, which changes output, pricing, entry and the right regulation.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Only Pharmacy in Town",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Market power",
+            "Marginal revenue",
+            "Price cut on earlier units"
+          ],
+          "target_mental_model": "Derives why one more sale earns less than its price when the price must drop for every customer.",
+          "likely_misconceptions": [
+            "A seller with market power earns the full price on each extra sale"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Monopoly Output and Markup",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it08",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Marginal revenue equals marginal cost rule",
+            "Markup",
+            "Monopoly deadweight loss"
+          ],
+          "target_mental_model": "Finds the profit-maximizing quantity and price from a table or straight-line demand, derived in place, and identifies the worthwhile trades blocked.",
+          "likely_misconceptions": [
+            "A monopolist charges the highest price it can name"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Same Product, Different Prices",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Price discrimination",
+            "Segmenting by elasticity",
+            "Resale prevention",
+            "Self-selection menu"
+          ],
+          "target_mental_model": "Predicts who pays more under discounts, product versions and personalized prices, and whether output rises.",
+          "likely_misconceptions": [
+            "Price discrimination always destroys total value"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Why Rivals Do or Don't Show Up",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Average cost with fixed costs",
+            "Entry and profit erosion",
+            "Barriers to entry",
+            "Natural monopoly"
+          ],
+          "target_mental_model": "Predicts whether high profit will attract entrants or persist because of scale or legal barriers.",
+          "likely_misconceptions": [
+            "Rivals will always appear wherever profits are high",
+            "More firms always means lower cost and price"
+          ],
+          "spiral_links": [
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cutaway street with two complete, half-used water-main networks side by side, annotated to show the fixed cost paid twice to serve the same households",
+            "why_not_mermaid": "Duplicated infrastructure under one street is physical; nodes and edges cannot show that the second set of pipes is largely wasted."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Platforms and Network Effects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Network effect",
+            "Two-sided market",
+            "Cross-side subsidy",
+            "Switching cost"
+          ],
+          "target_mental_model": "Predicts why an app may charge one side little or nothing and why an early leader can stay ahead.",
+          "likely_misconceptions": [
+            "A price below cost is always irrational or meant to destroy rivals"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Regulating Market Power",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Price cap on a monopoly",
+            "Cost-plus regulation",
+            "Antitrust remedy"
+          ],
+          "target_mental_model": "Shows when a cap raises a monopolist's output instead of causing shortage, and predicts how each rule changes the firm's incentive to cut cost.",
+          "likely_misconceptions": [
+            "Every price ceiling creates a shortage",
+            "Cost-plus pricing gives a firm a reason to save money"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it08",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Work, Wages, and Platform Labor",
+      "summary": "A wage is a price on time and effort, so each pay rule changes who works, how long, and at what.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Why Hire One More Worker?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Diminishing marginal product",
+            "Marginal revenue product",
+            "Hiring rule"
+          ],
+          "target_mental_model": "Derives the value of each added worker and predicts how many a price-taking firm hires at a given wage.",
+          "likely_misconceptions": [
+            "Pay reflects how important or hard a job is, regardless of what one more worker adds"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Supplying Hours: The Surge-Pay Response",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Whether to work versus how many hours",
+            "Substitution effect",
+            "Income effect"
+          ],
+          "target_mental_model": "Predicts how surge pay draws in new riders while some already working may log off earlier.",
+          "likely_misconceptions": [
+            "A higher wage always makes each worker supply more hours"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Labor Shifts and Wage Gaps",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Equilibrium wage",
+            "Labor demand and supply shifts",
+            "Compensating differential"
+          ],
+          "target_mental_model": "Forecasts wages and employment after migration, automation or a change in job risk, including new demand that the shift may create.",
+          "likely_misconceptions": [
+            "There is a fixed number of jobs, so each newcomer displaces one worker"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The One-Employer Town",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Monopsony",
+            "Marginal cost of hiring above the wage",
+            "Wage below marginal revenue product"
+          ],
+          "target_mental_model": "Derives why an employer who must raise everyone's pay to attract one more worker hires fewer people at a lower wage.",
+          "likely_misconceptions": [
+            "Only sellers can hold market power"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Minimum Wage: Diagnose Before You Predict",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Minimum wage as a price floor",
+            "Monopsony employment effect",
+            "Non-wage adjustment margins"
+          ],
+          "target_mental_model": "Predicts employment effects by first diagnosing employer power and floor height, then traces hours, benefits, prices and hiring standards.",
+          "likely_misconceptions": [
+            "A minimum wage always destroys jobs",
+            "A minimum wage helps every low-wage worker"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch02.it08",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Paying for Performance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Principal–agent problem",
+            "Piece rate versus hourly pay",
+            "Multitasking distortion"
+          ],
+          "target_mental_model": "Predicts what a worker will over-do and under-do under a pay rule, such as speed at the expense of safety.",
+          "likely_misconceptions": [
+            "Stronger incentives always improve performance"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Platform Pay and Rider Flooding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch05.it02",
+            "ch05.it04",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Free entry dilutes earnings",
+            "Utilization and idle time",
+            "Contractor status and shifted costs"
+          ],
+          "target_mental_model": "Simulates how a higher per-trip rate, fee change or pay guarantee ripples through rider entry, waiting time and net hourly earnings.",
+          "likely_misconceptions": [
+            "A higher per-trip rate permanently raises riders' hourly earnings"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same restaurant strip before and after a per-trip pay raise: a few busy delivery riders versus a curb crowded with idle riders sharing the same number of orders",
+            "why_not_mermaid": "Falling utilization is a crowding effect; a causal-loop diagram only asserts it, while a scene lets the learner count more riders per order."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Hidden Information",
+      "summary": "When one side knows what the other cannot see, good quality and careful behavior can be driven out, and competition alone need not repair it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Used Motorbike Nobody Trusts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Asymmetric information",
+            "Adverse selection",
+            "Market unraveling"
+          ],
+          "target_mental_model": "Iterates buyers' average-value offers against sellers' minimums and watches good bikes leave round by round.",
+          "likely_misconceptions": [
+            "A competitive market self-corrects when sellers know more than buyers",
+            "Buyers can pay the average value and everyone keeps trading"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A used-motorbike lot across successive rounds: bikes look alike to buyers while cutaways show the engine condition sellers know; owners of sound bikes wheel them away as the offer drops",
+            "why_not_mermaid": "The buyer's view and the seller's view of the same bikes must be seen at once; a loop diagram cannot show which items are indistinguishable to whom."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Insurance Spiral",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Risk pool",
+            "Break-even premium",
+            "Premium spiral",
+            "Pooling rules and mandates"
+          ],
+          "target_mental_model": "Computes the break-even premium as low-risk members quit and predicts what mandates or group pooling change.",
+          "likely_misconceptions": [
+            "Raising the premium will always cover rising costs"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Moral Hazard: Behavior After the Deal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Hidden action",
+            "Moral hazard",
+            "Deductibles and monitoring"
+          ],
+          "target_mental_model": "Separates hidden traits before a contract from hidden actions after it, and predicts behavior under each contract term.",
+          "likely_misconceptions": [
+            "Moral hazard just means people being dishonest",
+            "Adverse selection and moral hazard are the same problem"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Signals and Screens",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Costly signal",
+            "Screening menu",
+            "Separating versus pooling"
+          ],
+          "target_mental_model": "Tests whether a warranty, credential or menu is cheaper for good types than for bad ones and so truly separates them.",
+          "likely_misconceptions": [
+            "Any claim of quality informs buyers, even one that is free to fake"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Ratings, Reputation, and Certification",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Reputation from repeat dealing",
+            "Third-party certification",
+            "Gaming the fix"
+          ],
+          "target_mental_model": "Matches a remedy to the specific information gap and predicts how that remedy can itself be exploited.",
+          "likely_misconceptions": [
+            "Online ratings eliminate information asymmetry"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Strategic Choice: Games and Auctions",
+      "summary": "When your best move depends on what others do, look for outcomes that no player wants to leave alone.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Two Stalls, One Street",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "reading a simple table"
+          ],
+          "concepts_introduced": [
+            "Strategic interdependence",
+            "Payoff table",
+            "Best response"
+          ],
+          "target_mental_model": "Turns a two-seller story into a payoff table and marks each side's best reply to every rival move.",
+          "likely_misconceptions": [
+            "My rival's choice stays fixed whatever I do"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Dominance and Nash Equilibrium",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Dominant strategy",
+            "Nash equilibrium",
+            "Unilateral deviation test"
+          ],
+          "target_mental_model": "Finds and verifies every stable cell by testing whether any one player gains by switching alone.",
+          "likely_misconceptions": [
+            "Equilibrium is the outcome with the largest total payoff"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Prisoner's Dilemma in Markets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Prisoner's dilemma",
+            "Private versus joint interest",
+            "Changing payoffs"
+          ],
+          "target_mental_model": "Spots the dilemma in price cuts, ad spending or overfishing and designs a rule that changes each best response.",
+          "likely_misconceptions": [
+            "Rational players cooperate whenever both would benefit"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Coordination and Standoffs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Multiple equilibria",
+            "Coordination game",
+            "Focal point",
+            "Game of chicken"
+          ],
+          "target_mental_model": "Predicts what selects among several stable outcomes, such as standards, history, expectations or commitment.",
+          "likely_misconceptions": [
+            "Every game has exactly one equilibrium",
+            "Players will naturally land on the best equilibrium"
+          ],
+          "spiral_links": [
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Inspectors and Rule-Breakers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "No pure-strategy equilibrium",
+            "Mixed strategy",
+            "Indifference condition"
+          ],
+          "target_mental_model": "Derives each side's mixing rate from the other's indifference and sees why a bigger fine can change checking frequency rather than cheating frequency.",
+          "likely_misconceptions": [
+            "The size of the fine alone sets how often people break a rule"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Moving First: Threats and Commitment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Game tree and backward induction",
+            "Credible threat",
+            "Commitment"
+          ],
+          "target_mental_model": "Solves an entry game from the last move back and predicts whether an incumbent's price-war threat deters.",
+          "likely_misconceptions": [
+            "A loud threat deters even when carrying it out would hurt the threatener"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An army that has burned its own boats facing an opponent who now knows retreat is impossible, mapped explicitly to an incumbent sinking money into capacity it cannot resell",
+            "why_not_mermaid": "A game tree shows pruned branches but not why destroying your own option can change the other side's choice; the analogy makes irreversibility tangible."
+          }
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Bidding in a Second-Price Auction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Private value",
+            "Second-price sealed bid",
+            "Truthful bidding dominance"
+          ],
+          "target_mental_model": "Argues case by case that bidding one's true value is never worse than bidding below or above it.",
+          "likely_misconceptions": [
+            "Bidding above my value can only help because the winner pays the second price"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "First-Price Shading and the Winner's Curse",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch06.it01",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Bid shading",
+            "Common value",
+            "Winner's curse"
+          ],
+          "target_mental_model": "Predicts why the highest estimate tends to be too high and how bidders should discount for what winning reveals.",
+          "likely_misconceptions": [
+            "Winning confirms that my estimate was right"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch06.it01",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Price Wars and Unaided Market Diagnosis",
+      "summary": "Combine margins, responses, information and strategy to forecast what buyers, workers and rivals do next without a worked template.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Gas Stations Across the Road",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Price competition with identical goods",
+            "Undercutting spiral",
+            "Price driven to marginal cost"
+          ],
+          "target_mental_model": "Simulates alternating best-response price cuts until no further undercut pays.",
+          "likely_misconceptions": [
+            "Only a market with many firms can force price down to cost"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two identical fuel stations facing each other with visible price boards, drivers streaming to whichever board is slightly lower",
+            "why_not_mermaid": "The all-or-nothing flow of customers across one road is a spatial setup that motivates best responses before any payoff table appears."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Choosing Capacity: Cournot Rivalry",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it02",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Residual demand",
+            "Quantity best response",
+            "Cournot equilibrium"
+          ],
+          "target_mental_model": "Derives each firm's best output from the demand left over and compares the result with monopoly and competitive outcomes.",
+          "likely_misconceptions": [
+            "A rival's output has no effect on my best output"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Escaping the Price War",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it05",
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Product differentiation",
+            "Capacity limits",
+            "Price-matching guarantee"
+          ],
+          "target_mental_model": "Diagnoses which feature (brand, capacity, switching cost or price-match promise) blunts undercutting.",
+          "likely_misconceptions": [
+            "A price-matching guarantee must lower prices for buyers"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it05",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Repeat Rivals and Tacit Collusion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it06",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Repeated game",
+            "Punishment strategy",
+            "Conditions that break collusion"
+          ],
+          "target_mental_model": "Weighs a one-time gain from undercutting against future losses to predict when high prices hold without any agreement.",
+          "likely_misconceptions": [
+            "Matching high prices prove a secret agreement",
+            "A cartel agreement enforces itself once made"
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Building Your Diagnosis Protocol",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch03.it02",
+            "ch04.it06",
+            "ch05.it05",
+            "ch05.it07",
+            "ch06.it05",
+            "ch07.it08",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Actor-and-margin map",
+            "Market-failure screen",
+            "Assumptions that flip the forecast"
+          ],
+          "target_mental_model": "Writes from memory a checklist: who decides at which margin, what fails (spillover, power, information, strategy), what adjusts next, and which assumption would reverse the forecast.",
+          "likely_misconceptions": [
+            "One favorite model fits every case",
+            "A policy's stated goal tells you its effect"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it08",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Unseen Cases, Unaided",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Model selection for a novel case",
+            "Interacting market failures"
+          ],
+          "target_mental_model": "Produces from a blank page the equilibrium, second-order effects, failure modes and a remedy for an unfamiliar pricing rule, regulation, labor shock and rivalry, then revisits the four opening predictions.",
+          "likely_misconceptions": [
+            "A real case contains only one market failure at a time",
+            "Fixing one failure leaves the other incentives unchanged"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
