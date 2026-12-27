@@ -1,0 +1,248 @@
+{
+  "topic": "reasoning_02_risk_uncertainty_decision_analysis",
+  "label": "Reasoning 02 - Risk, Uncertainty & Decision Analysis",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Numbers and Code You Will Reason With",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Out of How Many? Proportions and Percentages"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Multipliers, Compounding and Roots"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mean, Weighted Mean and Median"
+        },
+        {
+          "item_index": 4,
+          "item_title": "First Programs: Variables and Loops"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Making Chance Happen in Code"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Thousands of Runs: Lists, Functions and Histograms"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Decisions as Trees",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Choices, Chances and Consequences"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Drawing a Decision Tree"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Good Decision, Bad Outcome"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Known Chances, Contested Chances and Missing Branches"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Counting Futures: Probability, Expected Value and the First Ruin Bet",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Probability as a Share of Futures"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Multiplying Along Paths, Adding Across Them"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Expected Value from Repeated Plays"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rolling Back the Tree"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Flip Points: How Wrong Can a Number Be?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Ruin Bet: Great Average, Shrinking Players"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Calibration: Testing Your Own Confidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Your First Calibration Test"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Calibration Tables"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reference Classes and Base Rates"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Scoring Forecasts with the Brier Score"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Breaking Down and Combining Forecasts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Bayesian Updating from Counts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Among the Alarms, How Many Are Real?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deriving Bayes' Rule"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Odds and Likelihood Ratios"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Chains of Evidence and Echoes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Learning a Failure Rate from a Short Record"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Ergodicity: One Life Is Not the Average",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Crowd Average Versus Lifetime Average"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Growth Along One Path"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ruin and Repeated Exposure"
+        },
+        {
+          "item_index": 4,
+          "item_title": "How Much to Stake"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sharing Risk and Hidden Common Causes"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Fat Tails and Extreme Events",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Many Small Pushes Make a Bell"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Spread and Sigma Claims"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Fat Tails and Power Laws"
+        },
+        {
+          "item_index": 4,
+          "item_title": "When the Average Will Not Settle"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What Fattens a Tail"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Reading Tail Summaries"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Formal Decision Rules",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Risk Attitude and Certainty Equivalents"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Utility and Expected Utility"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Is Information Worth?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Choosing Without Trustworthy Odds"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Irreversibility, Precaution and Staged Bets"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Auditing High-Stakes Memos Unaided",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reconstructing the Real Decision"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Auditing Probabilities and Evidence"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Stress-Testing for Ruin and Tails"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Writing a Defensible Verdict"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone: Unseen Memos, No Scaffolding"
+        }
+      ]
+    }
+  ]
+}

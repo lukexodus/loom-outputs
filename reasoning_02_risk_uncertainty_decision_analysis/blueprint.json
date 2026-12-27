@@ -1,0 +1,1324 @@
+{
+  "schema_version": 2,
+  "topic": "Reasoning 02 - Risk, Uncertainty & Decision Analysis",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen high-stakes forecast, strategic bet, or policy risk memo, evaluate the decision unaided using expected value, Bayesian updating, ergodicity, and fat-tail failure modes.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "arithmetic with whole, decimal and negative numbers using a calculator",
+    "rearranging a single equation",
+    "basic computer use: files and a text editor",
+    "reading plain-English prose"
+  ],
+  "pretraining_gaps": [
+    "proportions, percentages and natural frequencies",
+    "multipliers, compounding, powers and roots",
+    "mean, weighted mean and median",
+    "writing minimal Python from a blank file: variables, loops, branches, random draws, lists and functions",
+    "building and reading histograms"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Numbers and Code You Will Reason With",
+      "summary": "Every later judgment rests on counting cases, multiplying changes and letting a program repeat chance thousands of times.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Out of How Many? Proportions and Percentages",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "arithmetic with whole, decimal and negative numbers using a calculator"
+          ],
+          "concepts_introduced": [
+            "proportion as part out of whole",
+            "fraction, decimal and percent conversion",
+            "natural frequency"
+          ],
+          "target_mental_model": "Restate any percentage as a count out of 1,000 imagined cases and name the group it is a share of.",
+          "likely_misconceptions": [
+            "A percentage is meaningful without knowing what it is a percentage of"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Multipliers, Compounding and Roots",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "percentage change as a multiplier",
+            "compounding by repeated multiplication",
+            "powers and roots"
+          ],
+          "target_mental_model": "Predict the end value of a run of gains and losses by multiplying factors, and find the single per-step factor that reaches the same end value.",
+          "likely_misconceptions": [
+            "A 50% loss is cancelled by a 50% gain"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Mean, Weighted Mean and Median",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "mean",
+            "weighted mean",
+            "median"
+          ],
+          "target_mental_model": "Derive the weighted mean from a fully listed data set and predict when one huge value drags the mean far from the median.",
+          "likely_misconceptions": [
+            "The average describes the typical case"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "First Programs: Variables and Loops",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic computer use: files and a text editor",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "variable assignment",
+            "for loop",
+            "printed output"
+          ],
+          "target_mental_model": "Write from a blank file a loop that compounds a starting balance, and trace each value before running it.",
+          "likely_misconceptions": [
+            "The = sign states an equality instead of overwriting a stored value"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Making Chance Happen in Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "random draw",
+            "if/else branch",
+            "tally counter"
+          ],
+          "target_mental_model": "Write a weighted-coin simulator unaided and estimate the chance of heads from its counts.",
+          "likely_misconceptions": [
+            "A short run of flips must already match the long-run proportion"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Thousands of Runs: Lists, Functions and Histograms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "list of results",
+            "function",
+            "histogram of a distribution"
+          ],
+          "target_mental_model": "Wrap one trial in a function, run it thousands of times and read the middle, spread and extremes from the histogram.",
+          "likely_misconceptions": [
+            "One simulated run shows what will happen"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Decisions as Trees",
+      "summary": "Every high-stakes memo hides a tree of choices, chance events and consequences that can be drawn before any formula is used.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Choices, Chances and Consequences",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "reading plain-English prose"
+          ],
+          "concepts_introduced": [
+            "choice we control",
+            "chance event we do not control",
+            "consequence"
+          ],
+          "target_mental_model": "Sort every claim in a short memo into what is chosen, what the world decides and what someone ends up with.",
+          "likely_misconceptions": [
+            "Whatever happens next is a result of the choice alone"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Four side-by-side end scenes of one storm-evacuation call: evacuated and the storm hits, evacuated and it misses, stayed and it hits, stayed and it misses.",
+            "why_not_mermaid": "The tree structure stays in Mermaid; the picture makes each leaf a lived consequence instead of a text label."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Drawing a Decision Tree",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "decision and chance nodes",
+            "path to a leaf",
+            "branches that cover every case exactly once"
+          ],
+          "target_mental_model": "Draw from a paragraph, without a template, a tree whose chance branches never overlap and never leave a case out.",
+          "likely_misconceptions": [
+            "The unlikely 'everything else' branch can be left off"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Good Decision, Bad Outcome",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "decision quality",
+            "outcome quality",
+            "information available at the time"
+          ],
+          "target_mental_model": "Judge a past call using only the tree that could have been drawn then, whichever leaf actually happened.",
+          "likely_misconceptions": [
+            "A bad outcome proves the decision was bad"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Known Chances, Contested Chances and Missing Branches",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "risk with well-founded chances",
+            "deep uncertainty",
+            "model error"
+          ],
+          "target_mental_model": "Label each chance node as having well-founded, contestable or indefensible chances, and propose branches the memo omitted.",
+          "likely_misconceptions": [
+            "A number printed in a memo means the chances are known"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Counting Futures: Probability, Expected Value and the First Ruin Bet",
+      "summary": "Probabilities are shares of imagined futures and expected value is their average, which is not always what one player gets.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Probability as a Share of Futures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "long-run proportion",
+            "degree of belief",
+            "complement rule"
+          ],
+          "target_mental_model": "Translate a one-off probability into 100 imagined futures and derive the chance of it not happening by counting the rest.",
+          "likely_misconceptions": [
+            "A 70% forecast was simply wrong if the event did not happen"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Multiplying Along Paths, Adding Across Them",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "multiply along a path",
+            "add across paths",
+            "independence versus dependence"
+          ],
+          "target_mental_model": "Derive both rules by pushing 1,000 cases through a tree, and detect when one branch changes the chances on the next.",
+          "likely_misconceptions": [
+            "The chance of two events both happening is always the product of their separate chances"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Expected Value from Repeated Plays",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "net payoff",
+            "expected value",
+            "break-even probability"
+          ],
+          "target_mental_model": "Derive expected value by totalling 1,000 plays and dividing, then rearrange it to find the probability at which a bet breaks even.",
+          "likely_misconceptions": [
+            "Expected value is the result to expect on a single play"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Rolling Back the Tree",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "fold-back procedure",
+            "expected value of each choice",
+            "dominated option"
+          ],
+          "target_mental_model": "Value every choice in a multi-stage tree unaided and strike out any option that another one matches or beats in every case.",
+          "likely_misconceptions": [
+            "The option with the largest possible payoff has the highest expected value"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Flip Points: How Wrong Can a Number Be?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "flip point",
+            "one-input-at-a-time sensitivity"
+          ],
+          "target_mental_model": "Solve for the input value at which the preferred choice changes and judge whether the truth could plausibly lie past it.",
+          "likely_misconceptions": [
+            "A precise-looking expected value means the recommendation is robust"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "The Ruin Bet: Great Average, Shrinking Players",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "all-in repeated bet",
+            "ruin",
+            "mean player versus median player"
+          ],
+          "target_mental_model": "Write a simulation of a +50% / -40% all-in coin bet and record how the mean and median players diverge before the theory explains why.",
+          "likely_misconceptions": [
+            "A positive expected value makes a bet safe to repeat"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A gaming hall after many rounds of the same bet: a rare player sits behind towering chip stacks while most hold only a few chips.",
+            "why_not_mermaid": "Lopsided wealth across a crowd is a spatial impression that boxes and arrows cannot carry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Calibration: Testing Your Own Confidence",
+      "summary": "Stated confidence is a testable claim, and scoring many forecasts shows how far it sits from the truth.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Your First Calibration Test",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "resolvable forecast",
+            "confidence level",
+            "hit rate"
+          ],
+          "target_mental_model": "Write forecasts with clear deadlines and probabilities, then compare how sure you said you were with how often you were right.",
+          "likely_misconceptions": [
+            "Higher confidence means higher accuracy",
+            "Feeling certain is evidence of being right"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two forecasters side by side: one turns a certainty dial to maximum above a record wall full of misses, the other sets a modest dial above a record that matches it.",
+            "why_not_mermaid": "The gap between how sure someone looks and how the record turned out is a visual juxtaposition, not a process."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Calibration Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "confidence bins",
+            "calibration gap",
+            "small-sample noise"
+          ],
+          "target_mental_model": "Code a calibration table from a forecast log and decide whether each gap signals over- or underconfidence or simply too few cases.",
+          "likely_misconceptions": [
+            "A couple of surprises prove a forecaster is miscalibrated"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Reference Classes and Base Rates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "reference class",
+            "base rate",
+            "outside view before case-specific adjustment"
+          ],
+          "target_mental_model": "Start a forecast from how often similar cases turned out, compare rival reference classes and justify each adjustment with evidence.",
+          "likely_misconceptions": [
+            "This case is unique, so past frequencies do not apply",
+            "The first reference class found is the right one"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Scoring Forecasts with the Brier Score",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Brier score",
+            "proper scoring rule",
+            "skill beyond the base rate"
+          ],
+          "target_mental_model": "Derive the expected penalty for each probability you could report, tabulate it in code and show that honest reporting scores best.",
+          "likely_misconceptions": [
+            "Always quoting the base rate is skilled forecasting because it is calibrated"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Breaking Down and Combining Forecasts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "decomposition into linked steps",
+            "chain of required conditions",
+            "averaging independent forecasts"
+          ],
+          "target_mental_model": "Rebuild a headline forecast as a chain of smaller ones and see how several likely steps can make an unlikely whole.",
+          "likely_misconceptions": [
+            "A plan made of individually likely steps is itself likely"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Bayesian Updating from Counts",
+      "summary": "New evidence should move a forecast only as far as that evidence is more common in one possible world than in another.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Among the Alarms, How Many Are Real?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "conditional probability",
+            "detection rate and false-alarm rate",
+            "reversing the condition"
+          ],
+          "target_mental_model": "Push 1,000 cases through a test tree, count what share of alarms are real and explain why it differs from the detection rate.",
+          "likely_misconceptions": [
+            "The chance of an alarm given a problem equals the chance of a problem given an alarm"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A sieve working through a heap that hides a few gold flakes among many look-alike pebbles: it keeps the gold, yet what it holds is mostly pebbles.",
+            "why_not_mermaid": "The base-rate effect is about the relative bulk of two piles, which the eye reads spatially."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Deriving Bayes' Rule",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "prior",
+            "likelihood",
+            "posterior"
+          ],
+          "target_mental_model": "Derive Bayes' rule step by step from two ways of counting the same cases, then apply it to a new situation unaided.",
+          "likely_misconceptions": [
+            "Striking evidence makes the prior irrelevant"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Odds and Likelihood Ratios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "odds",
+            "likelihood ratio",
+            "odds-form update"
+          ],
+          "target_mental_model": "Derive posterior odds from counts, update a belief in one multiplication and tell strong evidence from nearly worthless evidence.",
+          "likely_misconceptions": [
+            "Evidence that fits a hypothesis must support it"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Chains of Evidence and Echoes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "sequential updating",
+            "independent evidence",
+            "double counting"
+          ],
+          "target_mental_model": "Chain updates across several reports and discount those that trace back to a single source.",
+          "likely_misconceptions": [
+            "Five reports saying the same thing are five separate pieces of evidence"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Learning a Failure Rate from a Short Record",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "grid of candidate rates",
+            "posterior spread",
+            "zero observed failures"
+          ],
+          "target_mental_model": "Write a grid update in code and show that 20 trials with no failures still leave meaningful failure rates plausible.",
+          "likely_misconceptions": [
+            "No failures so far means the failure rate is essentially zero"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Ergodicity: One Life Is Not the Average",
+      "summary": "The average across many people can point the opposite way from what happens to one person over time.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Crowd Average Versus Lifetime Average",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "ensemble average",
+            "time average",
+            "ergodic versus non-ergodic"
+          ],
+          "target_mental_model": "Predict whether averaging many players who each play once says anything about one player who plays many rounds.",
+          "likely_misconceptions": [
+            "Average outcomes across a population equal what one individual will get over time"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left, a row of copies of one person each flipping a coin at the same moment; right, that person alone flipping round after round along a path as the coin pile changes.",
+            "why_not_mermaid": "The two kinds of averaging differ in direction, across people versus along time, which is a spatial contrast."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Growth Along One Path",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "per-round growth factor",
+            "volatility drag",
+            "irrelevance of win-loss order"
+          ],
+          "target_mental_model": "Derive the typical per-round factor from counts of wins and losses (about 0.95 for the +50% / -40% bet) and predict growth or decay.",
+          "likely_misconceptions": [
+            "A positive average return guarantees long-run growth"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Ruin and Repeated Exposure",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "absorbing state",
+            "cumulative risk over many exposures",
+            "survival probability"
+          ],
+          "target_mental_model": "Derive the chance of at least one catastrophe over many exposures and show that a 1% yearly risk is about 40% over 50 years.",
+          "likely_misconceptions": [
+            "A 1% annual risk is negligible over a system's lifetime"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A walker crossing a frozen lake with hidden thin patches: each step is probably safe, but one fall ends the whole journey.",
+            "why_not_mermaid": "Irreversibility reads as a physical hole that later good steps cannot undo."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "How Much to Stake",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "bet fraction",
+            "growth-optimal (Kelly) fraction",
+            "overbetting"
+          ],
+          "target_mental_model": "Write code that sweeps the fraction staked, locate the fastest-growth fraction numerically and show where larger stakes turn growth negative.",
+          "likely_misconceptions": [
+            "A bigger stake on a favorable bet always builds more long-run wealth"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Sharing Risk and Hidden Common Causes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "pooling and insurance",
+            "diversification across independent bets",
+            "common cause"
+          ],
+          "target_mental_model": "Explain when pooling turns a ruinous gamble into a livable one, and how a shared cause defeats it.",
+          "likely_misconceptions": [
+            "Spreading money across many bets always removes ruin risk"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Fat Tails and Extreme Events",
+      "summary": "Some quantities are tamed by averaging and others are ruled by their largest case, and the bell curve describes only the first kind.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why Many Small Pushes Make a Bell",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "sum of many small independent effects",
+            "bell-shaped (normal) pattern",
+            "tail of a distribution"
+          ],
+          "target_mental_model": "Write a peg-board simulation, watch the bell emerge and name the conditions a real quantity must meet to behave this way.",
+          "likely_misconceptions": [
+            "Anything measured enough times follows a bell curve"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A peg board with balls deflecting left or right at each peg and piling into a bell in the bins, thin at the far edges.",
+            "why_not_mermaid": "The bell arises from the physical geometry of many left-or-right bounces, which a flowchart cannot show."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Spread and Sigma Claims",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "standard deviation",
+            "k-sigma claim",
+            "vanishing bell tails"
+          ],
+          "target_mental_model": "Build a standard deviation step by step from deviations and unpack the bell assumption inside a 'five-sigma' or 'once in 10,000 years' claim.",
+          "likely_misconceptions": [
+            "A once-in-10,000-years figure is an observed fact rather than a model's extrapolation"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Fat Tails and Power Laws",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "fat tail",
+            "power-law doubling rule",
+            "dominance by the largest case"
+          ],
+          "target_mental_model": "Predict how much rarer an event twice as large is under a bell tail and under a power-law tail, and how much of the total one case can hold.",
+          "likely_misconceptions": [
+            "A normal distribution fits extreme events well enough"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Side-by-side crowds: adult heights, where the tallest barely stands above the rest, beside wealth drawn as height, where one figure dwarfs everyone.",
+            "why_not_mermaid": "The difference is one of relative scale, which only a side-by-side picture makes visceral."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "When the Average Will Not Settle",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "law of large numbers",
+            "running average",
+            "slow or failed convergence"
+          ],
+          "target_mental_model": "Code running averages for bell and fat-tailed draws and show why a long calm record can still miss the event that sets the mean.",
+          "likely_misconceptions": [
+            "A long quiet track record reveals the true average risk"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "What Fattens a Tail",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "correlated failure",
+            "cascade and feedback",
+            "multiplicative growth"
+          ],
+          "target_mental_model": "Spot the shared dependency, cascade or self-reinforcement in a scenario that breaks the many-small-independent-pushes condition.",
+          "likely_misconceptions": [
+            "Components that rarely fail alone will rarely fail together"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Reading Tail Summaries",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "exceedance probability and return period",
+            "percentile loss",
+            "average loss beyond the threshold"
+          ],
+          "target_mental_model": "Convert a return period into lifetime exposure and, for a '99% safe' claim, work out what happens in the other 1%.",
+          "likely_misconceptions": [
+            "The 99th-percentile loss is the worst that can happen",
+            "A 100-year event cannot recur for another century"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Formal Decision Rules",
+      "summary": "With trees, probabilities and tails made concrete, formal rules show how stakes, missing information and unknown odds change the right choice.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Risk Attitude and Certainty Equivalents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "certainty equivalent",
+            "risk premium",
+            "risk aversion"
+          ],
+          "target_mental_model": "Name the sure amount you would swap a gamble for and explain when accepting less than expected value is sound.",
+          "likely_misconceptions": [
+            "Turning down a positive-expected-value bet is always irrational"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Utility and Expected Utility",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "utility of an outcome",
+            "expected utility",
+            "diminishing value of money"
+          ],
+          "target_mental_model": "Derive an expected-utility ranking from a square-root or stated utility table and compare it with the expected-value and growth-rate rankings.",
+          "likely_misconceptions": [
+            "Utility is just money under another name"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "What Is Information Worth?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "value of perfect information",
+            "value of imperfect information",
+            "decision relevance"
+          ],
+          "target_mental_model": "Derive the most a study or test is worth by comparing the tree with and without it, updating the chances after each signal.",
+          "likely_misconceptions": [
+            "More information is always worth getting"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Choosing Without Trustworthy Odds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "payoff table of choices by states",
+            "maximin",
+            "minimax regret"
+          ],
+          "target_mental_model": "Apply several odds-free rules to one table and explain what each protects against and why they disagree.",
+          "likely_misconceptions": [
+            "Giving unknown scenarios equal odds is a neutral move",
+            "Without probabilities no reasoned choice is possible"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Irreversibility, Precaution and Staged Bets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch06.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "irreversible harm",
+            "staged commitment",
+            "capped downside with open upside"
+          ],
+          "target_mental_model": "Redesign an all-or-nothing plan so that no single surprise is fatal while most of the upside stays open.",
+          "likely_misconceptions": [
+            "Precaution always means doing nothing"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it05",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A door that clicks shut and locks behind a walker, beside a door that swings both ways, standing for irreversible and reversible commitments.",
+            "why_not_mermaid": "Reversibility maps onto a familiar bodily experience that a process diagram abstracts away."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Auditing High-Stakes Memos Unaided",
+      "summary": "A repeatable audit turns an unfamiliar forecast, strategic bet or policy memo into a defended verdict.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Reconstructing the Real Decision",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "unstated alternatives including doing nothing",
+            "ledger of numbers and sources",
+            "who bears the downside"
+          ],
+          "target_mental_model": "Turn an unseen memo into an explicit tree with every number sourced, omitted options added and each affected party's exposure named.",
+          "likely_misconceptions": [
+            "The options a memo presents are the only options"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Auditing Probabilities and Evidence",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch03.it05",
+            "ch04.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "base-rate and track-record check",
+            "updating check",
+            "source-independence check"
+          ],
+          "target_mental_model": "Grade each probability in a memo as supported, wrongly updated or unsupported, and replace weak ones with a defended range.",
+          "likely_misconceptions": [
+            "An expert's confidence substitutes for a track record"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Stress-Testing for Ruin and Tails",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch02.it05",
+            "ch05.it05",
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "ruin screen",
+            "tail-assumption check",
+            "flip points under heavier tails"
+          ],
+          "target_mental_model": "Determine unaided whether a recommendation survives repeated exposure, a common cause and a fatter tail than the memo assumes.",
+          "likely_misconceptions": [
+            "If the most likely scenario is fine, the plan is fine"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch05.it03",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An engineer loading a model bridge with ever-heavier trucks until a hidden weak joint begins to crack.",
+            "why_not_mermaid": "Stress testing is intuitive as physical load finding a weak point, which boxes and arrows cannot convey."
+          }
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Writing a Defensible Verdict",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "recommendation with stated flip points",
+            "evidence that would change the verdict",
+            "calibrated confidence statement"
+          ],
+          "target_mental_model": "Write a one-page verdict stating the choice, key assumptions, flip points, confidence and the next information worth paying for.",
+          "likely_misconceptions": [
+            "A good evaluation ends in an unconditional yes or no"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it04",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone: Unseen Memos, No Scaffolding",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "transfer across forecast, strategic-bet and policy memos",
+            "unprompted method selection"
+          ],
+          "target_mental_model": "Given unseen memos of all three types, choose and apply the right tools unaided and defend each verdict against a rival reading.",
+          "likely_misconceptions": [
+            "Expected value alone settles every high-stakes decision"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it02",
+            "ch05.it01",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
