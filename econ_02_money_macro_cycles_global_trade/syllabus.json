@@ -1,0 +1,276 @@
+{
+  "topic": "econ_02_money_macro_cycles_global_trade",
+  "label": "Econ 02 - Money, Macro Cycles & Global Trade",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pretraining: Tools for Reading an Economy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading a Headline: Percent, Percentage Points, and Shares"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What Money Buys: Indexes, Compounding, and Real Values"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading a Graph Without Fooling Yourself"
+        },
+        {
+          "item_index": 4,
+          "item_title": "How a Price Forms: Supply and Demand"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Tubs and Taps: Stocks and Flows"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Two Sides of Every Claim: Balance Sheets"
+        },
+        {
+          "item_index": 7,
+          "item_title": "IOUs Over Time: Interest, Rollover, and Default"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Where Money Comes From",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Northern Rock Queues (2007): What Is in Your Account?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Loan That Creates Its Own Deposit"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Paying Across Banks: Reserves and Settlement"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What Stops Banks Lending Without Limit?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Silicon Valley Bank 2023: Short of Cash or Short of Value?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Spending, Income, and the Business Cycle",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "2008–09: When Lending Stalls and Spending Falls"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Spending Is Income: Building GDP from Transactions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Multiplier and the Paradox of Thrift"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Potential Output and the Output Gap"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Drawing the Episodes: Aggregate Demand and Supply"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Government Budgets as a Demand Lever"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Inflation: Diagnosing a Price Shock",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Basket Behind the Headline (2021–22)"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The 1960s Boom: Demand-Pull and the Phillips Curve"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Stagflation: The 1973 and 1979 Oil Shocks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Expectations and the Wage–Price Loop"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Who Pays for a Surprise Inflation?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Hyperinflation: Zimbabwe 2007–08 and Venezuela"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Central-Bank Decisions and Transmission",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Volcker 1979–82: Breaking Inflation at a Price"
+        },
+        {
+          "item_index": 2,
+          "item_title": "How a Policy Rate Actually Gets Set"
+        },
+        {
+          "item_index": 3,
+          "item_title": "From Policy Rate to Prices: Transmission Channels"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Real Rates, Policy Stance, and Long Lags"
+        },
+        {
+          "item_index": 5,
+          "item_title": "At the Lower Bound: Quantitative Easing and Tightening"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Reading a Central-Bank Decision Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The Balance of Payments",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Long Deficits: Australia and Pre-2010 Greece"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Balance-of-Payments Ledger"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Saving, Investment, and the External Balance"
+        },
+        {
+          "item_index": 4,
+          "item_title": "From Flows to Fragility: The Foreign Asset Position"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sri Lanka 2022: When Foreign Exchange Runs Out"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Exchange-Rate Regimes and Currency Crises",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Black Wednesday 1992: What Was Britain Defending?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Defending a Line: Reserves, Rates, and Limits"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Money Chasing Returns: Interest Parity"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Real Exchange Rates and Pass-Through"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Float, Peg, or Union: The Impossible Trinity"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Thailand 1997: When a Peg Breaks"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Argentina 2001–02: Adjusting Without a Currency Lever"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Tariffs, Trade Transmission, and Trade Rules",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The 2018–19 Tariff War: Steel, Soybeans, Retaliation"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Trade Pays, and Who Loses"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tariff Transmission: Prices, Supply Chains, and Output"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Tariffs Often Miss the Trade Deficit"
+        },
+        {
+          "item_index": 5,
+          "item_title": "India at the WTO: Testing a Balance-of-Payments Defense"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Surcharge as Stand-In Devaluation: 1971 and Ecuador 2015"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Sovereign Debt, IMF Rescues, and Transfer",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Greece and Japan: Big Debts, Different Fates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Debt Dynamics: Interest, Growth, and the Primary Balance"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Debt Spirals: Euro Crisis 2010–12 and UK Gilts 2022"
+        },
+        {
+          "item_index": 4,
+          "item_title": "IMF Programs: Financing Versus Adjustment"
+        },
+        {
+          "item_index": 5,
+          "item_title": "A Diagnostic Protocol for Any Macro Episode"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Four Unseen Dossiers"
+        }
+      ]
+    }
+  ]
+}

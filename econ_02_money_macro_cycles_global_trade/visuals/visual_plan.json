@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-econ_02_money_macro_cycles_global_trade",
+  "topic_slug": "econ_02_money_macro_cycles_global_trade",
+  "topic_label": "Econ 02 - Money, Macro Cycles & Global Trade",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {},
+      "rationale": "One shared flat-schematic language lets a novice learn the visual code once and reuse it from ch00 to ch08. The bathtub introduces stocks and flows, and later reserve and currency images reuse that grammar. Variation follows visual task rather than chapter, because most chapters mix diagrams, contrasts and metaphors, so chapter_profiles is left empty. Assign profiles per item through style_ref. Use 'schematic' for ch00.it05, ch01.it03, ch03.it01, ch04.it02, ch05.it05, ch06.it05 and ch07.it03. Use 'contrast' for ch01.it02, ch02.it03, ch02.it04, ch05.it01, ch06.it02, ch06.it07 and ch08.it01. Use 'scene' for ch02.it06, ch04.it04 and ch07.it04. Any item without a style_ref uses 'base'."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Ledger Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector editorial illustration with schematic clarity",
+        "palette": [
+          "`#FAF8F3`",
+          "`#1F2A37`",
+          "`#B8C0C8`",
+          "`#1F6FB2`",
+          "`#E08A1E`",
+          "`#B3362F`"
+        ],
+        "lighting_mood": "Even, neutral, shadowless light; calm and matter-of-fact",
+        "composition": "One idea per image, with a single focal relationship. Reading order runs left to right or top to bottom. Generous negative space on an off-white ground. Labels sit directly beside their referents, with no legends or keys. Forms stay legible at phone width and in grayscale.",
+        "linework_texture": "Uniform medium-weight dark ink outlines, flat fills, no grain or gradients",
+        "typography_policy": "Short labels only (<=5 words, English), in a clean sans-serif. Use only words and figures supplied by the item spec; where none are supplied, draw no text or numbers.",
+        "recurring_elements": [
+          "Blue `#1F6FB2` marks home-currency money, bank reserves and water used as a money or stock metaphor",
+          "Orange `#E08A1E` marks foreign currency and external claims",
+          "Red `#B3362F` is reserved for wrong, blocked or warning states, always paired with a cross, padlock or barrier shape",
+          "Gray `#B8C0C8` marks background context and inactive parts",
+          "Solid arrows show movement happening now; dashed lines show boundaries or effects not yet arrived",
+          "A padlock always means present but unavailable"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds or scenery with no explanatory role",
+          "3D rendering, glossy effects, drop shadows or perspective distortion",
+          "Coin piles, piggy banks, rising-arrow clichés and dollar signs as ornament",
+          "Real brands, real people, national flags or recognizable banknote designs",
+          "Invented numbers, paragraph text or pseudo-lettering",
+          "Meaning carried by color alone"
+        ],
+        "rationale": "Stable color and line conventions cut the effort of decoding each new picture. Shape cues back up color for colorblind readers and grayscale printing."
+      },
+      {
+        "id": "schematic",
+        "name": "Cutaway and Structure Diagram",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Strict front or side orthographic view, with cutaways where the inside matters. Containers, levels and boundaries are drawn as unambiguous closed shapes. Relative sizes are exact wherever size encodes quantity: the ch03.it01 basket items keep a 6:2:1:1 visual area. Flows never cross a wall or floor they are not allowed to cross.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Characters or props that compete with the structure",
+          "Isometric views that distort levels, areas or triangle sides",
+          "Arrows that do not correspond to a real flow or pressure"
+        ],
+        "rationale": "Stocks, levels, shares and constraints are spatial claims, so geometry has to be accurate. In ch05.it05 the headline water level should look ample while the usable compartment looks very low."
+      },
+      {
+        "id": "contrast",
+        "name": "Matched Side-by-Side Contrast",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Two or three equal panels, according to the item, with identical framing, scale, viewpoint and object positions, separated by a thin divider. Only the variable being taught changes between panels. Corresponding parts align horizontally. A mistaken-story panel is grayed and carries a clear red cross that leaves its content readable. A missing option is shown in the same position, visibly closed, not omitted.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Different art styles or zoom levels between panels",
+          "Extra differences that are not part of the lesson",
+          "Visual cues that rank one case as good unless the item calls one wrong"
+        ],
+        "rationale": "Aligned panels let learners spot the decisive difference by direct comparison, without holding one image in memory while searching another."
+      },
+      {
+        "id": "scene",
+        "name": "Spare Mechanism Metaphor",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "One continuous cutaway or side view containing only the parts that map onto the economic mechanism. Simple, diverse, anonymous figures whose posture conveys effort or impatience. The cause, the delay or the constraint is the largest and highest-contrast element.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Caricatures or stereotyped figures",
+          "Comedic details such as exaggerated faces or slapstick",
+          "Extra objects that suggest mappings the analogy does not intend"
+        ],
+        "rationale": "Everyday scenes ground abstract mechanisms, but every added detail invites a false correspondence, so only mapped parts are drawn."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it05.v1",
+      "unit_id": "ch00.it05",
+      "chapter_index": 0,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_pretraining_tools_for_reading_an_economy/05_tubs_and_taps_stocks_and_flows.md",
+      "attachment_rel_base": "chapters/00_pretraining_tools_for_reading_an_economy/Attachments/ch00_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that water in a tub is measured at a moment, while tap and drain are measured over time and change the level.",
+        "subject": "A simple side-view cutaway bathtub with a tap pouring water in, an open drain letting water out, and a clearly visible water level.",
+        "composition_notes": "Tap upper left, drain lower right, level line across the middle. Direct leader lines to each labeled part. Plain background, no decoration.",
+        "labels": [
+          "Tap: inflow",
+          "Water level: stock",
+          "Drain: outflow"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The level changes only as water enters or leaves.",
+        "alt": "Side view of a bathtub with a tap adding water, a drain removing water, and the water level marked as the stock.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_where_money_comes_from/02_the_loan_that_creates_its_own_deposit.md",
+      "attachment_rel_base": "chapters/01_where_money_comes_from/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast the false idea that a saver's cash is passed to a borrower with the simultaneous creation of a bank's loan asset and deposit liability.",
+        "subject": "Two side-by-side panels. The left panel shows the mistaken story: a saver's banknotes travelling through a bank to a borrower, the whole panel clearly marked as wrong. The right panel shows one bank's two-column ledger, where a new loan card in the assets column and a new deposit card in the liabilities column appear at the same moment. No saver's money moves in the right panel.",
+        "composition_notes": "Equal-sized panels divided by a clear vertical line. Left panel is muted with a large cross. Right panel is a simple T-shaped ledger with two matching new cards level with each other, joined by one bracket to show they are created together. No arrows between the two ledger columns. No numbers or formulas.",
+        "labels": [
+          "Mistaken story: cash moves",
+          "Actual bank lending",
+          "Bank assets",
+          "Bank liabilities",
+          "New loan",
+          "New deposit"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A bank loan does not have to move a saver's money: the loan and a matching deposit are recorded together.",
+        "alt": "Left, a crossed-out scene of a saver's cash passing to a borrower. Right, a bank ledger with a new loan under assets and an equal new deposit under liabilities, appearing together.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_where_money_comes_from/03_paying_across_banks_reserves_and_settlement.md",
+      "attachment_rel_base": "chapters/01_where_money_comes_from/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that reserves move between banks on an upper level while customers hold only deposits on the lower level.",
+        "subject": "A two-floor cutaway building. The upper floor holds two locked account drawers, one for Alder Bank and one for Birch Bank, with an arrow moving tokens between them. The ground floor has two bank counters, Alder and Birch, each serving customers holding account books.",
+        "composition_notes": "Clear horizontal floor between levels. Upper-floor arrow runs from the Alder drawer to the Birch drawer. Customers cannot reach the upper floor. Direct leader lines to each label.",
+        "labels": [
+          "Central bank",
+          "Alder reserves",
+          "Birch reserves",
+          "Alder deposits",
+          "Birch deposits"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Customers move deposits downstairs; banks settle with reserves upstairs.",
+        "alt": "Two-floor diagram: customers use deposit accounts at Alder and Birch on the ground floor, while the two banks transfer reserves between their central bank accounts on the floor above.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_spending_income_and_the_business_cycle/03_the_multiplier_and_the_paradox_of_thrift.md",
+      "attachment_rel_base": "chapters/02_spending_income_and_the_business_cycle/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an action that helps one person alone can fail to help anyone when everyone does it, as when all households try to save more at once.",
+        "subject": "Two side-by-side scenes of the same stadium stand. Left: a seated crowd with a single standing spectator who has a clear view of the field over the heads in front. Right: the entire crowd standing on tiptoe, straining and uncomfortable, each view blocked about as much as when everyone was seated.",
+        "composition_notes": "Matched side view in both panels so sightlines can be compared. Draw a clear sightline from the lone stander to the field, and a blocked sightline in the all-standing panel. Short direct leader lines to labels. No team logos, no real people, no scoreboard text.",
+        "labels": [
+          "One stands: better view",
+          "Everyone stands: no gain",
+          "All more tired",
+          "Like one saver",
+          "Like everyone saving"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "What works for one person can fail when everyone does it at once.",
+        "alt": "Left, one standing spectator sees over a seated crowd. Right, the whole crowd stands and strains, and no one sees better than before.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_spending_income_and_the_business_cycle/04_potential_output_and_the_output_gap.md",
+      "attachment_rel_base": "chapters/02_spending_income_and_the_business_cycle/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the sustainable production level sits below the physical limit, so output can fall short of it or temporarily exceed it.",
+        "subject": "The same small bakery shown in three side-by-side states: quiet with a cold oven and an idle baker; steady with all ovens in normal use and a relaxed rhythm; rushed at night with tired bakers, a smoking overworked oven and a queue out the door.",
+        "composition_notes": "Three equal panels from left to right with the same room layout. Direct leader lines to the cold oven, normal shift and tired night crew.",
+        "labels": [
+          "Slack",
+          "At potential",
+          "Overheating",
+          "Idle oven",
+          "Normal shift",
+          "Unsustainable overtime"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Potential is the pace that can last, not the most that can be squeezed out.",
+        "alt": "Three views of one bakery: underused, running at a sustainable pace, and overstretched.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it06.v1",
+      "unit_id": "ch02.it06",
+      "chapter_index": 2,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_spending_income_and_the_business_cycle/06_government_budgets_as_a_demand_lever.md",
+      "attachment_rel_base": "chapters/02_spending_income_and_the_business_cycle/Attachments/ch02_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that cushioning happens without a decision, while two separate decision makers can push in opposite directions.",
+        "subject": "A dual-control car on a bumpy road: springy shock absorbers at the wheels, one driver with accelerator and brake pedals, and a second person beside them with a separate set of pedals.",
+        "composition_notes": "Side cutaway view. Direct leader lines to the road bump, the shock absorber, and each set of pedals. One driver presses the accelerator while the other presses the brake. No other text.",
+        "labels": [
+          "Demand shock",
+          "Automatic stabilizers",
+          "Government's pedals",
+          "Central bank's pedals"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Shock absorbers work without a decision; each set of pedals is someone's choice.",
+        "alt": "A cutaway car hitting a bump, with shock absorbers compressing and two people operating separate pedals in opposite ways.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_inflation_diagnosing_a_price_shock/01_the_basket_behind_the_headline_202122.md",
+      "attachment_rel_base": "chapters/03_inflation_diagnosing_a_price_shock/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an item's influence on inflation depends on its share of the budget, and that core is what remains after food and energy are set aside.",
+        "subject": "A household shopping basket holding four objects whose visual size reflects budget share: a very large model apartment for rent (60 percent), a medium set of phones (20 percent), a small loaf of bread (10 percent) and a small gasoline can (10 percent). Each has a paper price tag showing last year's and this year's cost. The bread and gasoline can sit just outside a dashed boundary around the rest of the basket.",
+        "composition_notes": "Wide view of one open basket on a plain surface. Apartment fills most of the basket, phones about one third as large as the apartment, bread and gasoline about one sixth each. A dashed outline encloses apartment and phones as the core basket. Bread and gasoline are placed to one side of the outline, still clearly part of the full basket. Direct leader lines from each label to its object. No decorative background.",
+        "labels": [
+          "Rent $600 → $630",
+          "Phones $200 → $196",
+          "Bread $100 → $110",
+          "Gasoline $100 → $130",
+          "Core basket",
+          "Set aside for core"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Bigger objects take a bigger share of the budget. All items give headline inflation; the items inside the dashed line give core inflation.",
+        "alt": "A shopping basket with a large apartment model for rent, medium phones, and small bread and gasoline can, each tagged with last year's and this year's cost. A dashed line around rent and phones marks the core basket, with bread and gasoline set aside.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_centralbank_decisions_and_transmission/02_how_a_policy_rate_actually_gets_set.md",
+      "attachment_rel_base": "chapters/04_centralbank_decisions_and_transmission/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the overnight rate is contained between the central bank's deposit rate and lending rate, and that abundant reserves push it toward the floor.",
+        "subject": "A side view of a horizontal corridor with a solid floor and a solid ceiling. A single round marker representing the overnight rate floats inside, drawn low, close to the floor. A broad downward arrow above the marker represents abundant reserves pressing it down. The marker cannot pass through the floor or ceiling.",
+        "composition_notes": "Flat, plain schematic with no scenery or people. Floor and ceiling are thick parallel lines spanning the width. Direct leader lines connect each label to the ceiling, floor, marker and arrow. No numbers or formulas.",
+        "labels": [
+          "Ceiling: lending rate",
+          "Floor: deposit rate",
+          "Overnight interbank rate",
+          "Abundant reserves push down"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The floor and ceiling contain the overnight rate; plentiful reserves press it toward the floor.",
+        "alt": "A corridor with the central bank lending rate as ceiling and deposit rate as floor. The overnight rate sits near the floor, pushed down by abundant reserves.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_centralbank_decisions_and_transmission/04_real_rates_policy_stance_and_long_lags.md",
+      "attachment_rel_base": "chapters/04_centralbank_decisions_and_transmission/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that earlier adjustments are still on their way while the person reacts only to what is felt now.",
+        "subject": "Cutaway side view of a shower fed by a very long, looping pipe from a distant water heater. An impatient bather, still feeling cold water, is turning the hot tap even further. Inside the transparent pipe, a large surge of hot water is travelling toward the shower head but has not arrived.",
+        "composition_notes": "Read right to left or left to right in one clear path: heater, long transparent pipe, shower head, bather. Make the hot surge clearly visible partway along the pipe and the water at the shower head clearly cool. Use direct leader lines to the labeled parts. No extra decoration.",
+        "labels": [
+          "Tap: policy rate",
+          "Long pipe: time lag",
+          "Heat still on way",
+          "Skin: today's data"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The bather turns the tap again because the earlier turns have not yet arrived.",
+        "alt": "A person in a cool shower turns the hot tap further while a surge of hot water is still travelling through a long pipe toward the shower head.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it01.v1",
+      "unit_id": "ch05.it01",
+      "chapter_index": 5,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_balance_of_payments/01_two_long_deficits_australia_and_pre2010_greece.md",
+      "attachment_rel_base": "chapters/05_the_balance_of_payments/Attachments/ch05_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that equal borrowing leaves different future repayment ability depending on what the funds became.",
+        "subject": "Two anonymous economies side by side, each receiving an identical loan from abroad. The first turns it into a port with cranes and equipment that load goods onto outbound ships. The second turns it into food, gadgets and leisure that are used up, leaving empty packaging and the same loan note.",
+        "composition_notes": "Two equal panels with identical incoming arrows and identical loan notes at the top. Left panel: port, cranes, outbound ship, return arrow of export earnings flowing toward the loan note. Right panel: used-up goods, empty boxes, the loan note remaining, no return arrow. Direct leader lines to labels.",
+        "labels": [
+          "Same loan",
+          "Port and equipment",
+          "Future export earnings",
+          "Used up now",
+          "Debt remains"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same loan, different leftovers: only the left economy has built a new way to repay.",
+        "alt": "Side-by-side comparison. Both economies receive the same loan. One builds a port whose exports help repay it. The other uses up the goods and still owes the debt.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_balance_of_payments/05_sri_lanka_2022_when_foreign_exchange_runs_out.md",
+      "attachment_rel_base": "chapters/05_the_balance_of_payments/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "spatial_schematic",
+        "purpose": "Show reserves as a stock filled and drained by flows, with part of the headline stock locked away.",
+        "subject": "A transparent water tank representing a central bank's foreign currency reserves. Two inlet pipes feed it from above; two outlet pipes drain it below. An internal wall seals off a padlocked compartment of water that cannot reach the outlets. The usable water level is very low.",
+        "composition_notes": "Clean cross-section side view. Inlets top left, outlets bottom right, flow arrows on all pipes. Sealed compartment clearly visible beside the low usable pool. Direct leader lines to labels. No currency symbols, flags or decoration.",
+        "labels": [
+          "Exports and remittances",
+          "New borrowing",
+          "Usable reserves",
+          "Locked swap",
+          "Imports",
+          "Debt payments"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The headline level includes water that cannot reach the outlet pipes.",
+        "alt": "A tank with two inflow pipes and two outflow pipes. A small pool of usable reserves sits beside a padlocked compartment holding the borrowed swap money.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_exchangerate_regimes_and_currency_crises/02_defending_a_line_reserves_rates_and_limits.md",
+      "attachment_rel_base": "chapters/06_exchangerate_regimes_and_currency_crises/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast defense that drains a finite stock of foreign reserves with defense that issues home money and accumulates foreign assets.",
+        "subject": "Two side-by-side central bank scenes. Left: a transparent vault of foreign banknotes, partly empty, with notes flowing out to buy back home-currency notes. Right: a printing press issuing new Swiss franc notes that flow out, while foreign banknotes flow back into an ever taller, overfilling stack.",
+        "composition_notes": "Equal halves divided by a clear vertical line. Arrows show the direction of each exchange. Left vault has a visible bottom and a falling fill level. Right press has no supply limit, and the foreign-note pile grows. Direct leader lines to labels. No numbers or charts.",
+        "labels": [
+          "Stop currency falling",
+          "Foreign reserves drain",
+          "Stop currency rising",
+          "New francs issued",
+          "Foreign assets pile up"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One defense empties a stock the bank cannot refill at will; the other fills a pile the bank may not want to keep enlarging.",
+        "alt": "Left, foreign money leaves a partly empty vault to buy back home currency. Right, a press issues new francs while foreign money accumulates in a tall stack.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it05.v1",
+      "unit_id": "ch06.it05",
+      "chapter_index": 6,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_exchangerate_regimes_and_currency_crises/05_float_peg_or_union_the_impossible_trinity.md",
+      "attachment_rel_base": "chapters/06_exchangerate_regimes_and_currency_crises/Attachments/ch06_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each exchange-rate choice keeps two goals on one side of a triangle and gives up the goal at the opposite corner.",
+        "subject": "A large equilateral triangle. Its three corners are Fixed exchange rate, Free capital movement, and Independent monetary policy. Each of the three sides carries one regime label naming the choice that keeps the two corners it joins.",
+        "composition_notes": "Place Fixed exchange rate at the top corner, Free capital movement at bottom left, Independent monetary policy at bottom right. Label the left side (top to bottom left) 'Peg or union'. Label the bottom side (bottom left to bottom right) 'Float'. Label the right side (top to bottom right) 'Capital controls'. From the midpoint of each side, draw a faint dashed line to the opposite corner to show what is given up. No other elements.",
+        "labels": [
+          "Fixed exchange rate",
+          "Free capital movement",
+          "Independent monetary policy",
+          "Peg or union",
+          "Float",
+          "Capital controls"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "Pick a side: you keep its two corners and give up the opposite one.",
+        "alt": "Triangle with corners Fixed exchange rate, Free capital movement, and Independent monetary policy. The side labeled Peg or union joins the fixed rate and free capital movement. The side labeled Float joins free capital movement and independent monetary policy. The side labeled Capital controls joins the fixed rate and independent monetary policy.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it07.v1",
+      "unit_id": "ch06.it07",
+      "chapter_index": 6,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_exchangerate_regimes_and_currency_crises/07_argentina_200102_adjusting_without_a_currency_lever.md",
+      "attachment_rel_base": "chapters/06_exchangerate_regimes_and_currency_crises/Attachments/ch06_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Contrast one fast exchange-rate adjustment with many slow separate wage and price cuts.",
+        "subject": "Side-by-side scene: on the left, one large movable lever lowers a whole shelf of price tags at once; on the right, the same lever is padlocked while a worker changes many tags one by one beside a lengthening queue of jobseekers.",
+        "composition_notes": "Two equal panels divided by a vertical line, with short leader lines from each label to its object. No numbers or currency symbols.",
+        "labels": [
+          "One exchange-rate lever",
+          "All foreign prices shift",
+          "Lever locked",
+          "Separate wage cuts",
+          "Jobs lost while waiting"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A floating rate moves one price; internal devaluation needs many prices to move.",
+        "alt": "Left: one lever lowers many price tags together. Right: the lever is locked and tags are changed one at a time as a jobless queue grows.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it03.v1",
+      "unit_id": "ch07.it03",
+      "chapter_index": 7,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_tariffs_trade_transmission_and_trade_rules/03_tariff_transmission_prices_supply_chains_and_output.md",
+      "attachment_rel_base": "chapters/07_tariffs_trade_transmission_and_trade_rules/Attachments/ch07_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a tariff on imported parts raises the cost of a washing machine assembled at home.",
+        "subject": "A clean cutaway of an unbranded front-loading washing machine on an assembly stand. The motor, control board and steel drum are imported and each carries a small customs duty tag. The outer cabinet is domestic and untagged, and a worker assembling the machine represents domestic labor.",
+        "composition_notes": "Washer centered, with direct leader lines to each labeled part. Imported parts share one highlight color and have duty tags; domestic elements share a second color with no tags. No prices, formulas, flags or logos.",
+        "labels": [
+          "Imported motor: duty",
+          "Imported control board: duty",
+          "Imported steel drum: duty",
+          "Domestic cabinet: no duty",
+          "Domestic assembly labor"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A washer can be assembled at home and still carry import taxes inside it.",
+        "alt": "Cutaway washing machine with duty tags on its imported motor, control board and steel drum, and no tags on its domestic cabinet or assembly work.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_tariffs_trade_transmission_and_trade_rules/04_why_tariffs_often_miss_the_trade_deficit.md",
+      "attachment_rel_base": "chapters/07_tariffs_trade_transmission_and_trade_rules/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that squeezing one bilateral deficit moves it to other partners, while the total shrinks only if the saving-investment gap changes.",
+        "subject": "A single long balloon divided visually into three connected bulges, one per trading partner. A hand squeezes the first bulge flat while the other two bulges swell. At the far end is a closed air valve.",
+        "composition_notes": "Horizontal balloon, left bulge pinched by a hand, middle and right bulges visibly larger. Closed valve at the right end. Direct leader lines to each labeled part. Plain background, no flags, maps, numbers or decoration.",
+        "labels": [
+          "Tariff squeezes Alba",
+          "Borin swells",
+          "Cresta swells",
+          "Air: saving–investment gap",
+          "Valve: saving or investment"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Squeezing one bulge moves the air. Only the valve changes how much air there is.",
+        "alt": "A balloon with three bulges. A hand squeezes the Alba bulge, the Borin and Cresta bulges swell, and a closed valve marked saving or investment holds the total air constant.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_sovereign_debt_imf_rescues_and_transfer/01_greece_and_japan_big_debts_different_fates.md",
+      "attachment_rel_base": "chapters/08_sovereign_debt_imf_rescues_and_transfer/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show which ways of meeting a debt payment each of three borrowers has or lacks, exposing where the household analogy breaks.",
+        "subject": "Three borrowers facing the same bill that is due: a household, a government owing its own currency, and a government owing a currency it cannot issue. The household has one exit, earning income or cutting spending. The own-currency government has taxing, rolling over, and a money-issuing central bank, with a warning gate for inflation and currency weakness. The third government has taxing and rolling over, while its money-issuing exit is visibly closed.",
+        "composition_notes": "Three equal aligned panels, left to right. Same bill at the top of each. Exits drawn as doors in fixed positions so that missing or closed tools line up across panels. Direct leader lines to labels. No decoration, no currency symbols, no numbers.",
+        "labels": [
+          "Household",
+          "Own-currency government",
+          "Borrowed-currency government",
+          "Earn or cut",
+          "Tax",
+          "Roll over",
+          "Issue money",
+          "Inflation and currency limit"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same bill, different exits: only the middle borrower has its own money-issuing route, and that route has limits.",
+        "alt": "Three side-by-side panels. A household can only earn more or cut spending. A government owing its own currency can tax, roll over, or issue money, limited by inflation and currency weakness. A government owing a currency it cannot issue can tax or roll over, but its issue-money door is shut.",
+        "style_ref": null
+      }
+    }
+  ]
+}

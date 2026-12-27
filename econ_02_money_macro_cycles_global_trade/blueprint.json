@@ -1,0 +1,1520 @@
+{
+  "schema_version": 2,
+  "topic": "Econ 02 - Money, Macro Cycles & Global Trade",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen central-bank decision, inflation shock, currency crisis, or tariff dispute, evaluate the macroeconomic transmission channels, trade-offs, and balance-of-payments constraints unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic with decimals and fractions",
+    "Rearranging a single equation to isolate one unknown",
+    "Everyday experience of buying, saving, and borrowing money"
+  ],
+  "pretraining_gaps": [
+    "Percent change, percentage points, and shares of a total",
+    "Price indexes, compounding, and real versus nominal values",
+    "Reading graphs and separating correlation from cause",
+    "Supply, demand, and how a market price forms",
+    "Stocks versus flows",
+    "Balance sheets and matching ledger entries",
+    "Interest, rollover, default, and today's price of a future payment"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pretraining: Tools for Reading an Economy",
+      "summary": "Build the tools every later episode reuses: percentages, real values, graphs, prices, stocks and flows, ledgers, and IOUs.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Reading a Headline: Percent, Percentage Points, and Shares",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with decimals and fractions"
+          ],
+          "concepts_introduced": [
+            "Percent change",
+            "Percentage points",
+            "Share of a total"
+          ],
+          "target_mental_model": "Derive percent change as change divided by starting value, then turn an unfamiliar headline about interest rates or debt relative to income into correct numbers without prompts.",
+          "likely_misconceptions": [
+            "A 50% fall followed by a 50% rise restores the starting value",
+            "A rate moving from 4% to 6% is a 2% increase"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "What Money Buys: Indexes, Compounding, and Real Values",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Price index with a base year",
+            "Compound growth",
+            "Real versus nominal value"
+          ],
+          "target_mental_model": "Build a one-good price index, derive a real value by removing price change from a money value, and compound a growth rate year by year.",
+          "likely_misconceptions": [
+            "A bigger money amount always means more purchasing power",
+            "Three years of 10% growth add exactly 30%"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Reading a Graph Without Fooling Yourself",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Axes and slope",
+            "Level versus rate of change",
+            "Other-things-equal reasoning"
+          ],
+          "target_mental_model": "Sketch and read a time series, tell a falling level from a falling growth rate, and state what must be held fixed before claiming cause.",
+          "likely_misconceptions": [
+            "A falling growth-rate line means the level is falling",
+            "Two lines moving together show that one causes the other"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "How a Price Forms: Supply and Demand",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "Everyday experience of buying, saving, and borrowing money"
+          ],
+          "concepts_introduced": [
+            "Demand",
+            "Supply",
+            "Market-clearing price",
+            "Shift versus movement along a curve"
+          ],
+          "target_mental_model": "Draw demand and supply for a market from memory and predict how price and quantity respond to a described change.",
+          "likely_misconceptions": [
+            "A change in the good's own price shifts its demand curve",
+            "Sellers alone set prices from their costs"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Tubs and Taps: Stocks and Flows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Basic arithmetic with decimals and fractions",
+            "Everyday experience of buying, saving, and borrowing money"
+          ],
+          "concepts_introduced": [
+            "Stock",
+            "Flow",
+            "Accumulation"
+          ],
+          "target_mental_model": "Given inflows and outflows over several periods, compute the new stock and classify deficit, debt, income, and wealth as stocks or flows.",
+          "likely_misconceptions": [
+            "Deficit and debt mean the same thing",
+            "Shrinking a deficit shrinks the debt"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Two Sides of Every Claim: Balance Sheets",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Asset",
+            "Liability",
+            "Net worth",
+            "Matching entries across parties"
+          ],
+          "target_mental_model": "Record a loan, purchase, or repayment on both parties' T-accounts so that each sheet still balances.",
+          "likely_misconceptions": [
+            "Money in a bank account is cash stored under your name",
+            "A debt appears only on the borrower's side"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "IOUs Over Time: Interest, Rollover, and Default",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it06",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Interest rate",
+            "Rollover",
+            "Default",
+            "Today's price of a future payment"
+          ],
+          "target_mental_model": "Trace a loan's payments, derive price = payment / (1 + rate) by asking what sum grows into that payment, and show why the price falls when rates rise.",
+          "likely_misconceptions": [
+            "A safe borrower must pay every debt down to zero rather than replace it",
+            "An existing IOU keeps its resale value when market interest rates rise"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Where Money Comes From",
+      "summary": "Most money is bank IOUs created by lending, held in check by capital, funding, borrower demand, regulation, and the central bank.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Northern Rock Queues (2007): What Is in Your Account?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Deposit as a bank's promise to pay",
+            "Cash versus deposit money",
+            "Bank run"
+          ],
+          "target_mental_model": "Explain why a deposit is a claim on a bank rather than stored cash, and why mass withdrawals can sink a bank whose assets cannot be turned into cash quickly.",
+          "likely_misconceptions": [
+            "The bank keeps each depositor's cash in its vault",
+            "Only a bank that has already lost everything can suffer a run"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Loan That Creates Its Own Deposit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Loan-created deposit",
+            "Broad money",
+            "Money destruction on repayment"
+          ],
+          "target_mental_model": "Write both sides of the bank's and borrower's T-accounts for a new loan and for repayment of its principal, and state how the money stock changes each time.",
+          "likely_misconceptions": [
+            "Banks merely lend out deposits that savers placed first",
+            "Repaid principal piles up in the bank as a pool of money waiting to be lent again"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Side-by-side ledgers: the mistaken story in which a saver's cash travels to a borrower, versus actual lending in which a loan asset and a new deposit appear together",
+            "why_not_mermaid": "Transfer arrows would picture money moving from saver to borrower, which is the misconception itself; aligned ledgers show the two new entries being born together"
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Paying Across Banks: Reserves and Settlement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Central-bank reserves",
+            "Interbank settlement",
+            "Interbank borrowing"
+          ],
+          "target_mental_model": "Trace a payment from one bank to another through deposits and reserves, and explain why a money-creating bank still needs funding when deposits leave.",
+          "likely_misconceptions": [
+            "Banks lend their reserves directly to households and firms",
+            "A bank that creates a deposit never has to find funds when it is spent"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "What Stops Banks Lending Without Limit?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Bank capital",
+            "Capital requirement",
+            "Creditworthy loan demand",
+            "Policy interest rate"
+          ],
+          "target_mental_model": "Given loan losses, weaker borrower demand, or a higher policy rate, predict what happens to lending and broad money and name the constraint that binds.",
+          "likely_misconceptions": [
+            "A fixed money multiplier on reserves mechanically sets the money supply",
+            "Because loans create deposits, banks can create money without limit"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Silicon Valley Bank 2023: Short of Cash or Short of Value?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Liquidity versus solvency",
+            "Lender of last resort",
+            "Deposit insurance"
+          ],
+          "target_mental_model": "Diagnose from a simplified balance sheet whether a bank lacks cash, value, or both, and predict what central-bank lending and deposit guarantees can and cannot fix.",
+          "likely_misconceptions": [
+            "Holding safe government bonds means a bank cannot lose money",
+            "Emergency central-bank lending makes an insolvent bank solvent"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Spending, Income, and the Business Cycle",
+      "summary": "One person's spending is another's income, so a credit shock can ripple into a recession that demand and supply diagrams then summarize.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "2008–09: When Lending Stalls and Spending Falls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Credit crunch",
+            "Recession",
+            "Unemployment rate"
+          ],
+          "target_mental_model": "Narrate unaided the chain from falling house prices to bank losses, tighter credit, lower spending, and lost jobs, and compute an unemployment rate from labor-force counts.",
+          "likely_misconceptions": [
+            "A banking crisis stays inside the financial system",
+            "Recessions happen mainly because people become less willing to work"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Spending Is Income: Building GDP from Transactions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Gross domestic product",
+            "Consumption, investment, and government purchases",
+            "Spending–income identity"
+          ],
+          "target_mental_model": "Sort transactions into components of a closed economy's GDP and show from paired records why spending on final output equals the income it generates.",
+          "likely_misconceptions": [
+            "Buying existing shares or a used house adds to GDP",
+            "Every government payment, including pensions, counts as government purchases"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Multiplier and the Paradox of Thrift",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Marginal propensity to consume",
+            "Spending multiplier",
+            "Paradox of thrift"
+          ],
+          "target_mental_model": "Trace spending rounds, derive the multiplier by rearranging one equation, and predict when a general rush to save lowers total income.",
+          "likely_misconceptions": [
+            "What is prudent for one household is automatically prudent for the whole economy",
+            "The multiplier is a fixed constant in every economy"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stadium crowd: one spectator who stands sees better, but when everyone stands no one gains a view and all are less comfortable, mirroring everyone saving at once",
+            "why_not_mermaid": "The fallacy of composition lands through a physical scene of one person versus a crowd, not through labeled boxes"
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Potential Output and the Output Gap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Potential output",
+            "Output gap",
+            "Output–unemployment link"
+          ],
+          "target_mental_model": "From actual and potential output, classify an economy as slack or overheating and predict the direction of unemployment and price pressure.",
+          "likely_misconceptions": [
+            "Potential output is the physical maximum an economy could produce",
+            "A healthy economy has zero unemployment"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Drawing the Episodes: Aggregate Demand and Supply",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Aggregate demand",
+            "Short-run aggregate supply",
+            "Demand shock versus supply shock"
+          ],
+          "target_mental_model": "Draw from memory which curves move in a described episode, such as the 2008 credit crunch or the 2020 shutdowns, and predict output and the price level.",
+          "likely_misconceptions": [
+            "Aggregate demand slopes down for the same reason one product's demand does",
+            "Output and prices must always move in the same direction"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Government Budgets as a Demand Lever",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Budget deficit and surplus",
+            "Automatic stabilizers",
+            "Discretionary stimulus and austerity"
+          ],
+          "target_mental_model": "Separate deficit changes caused by the cycle from deliberate choices, and predict each one's push or drag on total demand.",
+          "likely_misconceptions": [
+            "A wider deficit in a recession proves the government chose to spend more",
+            "Government budgets and the central bank always push demand in the same direction"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Inflation: Diagnosing a Price Shock",
+      "summary": "Diagnose an inflation by asking what pushed prices up, whether it is spreading into expectations, and who bears the cost.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Basket Behind the Headline (2021–22)",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Consumer price index",
+            "Inflation rate",
+            "Headline versus core inflation"
+          ],
+          "target_mental_model": "Build a small weighted price index from a basket, derive the inflation rate, and explain why headline and core measures can diverge.",
+          "likely_misconceptions": [
+            "Falling inflation means prices are falling",
+            "Inflation means every price rises by the same amount"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A household shopping basket with items sized by budget share and tagged with two years of prices, with food and energy set apart to reveal the core basket",
+            "why_not_mermaid": "Weights read as physical size and space inside a basket, which nodes and edges cannot convey"
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The 1960s Boom: Demand-Pull and the Phillips Curve",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Demand-pull inflation",
+            "Short-run Phillips curve"
+          ],
+          "target_mental_model": "Predict inflation's direction from the output gap and unemployment, and show how a demand shift appears as a movement along the Phillips curve.",
+          "likely_misconceptions": [
+            "Policymakers can permanently buy lower unemployment with a little more inflation"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Stagflation: The 1973 and 1979 Oil Shocks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Cost-push inflation",
+            "Stagflation",
+            "Second-round effects"
+          ],
+          "target_mental_model": "Use a supply shift to predict higher prices with lower output, and explain why using demand policy against one problem worsens the other.",
+          "likely_misconceptions": [
+            "Inflation can occur only when the economy is booming",
+            "One oil-price jump by itself produces permanently rising inflation"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Expectations and the Wage–Price Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Inflation expectations",
+            "Wage–price spiral",
+            "Anchored expectations"
+          ],
+          "target_mental_model": "Explain why the same shock fades when expectations stay anchored but persists when wage and price setters build it into their decisions.",
+          "likely_misconceptions": [
+            "Expectations are only opinions with no effect on actual prices",
+            "Persistent inflation always has a single cause"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Who Pays for a Surprise Inflation?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Expected versus unexpected inflation",
+            "Real debt burden",
+            "Purchasing-power redistribution"
+          ],
+          "target_mental_model": "Predict who gains and loses from a surprise inflation among borrowers, lenders, wage earners, and governments, given how their contracts are written.",
+          "likely_misconceptions": [
+            "Inflation hurts everyone equally",
+            "Inflation makes existing fixed-rate debts heavier for borrowers"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Hyperinflation: Zimbabwe 2007–08 and Venezuela",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it06",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Monetary financing of deficits",
+            "Quantity equation",
+            "Hyperinflation"
+          ],
+          "target_mental_model": "Derive MV = PY from the definition of velocity and explain why money-financed deficits amid collapsing output explode prices while idle reserves may not.",
+          "likely_misconceptions": [
+            "Any rise in money raises prices immediately and proportionally",
+            "Hyperinflation is ordinary inflation that is merely faster"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Central-Bank Decisions and Transmission",
+      "summary": "A central bank steers a short-term rate that works slowly through several channels, often trading inflation control against jobs.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Volcker 1979–82: Breaking Inflation at a Price",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Central-bank mandate",
+            "Monetary tightening",
+            "Output cost of disinflation"
+          ],
+          "target_mental_model": "Explain why very high interest rates reduced inflation while raising unemployment, using total demand and expectations.",
+          "likely_misconceptions": [
+            "A central bank can end entrenched inflation at no cost just by announcing it",
+            "Higher rates fight inflation mainly by lowering firms' costs"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "How a Policy Rate Actually Gets Set",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Overnight interbank rate",
+            "Deposit floor and lending ceiling",
+            "Open market operations"
+          ],
+          "target_mental_model": "Explain why eligible banks have little reason to lend below the central bank's deposit rate or borrow above its lending rate, and which lever moves the overnight rate.",
+          "likely_misconceptions": [
+            "The central bank directly dictates every interest rate in the economy",
+            "The central bank changes rates mainly by printing banknotes"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A corridor whose floor is the central bank's deposit rate and ceiling its lending rate, with the overnight rate held between them and pressed toward the floor when reserves are abundant",
+            "why_not_mermaid": "The idea is containment between a floor and a ceiling, a spatial relation rather than a sequence"
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "From Policy Rate to Prices: Transmission Channels",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Borrowing-cost channel",
+            "Asset-price channel",
+            "Bank-credit channel",
+            "Expectations channel"
+          ],
+          "target_mental_model": "Trace a rate change through four channels to demand, output, and inflation, deriving why existing bond prices fall as rates rise.",
+          "likely_misconceptions": [
+            "Rate changes matter only to people taking out new loans",
+            "A central-bank decision reaches the economy through a single channel"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Real Rates, Policy Stance, and Long Lags",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it04",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Real interest rate",
+            "Neutral rate",
+            "Policy lags"
+          ],
+          "target_mental_model": "Derive the real rate from the nominal rate and expected inflation, judge whether policy is tight or loose, and anticipate overshooting caused by lags.",
+          "likely_misconceptions": [
+            "A high nominal rate always means tight policy",
+            "If inflation is still high a few months after rate hikes, the hikes have failed"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A shower with slow-arriving hot water: an impatient bather keeps turning the tap and gets scalded when the earlier turns finally take effect",
+            "why_not_mermaid": "The intuition is delayed, felt feedback and overcorrection, which a static flow of boxes does not evoke"
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "At the Lower Bound: Quantitative Easing and Tightening",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Effective lower bound",
+            "Quantitative easing",
+            "Quantitative tightening"
+          ],
+          "target_mental_model": "Trace a central-bank asset purchase from a non-bank seller through both balance sheets, then explain why more reserves and deposits need not multiply into loans or inflation.",
+          "likely_misconceptions": [
+            "Quantitative easing means printing cash and handing it to households",
+            "More reserves automatically produce proportionally more loans"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Reading a Central-Bank Decision Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Balance of risks",
+            "Looking through temporary shocks",
+            "Forward guidance"
+          ],
+          "target_mental_model": "For an unseen hike, cut, or hold, write the shock diagnosis, real policy stance, channels, trade-off, and the new data that would change the call.",
+          "likely_misconceptions": [
+            "Holding the nominal rate unchanged means the policy stance is unchanged",
+            "There is always one obviously correct rate decision"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Balance of Payments",
+      "summary": "Every cross-border gap is financed somehow, so a trade deficit is a financing pattern to assess rather than a loss to count.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Two Long Deficits: Australia and Pre-2010 Greece",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Trade balance",
+            "Deficit financing by borrowing or asset sales",
+            "Use of foreign funds"
+          ],
+          "target_mental_model": "Show what a country gives in exchange when imports exceed exports, and judge the risk from what the inflows fund and how they must be repaid.",
+          "likely_misconceptions": [
+            "A trade deficit equals an economic loss, like a firm losing money",
+            "A trade surplus always signals a stronger economy"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two anonymous economies with equal deficits: one turns inflows into ports and equipment that earn future exports, the other into current consumption that leaves debt but no new earning power",
+            "why_not_mermaid": "Concrete side-by-side uses of funds make the single differing feature visible at a glance"
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "The Balance-of-Payments Ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Current account",
+            "Financial account",
+            "Double-entry balance of payments"
+          ],
+          "target_mental_model": "Book cross-border trade, income, and investment transactions into the ledger and show that the entries offset.",
+          "likely_misconceptions": [
+            "Incoming foreign investment counts as export earnings",
+            "Because the ledger balances, no country can face a balance-of-payments crisis"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Saving, Investment, and the External Balance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Open-economy GDP identity",
+            "National saving",
+            "Saving–investment gap",
+            "Twin-deficit link"
+          ],
+          "target_mental_model": "Derive saving minus investment equals net exports by rearranging the GDP identity, extend it to the current account, and predict how public or private spending shifts move it.",
+          "likely_misconceptions": [
+            "Imports directly subtract from what a country produces",
+            "A bigger budget deficit always widens the trade deficit one-for-one"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "From Flows to Fragility: The Foreign Asset Position",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Net international investment position",
+            "Valuation effects",
+            "Foreign-currency external debt"
+          ],
+          "target_mental_model": "Accumulate current-account flows into a foreign asset position and judge its fragility from value changes, currency of debt, and repayment dates.",
+          "likely_misconceptions": [
+            "A country's foreign position changes only through trade",
+            "All external debt is equally risky"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Sri Lanka 2022: When Foreign Exchange Runs Out",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Foreign-exchange reserves",
+            "Sudden stop",
+            "Import cover"
+          ],
+          "target_mental_model": "From reserves, import needs, and debt falling due, predict when the external constraint binds and which adjustments (less spending, new financing, default) are forced.",
+          "likely_misconceptions": [
+            "A country can print its own money to pay for imports and foreign-currency debt",
+            "Reserves are a rainy-day fund the government can spend on anything"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Exchange-Rate Regimes and Currency Crises",
+      "summary": "An exchange-rate regime decides which shock absorbers a country keeps, and broken pegs show what happens when a promise exceeds the means to keep it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Black Wednesday 1992: What Was Britain Defending?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Nominal exchange rate",
+            "Appreciation and depreciation",
+            "Exchange-rate peg"
+          ],
+          "target_mental_model": "Read a currency quote in both directions, say who gains and loses from a move, and state exactly what a peg or band promises.",
+          "likely_misconceptions": [
+            "A rise in yen per dollar means the yen got stronger",
+            "A peg is a legal price that markets cannot challenge"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Defending a Line: Reserves, Rates, and Limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch04.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Foreign-exchange intervention",
+            "Interest-rate defense",
+            "Defense asymmetry"
+          ],
+          "target_mental_model": "Draw currency supply and demand under a peg, trace intervention on the central bank's balance sheet, and contrast running out of reserves with the different costs of capping appreciation (Switzerland, 2011–15).",
+          "likely_misconceptions": [
+            "A central bank can defend any peg for as long as it chooses",
+            "A central bank that can create money will never abandon a cap on appreciation"
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: a central bank propping up its currency by draining a finite vault of foreign reserves; right: a central bank holding its currency down by issuing more of its own money",
+            "why_not_mermaid": "The asymmetry is between an exhaustible stock and a self-issued one, best seen as two contrasting containers"
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Money Chasing Returns: Interest Parity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch04.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Uncovered interest parity",
+            "Carry trade",
+            "Exchange-rate channel"
+          ],
+          "target_mental_model": "Derive parity by setting home and foreign returns equal, predict the currency's immediate move after a surprise rate change, and explain why the prediction can fail and carry trades unwind sharply.",
+          "likely_misconceptions": [
+            "Raising interest rates guarantees a stronger currency",
+            "A higher foreign interest rate is free profit"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Real Exchange Rates and Pass-Through",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch05.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Real exchange rate",
+            "Exchange-rate pass-through",
+            "J-curve"
+          ],
+          "target_mental_model": "Derive the real exchange rate from two price levels and the nominal rate, then forecast how a depreciation reaches import prices, inflation, and the trade balance over time.",
+          "likely_misconceptions": [
+            "A depreciation improves the trade balance immediately",
+            "A nominal depreciation always delivers an equal gain in competitiveness"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Float, Peg, or Union: The Impossible Trinity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Exchange-rate regime spectrum",
+            "Capital controls",
+            "Impossible trinity"
+          ],
+          "target_mental_model": "Given a regime, identify which of a fixed rate, open capital flows, or independent monetary policy it gives up, and predict its options after a shock.",
+          "likely_misconceptions": [
+            "A country can fix its currency, allow free capital flows, and set its own interest rate at once",
+            "A floating currency insulates an economy from all foreign shocks"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A triangle with fixed exchange rate, free capital movement, and independent monetary policy at its corners, each side marking a kind of regime that keeps two and gives up the third",
+            "why_not_mermaid": "The pick-two constraint is encoded by geometry: every side joins two corners and leaves out the opposite one"
+          }
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Thailand 1997: When a Peg Breaks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Speculative attack",
+            "Balance-sheet effect of depreciation",
+            "Contagion"
+          ],
+          "target_mental_model": "Explain how a broken peg inflates foreign-currency debts, damages firms and banks, and spreads pressure to neighboring economies.",
+          "likely_misconceptions": [
+            "Depreciation always boosts the economy because exports get cheaper",
+            "Currency crises are caused purely by speculators"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Argentina 2001–02: Adjusting Without a Currency Lever",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Currency board",
+            "Internal devaluation",
+            "Deposit freeze"
+          ],
+          "target_mental_model": "Trace how a hard peg forces adjustment through wages, prices, and jobs, and why the regime ended amid a deposit freeze, default, and devaluation.",
+          "likely_misconceptions": [
+            "Tying a currency to the dollar removes crisis risk",
+            "Cutting domestic wages and prices works as quickly and painlessly as a market depreciation"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Tariffs, Trade Transmission, and Trade Rules",
+      "summary": "Tariffs move prices, supply chains, and currencies, while trade rules and balance-of-payments limits shape what governments can do.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The 2018–19 Tariff War: Steel, Soybeans, Retaliation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Tariff",
+            "Retaliation",
+            "Trade diversion"
+          ],
+          "target_mental_model": "Trace who pays a tariff and its knock-on effects on importers, consumers, protected producers, and exporters hit by retaliation.",
+          "likely_misconceptions": [
+            "The exporting country pays the tariff at the border",
+            "A tariff affects only the product it targets"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Why Trade Pays, and Who Loses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Opportunity cost",
+            "Comparative advantage",
+            "Distributional effects of trade"
+          ],
+          "target_mental_model": "From a two-country production table, derive who should specialize in what, and name the workers and industries likely to gain or lose.",
+          "likely_misconceptions": [
+            "A country that is better at everything has nothing to gain from trade",
+            "If a country gains from trade, everyone in it gains"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Tariff Transmission: Prices, Supply Chains, and Output",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Tariff pass-through",
+            "Imported-input cost channel",
+            "Terms of trade"
+          ],
+          "target_mental_model": "Predict a tariff's effects on import prices, input costs, output, and inflation, and the dilemma it can hand the central bank.",
+          "likely_misconceptions": [
+            "Tariffs on inputs help all domestic manufacturers",
+            "A tariff must cause ever-rising inflation"
+          ],
+          "spiral_links": [
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cutaway washing machine assembled at home from imported and domestic parts, with duty tags showing where input tariffs raise its cost and price",
+            "why_not_mermaid": "Seeing taxed parts physically inside a domestic product overturns the idea that tariffs touch only foreign goods"
+          }
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Why Tariffs Often Miss the Trade Deficit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch06.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Bilateral versus overall balance",
+            "Exchange-rate offset"
+          ],
+          "target_mental_model": "Use saving minus investment and the currency's response to predict whether a tariff changes the overall deficit or mainly redirects trade.",
+          "likely_misconceptions": [
+            "Tariffs on one partner shrink the country's total trade deficit by the same amount",
+            "A bilateral deficit shows that the partner is cheating"
+          ],
+          "spiral_links": [
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A squeezed balloon whose air is the saving-investment gap: pressing the bulge for one trading partner swells others, and only letting air out shrinks the total",
+            "why_not_mermaid": "Conservation of volume is a physical intuition that arrows between countries cannot express"
+          }
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "India at the WTO: Testing a Balance-of-Payments Defense",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it05",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Tariff bindings and most-favored-nation rule",
+            "Balance-of-payments exception",
+            "WTO dispute settlement and enforcement limits"
+          ],
+          "target_mental_model": "Given an import restriction, identify the rule it touches, test a balance-of-payments defense against reserve evidence such as the IMF supplies, and state what a ruling can enforce, including with the appeals body stalled since 2019.",
+          "likely_misconceptions": [
+            "A country running a trade deficit automatically has the right to restrict imports",
+            "The WTO can itself repeal a country's tariff"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Surcharge as Stand-In Devaluation: 1971 and Ecuador 2015",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it05",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Import surcharge",
+            "Expenditure switching versus reducing",
+            "Dollarization"
+          ],
+          "target_mental_model": "Compare an import surcharge, a devaluation, and spending cuts for closing an external gap, given the country's currency regime and trade obligations.",
+          "likely_misconceptions": [
+            "An import surcharge works exactly like a devaluation",
+            "Tariffs are only ever used to protect particular industries"
+          ],
+          "spiral_links": [
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Sovereign Debt, IMF Rescues, and Transfer",
+      "summary": "Sovereign debt turns on currency, interest, growth, and confidence, and a final protocol applies the whole course to unseen cases.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Greece and Japan: Big Debts, Different Fates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Sovereign powers to tax, issue money, and roll over",
+            "Central-bank backstop",
+            "Currency-union constraint"
+          ],
+          "target_mental_model": "Explain from balance sheets why high debt sparked a crisis in euro-area Greece but not in Japan, and show where the household analogy breaks and which limits remain.",
+          "likely_misconceptions": [
+            "Sovereign debt works just like household debt and must be paid off to avoid bankruptcy",
+            "A government that issues its own currency can borrow without any limit"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Three borrowers side by side: a household, a government borrowing in its own currency, and a government owing a currency it cannot issue, each with its available exits and limits",
+            "why_not_mermaid": "Aligned panels let learners map which tools exist and which are missing, exposing where the household analogy breaks"
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Debt Dynamics: Interest, Growth, and the Primary Balance",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Debt-to-GDP ratio",
+            "Interest–growth differential",
+            "Primary balance"
+          ],
+          "target_mental_model": "Derive next year's debt ratio step by step by dividing the debt accumulation equation by GDP, then say whether debt is rising or stabilizing.",
+          "likely_misconceptions": [
+            "The debt burden falls only if the money amount of debt falls",
+            "Any deficit makes the debt ratio rise"
+          ],
+          "spiral_links": [
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Debt Spirals: Euro Crisis 2010–12 and UK Gilts 2022",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch04.it05",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Self-fulfilling rollover crisis",
+            "Risk premium",
+            "Forced-selling and doom loops"
+          ],
+          "target_mental_model": "Trace how rising yields, falling bond prices, and stressed banks or funds feed each other, and predict when a central bank can break the loop and at what cost.",
+          "likely_misconceptions": [
+            "Markets turn only on governments that are already insolvent",
+            "Borrowing in your own currency rules out market turmoil"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "IMF Programs: Financing Versus Adjustment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch05.it05",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "IMF lending",
+            "Conditionality",
+            "Debt restructuring"
+          ],
+          "target_mental_model": "For a crisis country, weigh new financing, spending restraint, depreciation, and restructuring, including their effects on output and the debt ratio.",
+          "likely_misconceptions": [
+            "An IMF loan is a gift that removes the debt problem",
+            "Austerity always lowers the debt ratio quickly"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "A Diagnostic Protocol for Any Macro Episode",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch06.it06",
+            "ch07.it06",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Shock classification",
+            "Channel tracing",
+            "Binding-constraint test",
+            "Trade-off verdict"
+          ],
+          "target_mental_model": "From memory, apply four steps to a new case: classify the shock, trace channels, find the binding regime or balance-of-payments constraint, and state trade-offs with the evidence that would overturn the judgment.",
+          "likely_misconceptions": [
+            "One diagram is enough to explain every episode",
+            "A good analysis commits to one certain forecast"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Four Unseen Dossiers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Interacting shocks",
+            "Policy-mix evaluation"
+          ],
+          "target_mental_model": "With no scaffolds, write full evaluations of a new rate decision, inflation shock, currency crisis, and tariff dispute, including cross-channel interactions, then critique them against a rubric.",
+          "likely_misconceptions": [
+            "Rate decisions, price shocks, currency crises, and tariff disputes need unrelated toolkits",
+            "Once the diagnosis is right, the recommended policy carries no cost"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it03",
+            "ch06.it05",
+            "ch07.it04",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
