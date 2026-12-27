@@ -1,0 +1,2023 @@
+{
+  "schema_version": 2,
+  "topic": "TrustEng 01 — Ledgers, Payments and High-Integrity State Machines",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen multi-party financial or entitlement workflow with asynchronous external payment/webhook providers, design and implement an immutable double-entry ledger, transactional outbox, idempotent state-machine transitions, automated three-way reconciliation, and tamper-evident audit trail that cannot silently lose or duplicate value under retries, concurrency, or partial failure unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Machine Learning | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Whole-number arithmetic, including division with a remainder",
+    "Rearranging one simple equation, such as solving a = b + c for c",
+    "Writing a short program with variables, if-statements, loops and functions in one general-purpose language (syntax may be looked up)",
+    "Editing text files and running commands in a terminal"
+  ],
+  "pretraining_gaps": [
+    "Money as integer minor units paired with a currency code",
+    "Why binary floating point cannot hold decimal amounts exactly",
+    "Relational tables, keys and constraints",
+    "Basic SQL reads, aggregates and writes",
+    "Database transactions driven from a program",
+    "Interleaved execution and the lost update anomaly",
+    "Write skew and SQL isolation levels",
+    "The accounting balance equation",
+    "Debit, credit and signed-amount conventions"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-training: Exact Money, Transactions and Accounting Signs",
+      "summary": "The smallest toolkit needed before any money system can be reasoned about: exact amounts, all-or-nothing writes, what goes wrong with two writers, and how value is signed.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Money as a Count of Minor Units",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Whole-number arithmetic, including division with a remainder"
+          ],
+          "concepts_introduced": [
+            "Minor unit stored as an integer",
+            "Currency exponent",
+            "Amount paired with currency code"
+          ],
+          "target_mental_model": "Converts displayed amounts to stored integers and back for currencies with 0, 2 and 3 decimal places (JPY, USD, KWD) and refuses to add amounts whose currency codes differ.",
+          "likely_misconceptions": [
+            "Every currency has 100 minor units per major unit",
+            "An amount is meaningful without its currency code"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Why Binary Floating Point Corrupts Money",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Writing a short program with variables, if-statements, loops and functions in one general-purpose language (syntax may be looked up)"
+          ],
+          "concepts_introduced": [
+            "Binary fraction approximation",
+            "Accumulating representation error",
+            "Exact integer and decimal types"
+          ],
+          "target_mental_model": "Derives step by step why one tenth has no finite binary form, then writes a loop whose floating-point total drifts while the integer total stays exact.",
+          "likely_misconceptions": [
+            "Floating-point types are safe for currency math if you round for display",
+            "A double has so many digits that errors never reach a cent"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Tables, Keys and Constraints",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "Editing text files and running commands in a terminal"
+          ],
+          "concepts_introduced": [
+            "Table, row and primary key",
+            "Foreign key reference",
+            "Uniqueness and check constraints"
+          ],
+          "target_mental_model": "Writes table definitions for customers and orders and predicts which inserts the database will refuse.",
+          "likely_misconceptions": [
+            "Constraints are unnecessary when the application already validates input"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Reading and Changing Rows with SQL",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "SELECT with WHERE",
+            "SUM with GROUP BY",
+            "INSERT and UPDATE with rows-affected count"
+          ],
+          "target_mental_model": "Turns a plain-English request into a statement and predicts the result rows or the number of rows changed.",
+          "likely_misconceptions": [
+            "An UPDATE without a WHERE clause changes only one row",
+            "An UPDATE that matches no rows raises an error"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Transactions from Your Program: All or Nothing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "Writing a short program with variables, if-statements, loops and functions in one general-purpose language (syntax may be looked up)"
+          ],
+          "concepts_introduced": [
+            "Commit and rollback",
+            "Atomicity and durability",
+            "Parameterized statements run from code"
+          ],
+          "target_mental_model": "Writes a function that makes two writes in one transaction and predicts the stored state after an error or crash on any line.",
+          "likely_misconceptions": [
+            "Consecutive statements in one function are automatically atomic",
+            "A COMMIT can never fail"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Two Sessions at Once: The Lost Update",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Interleaved sessions",
+            "READ COMMITTED visibility",
+            "Lost update"
+          ],
+          "target_mental_model": "Steps two PostgreSQL sessions through read, compute and write in any order and predicts the final stored value.",
+          "likely_misconceptions": [
+            "Being inside a transaction stops others from changing a value I have read",
+            "Concurrency bugs need thousands of users to appear"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Write Skew and Isolation Levels",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Transaction snapshot",
+            "Isolation levels",
+            "Write skew"
+          ],
+          "target_mental_model": "Distinguishes lost update (same row) from write skew (different rows, one shared rule) and states which PostgreSQL isolation level stops each.",
+          "likely_misconceptions": [
+            "REPEATABLE READ rules out every anomaly",
+            "Isolation level names behave identically in every database"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "The Balance Equation: What We Hold and Whom We Owe",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging one simple equation, such as solving a = b + c for c"
+          ],
+          "concepts_introduced": [
+            "Assets and liabilities",
+            "Equity, revenue and expense",
+            "Accounting equation"
+          ],
+          "target_mental_model": "Builds assets = liabilities + equity from a tiny shop's story, rearranges it for one unknown and checks it after every event.",
+          "likely_misconceptions": [
+            "Any money received is income",
+            "A liability is a sign that something went wrong"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Debits, Credits and Signed Amounts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Debit and credit sides",
+            "Normal balance side",
+            "Signed convention: debit positive, credit negative"
+          ],
+          "target_mental_model": "Derives from the balance equation which side increases each account type and encodes any event as signed integers that sum to zero.",
+          "likely_misconceptions": [
+            "Debit means money out and credit means money in",
+            "A credit on our bank statement is also a credit in our own books"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Crime Scenes: How Correct-Looking Code Loses or Duplicates Value",
+      "summary": "Reproduce four failure patterns before learning any fix, then turn each into a check that can catch it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Running Case: One Marketplace Order, Many Parties",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Multi-party value flow",
+            "Records versus real money",
+            "Value-integrity invariant"
+          ],
+          "target_mental_model": "From a one-paragraph order involving buyer, seller, platform and payment provider, says who owes whom at each moment and states a rule that must always stay true.",
+          "likely_misconceptions": [
+            "Our database is where the money actually is",
+            "If every function passes its test, the money is safe"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A shopkeeper's notebook on a counter and the actual cash in a vault in another building: the database is a record about value held and moved elsewhere, and the two can disagree.",
+            "why_not_mermaid": "Boxes labelled database and bank look like two equal data stores; a notebook and a distant vault make the gap between record and reality tangible."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Requests, Responses and Webhooks at a Payment Provider",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch01.it01",
+            "Writing a short program with variables, if-statements, loops and functions in one general-purpose language (syntax may be looked up)"
+          ],
+          "concepts_introduced": [
+            "HTTP API request and response",
+            "JSON payload",
+            "Webhook callback"
+          ],
+          "target_mental_model": "Traces both channels by which the system learns a charge's outcome and says which may arrive first, twice or never.",
+          "likely_misconceptions": [
+            "The API response is always the final outcome of a payment",
+            "A webhook arrives exactly once and in order"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Crime Scene 1: The Double-Spend under READ COMMITTED",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Check-then-act gap",
+            "Double-spend",
+            "Reproducible interleaving"
+          ],
+          "target_mental_model": "Writes a two-session script in which a 100.00 wallet pays for 160.00 of purchases and predicts every read and write.",
+          "likely_misconceptions": [
+            "Putting the check and the write in one transaction is enough at the default isolation level",
+            "The timing window is too small to matter in production"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two checkout counters, each clerk holding a private photocopy of the same wallet card reading 100.00, both handing over 80.00 of goods at once.",
+            "why_not_mermaid": "A sequence diagram (still used for the exact interleaving) shows message order but not that each actor acts on a private, already stale copy of one shared thing."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Crime Scene 2: Penny Drift across Splits and Currencies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Independent-rounding drift",
+            "Unallocated remainder",
+            "Currency conversion rounding"
+          ],
+          "target_mental_model": "Computes in code a three-way split and a currency round trip whose parts fail to return the total, and counts the exact minor units created or destroyed.",
+          "likely_misconceptions": [
+            "Switching to integers removes every rounding problem",
+            "One-cent differences cancel out over time"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Crime Scene 3: The Repeated Webhook and the Orphaned Charge",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Duplicate delivery",
+            "Crash window",
+            "Orphaned charge"
+          ],
+          "target_mental_model": "Reproduces a double credit from one redelivered webhook, and a real charge with no local record from a crash between the provider call and the save.",
+          "likely_misconceptions": [
+            "Error handling around the provider call also covers a process crash",
+            "A provider resends a webhook only if my handler did nothing"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Crime Scene 4: Saved but Never Announced",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Message queue",
+            "Dual write",
+            "Partial failure"
+          ],
+          "target_mental_model": "Walks every crash point of commit-then-publish and publish-then-commit and says which system is left holding a false or missing fact.",
+          "likely_misconceptions": [
+            "Publishing immediately after COMMIT is as good as atomic",
+            "Publishing before COMMIT solves the problem"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Turn Each Crime into an Executable Invariant Check",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Invariant written as a query",
+            "Detection versus prevention",
+            "Violation report"
+          ],
+          "target_mental_model": "Writes from a blank file one check per failure that returns rows only when value has been lost or duplicated.",
+          "likely_misconceptions": [
+            "No exception raised means no value was lost",
+            "Detecting a violation is the same as preventing it"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The Immutable Double-Entry Ledger",
+      "summary": "Replace an editable balance with append-only entries that must balance, so every unit of value has a source, a destination and a reason.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "The Balance That Forgot Its History",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Destructive update",
+            "Append-only journal",
+            "Derived balance"
+          ],
+          "target_mental_model": "Given a wallet that is 37.00 too high, explains why the balance column alone cannot say why, and rebuilds any past balance by summing journal entries.",
+          "likely_misconceptions": [
+            "A mutable balance column is safe for money as long as updates are transactional",
+            "Application logs can reconstruct financial history well enough"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: a whiteboard total repeatedly wiped and rewritten. Right: a bound, page-numbered journal with each movement in ink and the total computed at the foot.",
+            "why_not_mermaid": "The contrast is physical, erasable versus permanent, which two identical database boxes cannot convey."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Chart of Accounts: Whose Value Is It?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Chart of accounts",
+            "Account type assignment",
+            "User wallet as platform liability"
+          ],
+          "target_mental_model": "Chooses an account and type for each party's stake and justifies from the balance equation which side increases it.",
+          "likely_misconceptions": [
+            "A customer's wallet balance is the platform's asset",
+            "One account per user is all a ledger needs"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A two-pan balance with labelled containers: what the platform holds on one pan, whom it owes and what it has earned on the other.",
+            "why_not_mermaid": "A tree of account types shows categories but not that both sides must weigh the same after every event."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Journal Entries Whose Postings Sum to Zero",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Journal entry",
+            "Posting line",
+            "Zero-sum per currency invariant"
+          ],
+          "target_mental_model": "Writes the postings for a deposit, a purchase and a withdrawal and verifies that each entry sums to zero within every currency.",
+          "likely_misconceptions": [
+            "One business event is one row on one account",
+            "Amounts in different currencies can offset one another"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Posting a Multi-Party Sale through Its Whole Life",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Provider receivable (clearing) account",
+            "Seller payable",
+            "Platform fee revenue and provider cost"
+          ],
+          "target_mental_model": "Posts charge, bank settlement and seller payout for an unfamiliar split and reads who is still owed after each step.",
+          "likely_misconceptions": [
+            "A successful card charge means the cash is already in our bank",
+            "The platform's revenue is the whole amount the buyer paid"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Split without Creating or Destroying a Cent",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Declared rounding mode",
+            "Remainder allocation",
+            "Conservation by construction"
+          ],
+          "target_mental_model": "Derives whole-number formulas for a percentage fee and an n-way split and implements them so the parts always sum to the total.",
+          "likely_misconceptions": [
+            "Rounding each share independently will add back to the total",
+            "The language's default rounding is a safe money policy"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Cross Currencies without Mixing Them",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Foreign-exchange position account",
+            "Rate captured on the entry",
+            "Explicit rounding-residual account"
+          ],
+          "target_mental_model": "Posts a conversion as two balanced single-currency halves within one entry, with the exact rate stored and any rounding residue visible.",
+          "likely_misconceptions": [
+            "Convert at report time using today's rate",
+            "A two-currency entry is balanced if the converted values look equal"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Build the Ledger Schema from a Blank File",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Accounts, entries and postings tables",
+            "Line-level integrity constraints",
+            "Unique business reference"
+          ],
+          "target_mental_model": "Writes the table definitions and predicts which malformed rows and duplicate business events the database refuses.",
+          "likely_misconceptions": [
+            "Validation in application code is sufficient",
+            "An auto-generated ID is enough to detect a duplicated business event"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Make the Database Refuse Bad History",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Commit-time balance check",
+            "Append-only privileges",
+            "Single posting function"
+          ],
+          "target_mental_model": "Predicts that an unbalanced entry fails at COMMIT and that the application's database role cannot update or delete postings.",
+          "likely_misconceptions": [
+            "A per-row CHECK constraint can verify that an entry's lines sum to zero",
+            "Revoking UPDATE means even an administrator cannot alter history"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it09",
+          "item_index": 9,
+          "title": "Correct by Adding, Never by Editing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Reversing entry",
+            "Refund as a new event",
+            "Effective time versus recorded time"
+          ],
+          "target_mental_model": "Fixes a wrong or late posting so that both yesterday's report and today's corrected truth remain reproducible.",
+          "likely_misconceptions": [
+            "Deleting a wrong entry keeps the books cleaner",
+            "A refund rolls the original sale back"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it10",
+          "item_index": 10,
+          "title": "Fast Balances as a Verified Cache",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it08"
+          ],
+          "concepts_introduced": [
+            "Materialized balance",
+            "Same-transaction maintenance",
+            "Trial balance and recomputation check"
+          ],
+          "target_mental_model": "Maintains a balance table atomically with postings, detects drift by recomputing and states why the journal wins any disagreement.",
+          "likely_misconceptions": [
+            "Having a ledger means a stored balance is always forbidden",
+            "A background job can update the cached balance later without risk"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Race-Free Spending and Balance Holds",
+      "summary": "Make each spend decision and its write indivisible, then reserve value with holds that only one outcome can consume.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "One Statement That Checks and Spends",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it10"
+          ],
+          "concepts_introduced": [
+            "Atomic conditional update",
+            "Rows-affected as the decision result",
+            "Non-negative balance constraint"
+          ],
+          "target_mental_model": "Rewrites check-then-act as one guarded UPDATE and predicts what the second concurrent session does under READ COMMITTED.",
+          "likely_misconceptions": [
+            "Any UPDATE is race-free, even one writing a value computed earlier in code",
+            "READ COMMITTED makes double-spending unavoidable"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Queue at the Account: Row Locks and Lock Order",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Row lock with SELECT FOR UPDATE",
+            "Deadlock",
+            "Consistent lock ordering"
+          ],
+          "target_mental_model": "Predicts who waits and what each session sees once the lock is released, and removes a two-account transfer deadlock by ordering account IDs.",
+          "likely_misconceptions": [
+            "A row lock also blocks ordinary reads of that row",
+            "A deadlock leaves data half-written"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Optimistic Concurrency: Write Only If Unchanged",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Version column",
+            "Compare-and-swap write",
+            "Re-read and retry"
+          ],
+          "target_mental_model": "Implements read, decide, write-if-version-matches and says how frequent conflicts change the choice between this and locking.",
+          "likely_misconceptions": [
+            "Optimistic locking takes a database lock when the row is read",
+            "After a conflict, it is fine to resend the same computed write"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Write Skew in Money: Separate Rows, Shared Limit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Multi-row limit invariant",
+            "Insert that existing-row locks miss",
+            "Forcing contenders through one shared row"
+          ],
+          "target_mental_model": "Spots a rule spanning many rows (total holds must not exceed the balance) and fixes it by making every contender lock or update one common row.",
+          "likely_misconceptions": [
+            "Locking the existing hold rows also stops a new hold being inserted",
+            "REPEATABLE READ protects a limit computed with SUM"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One envelope holding 100.00 and two people who each glance at it, then write their own separate 80.00 promise slip; neither touches the other's slip.",
+            "why_not_mermaid": "The anomaly is that writes touch different objects yet break one invisible boundary; separate slips around one envelope make that separation visible."
+          }
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "SERIALIZABLE and the Whole-Transaction Retry Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "As-if-one-at-a-time execution",
+            "Serialization failure",
+            "Retry wrapper free of external side effects"
+          ],
+          "target_mental_model": "Writes a wrapper that re-runs all reads and decisions after a serialization or deadlock abort, with no provider call inside it.",
+          "likely_misconceptions": [
+            "SERIALIZABLE runs transactions one at a time so they never fail",
+            "Retrying only the failed statement or the COMMIT is enough"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Balance Holds: Reserve, Capture, Release",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it09",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Posted versus available balance",
+            "Hold record",
+            "Capture and release"
+          ],
+          "target_mental_model": "Derives available = posted - active holds and traces a hold through full capture, partial capture and release.",
+          "likely_misconceptions": [
+            "Placing a hold moves the money",
+            "Releasing a hold means deleting its record"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch02.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A wallet with one pocket clipped shut and tagged for an order: the notes are still inside the wallet but cannot be spent.",
+            "why_not_mermaid": "Money that is present yet unavailable is a containment relation; a transition arrow suggests it has already left."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "The Capture That Races the Expiry",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Hold expiry",
+            "Single-winner status change",
+            "Expiry condition inside the write"
+          ],
+          "target_mental_model": "Guarantees exactly one of capture, release or expiry succeeds, however user requests and the expiry job interleave.",
+          "likely_misconceptions": [
+            "Checking the expiry time in code just before capturing is enough",
+            "The expiry job and a capture will never run at the same moment"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Build a Concurrency Harness and Try to Break Your Holds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Barrier-synchronized concurrent test",
+            "Post-run invariant assertions",
+            "Contention-based choice of control"
+          ],
+          "target_mental_model": "Unaided, fires many simultaneous spends and holds, shows by queries that nothing overspent or leaked, and justifies the chosen control.",
+          "likely_misconceptions": [
+            "A concurrency test that passes once shows the race is gone"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Unreliable Messengers: Idempotency and Webhooks",
+      "summary": "Treat every external call as succeeded, failed or unknown, and make sending or receiving anything twice harmless.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Three Outcomes, Not Two",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Unknown outcome",
+            "Definitive versus ambiguous failure",
+            "Query before deciding"
+          ],
+          "target_mental_model": "Classifies each way a charge call can end as succeeded, failed or unknown and names the evidence that would resolve an unknown.",
+          "likely_misconceptions": [
+            "A timeout means the charge did not happen",
+            "Any error response guarantees nothing happened at the provider"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A phone call to a bank clerk that cuts out just after 'please send the money': the caller holds a dead handset and cannot see whether the clerk acted.",
+            "why_not_mermaid": "A sequence diagram draws the lost arrow from an all-seeing view; the learner needs the caller's blind viewpoint."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Idempotency Keys on Outbound Calls",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Idempotent operation",
+            "One key per business intent",
+            "Persist intent before calling"
+          ],
+          "target_mental_model": "Retries a charge through crashes and timeouts and predicts a single charge because the key was saved first and reused within the provider's retention window.",
+          "likely_misconceptions": [
+            "Generate a new key for every attempt",
+            "A provider remembers an idempotency key forever"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Be the Idempotent Server",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Claim a key by unique insert",
+            "Request fingerprint (hash)",
+            "Stored response replay"
+          ],
+          "target_mental_model": "Implements an endpoint where concurrent duplicates cause one effect and one consistent answer, and a reused key with a changed body is rejected.",
+          "likely_misconceptions": [
+            "Looking up the key and then inserting it if absent is safe",
+            "A reused key with different parameters should simply be processed"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Who Sent This? The Fixed Auth Boundary and Signed Webhooks",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Authenticated-caller boundary (brief OAuth/OIDC recap)",
+            "Keyed-hash (HMAC) webhook signature",
+            "Replay time window"
+          ],
+          "target_mental_model": "Takes user identity as given, verifies a webhook over its raw bytes and states what a valid signature does not show: novelty, order or current state.",
+          "likely_misconceptions": [
+            "A valid signature means the event has not been seen before",
+            "Parsing and re-serializing the body keeps the signature valid"
+          ],
+          "spiral_links": [
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The Webhook Inbox: Store First, Apply Once",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Durable inbox table",
+            "Deduplication by provider event ID",
+            "Effect and processed mark in one transaction"
+          ],
+          "target_mental_model": "Delivers one event twenty times, with crashes in between, and still ends with exactly one journal entry.",
+          "likely_misconceptions": [
+            "Remembering seen IDs in memory is enough",
+            "Acknowledging before the event is durably stored is harmless"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Missing and Out-of-Order Events: The Recovery Sweeper",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Out-of-order delivery",
+            "Authoritative state fetch",
+            "Recovery sweeper"
+          ],
+          "target_mental_model": "Designs a sweeper that resolves every aging pending record by asking the provider, so an orphaned charge cannot stay hidden.",
+          "likely_misconceptions": [
+            "Events arrive in the order things happened",
+            "No webhook means nothing happened"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Retry Discipline: Backoff, Jitter and Escalation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Exponential backoff",
+            "Random jitter",
+            "Escalation queue for exhausted retries"
+          ],
+          "target_mental_model": "Derives the delay schedule base x 2^attempt, caps it, and parks an exhausted item visibly without declaring it failed.",
+          "likely_misconceptions": [
+            "Retrying immediately and often gets through faster",
+            "Running out of retries means the operation failed"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Idempotent State Machines for Money",
+      "summary": "Give each payment an explicit lifecycle whose transitions take effect at most once and carry their ledger postings with them.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "From Scattered Flags to Explicit States",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it09",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "State and event",
+            "Legal transition",
+            "Terminal state",
+            "Authorize versus capture"
+          ],
+          "target_mental_model": "Lists a card payment's states and allowed moves and shows the nonsense combinations that independent true/false columns permit.",
+          "likely_misconceptions": [
+            "A few boolean columns are simpler and just as safe",
+            "A state diagram is documentation that the code need not enforce"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: independent toggle switches for paid, refunded and failed, all on at once. Right: one selector dial that can rest in only one labelled position, with one-way notches.",
+            "why_not_mermaid": "The state diagram itself stays in Mermaid; this contrasts what each representation physically permits."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Guarded Transitions with Compare-and-Set",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Transition table",
+            "Guarded state update",
+            "Already-applied versus illegal"
+          ],
+          "target_mental_model": "Has two workers apply the same event, predicts the single winner and returns the correct response to the other.",
+          "likely_misconceptions": [
+            "Read the state, check it in code, then write the new state",
+            "Zero rows updated always signals an error"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "State Change and Money Move Together",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it08",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Atomic transition with posting",
+            "Posting keyed to its transition",
+            "Idempotent effect"
+          ],
+          "target_mental_model": "Implements capture so the state change and journal entry commit together and any replay adds nothing.",
+          "likely_misconceptions": [
+            "Change the state now and post to the ledger in a later job",
+            "Idempotent means the second call must fail"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Waiting States, Late Events and Contradictions",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "In-flight state with a named resolver",
+            "Complete state-by-event table",
+            "Contradiction escalation"
+          ],
+          "target_mental_model": "For every state and event pair chooses apply, ignore, defer or escalate, so nothing waits forever or disappears silently.",
+          "likely_misconceptions": [
+            "Unexpected events can be discarded safely",
+            "After a timeout, mark the payment failed so the user can try again"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Reserve, Call, Confirm: Paying Money Out",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Reserve-before-call ordering",
+            "Confirm only on evidence",
+            "Release only on definitive failure"
+          ],
+          "target_mental_model": "Implements a seller payout that does not pay twice or spend unreserved funds, whichever step crashes or times out.",
+          "likely_misconceptions": [
+            "Call the provider first and deduct the balance after it succeeds",
+            "Release the reservation whenever the call raises an error"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Partial Captures, Refunds and Disputes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it09",
+            "ch03.it04",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Cumulative amount limits",
+            "Partial refund",
+            "Chargeback path"
+          ],
+          "target_mental_model": "Keeps refunded <= captured <= authorized under concurrent partial refunds and posts a dispute that claws back an already completed payment.",
+          "likely_misconceptions": [
+            "A captured payment can no longer lose money",
+            "Two individually valid partial refunds can be approved independently"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Replay Testing: Shuffle, Duplicate, Assert",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch05.it04",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Event-order permutation",
+            "Duplicate injection",
+            "Per-step invariant assertion"
+          ],
+          "target_mental_model": "Writes a test driver that replays shuffled and duplicated events and checks ledger and state invariants after each one.",
+          "likely_misconceptions": [
+            "Testing the successful path in its natural order is sufficient"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Transactional Outbox and Sagas",
+      "summary": "Make saving a change and intending to announce it one atomic fact, then coordinate multi-step work with compensations instead of a distributed transaction.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Transactional Outbox",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Outbox table",
+            "Message recorded in the same commit",
+            "Separate relay process"
+          ],
+          "target_mental_model": "At every crash point, shows that the state change and its pending message either both exist or neither does.",
+          "likely_misconceptions": [
+            "The outbox sends the message during the database transaction",
+            "A retry loop around publish is as safe as an outbox"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A clerk who writes in the ledger and drops a sealed letter into the desk's out-tray in one motion; a courier collects from the tray later and may deliver a copy twice.",
+            "why_not_mermaid": "Ledger and tray sharing one desk (one transaction) with the courier outside it is a spatial boundary that arrows between services blur."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Build the Relay: Claim, Publish, Mark",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch04.it07",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Polling relay",
+            "Claiming rows with SKIP LOCKED",
+            "At-least-once delivery"
+          ],
+          "target_mental_model": "Writes a relay that can run as several copies and crash anywhere without losing a message, and marks where duplicates arise.",
+          "likely_misconceptions": [
+            "Marking sent after publishing gives exactly-once delivery",
+            "Marking sent before publishing is the safer order"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Idempotent Consumers and Per-Order Sequencing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Consumer inbox",
+            "Effectively-once processing",
+            "Per-entity sequence number"
+          ],
+          "target_mental_model": "Makes redelivered messages harmless and detects gaps or reordering within one order's events.",
+          "likely_misconceptions": [
+            "The message broker's guarantees make consumer checks unnecessary",
+            "Messages arrive in the order their outbox rows were created"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Why Two-Phase Commit Cannot Cover a Payment API",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch04.it01",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Prepare and commit phases",
+            "In-doubt blocking",
+            "Participant support requirement"
+          ],
+          "target_mental_model": "States what two-phase commit demands of every participant, traces what stalls when the coordinator dies, and checks a payment API's contract against those demands.",
+          "likely_misconceptions": [
+            "Distributed two-phase commit is practical across external payment APIs",
+            "Authorize-then-capture is the same as prepare-then-commit"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: two offices with drawers locked mid-transaction, waiting for a coordinator who has walked away. Right: each office closes its own books at once and sends a correction slip if the deal falls through.",
+            "why_not_mermaid": "The cost of two-phase commit is resources frozen open; stuck people and locked drawers show what a protocol arrow diagram (kept in Mermaid) hides."
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Sagas: Local Commits plus Compensations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it09",
+            "ch06.it01",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Saga",
+            "Compensating action",
+            "Point of no return"
+          ],
+          "target_mental_model": "Orders the steps of a checkout so that everything before the irreversible step can be compensated and everything after it is retried to completion.",
+          "likely_misconceptions": [
+            "A compensation erases the original step the way a rollback does",
+            "A saga hides its intermediate states from others like a transaction does"
+          ],
+          "spiral_links": [
+            "ch02.it09",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Implement an Orchestrated Saga",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Persisted saga state",
+            "Orchestration versus choreography",
+            "Resume after crash"
+          ],
+          "target_mental_model": "Builds an orchestrator, itself a state machine, that continues correctly after a restart at any step.",
+          "likely_misconceptions": [
+            "The orchestrator can track progress in memory",
+            "Choreography removes the need to know where a workflow stands"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "When the Compensation Fails",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it07",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Retriable idempotent compensation",
+            "Stuck-saga state",
+            "Human intervention runbook"
+          ],
+          "target_mental_model": "Ensures every saga ends completed, compensated or visibly stuck with a named owner, and never silently half-done.",
+          "likely_misconceptions": [
+            "Compensating actions always succeed",
+            "A saga that has exhausted retries can be logged and dropped"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Crash-Injection Drill across the Workflow",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it07",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Injected crash points",
+            "Recovery assertion",
+            "End-to-end value conservation"
+          ],
+          "target_mental_model": "Unaided, kills processes at every boundary and shows after recovery that no value was lost or duplicated.",
+          "likely_misconceptions": [
+            "Unit tests with fake dependencies exercise partial failure adequately"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Automated Three-Way Reconciliation",
+      "summary": "Assume something still slipped through, and asynchronously compare ledger, provider and bank until every item is matched or explained.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Three Witnesses to the Same Money",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Independent sources: ledger, provider report, bank statement",
+            "Three-way match",
+            "Settlement lag"
+          ],
+          "target_mental_model": "Says what each source knows, when it learns it and which disagreements are expected.",
+          "likely_misconceptions": [
+            "If our ledger balances, reality agrees with it",
+            "The provider's report shows what actually reached our bank"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three witnesses to one sale holding differently shaped slips: the platform's journal line today, the provider's report line net of fee tomorrow, and the bank's single larger deposit days later.",
+            "why_not_mermaid": "Three boxes feeding a matcher hide that each witness holds different evidence, in a different form, at a different time."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Parse a Settlement File without Corrupting It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Settlement file (CSV) layout",
+            "Exact amount parsing",
+            "Control totals"
+          ],
+          "target_mental_model": "Turns a file into integer minor units and rejects the whole file if its row count or totals disagree.",
+          "likely_misconceptions": [
+            "Parse amounts as floating point and round at the end",
+            "A file that parses without errors is complete"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Ingest the Same File Twice, Safely",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "File fingerprint",
+            "Line-level natural key",
+            "Immutable raw staging"
+          ],
+          "target_mental_model": "Reruns ingestion after a crash, a resent file or a corrected file without duplicating or losing a line.",
+          "likely_misconceptions": [
+            "A filename identifies a file's content",
+            "Delete and reload is a safe way to rerun"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Matching: References First, Then Batch Payouts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Reference-key matching",
+            "Batch decomposition: gross - fees - refunds = net",
+            "Match each item at most once"
+          ],
+          "target_mental_model": "Explains one bank deposit as many charges less fees and refunds, exact to the minor unit.",
+          "likely_misconceptions": [
+            "Matching on amount and date is reliable",
+            "One bank deposit corresponds to one charge"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One bank deposit envelope opened on a table: many charge slips inside, with fee and refund slips set against them, netting to the figure on the envelope.",
+            "why_not_mermaid": "Many-to-one containment with subtraction reads at a glance as an opened envelope; a fan-in of arrows does not show the net adding up."
+          }
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Classify the Breaks",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Item missing on one side",
+            "Amount or currency mismatch",
+            "Timing difference"
+          ],
+          "target_mental_model": "Labels any unmatched item and names which earlier failure could have produced it.",
+          "likely_misconceptions": [
+            "Every unmatched line is a bug",
+            "A tolerance can safely absorb small differences"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Reconciliation Items as a State Machine",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Item lifecycle: unmatched, matched, break, resolved",
+            "Aging window",
+            "Rerunnable matching"
+          ],
+          "target_mental_model": "Implements item states so that reruns do not reopen or doubly resolve items, and overdue timing differences escalate.",
+          "likely_misconceptions": [
+            "Reconciliation is a report regenerated from scratch each day"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Resolve Breaks with Entries, Not Edits",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it09",
+            "ch05.it03",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Suspense account",
+            "Adjusting entry linked to its break",
+            "Approval before write-off"
+          ],
+          "target_mental_model": "Clears each break with a traceable journal entry and decides which resolutions may safely run automatically.",
+          "likely_misconceptions": [
+            "Edit the ledger row so it agrees with the bank",
+            "External data is always right, so auto-correct to match it"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Automate the Three-Way Run",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Scheduled reconciliation job",
+            "Completeness accounting",
+            "Alert thresholds"
+          ],
+          "target_mental_model": "Unaided, builds a run that places every item from all three sources in exactly one bucket and raises an alarm when it cannot.",
+          "likely_misconceptions": [
+            "A job that reports no breaks must be working",
+            "No alert means the job ran successfully"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Tamper Evidence and Unaided Transfer",
+      "summary": "Chain history so that alteration shows, then design, build and attack a complete system for a workflow never seen before.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "What an Audit Trail Must Answer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Audit record: actor, action, time, reason",
+            "Correlation ID",
+            "Audit trail versus debug log"
+          ],
+          "target_mental_model": "Starting from a disputed balance, walks back to the request, event and decision that produced it.",
+          "likely_misconceptions": [
+            "Application debug logs already are an audit trail",
+            "Auditing can be bolted on after launch"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Hash Chains That Expose Edits",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Cryptographic hash properties",
+            "Hash chain",
+            "Canonical serialization"
+          ],
+          "target_mental_model": "Builds up h_n = H(h_(n-1) + record_n), implements it and predicts where verification fails after an edit, deletion or reorder.",
+          "likely_misconceptions": [
+            "Hashing each row on its own is enough to detect a deleted row",
+            "Hashing a record encrypts it"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Journal pages whose wax seals each carry an imprint of the previous page's seal; a swapped or removed page leaves a seal that no longer fits its neighbour.",
+            "why_not_mermaid": "A seal physically carrying its predecessor conveys dependency; linked boxes look like pointers that anyone could simply redraw."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Anchors and Independent Verification",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it08",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "External anchor of the latest hash",
+            "Independent verifier",
+            "Tamper-evident versus tamper-proof"
+          ],
+          "target_mental_model": "Explains how an insider who rewrites the whole chain is still caught, and what remains exposed between anchors.",
+          "likely_misconceptions": [
+            "A hash chain makes tampering impossible",
+            "An anchor stored beside the chain is enough"
+          ],
+          "spiral_links": [
+            "ch02.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Append to a Chain under Concurrency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch06.it01",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Serialized chain head",
+            "Batched chaining",
+            "Gap detection"
+          ],
+          "target_mental_model": "Lets many writers record audit events without forking the chain and weighs throughput against immediacy of sealing.",
+          "likely_misconceptions": [
+            "Database sequence numbers are gap-free and follow commit order",
+            "Concurrent writers can each read the head and safely append"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Entitlements as Ledger Units",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Non-money unit of account",
+            "Grant, reserve, consume, revoke lifecycle",
+            "Entitlement conservation"
+          ],
+          "target_mental_model": "Models tickets, seats or credits with the same balanced entries and guarded transitions, and names what differs from money.",
+          "likely_misconceptions": [
+            "Double-entry applies only to money",
+            "An entitlement is just a flag on the user record"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Transfer Drill 1: From Story to Invariants and Failure Points",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it07",
+            "ch06.it05",
+            "ch07.it01",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Workflow decomposition",
+            "Invariant inventory",
+            "Failure-point inventory"
+          ],
+          "target_mental_model": "From an unseen workflow, produces parties, accounts, states, invariants and every place a retry, race or crash could lose or duplicate value.",
+          "likely_misconceptions": [
+            "Design should start from tables and endpoints rather than from who owes whom",
+            "A familiar-looking workflow needs no fresh failure analysis"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Transfer Drill 2: Choose and Defend Each Control",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it08",
+            "ch07.it08",
+            "ch08.it04",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Layered preventive and detective controls",
+            "Invariant-to-control map",
+            "Residual risk statement"
+          ],
+          "target_mental_model": "Assigns a preventing and a detecting control to each invariant and states plainly what remains uncovered.",
+          "likely_misconceptions": [
+            "One strong mechanism such as SERIALIZABLE covers every failure",
+            "Good reconciliation makes prevention optional"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Capstone: Build and Attack an Unseen System",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "End-to-end integration",
+            "Adversarial fault suite",
+            "Integrity evidence report"
+          ],
+          "target_mental_model": "Unaided, delivers ledger, outbox, state machines, reconciliation and audit trail for a new workflow and demonstrates under injected faults that no value is silently lost or duplicated.",
+          "likely_misconceptions": [
+            "A working demo shows that integrity holds"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch05.it07",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
