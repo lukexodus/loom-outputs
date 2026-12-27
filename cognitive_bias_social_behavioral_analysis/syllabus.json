@@ -1,0 +1,268 @@
+{
+  "topic": "cognitive_bias_social_behavioral_analysis",
+  "label": "Cognitive Bias & Social Behavioral Analysis",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Evidence and Counting Toolkit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What People Did Versus Why They Did It"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Fair Comparisons: Changing One Thing at a Time"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Counting People: Proportions and Natural Frequencies"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Chance and Expected Value From a Tally"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Signal or Noise: Sample Size and Repeat Studies"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Same Facts, Different Choices",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Labels, One Package: Equivalent Frames"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Gain or Loss Compared With What?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Sure Thing or Gamble: The Reversal"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Owning It Raises the Price"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Frame Audit: Neutralize and Flip a Message"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Price Tags and Choice Menus",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Number You Should Ignore: Anchoring"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Option Nobody Picks: Decoys and Middles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Box Already Ticked: Defaults"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fees at the Till: Drip and Partitioned Pricing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Free and 99: Numbers That Punch Above Their Value"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Money Already Gone: Sunk Costs and Mental Accounts"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Pricing Page Teardown"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "What Gets In and What Stays",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Narrow Gate: Attention and Capacity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "First and Last: Order and Delay"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Memory Rebuilds: Wording Changes Recall"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Familiar Feels True: Repetition and Fluency"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Experience You Remember: Peaks and Endings"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Shortcuts for Judging How Likely",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Easy to Recall, So Surely Common"
+        },
+        {
+          "item_index": 2,
+          "item_title": "It Looks the Part: Ignoring Base Rates"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Richer Story That Cannot Be Likelier"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Due for a Win? Streaks and Small Samples"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Only Looking for Yes: Testing Beliefs"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Shortcuts Get It Right"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Following Others and Authority",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Obvious Lines, Uncertain Lights: Why People Agree"
+        },
+        {
+          "item_index": 2,
+          "item_title": "One Dissenter Changes the Room"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Everyone Waits: Bystanders and Silent Rooms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Step by Step: Obedience and Its Conditions"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Small Gifts and Small Yeses"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Only Three Left, Thousands Sold"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Norms, Incentives, and Effort",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What Others Do Versus What Others Approve"
+        },
+        {
+          "item_index": 2,
+          "item_title": "When Pay Buys More Effort"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When a Fine Becomes a Price"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Paying the Measure, Missing the Goal"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Will This Reward Help or Hurt?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Groups, Crowds, and Viral Spread",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What Everyone Knows Drowns What One Knows"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Talking Each Other Further"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Copying That Locks In"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Hits by Accident: Visible Popularity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why This Story Travels"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Our Side, Our Facts"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Groupthink: A Famous Label With Thin Tests"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Models, Boundaries, and Unaided Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Fast Answers and Second Looks"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Knowing the Name Is Not a Shield"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Where a Finding Stops"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Diagnosis Routine: Rivals and Tests"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Case: Campaign and Pricing Frame"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Case: Group Failure and Viral Narrative"
+        }
+      ]
+    }
+  ]
+}

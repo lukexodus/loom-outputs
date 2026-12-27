@@ -1,0 +1,1470 @@
+{
+  "schema_version": 2,
+  "topic": "Cognitive Bias & Social Behavioral Analysis",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen consumer campaign, pricing frame, group failure, or viral narrative, diagnose the cognitive heuristics, memory limits, and social-influence mechanisms driving behavior unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Reading and writing short descriptions of everyday events",
+    "Whole-number arithmetic: adding, subtracting, multiplying, dividing",
+    "Everyday experience shopping, joining groups, and seeing shared posts"
+  ],
+  "pretraining_gaps": [
+    "Separating observed behavior from proposed explanations",
+    "Controlled comparison, random assignment, and confounds",
+    "Proportions, percentage points, and natural-frequency counting",
+    "Probability as long-run share and expected value",
+    "Chance variation, sample size, and replication"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Evidence and Counting Toolkit",
+      "summary": "Before diagnosing anyone, learn to separate what happened from why, compare fairly, count honestly, and doubt small differences.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "What People Did Versus Why They Did It",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Reading and writing short descriptions of everyday events",
+            "Everyday experience shopping, joining groups, and seeing shared posts"
+          ],
+          "concepts_introduced": [
+            "observed behavior",
+            "candidate mechanism",
+            "rival explanation"
+          ],
+          "target_mental_model": "For a short shopping or group anecdote, writes the observable action separately and proposes two different processes that could each produce it.",
+          "likely_misconceptions": [
+            "A believable story about motives counts as evidence of the cause"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Fair Comparisons: Changing One Thing at a Time",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "comparison condition",
+            "random assignment",
+            "confound"
+          ],
+          "target_mental_model": "Given two versions of a shop sign and their sales, decides whether the sign can be credited with the difference and names what else could have caused it.",
+          "likely_misconceptions": [
+            "A rise after a campaign proves the campaign caused it",
+            "Random assignment means picking participants haphazardly"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Counting People: Proportions and Natural Frequencies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Whole-number arithmetic: adding, subtracting, multiplying, dividing"
+          ],
+          "concepts_introduced": [
+            "proportion and its denominator",
+            "percentage points versus percent change",
+            "natural-frequency tree"
+          ],
+          "target_mental_model": "Unaided, turns percentage statements into counts out of 1,000 people, draws the branching tree, and states which group each fraction is taken from.",
+          "likely_misconceptions": [
+            "The share of buyers who saw the ad equals the share of ad viewers who bought",
+            "A large percent increase must mean many more people"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Chance and Expected Value From a Tally",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "probability as long-run share",
+            "expected value as average per try"
+          ],
+          "target_mental_model": "Derives expected value in place by tallying 300 imagined plays (total winnings divided by plays) and uses it to check whether a sure amount and a gamble are equal on average.",
+          "likely_misconceptions": [
+            "Expected value is what you will get on the next try"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Signal or Noise: Sample Size and Repeat Studies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "chance variation",
+            "sample size",
+            "replication"
+          ],
+          "target_mental_model": "Predicts that proportions in ten-person groups swing by luck far more than in thousand-person groups and treats a single study as provisional until repeated.",
+          "likely_misconceptions": [
+            "Any gap between two groups is a real effect",
+            "A published experiment is settled fact"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Same Facts, Different Choices",
+      "summary": "Paired messages with identical outcomes show that wording and starting point, not only facts, steer choice.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Two Labels, One Package: Equivalent Frames",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "outcome equivalence check",
+            "framing effect",
+            "attribute framing"
+          ],
+          "target_mental_model": "Contrasts a 75% lean label with a 25% fat label, proves by counting that they describe the same meat, and predicts which is rated better.",
+          "likely_misconceptions": [
+            "If wording changes choices, the messages must contain different information",
+            "Careful, educated people are unaffected by wording"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Gain or Loss Compared With What?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "reference point",
+            "gain-loss coding"
+          ],
+          "target_mental_model": "Predicts how one pair of prices reads as a cash discount or a card surcharge depending on which price is presented as normal.",
+          "likely_misconceptions": [
+            "People judge final amounts, not changes from a starting point"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two people on the same stair landing, one who climbed up to it and one who walked down to it, so one position registers as a gain for one and a loss for the other",
+            "why_not_mermaid": "The idea depends on one physical position seen from two starting heights, which spatial staging shows directly and boxes and arrows do not."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Sure Thing or Gamble: The Reversal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "sure versus risky option",
+            "risk aversion for gains",
+            "risk seeking for losses"
+          ],
+          "target_mental_model": "From two wordings of one rescue plan, computes identical expected values, then predicts the majority preferring the sure option for gains and the gamble for losses.",
+          "likely_misconceptions": [
+            "Each person is simply a risk taker or a cautious type regardless of framing"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Owning It Raises the Price",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "loss aversion",
+            "endowment effect",
+            "exchange-good boundary"
+          ],
+          "target_mental_model": "Contrasts what mug owners ask with what non-owners offer, and predicts a smaller gap for goods held for resale and among experienced traders.",
+          "likely_misconceptions": [
+            "Loss aversion operates with the same strength for every stake, item, and person"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Frame Audit: Neutralize and Flip a Message",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "neutral restatement",
+            "flipped-frame prediction"
+          ],
+          "target_mental_model": "Unaided, rewrites a new campaign claim in neutral counts and in the opposite frame, predicts the direction of change, and designs the two-group test.",
+          "likely_misconceptions": [
+            "Once you can call something framing, it no longer moves you",
+            "Every persuasive message works through framing"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Price Tags and Choice Menus",
+      "summary": "Pricing traps show that judged value is built from nearby numbers, neighboring options, preset choices, and how payment is presented.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "A Number You Should Ignore: Anchoring",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "anchor",
+            "insufficient adjustment",
+            "anchor-consistent recall"
+          ],
+          "target_mental_model": "From high-number and low-number groups answering the same estimate, predicts the direction of pull from a list price or irrelevant figure, even after a warning.",
+          "likely_misconceptions": [
+            "An obviously irrelevant number cannot move a judgment",
+            "Being warned about anchoring cancels it"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Option Nobody Picks: Decoys and Middles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "dominated option",
+            "attraction (decoy) effect",
+            "compromise effect"
+          ],
+          "target_mental_model": "Compares choice shares with and without a worse or an extreme third option, and expects the decoy pull to weaken when qualities are seen or experienced rather than listed as numbers.",
+          "likely_misconceptions": [
+            "Adding an option that no one chooses cannot change the choice between the others"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two otherwise identical snack counters with numerically labeled sizes and prices: one offers small and large, the other adds a medium priced just under the large",
+            "why_not_mermaid": "Learners need to see both menus as a shopper would and notice how the added option changes which deal looks good."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Box Already Ticked: Defaults",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "default option",
+            "effort and inertia",
+            "implied recommendation",
+            "sign-up versus outcome gap"
+          ],
+          "target_mental_model": "Compares opt-in with opt-out forms, names whether effort, implied advice, or a shifted reference point could drive the gap, and checks whether sign-ups become real behavior.",
+          "likely_misconceptions": [
+            "Defaults work only because people are lazy",
+            "A higher sign-up rate guarantees an equally higher real-world outcome"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Fees at the Till: Drip and Partitioned Pricing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "price salience",
+            "partitioned price",
+            "drip pricing"
+          ],
+          "target_mental_model": "Totals an all-in and a fee-at-checkout version of one purchase and predicts more or pricier purchases when fees arrive late.",
+          "likely_misconceptions": [
+            "Shoppers always add up every fee before deciding"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ticket buyer moving along a counter where a small headline price tag is joined by separate fee tags that only come into view near the till",
+            "why_not_mermaid": "The mechanism lies in where the shopper's attention is when each fee appears, which a staged physical scene conveys better than a flowchart."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Free and 99: Numbers That Punch Above Their Value",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "zero-price effect",
+            "left-digit effect"
+          ],
+          "target_mental_model": "Predicts that equal price cuts swing choice more when one item becomes free, and that 2.99 feels well below 3.00 because the leading digit changes.",
+          "likely_misconceptions": [
+            "A very small price change always has a proportionally small effect"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Money Already Gone: Sunk Costs and Mental Accounts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "sunk cost",
+            "mental account",
+            "forward-looking comparison"
+          ],
+          "target_mental_model": "Explains why losing a ticket deters buying again more than losing the same sum in cash, and separates money already spent from costs still avoidable.",
+          "likely_misconceptions": [
+            "Money is treated the same whatever purpose it was mentally assigned to",
+            "Every decision to continue after spending is a sunk-cost error"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Pricing Page Teardown",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it04",
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "mechanism inventory",
+            "counterfactual redesign"
+          ],
+          "target_mental_model": "Unaided, annotates an unfamiliar pricing page with each possible mechanism, an ordinary economic explanation, and a redesign that would tell them apart.",
+          "likely_misconceptions": [
+            "Every price design that sells well must be exploiting a bias"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "What Gets In and What Stays",
+      "summary": "Limited attention and reconstructive memory decide which parts of a message still exist for the person who later chooses.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Narrow Gate: Attention and Capacity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "selective attention",
+            "inattentional blindness",
+            "working-memory capacity",
+            "chunk"
+          ],
+          "target_mental_model": "Predicts that a busy viewer can miss a plainly visible event and that juggling more than about four unorganized items degrades a comparison.",
+          "likely_misconceptions": [
+            "Anything in front of my eyes gets noticed"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "First and Last: Order and Delay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "primacy effect",
+            "recency effect",
+            "delay condition"
+          ],
+          "target_mental_model": "Contrasts immediate and delayed recall of one product list and predicts which positions survive to influence a later choice made from memory.",
+          "likely_misconceptions": [
+            "The most recent item is always remembered best"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Memory Rebuilds: Wording Changes Recall",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "reconstructive memory",
+            "misinformation effect",
+            "source confusion"
+          ],
+          "target_mental_model": "Predicts how asking witnesses about cars that smashed versus hit shifts reported speed and can plant details that were never there.",
+          "likely_misconceptions": [
+            "Memory replays events like a recording",
+            "A vivid, confident memory must be accurate"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A mosaic being rebuilt from a few saved tiles while a bystander's differently shaded tiles slip into the gaps unnoticed",
+            "why_not_mermaid": "Filling gaps with foreign material is a part-and-whole spatial idea, while a pipeline diagram would suggest faithful storage and retrieval."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Familiar Feels True: Repetition and Fluency",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "processing fluency",
+            "illusory truth effect"
+          ],
+          "target_mental_model": "Predicts that previously seen claims are rated truer than new ones, including some the reader had the knowledge to reject.",
+          "likely_misconceptions": [
+            "Knowing the facts fully protects against repeated falsehoods"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The Experience You Remember: Peaks and Endings",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "peak-end rule",
+            "duration neglect"
+          ],
+          "target_mental_model": "Predicts which of two service episodes is rated better afterward, even when the preferred one contains more total discomfort.",
+          "likely_misconceptions": [
+            "A longer unpleasant episode is always remembered as worse"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Shortcuts for Judging How Likely",
+      "summary": "Asked how likely or how common, people often answer an easier question about recall, resemblance, or agreement, with accuracy that depends on the setting.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Easy to Recall, So Surely Common",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "question substitution",
+            "availability heuristic",
+            "vividness"
+          ],
+          "target_mental_model": "Contrasts conditions that make one category easier to recall and predicts the inflated how-common judgment.",
+          "likely_misconceptions": [
+            "Examples that come to mind are a fair sample of what happens"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A flashlight beam in a dark storeroom picking out a few bright, unusual crates while many plain crates stay barely visible around them",
+            "why_not_mermaid": "The error is mistaking what is lit for what is there, which needs a spatial scene with a large hidden remainder."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "It Looks the Part: Ignoring Base Rates",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "representativeness heuristic",
+            "base rate",
+            "base-rate neglect"
+          ],
+          "target_mental_model": "Builds a natural-frequency tree to show that someone matching the description of a rare group can still more often belong to the common group.",
+          "likely_misconceptions": [
+            "A description that fits a category well makes membership likely"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Richer Story That Cannot Be Likelier",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "conjunction rule",
+            "conjunction fallacy"
+          ],
+          "target_mental_model": "Shows by counting that people with both traits can never outnumber people with one of them, and predicts fewer errors when asked how many out of 100.",
+          "likely_misconceptions": [
+            "Adding plausible detail makes a claim more probable"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Due for a Win? Streaks and Small Samples",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "law-of-small-numbers belief",
+            "gambler's fallacy",
+            "independence check"
+          ],
+          "target_mental_model": "Predicts that small hospitals record more extreme days than large ones and asks whether a process has memory before reading meaning into a streak.",
+          "likely_misconceptions": [
+            "After several heads, tails is due",
+            "Every streak is pure illusion, even in skilled performance"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Only Looking for Yes: Testing Beliefs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "confirmation bias",
+            "disconfirming test",
+            "content effect on reasoning"
+          ],
+          "target_mental_model": "Designs a test that could prove a rule wrong, and predicts that the same logical problem is solved more often when framed as catching a rule breaker.",
+          "likely_misconceptions": [
+            "Piling up agreeing examples establishes a rule",
+            "An error seen in an abstract puzzle appears the same in every context"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "When Shortcuts Get It Right",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "cue validity",
+            "ecological rationality",
+            "frequency format"
+          ],
+          "target_mental_model": "Predicts success or error for a shortcut from whether its cue tracks the truth in that setting and whether the information is presented as counts.",
+          "likely_misconceptions": [
+            "Shortcuts always produce mistakes",
+            "Lab heuristics generalize without context boundaries"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Following Others and Authority",
+      "summary": "Conformity and bystander failures come first, then the influence mechanisms that explain when other people's behavior overrides one's own judgment.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Obvious Lines, Uncertain Lights: Why People Agree",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "informational influence",
+            "normative influence",
+            "public compliance versus private acceptance"
+          ],
+          "target_mental_model": "Contrasts a clear line-matching task with an ambiguous moving-light task, then names which influence is at work from ambiguity and privacy.",
+          "likely_misconceptions": [
+            "Conformity shows weak character",
+            "In conformity experiments nearly everyone yields on every trial"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One side: a group pointing at a clearly short stick as the match for a long one while the last person hesitates; other side: people in a dark room unsure how far a tiny light moved, leaning toward one another",
+            "why_not_mermaid": "Faces, seating order, and how clearly the object can be seen carry the difference between going along and genuinely not knowing."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "One Dissenter Changes the Room",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "unanimity",
+            "ally effect",
+            "private response"
+          ],
+          "target_mental_model": "Predicts that a single ally or a secret ballot sharply lowers yielding compared with answering publicly against a unanimous majority.",
+          "likely_misconceptions": [
+            "A dissenter only helps if the dissenter is correct"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Everyone Waits: Bystanders and Silent Rooms",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "pluralistic ignorance",
+            "diffusion of responsibility",
+            "per-person versus anyone-helps rate"
+          ],
+          "target_mental_model": "Separates misreading others' calm from splitting responsibility, shows that each person may help less while the chance someone helps still rises, and expects weaker inhibition in clear danger.",
+          "likely_misconceptions": [
+            "Bystanders hold back because they do not care",
+            "A bigger crowd always makes it less likely that the victim gets any help"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same ambiguous mishap seen by a lone passer-by and by a crowd whose members glance sideways at one another's calm faces",
+            "why_not_mermaid": "Gaze direction and calm expressions are the actual cues behind pluralistic ignorance and cannot be shown with nodes."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Step by Step: Obedience and Its Conditions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "legitimate authority",
+            "incremental escalation",
+            "situational moderators"
+          ],
+          "target_mental_model": "Predicts how obedience shifts as the authority's presence, the victim's closeness, and peer refusal vary across otherwise matched conditions.",
+          "likely_misconceptions": [
+            "Only unusually cruel people follow harmful instructions",
+            "People obey any authority under any conditions"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Small Gifts and Small Yeses",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "reciprocity",
+            "commitment and consistency",
+            "foot-in-the-door"
+          ],
+          "target_mental_model": "Spots the obligation or prior yes a campaign builds before its main request and predicts compliance relative to a direct-ask comparison group.",
+          "likely_misconceptions": [
+            "A token gift or tiny pledge is too small to affect a later decision"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Only Three Left, Thousands Sold",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "social proof",
+            "scarcity cue",
+            "informative versus manufactured signal"
+          ],
+          "target_mental_model": "Predicts when popularity and scarcity cues raise demand and judges whether a cue carries verifiable information.",
+          "likely_misconceptions": [
+            "Every popularity or scarcity message is deception",
+            "Adding such a cue always increases demand"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Norms, Incentives, and Effort",
+      "summary": "Messages about what others do, and rewards or fines, can push behavior either way depending on what they signal.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "What Others Do Versus What Others Approve",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "descriptive norm",
+            "injunctive norm",
+            "boomerang effect"
+          ],
+          "target_mental_model": "From energy-bill feedback and park-sign contrasts, predicts that publicizing what is typical can push behavior the wrong way and that an approval cue can counter it.",
+          "likely_misconceptions": [
+            "Stressing how many people misbehave will discourage misbehavior",
+            "A norm message that worked in one setting will work in all"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "When Pay Buys More Effort",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "incentive effect",
+            "effort-responsive task",
+            "reward-performance link"
+          ],
+          "target_mental_model": "Predicts output gains when extra effort clearly raises a well-measured result, as in comparisons of piece-rate and hourly pay.",
+          "likely_misconceptions": [
+            "Paying for a task always destroys motivation"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "When a Fine Becomes a Price",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "intrinsic and social motives",
+            "market reframing",
+            "crowding out"
+          ],
+          "target_mental_model": "Contrasts late pickups before and after a small daycare fine, and small pay versus no pay, to predict when an incentive backfires and why removing it may not restore behavior.",
+          "likely_misconceptions": [
+            "Incentives always crowd in effort",
+            "A small penalty and a large one differ only in strength, never in meaning"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A late parent at a daycare door before and after a posted late fee: hurrying and apologetic versus relaxed and paying at the desk",
+            "why_not_mermaid": "The shift from moral obligation to purchase is read from posture and social tone, not from a process flow."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Paying the Measure, Missing the Goal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "multitask distortion",
+            "metric gaming",
+            "limits of stakes as debiasing"
+          ],
+          "target_mental_model": "Predicts effort draining from unrewarded duties toward the rewarded count, and that raising stakes alone often leaves judgment errors in place.",
+          "likely_misconceptions": [
+            "If the stakes are high enough, people stop relying on shortcuts"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Will This Reward Help or Hurt?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "crowd-in versus crowd-out conditions",
+            "pilot comparison"
+          ],
+          "target_mental_model": "Unaided, judges a new reward or fine from task type, size, the message it sends, and existing motives, then designs a comparison that could prove the judgment wrong.",
+          "likely_misconceptions": [
+            "One rule about incentives fits every task"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Groups, Crowds, and Viral Spread",
+      "summary": "Individual shortcuts and social influence combine into group errors and runaway stories, especially when people stop adding independent information.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "What Everyone Knows Drowns What One Knows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "shared information",
+            "unique information",
+            "hidden profile"
+          ],
+          "target_mental_model": "Predicts that a discussing group tends to pick the weaker candidate when the decisive facts are scattered one per member.",
+          "likely_misconceptions": [
+            "Group discussion automatically pools everything members know"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A meeting table where duplicate shared cards pile up at the center while each member's single unique card stays face down at their own seat",
+            "why_not_mermaid": "Overlap, ownership, and hiddenness of information are spatial relations that a boxes-and-arrows chart flattens."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Talking Each Other Further",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "group polarization",
+            "one-sided argument pool",
+            "social comparison"
+          ],
+          "target_mental_model": "Given members' starting leanings, predicts the post-discussion average moving further in the same direction and names the argument or comparison route.",
+          "likely_misconceptions": [
+            "Discussion pulls a like-minded group toward the middle"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Copying That Locks In",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "private clue",
+            "visible choice history",
+            "information cascade"
+          ],
+          "target_mental_model": "Traces a two-urn guessing game to show how two matching early choices can make later people sensibly ignore their own clue, and how new public evidence can break the chain.",
+          "likely_misconceptions": [
+            "A thousand people choosing the same thing means a thousand independent judgments"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A deepening dirt path across a lawn where walkers follow the first few footprints while a shorter route lies untouched beside it",
+            "why_not_mermaid": "Self-reinforcing lock-in is grasped at a glance from terrain, whereas a flow diagram shows steps but not the deepening groove."
+          }
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Hits by Accident: Visible Popularity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it06",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "cumulative advantage",
+            "outcome unpredictability"
+          ],
+          "target_mental_model": "Contrasts parallel music markets with and without visible download counts and predicts more lopsided winners that differ from market to market.",
+          "likely_misconceptions": [
+            "What goes viral is simply what is best"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Why This Story Travels",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "emotional arousal and sharing",
+            "single-story pull",
+            "availability cascade"
+          ],
+          "target_mental_model": "Predicts that arousing, easily retold stories are shared more and then judged common because they are everywhere, while treating the single-victim advantage as conditional.",
+          "likely_misconceptions": [
+            "One vivid victim always moves people more than statistics do",
+            "Widely repeated concern must track the actual size of a risk"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Our Side, Our Facts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "group identity",
+            "motivated reasoning",
+            "asymmetric scrutiny"
+          ],
+          "target_mental_model": "From two fan groups judging the same referee footage, predicts which claims each side checks hard and which it waves through.",
+          "likely_misconceptions": [
+            "The same evidence moves opposing sides the same way",
+            "Corrections usually make people believe the false claim more strongly"
+          ],
+          "spiral_links": [
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Groupthink: A Famous Label With Thin Tests",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it02",
+            "ch07.it01",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "suppressed dissent",
+            "hindsight in case studies",
+            "structured dissent"
+          ],
+          "target_mental_model": "Treats groupthink as one hypothesis against rivals such as hidden profile, polarization, or conformity, and proposes a procedural change that would discriminate.",
+          "likely_misconceptions": [
+            "Any bad group decision was caused by groupthink",
+            "Close-knit groups always decide badly"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch07.it01",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Models, Boundaries, and Unaided Diagnosis",
+      "summary": "With many cases in hand, name the dual-process account, mark where findings stop, and diagnose new situations with rival mechanisms and tests.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Fast Answers and Second Looks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch04.it02",
+            "ch04.it06",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "intuitive processing",
+            "reflective processing",
+            "override"
+          ],
+          "target_mental_model": "Retells earlier cases as a quick answer that reflection did or did not check, treating this dual-process account as a descriptive summary that still needs a specific mechanism.",
+          "likely_misconceptions": [
+            "Fast thinking is wrong and slow thinking is right",
+            "The two modes are two separate places in the head"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Knowing the Name Is Not a Shield",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch03.it04",
+            "ch05.it02",
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "bias blind spot",
+            "procedural safeguard",
+            "consider-the-opposite"
+          ],
+          "target_mental_model": "Predicts that a definition or warning alone usually changes little, and matches each failure to a change in procedure such as independent estimates, private votes, or all-in prices.",
+          "likely_misconceptions": [
+            "Naming a bias immunizes you against it",
+            "Because warnings are weak, no intervention can reduce bias"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it01",
+            "ch03.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Where a Finding Stops",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it04",
+            "ch04.it06",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "boundary condition",
+            "population and setting fit",
+            "replication status",
+            "scale-up shrinkage"
+          ],
+          "target_mental_model": "Before applying any effect, states the people, setting, stakes, format, and experience level it was observed with, and lowers confidence as a new case departs from them.",
+          "likely_misconceptions": [
+            "Lab heuristics generalize without context boundaries",
+            "One failed replication means all behavioral findings are worthless"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04",
+            "ch02.it02",
+            "ch04.it06",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A detailed harbor chart that fits its own shoreline exactly, carried to a differently shaped coast where a boat runs aground",
+            "why_not_mermaid": "Fit between a finding and its setting is a shape-matching idea, best shown as a map meeting the wrong terrain."
+          }
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Diagnosis Routine: Rivals and Tests",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "mechanism families",
+            "ordinary-reason check",
+            "discriminating prediction"
+          ],
+          "target_mental_model": "Unaided, records the behavior, proposes rivals from framing, memory, judgment, social, and incentive families plus an ordinary reason, and states a result that would separate them.",
+          "likely_misconceptions": [
+            "Finding one bias that fits completes the diagnosis",
+            "Every surprising choice is a bias"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Unaided Case: Campaign and Pricing Frame",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it07",
+            "ch03.it01",
+            "ch03.it05",
+            "ch05.it05",
+            "ch05.it06",
+            "ch06.it01",
+            "ch06.it05",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "mechanism stacking",
+            "leading-driver ranking"
+          ],
+          "target_mental_model": "For an unseen promotion or price page, writes from a blank page a ranked diagnosis of framing, memory, social, and incentive drivers, their limits, and one test per leading driver.",
+          "likely_misconceptions": [
+            "The most dramatic-sounding mechanism is the main driver"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it07",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Unaided Case: Group Failure and Viral Narrative",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch05.it03",
+            "ch05.it04",
+            "ch07.it04",
+            "ch07.it05",
+            "ch07.it06",
+            "ch07.it07",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "individual-to-crowd chain",
+            "chain-breaking intervention"
+          ],
+          "target_mental_model": "For an unseen collective failure or rumor, traces how attention, memory, judgment, and influence link up, then predicts which intervention breaks the chain and when it would not.",
+          "likely_misconceptions": [
+            "Crowd behavior is just one individual bias multiplied"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch07.it03",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
