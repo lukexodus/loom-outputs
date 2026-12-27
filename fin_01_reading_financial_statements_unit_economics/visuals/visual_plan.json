@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-fin_01_reading_financial_statements_unit_economics",
+  "topic_slug": "fin_01_reading_financial_statements_unit_economics",
+  "topic_label": "Fin 01 - Reading Financial Statements & Unit Economics",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch00": "flow_schematic",
+        "ch01": "wide_contrast",
+        "ch03": "wide_contrast",
+        "ch04": "flow_schematic",
+        "ch05": "lever_mechanics",
+        "ch07": "wide_contrast",
+        "ch08": "diagnostic_overlay"
+      },
+      "rationale": "One flat schematic language across the course, so novices learn the visual code once and then spend attention on the finance. Colour carries stable meaning and is always paired with shape, pattern or position. Water recurs in ch00, ch04, ch06 and ch07 as a tracked quantity, so it is drawn the same way each time, though what it stands for varies. Overrides are limited to cases where the teaching depends on layout or geometry: flow magnitude (ch00, ch04), side-by-side or sequential contrast (ch01, ch03, ch07), exact lever ratios (ch05) and overlap reading (ch08). ch02 and ch06 use the base profile."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Flat Ledger Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector educational illustration with simplified, recognisable objects, shown in side view, cutaway or shallow front view",
+        "palette": [
+          "`#FAF8F3`",
+          "`#22303C`",
+          "`#B9C0C7`",
+          "`#0072B2`",
+          "`#00875F`",
+          "`#C8955C`",
+          "`#7E5A9B`",
+          "`#D55E00`"
+        ],
+        "lighting_mood": "Even, neutral, shadowless light; calm and factual",
+        "composition": "One teaching idea per image. Main subject fills most of the frame with generous margins. Reading order runs left to right, then top to bottom. Labels sit beside their referents, with short leader lines only where needed. Compared items share scale, baseline, viewpoint and framing, so the only visible differences are the ones being taught.",
+        "linework_texture": "Uniform medium-weight dark outlines, solid flat fills, no gradients or grain. Hatching is used only to mark a distinct status such as borrowed or stuck.",
+        "typography_policy": "short labels only (<=5 words, English)",
+        "recurring_elements": [
+          "Off-white `#FAF8F3` background and dark ink `#22303C` outlines and text",
+          "Neutral grey `#B9C0C7` for containers, fixtures and structure",
+          "Blue `#0072B2` for water, meaning the quantity being tracked",
+          "Green `#00875F` for banknotes and cash holdings",
+          "Tan `#C8955C` for physical goods, cartons and supplies",
+          "Violet `#7E5A9B` for IOUs, claims and borrowed amounts",
+          "Vermilion `#D55E00` reserved for warnings and problem points",
+          "Identical objects are drawn identically wherever they repeat within an image",
+          "Flow direction is shown by stream shape or one simple arrow"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds, scenery or ornaments",
+          "Photorealism, 3D rendering, isometric depth or drop shadows",
+          "Mascots, faces with exaggerated emotion or cartoon gags",
+          "Logos, brand names or real currency designs",
+          "Invented figures, percentages or filler text",
+          "Paragraphs, titles or captions baked into the image",
+          "Meaning conveyed by colour alone"
+        ],
+        "rationale": "Crisp shapes and spatially adjacent labels support dual coding while removing detail that competes for working memory."
+      },
+      {
+        "id": "flow_schematic",
+        "name": "Flow and Level Cutaway",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Strict side cutaway with no perspective. Water levels, pipe heights and pipe lengths are read as quantities, so compared vessels share a baseline and left edge. Inflow and outflow are both visible in one view. For the three pipes, draw flat side sections: the second is exactly twice the height of the first at equal length, and the third is exactly twice the length of the first at equal height, so both enlarged cases hold twice the water.",
+        "linework_texture": "Transparent vessels as clean outlines, water as a flat blue fill with a crisp surface line. Settled sludge is a dense brown-grey stippled layer, clearly unlike moving water.",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Cylindrical 3D pipes that distort cross-section",
+          "Splashes, foam, waves or reflections",
+          "Unequal tap streams where inflows should match"
+        ],
+        "rationale": "These images teach magnitude and rate, so drawn size must be proportional to the quantity it represents."
+      },
+      {
+        "id": "wide_contrast",
+        "name": "Wide Contrast and Sequence",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Wide layout with aligned panels or parallel tracks, equal visual weight and matching viewpoints. Shared elements are repeated exactly and differences are placed at corresponding positions. Comparisons use a clear central gutter. Year-over-year views run from start at left to end at right, with two evenly spaced, separate tracks. Supply chains align their stages vertically across both sides.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Winner or loser styling that prejudges the comparison",
+          "Crossing or merging tracks that should stay separate"
+        ],
+        "rationale": "Spatial alignment lets learners compare by position without holding one side in memory."
+      },
+      {
+        "id": "lever_mechanics",
+        "name": "Precise Lever Geometry",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Two vertically stacked levers of equal length with left hinges aligned. Place the top hand at one third and the bottom hand at one eighth of the distance from hinge to tip. Both hands travel the same small vertical distance. Show a solid rest position with faint raised and lowered positions, and matching arcs at each tip. Tip travel must be 3 times hand travel on top and 8 times on the bottom, with enough vertical room to avoid cropping or overlap.",
+        "linework_texture": "Ruler-straight rigid bars, solid hinge pins, thin motion arcs and pale ghost positions",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Bent or flexing bars",
+          "Hands of different size or travel distance",
+          "Approximate or perspective-distorted lever ratios"
+        ],
+        "rationale": "The difference in profit swing is read directly from geometry, so inaccurate proportions would teach the wrong relationship."
+      },
+      {
+        "id": "diagnostic_overlay",
+        "name": "Three-Lens Diagnostic Diagram",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Three equal circles in a symmetrical triangular arrangement, each named at its outer edge. Each of the three pairwise overlaps holds one warning marker with its label inside or immediately adjacent. The central three-way overlap stays empty.",
+        "linework_texture": "Thin dark outlines with pale translucent fills in blue, grey and violet that keep overlaps distinct. Warning markers are solid vermilion triangles.",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Icons or charts inside the circles",
+          "Extra markers or connector lines"
+        ],
+        "rationale": "Vermilion triangles are the only high-salience element, directing attention to where the statements disagree."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it04.v1",
+      "unit_id": "ch00.it04",
+      "chapter_index": 0,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_ground_floor_trade_claims_time_and_percentages/04_running_tallies_and_negative_numbers.md",
+      "attachment_rel_base": "chapters/00_ground_floor_trade_claims_time_and_percentages/Attachments/ch00_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a water level can barely change while a large amount of water flows in and out.",
+        "subject": "A single bathtub in side cutaway view, with a tap pouring a strong stream in and an open drain carrying a nearly equal strong stream out. Two level marks on the tub wall sit very close together.",
+        "composition_notes": "Tap at top left, drain at bottom right, both streams thick. Two nearly coinciding horizontal level marks on the inner wall. Direct leader lines from each label to its part. No numbers.",
+        "labels": [
+          "Opening level",
+          "Closing level",
+          "Tap: increases",
+          "Drain: decreases"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Nearly the same level, yet plenty of water passed through.",
+        "alt": "Bathtub with a strong stream from the tap and a strong stream out the drain, while the opening and closing water levels are almost identical.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_record_profit_missed_payroll_why_there_are_three_statements/01_the_anomaly_a_profitable_wholesaler_runs_out_of_cash.md",
+      "attachment_rel_base": "chapters/01_record_profit_missed_payroll_why_there_are_three_statements/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two wholesalers with the same sales and profit can hold their value in very different physical forms at the same moment.",
+        "subject": "Two small wholesale storerooms side by side at month end. Both have shipped an identical stack of cartons out the door. Wholesaler A has an open cash box full of banknotes and clear shelves. Wholesaler B has an almost empty cash box, an open drawer packed with signed paper IOU slips, and shelves still stacked with unsold cartons.",
+        "composition_notes": "Matched split view with the same camera angle and layout on both halves. Identical outgoing carton stacks at each doorway. Direct leader lines from labels to the cash boxes, slip drawer and leftover cartons. No numbers, charts or decorative scenery.",
+        "labels": [
+          "Wholesaler A",
+          "Wholesaler B",
+          "Full cash box",
+          "Nearly empty cash box",
+          "Unpaid customer slips",
+          "Unsold goods"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same sales and same profit, but B's value is held in slips and unsold goods instead of money.",
+        "alt": "Side-by-side storerooms. Both shipped the same cartons. Wholesaler A has a full cash box and clear shelves. Wholesaler B has a nearly empty cash box, a drawer of unpaid customer slips and shelves of unsold cartons.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_record_profit_missed_payroll_why_there_are_three_statements/03_balance_sheet_who_has_a_claim_on_what.md",
+      "attachment_rel_base": "chapters/01_record_profit_missed_payroll_why_there_are_three_statements/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that physical and financial resources are assets, while claims on them belong to funders and attach to the whole pool.",
+        "subject": "Cutaway view of a small bakery room containing ovens with a mixer, stacked flour sacks, an open cash drawer and a signed customer IOU slip pinned near the counter. A separate board beside the room holds three claim tags: supplier bill, bank loan and owner's stake.",
+        "composition_notes": "Bakery cutaway fills the left two thirds, with direct leader lines from each of four asset labels to its object. The claims board sits on the right third with three tags. One large bracket links the whole board to the whole room. No line may connect any single claim tag to any single object. No amounts or extra text.",
+        "labels": [
+          "Ovens: asset",
+          "Flour: asset",
+          "Cash: asset",
+          "Customer IOU: asset",
+          "Supplier bill: claim",
+          "Bank loan: claim",
+          "Owner's stake: claim"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One room, two views: what the bakery has, and who has a claim on it.",
+        "alt": "A bakery cutaway labels ovens, flour, cash and a customer IOU as assets. A separate board labels a supplier bill, bank loan and owner's stake as claims, bracketed to the whole room.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_earned_is_not_paid_accrual_accounting/02_paid_up_front_cash_before_revenue.md",
+      "attachment_rel_base": "chapters/02_earned_is_not_paid_accrual_accounting/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that money can be in hand while most of the service paid for is still owed.",
+        "subject": "A gym front counter in January stacked with membership payments (banknotes and card receipts), with a large wall calendar behind it showing twelve month panels; the first panel is active with a class in progress nearby, and the other eleven are clearly still ahead.",
+        "composition_notes": "Counter with payments in the left foreground, twelve-panel calendar filling the right wall in a clear grid, first panel highlighted and the other eleven outlined as pending. Direct leader lines from each label to its object. No numbers, prices or other text apart from the labels.",
+        "labels": [
+          "Cash received today",
+          "Twelve-month calendar",
+          "January: being delivered",
+          "Classes still owed"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The money has arrived; most of the work has not yet been done.",
+        "alt": "A gym counter piled with membership payments beside a twelve-month wall calendar, with the first month highlighted as in progress and the other eleven marked as still owed.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it05.v1",
+      "unit_id": "ch02.it05",
+      "chapter_index": 2,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_earned_is_not_paid_accrual_accounting/05_capitalize_or_expense_the_life_of_a_delivery_van.md",
+      "attachment_rel_base": "chapters/02_earned_is_not_paid_accrual_accounting/Attachments/ch02_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a van is paid for once while its used-up cost is assigned to five separate years, leaving a salvage remainder.",
+        "subject": "A single side-view delivery van divided by clean vertical cuts into five equal cost slices plus one smaller remaining section, with one payment marker showing the whole van paid for at the start",
+        "composition_notes": "Van centered in side view. A single bracket above spans the whole van for the one-time payment. Five equal slices run left to right, each with a direct leader line to its year label. The smaller sixth section is shaded differently and labeled as salvage value. No numbers, no background scenery.",
+        "labels": [
+          "Paid in full, Day 1",
+          "Year 1",
+          "Year 2",
+          "Year 3",
+          "Year 4",
+          "Year 5",
+          "Salvage value left"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One payment, five yearly slices of cost, and a remainder expected back at sale.",
+        "alt": "A delivery van split into five equal slices labeled Year 1 to Year 5 and a smaller section labeled salvage value, with a bracket over the whole van showing it was paid in full on day one.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_three_statements_one_machine/02_the_two_bridges_between_balance_sheets.md",
+      "attachment_rel_base": "chapters/03_three_statements_one_machine/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two instant snapshots are connected by two separate records of activity over the year: one for retained earnings and one for cash.",
+        "subject": "Two printed still photographs of the same small bicycle shop, one at the start of a year and one at the end, joined by two parallel film strips. The upper strip's frames show bikes being sold and then a share of the earnings being handed to the shop's owners. The lower strip's frames show banknotes entering and leaving a cash register.",
+        "composition_notes": "Opening photograph on the left, closing photograph on the right. Two clearly separated horizontal film strips run left to right between them, upper and lower, each with a direct leader line to its label. No numbers, tables or extra text.",
+        "labels": [
+          "Opening balance sheet",
+          "Closing balance sheet",
+          "Retained earnings film",
+          "Cash film"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Photos show instants. Film shows the span between them.",
+        "alt": "A start-of-year and an end-of-year photograph of a bike shop, linked by one film strip about kept earnings and another about cash moving.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_workingcapital_traps_where_cash_gets_stuck/02_full_warehouse_empty_account_inventory_days.md",
+      "attachment_rel_base": "chapters/04_workingcapital_traps_where_cash_gets_stuck/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "spatial_schematic",
+        "purpose": "Show that one average days figure can blend flowing stock with stuck stock.",
+        "subject": "A transparent water tank with an inlet pipe at the top and an outlet pipe set partway up the side. Clear water above the outlet flows out. A thick layer of settled sludge sits below the outlet and cannot leave.",
+        "composition_notes": "Side cutaway view. Arrows show inflow and outflow. Leader lines point to each labeled part. A bracket spans the full contents to show the total.",
+        "labels": [
+          "Purchases flow in",
+          "Cost of sales out",
+          "Moving stock",
+          "Stuck stock",
+          "Balance sheet total"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The total level counts both what flows and what is stuck.",
+        "alt": "Cutaway water tank with clear water flowing out above a trapped layer of sludge, with a bracket showing that both count toward the total level.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_workingcapital_traps_where_cash_gets_stuck/03_borrowing_from_suppliers_payable_days.md",
+      "attachment_rel_base": "chapters/04_workingcapital_traps_where_cash_gets_stuck/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that raising the payment delay holds back extra cash once, and lowering it releases that cash again.",
+        "subject": "Side-by-side cutaway of the same small dam: left with a raised wall holding a higher pool, right with the wall lowered and the extra water rushing out.",
+        "composition_notes": "Two matched panels. Water enters from the left of each pool and leaves over the wall on the right. Direct leader lines to each labeled part. No numbers.",
+        "labels": [
+          "New supplier bills arrive",
+          "Unpaid bills held",
+          "Payments flow out",
+          "Higher wall: pay later",
+          "Lower wall: pay sooner"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A higher wall traps extra water once; lowering it lets that water go.",
+        "alt": "Two dam cross-sections. A raised wall holds a deeper pool of unpaid bills; a lowered wall releases the extra water.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it05.v1",
+      "unit_id": "ch04.it05",
+      "chapter_index": 4,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_workingcapital_traps_where_cash_gets_stuck/05_the_growth_trap.md",
+      "attachment_rel_base": "chapters/04_workingcapital_traps_where_cash_gets_stuck/Attachments/ch04_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the cash held in transit grows when daily flow increases or when the time between paying and collecting lengthens.",
+        "subject": "Three transparent water pipes stacked for comparison, each running left to right from a supplier payment valve to a customer collection tap and filled with blue water. The first is a narrow short pipe (base business). The second has the same length but twice the cross-sectional area (more daily flow). The third is narrow but visibly longer (more days).",
+        "composition_notes": "Align the left ends of all three pipes. Label the left end of the top pipe 'Supplier paid' and its right end 'Customer collects'. Put one name beside each pipe and a single leader line to the water labeled 'Cash stuck inside'. No numbers or charts.",
+        "labels": [
+          "Supplier paid",
+          "Customer collects",
+          "Base business",
+          "More daily flow",
+          "More days",
+          "Cash stuck inside"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A wider pipe (more daily business) or a longer pipe (more days) holds more cash.",
+        "alt": "Three water pipes from supplier payment to customer collection: a base pipe, a wider pipe and a longer pipe. The wider and longer pipes hold more water than the base pipe.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_cost_structure_operating_leverage_and_survival/04_operating_leverage.md",
+      "attachment_rel_base": "chapters/05_cost_structure_operating_leverage_and_survival/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same small movement on the sales side produces a much larger profit swing, upward and downward, when fixed costs are high.",
+        "subject": "Two stacked side-view levers, each a straight rigid bar hinged at its far left end. A hand moves the bar at a point partway along it, and the free right tip swings in the same direction as the hand. In the top lever the hand is about one third of the way from hinge to tip. In the bottom lever the hinge is much closer to the hand, so the hand is about one eighth of the way from hinge to tip. Both hands move the same small vertical distance, and the bottom tip sweeps a clearly much larger arc.",
+        "composition_notes": "Two aligned panels, top labeled low fixed costs and bottom labeled high fixed costs. Identical small double-headed arrows at both hands. Double-headed arc arrows at both tips, the bottom arc far longer. Direct leader lines from labels to hinge, hand and tip. Plain background, no numbers, no formulas, no extra objects.",
+        "labels": [
+          "Sales push",
+          "Profit swing",
+          "Hinge",
+          "Low fixed costs",
+          "High fixed costs"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same sales push, different profit swing: a hinge closer to the hand magnifies both rises and falls.",
+        "alt": "Two levers hinged on the left. Equal small hand movements produce a modest swing at the tip of the low fixed cost lever and a much larger swing, up and down, at the tip of the high fixed cost lever.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_unit_economics_retail_and_subscription_breakdowns/02_retail_breakdown_one_online_order.md",
+      "attachment_rel_base": "chapters/06_unit_economics_retail_and_subscription_breakdowns/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each deduction from an online order is caused by a physical or transactional part of that specific parcel.",
+        "subject": "An open shipping parcel holding one folded backpack, with a paper receipt beside it showing a torn-off promo coupon, a pair of packing hands, a courier's hand scanner, a generic payment card, and a folded prepaid return label tucked inside the box flap. No brand names or logos.",
+        "composition_notes": "Three-quarter top view on a plain work table. Parcel in the center, each cost source around it with one direct, non-crossing leader line to its label. No numbers, no tables, no decorative props.",
+        "labels": [
+          "Discount on receipt",
+          "Item inside",
+          "Picking labor",
+          "Shipping box",
+          "Courier delivery",
+          "Card fee",
+          "Return label"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each deduction has a cause you can point to on one order.",
+        "alt": "A parcel with a backpack and receipt, with labels for discount, item, picking labor, box, courier, card fee and return label.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it04.v1",
+      "unit_id": "ch06.it04",
+      "chapter_index": 6,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_unit_economics_retail_and_subscription_breakdowns/04_subscriptions_and_the_leaky_bucket.md",
+      "attachment_rel_base": "chapters/06_unit_economics_retail_and_subscription_breakdowns/Attachments/ch06_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a steady inflow and a leak that grows with the water level settle at a ceiling.",
+        "subject": "Two side-by-side views of the same transparent bucket with small holes spaced evenly up one side, each under an identical tap with an identical stream. Left view: water half as high as the right, a few thin leak streams whose combined flow is visibly smaller than the tap stream. Right view: water higher and steady, more and stronger leak streams whose combined flow matches the tap stream.",
+        "composition_notes": "Equal-sized panels on a plain background. Direct leader lines to the tap, the water, the leaks, and a dashed level line in the right panel. No numbers, formulas, or ornament.",
+        "labels": [
+          "Sign-up tap",
+          "Subscribers inside",
+          "Cancellation leaks",
+          "Still rising",
+          "Ceiling: leaks match tap"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same tap, fuller bucket, bigger leak: the level stops rising when outflow equals inflow.",
+        "alt": "Two buckets under identical taps. The half-filled bucket leaks less than the tap pours, so it rises. The fuller bucket leaks as much as the tap pours, so it holds steady.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_forensic_red_flags_compliant_is_not_the_same_as_honest/02_revenue_pulled_forward.md",
+      "attachment_rel_base": "chapters/07_forensic_red_flags_compliant_is_not_the_same_as_honest/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two identical shipments from a seller can end very differently one step beyond the seller.",
+        "subject": "Two side-by-side supply chains for a coffee maker company. Left: boxes move from factory to distributor warehouse to store shelves to shoppers carrying them home. Right: the same factory sends boxes to a distributor warehouse where they stack up to the ceiling, with few boxes leaving for stores.",
+        "composition_notes": "Two equal panels with identical factory and truck on the left edge of each, so the difference appears only downstream. Short leader lines to the labeled parts. No numbers, charts or brand marks.",
+        "labels": [
+          "Seller books both",
+          "Sale reaches shoppers",
+          "Sale stalls at distributor",
+          "Unsold boxes pile up"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The shipments look the same when they leave the seller. The difference is whether shoppers ever pull them through.",
+        "alt": "Side-by-side comparison: on the left, boxes flow from a factory through a distributor to shoppers; on the right, the same boxes accumulate unsold in the distributor's warehouse.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_forensic_red_flags_compliant_is_not_the_same_as_honest/05_flattering_the_cash_line.md",
+      "attachment_rel_base": "chapters/07_forensic_red_flags_compliant_is_not_the_same_as_honest/Attachments/ch07_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the cash level on one measuring day can be raised by borrowed water that must later leave.",
+        "subject": "A water tank fed by a steady natural spring, with a person pouring in a borrowed bucket just before an inspector reads the level gauge, and a return pipe that later drains the borrowed water back out.",
+        "composition_notes": "Side view of one tank. Spring enters from the left, bucket pours from above, level gauge on the right with the inspector, return pipe at the bottom. Direct leader lines to each labeled part. No numbers.",
+        "labels": [
+          "Spring: repeatable operations",
+          "Bucket: borrowed boost",
+          "Level: year-end cash",
+          "Inspector: balance-sheet date",
+          "Return pipe: later reversal"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The gauge reads one instant. It cannot tell spring water from borrowed water.",
+        "alt": "A tank filled by a spring and a borrowed bucket, read by an inspector, with a pipe that later drains the borrowed water.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_blind_diagnosis_a_company_you_have_never_seen/02_benign_or_dangerous_testing_rival_explanations.md",
+      "attachment_rel_base": "chapters/08_blind_diagnosis_a_company_you_have_never_seen/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that warning signs appear where the income statement, balance sheet and cash flows give views of a company that do not agree.",
+        "subject": "Three large overlapping translucent circles representing three lenses on one retailer: income statement, balance sheet and cash flows. Each of the three two-circle overlap regions carries one warning marker with a short label.",
+        "composition_notes": "Income statement circle top left, balance sheet circle top right, cash flows circle bottom center. 'Stock outgrows sales' in the income and balance overlap; 'Profit outruns cash' in the income and cash overlap; 'Cash sunk in stock' in the balance and cash overlap. Center left unlabeled. No numbers, arrows or decorative objects.",
+        "labels": [
+          "Income statement",
+          "Balance sheet",
+          "Cash flows",
+          "Stock outgrows sales",
+          "Profit outruns cash",
+          "Cash sunk in stock"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "Each overlap is a place where two views should agree. A mismatch there is a question to test.",
+        "alt": "Three overlapping circles labeled income statement, balance sheet and cash flows. Their pairwise overlaps are marked stock outgrows sales, profit outruns cash, and cash sunk in stock.",
+        "style_ref": null
+      }
+    }
+  ]
+}

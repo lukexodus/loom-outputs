@@ -1,0 +1,1512 @@
+{
+  "schema_version": 2,
+  "topic": "Fin 01 - Reading Financial Statements & Unit Economics",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen company's income statement, balance sheet, cash-flow statement, and unit metrics, diagnose its real economic health, operating leverage, working-capital traps, and accounting red flags unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Economics | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "basic arithmetic with whole numbers and decimals",
+    "reading a labeled table of rows and columns",
+    "rearranging a single equation with one unknown"
+  ],
+  "pretraining_gaps": [
+    "trade, pay-later promises, interest, and the difference between lenders and owners",
+    "owned vs. owed vs. left over (assets, liabilities, owner's claim)",
+    "balances at an instant vs. activity over a period",
+    "running tallies (opening + increases - decreases = closing) and parenthesized negatives",
+    "percentages, per-unit ratios, and percentage change"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Ground Floor: Trade, Claims, Time, and Percentages",
+      "summary": "Five first-principles tools (credit, claims, snapshots vs. spans, running tallies, and ratios) from which every later statement is built.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Trades, Promises, and Who Funds a Business",
+          "knowledge_type": "conceptual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "exchange of value",
+            "credit (a promise to pay later)",
+            "lenders (earn interest) vs. owners (keep what is left)"
+          ],
+          "target_mental_model": "For each event in a small shop's week, say what changed hands now, what is only promised, and whether money came from customers, lenders, or owners (including shareholders).",
+          "likely_misconceptions": [
+            "A sale is not real until money changes hands",
+            "All money coming in was earned by the business"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Owned, Owed, and Left Over",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "asset",
+            "liability",
+            "equity (the owner's leftover claim)"
+          ],
+          "target_mental_model": "List what a food cart holds and owes, compute the owner's stake as the remainder, and predict how it changes when a loan is repaid or a cooler is ruined.",
+          "likely_misconceptions": [
+            "Equity is a pot of cash set aside for the owner",
+            "Repaying a loan makes the owner poorer"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Snapshots and Spans",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "balance at an instant (stock)",
+            "activity over a period (flow)",
+            "reporting period"
+          ],
+          "target_mental_model": "Label any figure as a snapshot or a span and explain what a comparison between the two can and cannot say.",
+          "likely_misconceptions": [
+            "A large year-end cash balance means that much cash was generated during the year"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Running Tallies and Negative Numbers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "basic arithmetic with whole numbers and decimals"
+          ],
+          "concepts_introduced": [
+            "roll-forward (opening + increases - decreases = closing)",
+            "parentheses as negative amounts"
+          ],
+          "target_mental_model": "Solve for any one missing term of a roll-forward from the other three, and read parenthesized figures as subtractions.",
+          "likely_misconceptions": [
+            "A balance that barely changed had little activity"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Percentages, Ratios, and Growth",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic with whole numbers and decimals",
+            "rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "percent of a base",
+            "per-unit ratio",
+            "percentage change"
+          ],
+          "target_mental_model": "Name the base before computing any percentage, work a growth rate forwards and backwards, and predict why a 50% fall then a 50% rise does not restore the start.",
+          "likely_misconceptions": [
+            "A 50% fall followed by a 50% rise returns you to where you began",
+            "Percent and percentage points are the same thing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Record Profit, Missed Payroll: Why There Are Three Statements",
+      "summary": "One contradiction shows that performance, position, and money movement are three different questions needing three different statements.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Anomaly: A Profitable Wholesaler Runs Out of Cash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "profit (value earned minus value used up)",
+            "cash movement",
+            "timing gap"
+          ],
+          "target_mental_model": "Before seeing any statement, work a three-month event log into a profit figure and a bank balance, and name the events that push them in opposite directions.",
+          "likely_misconceptions": [
+            "Net profit equals the cash the business generated",
+            "A profitable company cannot run out of money"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two wholesalers with identical sales and profit: one with a full cash box, the other with a drawer of unpaid customer slips and aisles of unsold stock",
+            "why_not_mermaid": "The point is where value physically sits at one moment; a flowchart shows events but not the trapped, tangible goods and slips."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Income Statement: The Period's Scorecard",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "revenue",
+            "cost of goods sold vs. operating expenses",
+            "gross, operating, and net profit"
+          ],
+          "target_mental_model": "Assemble an income statement from a period's events, derive each profit layer and its margin (including interest and tax), and predict which layer a price cut, a rent rise, or a costlier loan hits first.",
+          "likely_misconceptions": [
+            "Revenue and profit are the same thing",
+            "Gross, operating, and net profit are interchangeable signs of health"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Balance Sheet: Who Has a Claim on What",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch01.it01",
+            "reading a labeled table of rows and columns"
+          ],
+          "concepts_introduced": [
+            "accounting identity (assets = liabilities + equity)",
+            "current vs. long-term items"
+          ],
+          "target_mental_model": "Build a bakery's balance sheet from a description of its premises, explain why both sides must match (every resource was funded by someone), and flag what falls due within a year.",
+          "likely_misconceptions": [
+            "A balance sheet that balances shows the company is healthy",
+            "Equity is what the business could be sold for"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bakery cutaway where ovens, flour, cash drawer, and customer IOUs are tagged as assets, with claim tags (supplier bill, bank loan, owner's stake) showing who funded them",
+            "why_not_mermaid": "Ties abstract line items to objects in a room and shows two views of the same resources, which labeled boxes would only restate."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Cash-Flow Statement: Where Money Actually Moved",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "operating cash flow",
+            "investing cash flow",
+            "financing cash flow"
+          ],
+          "target_mental_model": "Sort each cash event into three buckets, check that they explain the change in the bank balance, and distinguish a self-funding business from one living on loans or asset sales.",
+          "likely_misconceptions": [
+            "A rising bank balance proves the business is doing well"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Earned Is Not Paid: Accrual Accounting",
+      "summary": "Accrual accounting records events when they are earned or used up, and parks every gap between that moment and the cash on the balance sheet.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Booked, Not Banked: Revenue Before Cash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "revenue recognition (earned on delivery)",
+            "accounts receivable"
+          ],
+          "target_mental_model": "Predict the income statement, balance sheet, and cash effects of a credit sale and then of its later collection.",
+          "likely_misconceptions": [
+            "Revenue is recorded when the customer pays",
+            "Collecting a receivable creates new revenue"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Paid Up Front: Cash Before Revenue",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "deferred (unearned) revenue",
+            "revenue earned over time"
+          ],
+          "target_mental_model": "Move an annual membership from liability to revenue month by month, and explain why cash lands in one month while revenue is earned across twelve.",
+          "likely_misconceptions": [
+            "Cash received up front is profit the moment it arrives",
+            "A liability always means borrowed money"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A gym in January: a counter full of annual-membership payments beside a wall calendar of twelve months of classes still owed",
+            "why_not_mermaid": "Makes 'money in hand, work still owed' a felt situation rather than an abstract state change."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Inventory: A Cost Waiting for Its Sale",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "matching costs to sales",
+            "inventory as a stored cost",
+            "cost of goods sold from the inventory roll-forward"
+          ],
+          "target_mental_model": "Derive cost of goods sold as opening inventory plus purchases minus closing inventory, and predict how profit and cash differ when a retailer buys far more than it sells.",
+          "likely_misconceptions": [
+            "Buying stock is an expense on the day it is paid for"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Bills Not Yet Paid and Money Paid Early",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "accounts payable",
+            "accrued expenses",
+            "prepaid expenses"
+          ],
+          "target_mental_model": "For an unpaid supplier bill, wages earned but unpaid, and rent paid in advance, name the balance-sheet item created and the period that bears the expense.",
+          "likely_misconceptions": [
+            "An expense does not exist until cash leaves",
+            "Everything paid this period is an expense of this period"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Capitalize or Expense? The Life of a Delivery Van",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "capital expenditure",
+            "depreciation and amortization",
+            "non-cash expense"
+          ],
+          "target_mental_model": "Derive a straight-line depreciation charge from cost, salvage value, and useful life, and trace the different paths of cash and profit across the asset's life.",
+          "likely_misconceptions": [
+            "Depreciation is money set aside to replace the asset",
+            "A van's full price is an expense in the year it is bought"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One delivery van with its full price paid on day one and five cost slices tagged to the years it wears through",
+            "why_not_mermaid": "Binds the cost slices to one physical object wearing out; the exact schedule stays in a table."
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "The Judgments Inside the Numbers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "accounting standards (GAAP and IFRS)",
+            "accounting estimate",
+            "bad-debt allowance and write-off"
+          ],
+          "target_mental_model": "Change a bad-debt rate or an asset's useful life, recompute profit and assets, and show that cash has not moved.",
+          "likely_misconceptions": [
+            "Reported figures are pure measurements with no judgment in them",
+            "Writing off an already-provided-for debt reduces profit a second time"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Three Statements, One Machine",
+      "summary": "Because every event leaves matching footprints, you can rebuild cash from profit and catch statements that do not reconcile.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "One Event, Every Footprint",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it02",
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "two-sided effect of every event",
+            "balance check as an error detector"
+          ],
+          "target_mental_model": "Ripple any event (credit sale, loan draw, equipment purchase, customer advance) through all three statements without debit/credit notation and show the identity still holds.",
+          "likely_misconceptions": [
+            "Each transaction appears on only one statement",
+            "Borrowing money increases profit"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Two Bridges Between Balance Sheets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "retained earnings roll-forward",
+            "dividends",
+            "cash roll-forward"
+          ],
+          "target_mental_model": "From two balance sheets and reported profit, recover the missing dividend, then tie the cash-flow statement's net change to the cash line.",
+          "likely_misconceptions": [
+            "Retained earnings is a stash of cash",
+            "Dividends are an expense on the income statement"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two still photographs (opening and closing balance sheets) joined by two film strips: one showing profit building retained earnings, one showing cash moving",
+            "why_not_mermaid": "Photographs and film carry the snapshot-versus-span distinction that identical boxes and arrows erase."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Profit to Cash I: Strip Out What Was Not Operating Cash",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "indirect method",
+            "non-cash add-backs (depreciation, stock-based pay)",
+            "moving asset-sale gains to investing"
+          ],
+          "target_mental_model": "Start from net profit, reverse charges that used no cash and gains that belong elsewhere, and explain why an add-back creates no money.",
+          "likely_misconceptions": [
+            "Depreciation is a source of cash",
+            "Stock-based pay costs owners nothing because no cash leaves"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Profit to Cash II: Working-Capital Swings",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it01",
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it04",
+            "rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "working capital",
+            "cash-flow sign rule from the balance identity"
+          ],
+          "target_mental_model": "Rearrange the identity to isolate cash, derive why a rising asset drains it and a rising liability supplies it, and compute operating cash flow from two balance sheets and an income statement.",
+          "likely_misconceptions": [
+            "An increase in any asset helps cash",
+            "Rising payables reduce cash because they are costs"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Investing, Financing, and Free Cash Flow",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "free cash flow",
+            "debt and share funding flows",
+            "self-funding test"
+          ],
+          "target_mental_model": "Derive free cash flow as operating cash minus capital spending and identify who is financing the gap when it is negative.",
+          "likely_misconceptions": [
+            "Cash raised by borrowing reflects operating strength",
+            "Negative free cash flow always means a failing business"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Build All Three, Then Solve the Payroll Puzzle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "three-statement construction",
+            "profit-to-cash reconciliation"
+          ],
+          "target_mental_model": "Unaided, turn an unfamiliar transaction list into three linked statements, then write a line-by-line account of why the wholesaler's profit never reached the bank.",
+          "likely_misconceptions": [
+            "Net profit equals cash generation",
+            "If the balance sheet balances, every line must be right"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Working-Capital Traps: Where Cash Gets Stuck",
+      "summary": "Between paying suppliers and collecting from customers lies a pool of tied-up cash that growth can enlarge until a profitable firm starves.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Sales Up, Collections Stalled: Receivable Days",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "average daily sales",
+            "days sales outstanding",
+            "receivable aging"
+          ],
+          "target_mental_model": "Derive receivable days by asking how many days of sales remain unpaid, and predict the cash trapped or released when that number moves.",
+          "likely_misconceptions": [
+            "A bigger receivables balance simply means more sales",
+            "Every receivable is as good as cash"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Full Warehouse, Empty Account: Inventory Days",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "days inventory outstanding",
+            "obsolescence and write-downs"
+          ],
+          "target_mental_model": "Derive inventory days from daily cost of goods sold and separate stocking up for demand from stock that has stopped selling.",
+          "likely_misconceptions": [
+            "More inventory is a sign of strength because it is an asset"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Borrowing From Suppliers: Payable Days",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "days payable outstanding",
+            "payment stretching"
+          ],
+          "target_mental_model": "Derive payable days, quantify the one-time cash boost from paying later, and predict what reverses if suppliers tighten terms.",
+          "likely_misconceptions": [
+            "Paying suppliers later is free cash with no risk",
+            "One stretch in payment terms boosts cash again every year"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "The Cash Conversion Cycle",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "cash conversion cycle",
+            "negative working capital"
+          ],
+          "target_mental_model": "Derive the cycle by laying one purchase on a timeline, compute it for a grocer and a furniture maker, and predict which one releases cash when sales fall.",
+          "likely_misconceptions": [
+            "Negative working capital always signals distress",
+            "Negative working capital is a permanent cushion"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The Growth Trap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "incremental working capital",
+            "funding gap"
+          ],
+          "target_mental_model": "Project the extra cash that doubling sales locks into receivables and inventory, net of payables, and decide whether internal cash can fund it or outside money must.",
+          "likely_misconceptions": [
+            "High revenue growth proves the business is working",
+            "Growing faster will fix a cash shortage"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Cash as water in a pipe running from supplier payment to customer collection: more daily flow or a longer pipe leaves more water stuck inside",
+            "why_not_mermaid": "The amount held in transit scales with both flow and length, which a physical container shows and arrows cannot."
+          }
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Anomaly Drill: Which Trap Is This?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "balances outgrowing sales",
+            "seasonal period-end distortion"
+          ],
+          "target_mental_model": "Unaided, use multi-year statements from three retailers to identify whether collections, stock, or supplier terms is the trap and estimate the cash at stake.",
+          "likely_misconceptions": [
+            "A single year-end balance represents the whole year"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Cost Structure, Operating Leverage, and Survival",
+      "summary": "How costs behave decides whether a sales dip is a bruise or a crisis, while debt and thin cash decide whether the firm survives it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Sales Down 10%, Profit Down 60%: Fixed vs. Variable",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "variable cost",
+            "fixed cost",
+            "step cost within a volume range"
+          ],
+          "target_mental_model": "Classify a coffee chain's costs by whether they move with cups sold, and predict total and per-cup cost as volume changes.",
+          "likely_misconceptions": [
+            "Fixed cost per unit stays constant",
+            "Fixed costs can never change"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Contribution Margin and Break-Even",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "contribution margin",
+            "contribution margin ratio",
+            "break-even volume"
+          ],
+          "target_mental_model": "Set profit to zero, rearrange to derive break-even units and sales, and compute the extra volume a price cut demands.",
+          "likely_misconceptions": [
+            "Gross margin and contribution margin are the same",
+            "A 10% price cut needs only 10% more volume to make up"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Reverse-Engineering Cost Behavior From Published Statements",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "two-period change estimate",
+            "cost labels by function vs. by behavior"
+          ],
+          "target_mental_model": "Estimate variable-cost share as change in cost over change in revenue, back out fixed cost, and name what would make the estimate mislead (price, mix, or step changes).",
+          "likely_misconceptions": [
+            "Published statements show which costs are fixed",
+            "Cost of goods sold is entirely variable"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Operating Leverage",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "operating leverage",
+            "degree of operating leverage",
+            "margin of safety"
+          ],
+          "target_mental_model": "Derive that percentage profit change equals percentage sales change times contribution over operating profit (other things fixed), and simulate upside and downside for two firms with equal profit today.",
+          "likely_misconceptions": [
+            "Profit grows in proportion to revenue",
+            "High operating leverage is always an advantage"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A lever whose pivot shifts as fixed costs rise, so the same small push on the sales end swings the profit end much farther, both up and down",
+            "why_not_mermaid": "Amplification is a physical intuition; the exact profit-versus-volume lines are drawn separately in SVG."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Business-Model Fingerprints: Grocer, Software, Airline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "common-size income statement",
+            "incremental margin"
+          ],
+          "target_mental_model": "Express each line as a share of revenue and match anonymized statements to business models, justifying each match from cost behavior.",
+          "likely_misconceptions": [
+            "A thin-margin business is a bad business",
+            "A high gross margin guarantees operating profit"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Debt: The Second Lever",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch01.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "interest as a fixed charge",
+            "interest coverage",
+            "debt maturity"
+          ],
+          "target_mental_model": "Stress a heavily borrowed retailer with a sales drop and predict when operating profit stops covering interest or a repayment falls due without cash to meet it.",
+          "likely_misconceptions": [
+            "A profitable firm can always service its debt",
+            "Covering the interest means the debt is safe"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Liquidity, Cash Burn, and Runway",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "liquid assets vs. near-term obligations",
+            "cash burn",
+            "runway"
+          ],
+          "target_mental_model": "Derive months of runway from cash and monthly burn, test it against obligations due within a year, and account for cash that is really customer prepayments.",
+          "likely_misconceptions": [
+            "A large cash balance means there is no liquidity risk",
+            "The accounting loss equals the cash burn"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Unit Economics: Retail and Subscription Breakdowns",
+      "summary": "Shrinking a company to one order, store, or subscriber reveals whether growth multiplies value or multiplies losses.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Revenue Tripled, Losses Tripled: Choosing the Unit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "unit of analysis (order, store, customer)",
+            "unit-attributable cost vs. shared overhead"
+          ],
+          "target_mental_model": "Pick the unit that drives a business, assign each cost to the unit or to overhead with a reason, and predict what scaling does when unit contribution is negative.",
+          "likely_misconceptions": [
+            "Scale eventually fixes any loss per unit",
+            "A positive gross margin means every order makes money"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Retail Breakdown: One Online Order",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "discounts and returns",
+            "fulfillment, delivery, and payment costs",
+            "fully loaded order contribution"
+          ],
+          "target_mental_model": "Rebuild the true contribution of one order from a messy cost dump, including the average cost of returns, and find the change that would turn it positive.",
+          "likely_misconceptions": [
+            "Free shipping and returns are general marketing rather than order costs",
+            "The list price of the order is its revenue"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One parcel and its receipt, with each deduction pinned to what causes it: discount, item, picking, box, courier, card fee, return label",
+            "why_not_mermaid": "Pinning costs to a physical parcel shows why each belongs to the unit; the exact profit waterfall is drawn in SVG."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Store Economics and Same-Store Sales",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "store-level (four-wall) contribution",
+            "same-store sales",
+            "new-store payback"
+          ],
+          "target_mental_model": "Split a chain's growth into new and existing stores, compute how fast a store repays its build-out, and predict what happens when openings stop.",
+          "likely_misconceptions": [
+            "Rising total sales show existing stores are healthy",
+            "A profitable store necessarily repays its build-out quickly"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Subscriptions and the Leaky Bucket",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch02.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "recurring revenue (MRR and ARR)",
+            "churn rate",
+            "average customer lifetime"
+          ],
+          "target_mental_model": "Run a subscriber base month by month, derive lifetime as about 1 / churn and the ceiling as monthly sign-ups / churn, and predict when growth stalls.",
+          "likely_misconceptions": [
+            "Annual recurring revenue is the same as revenue earned or cash collected",
+            "5% monthly churn is negligible"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bucket filled by a sign-up tap and drained by leaks that lose a share of whatever is inside, settling where inflow equals leakage",
+            "why_not_mermaid": "Leakage that grows with the water level, and the ceiling it creates, is a physical intuition that boxes and arrows cannot show."
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Acquisition Cost and Payback",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch05.it02",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "customer acquisition cost",
+            "blended vs. paid acquisition",
+            "acquisition payback period"
+          ],
+          "target_mental_model": "Compute acquisition cost from sales and marketing spend, derive the months of contribution needed to recover it, and show the cash dip that faster acquisition creates.",
+          "likely_misconceptions": [
+            "Payback can be computed from revenue instead of contribution",
+            "A low blended acquisition cost shows that buying more growth will be just as cheap"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Lifetime Value and Its Fragile Assumptions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "undiscounted lifetime value",
+            "lifetime value to acquisition cost ratio",
+            "assumption sensitivity"
+          ],
+          "target_mental_model": "Derive lifetime value as monthly contribution / churn (discounting is left to Fin 02) and show how a small churn change swings its ratio to acquisition cost.",
+          "likely_misconceptions": [
+            "A high ratio of lifetime value to acquisition cost proves the business is healthy",
+            "Lifetime value is based on revenue per customer"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Cohorts: The Growth Mirage",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it06",
+            "ch06.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "customer cohort",
+            "net revenue retention",
+            "new sales masking decay"
+          ],
+          "target_mental_model": "Read cohort tables to show how total revenue can climb while every cohort decays or never pays back, and predict the result when acquisition spending slows.",
+          "likely_misconceptions": [
+            "High revenue growth validates unit economics",
+            "A company-wide average describes every cohort"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Forensic Red Flags: Compliant Is Not the Same as Honest",
+      "summary": "Accounting rules leave room for timing and judgment, and manipulation leaves traces where the statements stop agreeing with each other or with the business.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Rising Profit, Flat Cash: Where Judgment Lives",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "latitude within accounting rules",
+            "earnings management vs. fraud",
+            "earnings quality"
+          ],
+          "target_mental_model": "Produce two rule-compliant profit figures from the same events by changing estimates and timing, then sort practices into conservative, aggressive, and fraudulent.",
+          "likely_misconceptions": [
+            "GAAP compliance precludes earnings manipulation",
+            "Manipulation always means inventing fake transactions"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Revenue Pulled Forward",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "channel stuffing",
+            "bill-and-hold sales",
+            "unbilled revenue estimates"
+          ],
+          "target_mental_model": "Trace a quarter-end push of goods or an optimistic progress estimate through worked statements and predict the signature in receivables and later quarters.",
+          "likely_misconceptions": [
+            "A shipment is always a real, final sale",
+            "Receivables outgrowing sales is just a normal side effect of growth"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Goods flowing through to shoppers versus the same shipments piling up unsold in a distributor's warehouse while the seller reports both as sales",
+            "why_not_mermaid": "The tell is a physical pile-up one step beyond the reporting company; a sequence diagram would draw both cases almost identically."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Expenses Dressed as Assets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch02.it05",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "aggressive capitalization",
+            "useful-life stretching"
+          ],
+          "target_mental_model": "Recast statements with suspect capitalized costs expensed instead, showing that both profit and operating cash flow had been flattered.",
+          "likely_misconceptions": [
+            "Operating cash flow cannot be manipulated",
+            "Anything on the balance sheet as an asset has future value"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Cookie Jars and Big Baths",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "reserve release",
+            "big-bath write-off",
+            "profit smoothing"
+          ],
+          "target_mental_model": "Shift reserves between good and bad years to manufacture a smooth trend, then detect the move from reserve roll-forwards.",
+          "likely_misconceptions": [
+            "Smooth, steadily rising profit signals a low-risk business",
+            "A one-time write-off has no effect on later years"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Flattering the Cash Line",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch04.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "selling receivables (factoring)",
+            "supplier finance programs",
+            "period-end cash window dressing"
+          ],
+          "target_mental_model": "Separate repeatable operating cash from one-off or borrowed boosts and restate operating cash flow accordingly.",
+          "likely_misconceptions": [
+            "Rising operating cash flow proves earnings are real",
+            "Supplier finance is ordinary trade credit with no debt-like risk"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Adjusted Profits and Recurring One-Offs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch03.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "non-GAAP measures",
+            "EBITDA",
+            "recurring 'one-time' charges"
+          ],
+          "target_mental_model": "Walk a company's adjusted figure back to reported profit and judge each add-back by whether the cost is real and likely to recur.",
+          "likely_misconceptions": [
+            "Adjusted EBITDA is a good stand-in for cash flow",
+            "A cost excluded from adjusted profit is not a real cost"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Following the Trail Into the Footnotes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it04",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "accounting policy disclosures",
+            "changes in estimates",
+            "off-balance-sheet commitments"
+          ],
+          "target_mental_model": "Given a suspicious movement in worked statements, name which disclosure would confirm or clear it and what wording would matter.",
+          "likely_misconceptions": [
+            "Everything important is visible on the face of the statements",
+            "Footnotes are only boilerplate"
+          ],
+          "spiral_links": [
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Blind Diagnosis: A Company You Have Never Seen",
+      "summary": "A disciplined set of questions about survival, cash, profit engine, unit economics, and integrity turns scattered signals into a defensible verdict.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "A Diagnostic Order of Questions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it07",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "diagnostic question order",
+            "comparison with own history and peers"
+          ],
+          "target_mental_model": "Reconstruct from memory the sequence (can it survive, is the cash real, what drives profit, does each unit pay, can the numbers be trusted) and name the evidence for each.",
+          "likely_misconceptions": [
+            "Computing every ratio amounts to a diagnosis",
+            "Each ratio has a universal good or bad value"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Benign or Dangerous? Testing Rival Explanations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "rival explanations",
+            "discriminating evidence",
+            "materiality"
+          ],
+          "target_mental_model": "For an anomaly such as surging inventory, write an innocent and a troubling explanation, name the evidence that separates them, and judge whether the size changes the verdict.",
+          "likely_misconceptions": [
+            "One red flag proves fraud",
+            "A plausible management explanation settles the question"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three overlapping lenses (income statement, balance sheet, cash flows) with warning signs located where the views disagree",
+            "why_not_mermaid": "Agreement and disagreement are shown as spatial overlap; a decision tree would wrongly imply one fixed path."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Blind Case: The Expanding Retailer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "severity-ranked findings",
+            "diagnostic memo"
+          ],
+          "target_mental_model": "Unaided, diagnose a store chain from raw statements and store metrics, covering cash quality, working-capital traps, operating leverage, debt, and red flags, each backed by computed evidence.",
+          "likely_misconceptions": [
+            "A growing store count means the chain is healthy"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch05.it06",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Blind Case: The Hypergrowth Subscription Company",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "subscription-model diagnosis",
+            "stated confidence and missing evidence"
+          ],
+          "target_mental_model": "Unaided, decide whether a fast-growing software firm is compounding or burning, using deferred revenue, cohorts, payback, runway, and adjusted metrics.",
+          "likely_misconceptions": [
+            "A net loss proves the unit economics are bad",
+            "Strong revenue growth outweighs weak retention"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch06.it07",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Transfer Case: An Unfamiliar Business Model",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "adapting the unit to a new model",
+            "answering the strongest counter-reading"
+          ],
+          "target_mental_model": "Unaided, diagnose a hardware-plus-service company with long contracts: choose its unit, select the tools that apply, and defend a verdict while stating what would overturn it.",
+          "likely_misconceptions": [
+            "One checklist applies identically to every industry"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch06.it01",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

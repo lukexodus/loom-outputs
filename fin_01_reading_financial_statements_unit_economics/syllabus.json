@@ -1,0 +1,272 @@
+{
+  "topic": "fin_01_reading_financial_statements_unit_economics",
+  "label": "Fin 01 - Reading Financial Statements & Unit Economics",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Ground Floor: Trade, Claims, Time, and Percentages",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Trades, Promises, and Who Funds a Business"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Owned, Owed, and Left Over"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Snapshots and Spans"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Running Tallies and Negative Numbers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Percentages, Ratios, and Growth"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Record Profit, Missed Payroll: Why There Are Three Statements",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Anomaly: A Profitable Wholesaler Runs Out of Cash"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Income Statement: The Period's Scorecard"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Balance Sheet: Who Has a Claim on What"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cash-Flow Statement: Where Money Actually Moved"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Earned Is Not Paid: Accrual Accounting",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Booked, Not Banked: Revenue Before Cash"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Paid Up Front: Cash Before Revenue"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Inventory: A Cost Waiting for Its Sale"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Bills Not Yet Paid and Money Paid Early"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capitalize or Expense? The Life of a Delivery Van"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Judgments Inside the Numbers"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Three Statements, One Machine",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Event, Every Footprint"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Two Bridges Between Balance Sheets"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Profit to Cash I: Strip Out What Was Not Operating Cash"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Profit to Cash II: Working-Capital Swings"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Investing, Financing, and Free Cash Flow"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Build All Three, Then Solve the Payroll Puzzle"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Working-Capital Traps: Where Cash Gets Stuck",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Sales Up, Collections Stalled: Receivable Days"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Full Warehouse, Empty Account: Inventory Days"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Borrowing From Suppliers: Payable Days"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Cash Conversion Cycle"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Growth Trap"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Anomaly Drill: Which Trap Is This?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Cost Structure, Operating Leverage, and Survival",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Sales Down 10%, Profit Down 60%: Fixed vs. Variable"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Contribution Margin and Break-Even"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reverse-Engineering Cost Behavior From Published Statements"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Operating Leverage"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Business-Model Fingerprints: Grocer, Software, Airline"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Debt: The Second Lever"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Liquidity, Cash Burn, and Runway"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Unit Economics: Retail and Subscription Breakdowns",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Revenue Tripled, Losses Tripled: Choosing the Unit"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Retail Breakdown: One Online Order"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Store Economics and Same-Store Sales"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Subscriptions and the Leaky Bucket"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Acquisition Cost and Payback"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Lifetime Value and Its Fragile Assumptions"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Cohorts: The Growth Mirage"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Forensic Red Flags: Compliant Is Not the Same as Honest",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Rising Profit, Flat Cash: Where Judgment Lives"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Revenue Pulled Forward"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Expenses Dressed as Assets"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cookie Jars and Big Baths"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Flattering the Cash Line"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Adjusted Profits and Recurring One-Offs"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Following the Trail Into the Footnotes"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Blind Diagnosis: A Company You Have Never Seen",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Diagnostic Order of Questions"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Benign or Dangerous? Testing Rival Explanations"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Blind Case: The Expanding Retailer"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Blind Case: The Hypergrowth Subscription Company"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Transfer Case: An Unfamiliar Business Model"
+        }
+      ]
+    }
+  ]
+}
