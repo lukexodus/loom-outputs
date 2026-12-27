@@ -1,0 +1,2217 @@
+{
+  "schema_version": 2,
+  "topic": "SysEng 01 — Systems Performance, Concurrency and Distributed Backends",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen high-throughput backend service exhibiting lock contention, memory bloat, and partial-failure bugs, profile and isolate the bottleneck across CPU, memory, and I/O layers, refactor the concurrency model (bounded queues, backpressure, lock-free/sharded state), and implement a crash-safe write-ahead-logged replicated state machine unaided, without distributed frameworks.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "C basics (pointers, structs, malloc/free, compile and run)",
+    "POSIX basics (file descriptors, read/write, TCP sockets)",
+    "pthread basics (create/join, mutex lock/unlock)",
+    "Quorum majority intersection (reading level)",
+    "CAP trade-off under partition (reading level)",
+    "Rearranging a single equation"
+  ],
+  "pretraining_gaps": [
+    "Latency, throughput and percentiles without statistics formalism",
+    "Thread scheduling states and on-CPU vs off-CPU time",
+    "Memory-hierarchy latency orders of magnitude and cache lines",
+    "Call-stack sampling and flamegraph reading",
+    "Data races from non-atomic read-modify-write",
+    "Atomic compare-and-swap semantics"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pre-Training: Clocks, Cores, Caches, Stacks and CAS",
+      "summary": "Install the minimum vocabulary for measuring time, locating threads and bytes, and updating shared data safely.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Latency, Throughput and Percentiles by Hand",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "latency",
+            "throughput",
+            "percentile by sorting samples"
+          ],
+          "target_mental_model": "From raw request timestamps, compute latency and throughput, sort to read p50 and p99, and predict that a few slow requests move p99 far more than p50.",
+          "likely_misconceptions": [
+            "Average latency describes what an unlucky user experiences",
+            "Higher throughput automatically means lower latency"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Threads on Cores: Running, Runnable, Blocked",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "pthread basics (create/join, mutex lock/unlock)"
+          ],
+          "concepts_introduced": [
+            "thread states",
+            "context switch",
+            "on-CPU vs off-CPU time"
+          ],
+          "target_mental_model": "With N threads on C cores, mark each thread's state at every step and split a request's wall-clock time into running and waiting.",
+          "likely_misconceptions": [
+            "A thread blocked on a lock or read keeps consuming CPU",
+            "N threads means N things execute at once, whatever the core count"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Memory-Hierarchy Latency Orders of Magnitude",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "C basics (pointers, structs, malloc/free, compile and run)",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "cache line",
+            "cache and DRAM latency ladder",
+            "storage and network latency ladder"
+          ],
+          "target_mental_model": "Order L1 (about 1 ns), DRAM (about 100 ns), SSD read (tens of µs), datacenter round trip (under 1 ms) and fsync (µs to ms, device dependent), then predict which dominates a request.",
+          "likely_misconceptions": [
+            "Every memory access costs about the same",
+            "Reading one byte moves only one byte from DRAM"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Call Stacks and Sampling: Reading a Flamegraph",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "C basics (pointers, structs, malloc/free, compile and run)",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "stack sample",
+            "frame width as share of samples",
+            "self vs total time"
+          ],
+          "target_mental_model": "Draw a flamegraph by hand from a dozen stack samples and point to the frame with the most self time.",
+          "likely_misconceptions": [
+            "The horizontal axis is time running left to right",
+            "The tallest tower is the slowest code"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Lost Updates: Why count++ Is Not One Step",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "pthread basics (create/join, mutex lock/unlock)",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "read-modify-write",
+            "thread interleaving",
+            "data race"
+          ],
+          "target_mental_model": "Enumerate the interleavings of two increments and predict which ones lose an update.",
+          "likely_misconceptions": [
+            "One line of C executes indivisibly",
+            "Declaring a variable volatile makes it thread-safe"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Atomic Compare-and-Swap and the Retry Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "atomic compare-and-swap",
+            "expected-value check",
+            "CAS retry loop"
+          ],
+          "target_mental_model": "Predict whether each CAS succeeds under a given interleaving and write a CAS-based increment from a blank file.",
+          "likely_misconceptions": [
+            "A failed CAS blocks until it can succeed",
+            "A successful CAS protects the lines that follow, like a lock"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "From Broken Traces to CPU Profiles",
+      "summary": "Reproduce the symptom under controlled load, then let samples and counters, not intuition, pick the layer and the line.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Four Broken Backends: A Trace Autopsy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "symptom vs root cause",
+            "failure signature",
+            "layer hypothesis"
+          ],
+          "target_mental_model": "Read raw traces of a convoy stall, a queue OOM, a stale write across a partition and post-crash corruption, and state what evidence would confirm each suspected cause.",
+          "likely_misconceptions": [
+            "The line where the symptom appears is where the cause lives",
+            "Every slow service has a CPU problem"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Write a Load Harness That Reproduces the Stall",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "pthread basics (create/join, mutex lock/unlock)"
+          ],
+          "concepts_introduced": [
+            "open-loop vs closed-loop load",
+            "offered vs completed rate",
+            "coordinated omission"
+          ],
+          "target_mental_model": "Write a load generator from a blank file and predict why a closed-loop client under-reports a stall that an open-loop client exposes.",
+          "likely_misconceptions": [
+            "Sending the next request when the last one returns measures real user latency",
+            "One short run is a trustworthy baseline"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Triage by Layer: Utilization, Saturation, Errors",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "utilization",
+            "saturation",
+            "bottleneck resource"
+          ],
+          "target_mental_model": "From a snapshot of CPU, memory and I/O counters, predict the limiting resource and name a measurement that could prove the prediction wrong.",
+          "likely_misconceptions": [
+            "Low CPU utilization means the service has spare capacity",
+            "The busiest resource is automatically the bottleneck"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Capture an On-CPU Flamegraph with perf",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "sampling frequency",
+            "stack unwinding with frame pointers",
+            "folded stacks"
+          ],
+          "target_mental_model": "Profile the service under harness load and predict how missing symbols or frame pointers will distort the graph.",
+          "likely_misconceptions": [
+            "A sampling profiler records every function call",
+            "Profiling an idle service reveals the production bottleneck"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Isolate the Hot Path and Confirm It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "hot-path hypothesis",
+            "confirming experiment",
+            "before-and-after profile comparison"
+          ],
+          "target_mental_model": "Turn a wide frame into a falsifiable claim, make one change, and predict how frame widths and p99 should move if the claim is true.",
+          "likely_misconceptions": [
+            "A narrower frame after a change proves users got faster"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Off-CPU Time: The Stall a CPU Profile Cannot See",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "off-CPU profiling",
+            "blocking stacks weighted by wait time",
+            "wall-clock decomposition"
+          ],
+          "target_mental_model": "Predict that lock and I/O waits vanish from an on-CPU flamegraph, and rebuild total request time from on-CPU plus off-CPU stacks.",
+          "likely_misconceptions": [
+            "A healthy-looking CPU flamegraph means the code is not the problem"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A time-lapse camera that photographs only staff who are actively working, so the long line waiting outside one office never appears in any frame.",
+            "why_not_mermaid": "The lesson is about what the observer cannot see; a scene can show the unseen waiters beside the camera's view, which boxes and arrows cannot."
+          }
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Derive the Speedup Ceiling Before You Optimize",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Rearranging a single equation",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "improved fraction",
+            "unchanged remainder",
+            "Amdahl speedup limit"
+          ],
+          "target_mental_model": "Derive speedup from a before-and-after time budget and predict the best possible gain even if one frame's cost drops to zero.",
+          "likely_misconceptions": [
+            "Making a hot function 10x faster makes the request 10x faster"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Unaided Drill: Triage an Unlabeled Slow Endpoint",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch01.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "evidence-first diagnosis note",
+            "rival-hypothesis elimination"
+          ],
+          "target_mental_model": "Choose on-CPU or off-CPU profiling unprompted, isolate the limiting path, and defend it against a rival explanation with data.",
+          "likely_misconceptions": [
+            "The first suspicious frame is sufficient proof"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Memory Bloat and Syscall I/O Profiling",
+      "summary": "Bytes that linger and calls that cross into the kernel both leave footprints you can attribute to a line of code.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Read an RSS Growth Trace to an OOM Kill",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "C basics (pointers, structs, malloc/free, compile and run)",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "virtual vs resident memory",
+            "leak vs retained growth",
+            "OOM kill"
+          ],
+          "target_mental_model": "From an RSS trace and an OOM log line, predict whether memory is unreachable, reachable but piling up, or merely held by the allocator.",
+          "likely_misconceptions": [
+            "Memory growth always means a missing free()",
+            "free() immediately returns memory to the operating system"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Allocation Profiling: Who Holds the Bytes?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "allocation-site attribution",
+            "live vs cumulative allocated bytes",
+            "heap snapshot diff"
+          ],
+          "target_mental_model": "Capture two heap profiles under load, diff them, and name the call path that retains the growth.",
+          "likely_misconceptions": [
+            "The most frequently called allocation site holds the most memory"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Fragmentation and Buffer Reuse",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "fragmentation",
+            "allocator overhead",
+            "fixed-capacity buffer pool"
+          ],
+          "target_mental_model": "Simulate mallocs and frees to predict why footprint exceeds live bytes, then write a buffer pool with a hard cap.",
+          "likely_misconceptions": [
+            "Process footprint equals the sum of requested sizes",
+            "Adding a buffer pool automatically bounds memory"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A heap as a physical strip of pages where a few small long-lived blocks pin otherwise empty pages, with gaps and wasted bytes labeled.",
+            "why_not_mermaid": "Fragmentation depends on adjacency, size and gaps in contiguous space, which node-link diagrams do not represent."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Cache Locality and Counting Misses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "spatial locality",
+            "data layout",
+            "cache-miss and instructions-per-cycle counters"
+          ],
+          "target_mental_model": "Predict which of two equal-work loops stalls more from its memory layout, then verify with perf stat.",
+          "likely_misconceptions": [
+            "Equal operation counts mean equal running time",
+            "100% CPU means the core is doing useful work"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Array-of-structs beside struct-of-arrays, highlighting which bytes of each fetched cache line the loop actually uses.",
+            "why_not_mermaid": "The contrast is byte adjacency and the wasted proportion of a fixed-width line, a spatial property rather than a flow."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Syscall Tracing: What the Service Asks the Kernel",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "user-kernel transition cost",
+            "syscall count vs duration",
+            "syscall tracing"
+          ],
+          "target_mental_model": "Summarize a trace by count and time per syscall and predict whether the problem is chattiness or slow individual calls.",
+          "likely_misconceptions": [
+            "A system call costs the same as a function call",
+            "Tracing observes a service without slowing it"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Batching, Buffering and Partial Transfers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "C basics (pointers, structs, malloc/free, compile and run)",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "user-space buffering",
+            "batched writes",
+            "partial read and write handling"
+          ],
+          "target_mental_model": "Write read-exact and write-all loops unaided and predict how batching changes syscall count and latency.",
+          "likely_misconceptions": [
+            "One send() on TCP arrives as exactly one recv()",
+            "write() always transfers every byte requested"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "I/O Waits: Page Cache, Device and Network",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it06",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "page-cache hit vs miss",
+            "device queueing",
+            "I/O wait as off-CPU time"
+          ],
+          "target_mental_model": "Predict whether a read is served by memory or the device and how each appears in syscall durations and off-CPU stacks.",
+          "likely_misconceptions": [
+            "A fast repeated read proves the disk is fast",
+            "write() latency shows how long the disk takes"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Unaided Drill: Localize Bloat and I/O Stalls",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it04",
+            "ch02.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "cross-layer evidence table",
+            "layer elimination"
+          ],
+          "target_mental_model": "For an unlabeled service, assign evidence to CPU, memory and I/O, rule layers in or out with measurements, and fix the culprit.",
+          "likely_misconceptions": [
+            "Fixing the first anomaly found resolves the whole symptom"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Lock Contention: Convoys, Critical Sections and Shards",
+      "summary": "A lock turns parallel workers into a single-file line, so its hold time, not the thread count, caps throughput.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Trace a Mutex Convoy Stall",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "pthread basics (create/join, mutex lock/unlock)",
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "critical section",
+            "lock wait time",
+            "convoy formation"
+          ],
+          "target_mental_model": "Step through a trace where one slow holder creates a queue, and predict each thread's wait and why the queue outlives the slow event.",
+          "likely_misconceptions": [
+            "Threads waiting on a mutex still make progress in parallel",
+            "A convoy disappears the instant the slow holder unlocks"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A one-lane bridge where a stalled truck backs up cars that must each restart their engines before crossing, mapping restart delay to thread wake-up cost.",
+            "why_not_mermaid": "Single-file occupancy and accumulating bodies are physical intuitions; the exact event trace remains a separate sequence diagram."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Why More Threads Can Mean Less Throughput",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it07",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "lock-bound throughput ceiling",
+            "contention overhead",
+            "thread-count sweep"
+          ],
+          "target_mental_model": "Derive the ceiling of one operation per hold time, predict the plateau and decline as threads grow, then verify with a measured sweep.",
+          "likely_misconceptions": [
+            "Adding threads or workers increases throughput under contention",
+            "Idle cores mean more threads will help, even behind one lock"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Shrink the Critical Section Without Breaking Invariants",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "protected invariant",
+            "work outside the lock",
+            "prepare-then-publish"
+          ],
+          "target_mental_model": "Name the invariant a lock protects, move safe work out, and predict the race created by moving the wrong line.",
+          "likely_misconceptions": [
+            "Code that only reads shared data never needs the lock"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Fine-Grained Locks and Deadlock",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "lock granularity",
+            "circular wait",
+            "global lock order"
+          ],
+          "target_mental_model": "Given two transfers locking in opposite orders, predict the deadlock and impose an order that makes it impossible.",
+          "likely_misconceptions": [
+            "Finer-grained locks are strictly better",
+            "A deadlock never seen in testing cannot happen"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Sharding: One Hot Lock into Many",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "hash table with buckets",
+            "per-shard lock",
+            "hot-key skew"
+          ],
+          "target_mental_model": "Build a sharded hash map from a blank file and predict throughput for uniform versus skewed keys.",
+          "likely_misconceptions": [
+            "N shards always give N times the throughput"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "False Sharing: Different Variables, Same Cache Line",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "cache-line ownership transfer",
+            "false sharing",
+            "padding and alignment"
+          ],
+          "target_mental_model": "Predict which per-thread layouts bounce a line between cores and repair them with alignment.",
+          "likely_misconceptions": [
+            "Threads touching different variables cannot slow each other down"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One 64-byte line as a tray holding two labeled counters, shuttled between two cores' private caches, beside the padded two-tray version.",
+            "why_not_mermaid": "The cause is two items living in one indivisible block, a containment relation that boxes and arrows obscure."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Unaided Refactor: Dissolve a Convoy",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it05",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "before-and-after contention evidence",
+            "race-detector stress test"
+          ],
+          "target_mental_model": "Refactor an unseen key-value service, prove the drop in lock waiting with data, and guard correctness with a stress test under a race detector.",
+          "likely_misconceptions": [
+            "A passing stress run proves there is no data race",
+            "Higher throughput proves the refactor is correct"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Atomics, Memory Ordering and Lock-Free State",
+      "summary": "Without a lock, every guarantee must come from atomic operations and explicitly requested ordering.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Hot Counter: Atomic and Striped Updates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "atomic fetch-add",
+            "per-thread striping",
+            "aggregate on read"
+          ],
+          "target_mental_model": "Predict which counter design stops scaling first and build a padded striped counter summed on demand.",
+          "likely_misconceptions": [
+            "Atomic operations are contention-free because there is no lock"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Publication Bugs: Writes Seen Out of Order",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "compiler and CPU reordering",
+            "unsafe publication",
+            "happens-before"
+          ],
+          "target_mental_model": "Trace how a reader can see a ready flag before the data it guards, and state which ordering link is missing.",
+          "likely_misconceptions": [
+            "Other threads observe writes in source-code order",
+            "If it works on an x86 laptop, the ordering is correct"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Acquire and Release: A Safe Handoff",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "release store",
+            "acquire load",
+            "synchronizes-with pairing"
+          ],
+          "target_mental_model": "Annotate a handoff with sufficient orderings and predict what can go wrong if either side is weakened to relaxed.",
+          "likely_misconceptions": [
+            "A relaxed atomic flag also protects the data it guards"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A crate packed then sealed (release) and a receiver who checks the seal before opening (acquire), beside an unsealed crate opened half-packed.",
+            "why_not_mermaid": "Learners need a felt sense of 'everything before the seal travels with it' before reading the formal ordering trace."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Build a Single-Producer Single-Consumer Ring Buffer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "circular index arithmetic",
+            "full vs empty convention",
+            "single-owner indices"
+          ],
+          "target_mental_model": "Simulate head and tail through wrap-around and implement a correct SPSC queue from a blank file.",
+          "likely_misconceptions": [
+            "head equal to tail can mean full or empty with no added convention",
+            "The same code stays correct with two producers"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ring of numbered slots with producer-owned tail, consumer-owned head, the occupied arc and the reserved slot that separates full from empty.",
+            "why_not_mermaid": "Wrap-around and the occupied arc are circular geometry that flowchart layout destroys."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "CAS on Pointers: A Lock-Free Stack",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "pointer CAS",
+            "lock-free progress",
+            "retry under contention"
+          ],
+          "target_mental_model": "Write push and pop with CAS loops and predict which thread retries under a given interleaving.",
+          "likely_misconceptions": [
+            "Lock-free means no thread ever retries or waits",
+            "Lock-free code is always faster than a mutex"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "The ABA Problem and Safe Reclamation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "ABA interleaving",
+            "version-tagged pointer",
+            "deferred reclamation"
+          ],
+          "target_mental_model": "Construct the interleaving where CAS succeeds on a recycled node and predict which defense prevents each failure.",
+          "likely_misconceptions": [
+            "A successful CAS proves nothing changed since the read",
+            "Freeing a node right after popping it is safe"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Unaided Build: Lock, Shard or Lock-Free?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it01",
+            "ch04.it04",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "access-pattern analysis",
+            "measured design choice",
+            "conservation invariant test"
+          ],
+          "target_mental_model": "Choose a state design for an unseen workload, implement it, and show no item is lost or duplicated under stress.",
+          "likely_misconceptions": [
+            "Lock-free is the default best choice for a hot path"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Queues, Little's Law and Backpressure",
+      "summary": "Under sustained overload an unbounded queue only postpones failure, so a healthy system slows or refuses work at a chosen boundary.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Autopsy of an Unbounded-Channel OOM",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "arrival rate vs service rate",
+            "backlog as an accumulating stock",
+            "memory per queued item"
+          ],
+          "target_mental_model": "Derive backlog and bytes as a function of elapsed time and predict when the process will be killed.",
+          "likely_misconceptions": [
+            "A larger queue fixes overload",
+            "The backlog drains even while arrivals keep exceeding service"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Derive Little's Law by Counting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Rearranging a single equation",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "average items in system",
+            "average time in system",
+            "L = λ × W"
+          ],
+          "target_mental_model": "Sum each request's time on a timeline to derive L = λW, then solve for whichever quantity is unknown.",
+          "likely_misconceptions": [
+            "Latency and in-flight request count are unrelated",
+            "Little's Law holds only for one special arrival pattern"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "The Latency Cliff Near Saturation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "arrival burstiness",
+            "queueing-delay cliff",
+            "capacity headroom"
+          ],
+          "target_mental_model": "Simulate irregular arrivals at 50%, 90% and 99% load and predict how waiting time climbs near saturation.",
+          "likely_misconceptions": [
+            "Latency stays flat until load reaches 100% of capacity"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Build a Bounded Blocking Queue",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "pthread basics (create/join, mutex lock/unlock)",
+            "ch03.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "condition-variable wait and signal",
+            "predicate re-check loop",
+            "capacity bound"
+          ],
+          "target_mental_model": "Write the queue from a blank file and predict the failure when the wait uses 'if' instead of 'while'.",
+          "likely_misconceptions": [
+            "Checking the condition once before waiting is enough",
+            "A signal sent with no waiter is remembered"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Full Queue: Block, Reject or Drop",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "producer blocking",
+            "fail-fast rejection",
+            "drop policy"
+          ],
+          "target_mental_model": "For a given caller and data type, predict who pays under each policy and choose one with a stated queue-delay bound.",
+          "likely_misconceptions": [
+            "Rejecting a request means the system has failed",
+            "Blocking the producer is always harmless"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Three views of one full loading dock: trucks waiting on the road, trucks turned away at the gate, and the oldest crate discarded to admit a new one.",
+            "why_not_mermaid": "Matched scenes make visible who bears the cost, which three near-identical flowcharts would blur."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Backpressure End to End",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "ch02.it06",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "pressure propagation",
+            "TCP flow-control window",
+            "unbounded weak link"
+          ],
+          "target_mental_model": "Trace how a slow disk stage slows each upstream stage until the sender stops, and find any buffer that breaks the chain.",
+          "likely_misconceptions": [
+            "Bounding one queue bounds the whole pipeline's memory",
+            "TCP flow control protects a server that eagerly reads everything into memory"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Linked water tanks where a narrowed final outlet raises levels back toward the source, and one lidless oversized tank silently absorbs until it overflows.",
+            "why_not_mermaid": "Backpressure is level building against capacity and moving upstream; fill height and overflow cannot be drawn with arrows."
+          }
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Deadlines, Retries and Retry Storms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "goodput",
+            "deadline expiry of queued work",
+            "retry amplification loop",
+            "jittered backoff with retry budget"
+          ],
+          "target_mental_model": "Compute how retries multiply offered load during a brownout and predict how deadlines and budgets break the spiral.",
+          "likely_misconceptions": [
+            "A client timeout cancels the work on the server",
+            "Retrying immediately improves availability during overload"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Close the Loop: Adaptive Concurrency Limits",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "balancing feedback loop",
+            "queue-delay signal and target",
+            "additive increase, multiplicative decrease"
+          ],
+          "target_mental_model": "Implement a limiter that adjusts in-flight capacity from measured delay and predict its oscillation after a sudden slowdown.",
+          "likely_misconceptions": [
+            "A limit tuned once stays right when service time changes",
+            "Reacting harder to every sample makes the loop more stable"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it09",
+          "item_index": 9,
+          "title": "Unaided Overload Defense: Survive a 3x Spike",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch05.it06",
+            "ch05.it07",
+            "ch05.it08"
+          ],
+          "concepts_introduced": [
+            "graceful degradation",
+            "overload acceptance test"
+          ],
+          "target_mental_model": "Harden an unseen pipeline so memory stays bounded and goodput stays near capacity during and after a spike.",
+          "likely_misconceptions": [
+            "A service that survives a spike will always recover on its own afterward"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Schedulers: Thread Pools, Reactors and Async Tail Latency",
+      "summary": "Every execution model is a policy for who waits where, and blocking in the wrong place stalls everyone behind it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Trace a Stalled Event Loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "event loop",
+            "run-to-completion handlers",
+            "head-of-line blocking"
+          ],
+          "target_mental_model": "Given ready events and handler durations, compute each completion time and show how one 50 ms handler inflates the tail.",
+          "likely_misconceptions": [
+            "A single-threaded event loop executes many requests simultaneously"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One waiter who serves many tables smoothly while only taking orders, but freezes the room when stopping to grind coffee.",
+            "why_not_mermaid": "It makes one worker's indivisible attention tangible before the exact timeline is drawn."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Thread Pools and Sizing from First Principles",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "bounded worker pool",
+            "CPU-bound vs I/O-bound work",
+            "pool-size estimate"
+          ],
+          "target_mental_model": "Derive a worker count from arrival rate, service time and blocking share, and predict the effect of too few or too many.",
+          "likely_misconceptions": [
+            "One thread per connection scales indefinitely",
+            "One pool size is correct for every workload"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Non-Blocking Sockets and epoll Readiness",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "ch02.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "non-blocking descriptor and EAGAIN",
+            "readiness notification",
+            "interest registration"
+          ],
+          "target_mental_model": "Predict which calls would block, register interest correctly, and write a loop that drains a socket until EAGAIN.",
+          "likely_misconceptions": [
+            "epoll performs the read for the program",
+            "A readiness event means a complete message has arrived"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Write a Reactor with Per-Connection State",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "per-connection state machine",
+            "length-prefixed message framing",
+            "bounded output buffer"
+          ],
+          "target_mental_model": "Step a connection through partial reads and writes and predict memory use when a client stops reading.",
+          "likely_misconceptions": [
+            "TCP preserves message boundaries",
+            "A non-blocking write sends everything or nothing"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Async/Await Is a State Machine in Disguise",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "suspension point",
+            "saved continuation state",
+            "cooperative scheduling"
+          ],
+          "target_mental_model": "Hand-translate an async handler into a C state machine and predict exactly where other tasks can run.",
+          "likely_misconceptions": [
+            "async/await eliminates blocking CPU and I/O tail latency",
+            "await moves the following work to another thread"
+          ],
+          "spiral_links": [
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Hunt Hidden Blocking Calls in the Loop",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it05",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "event-loop lag",
+            "hidden blocking call",
+            "tail amplification"
+          ],
+          "target_mental_model": "Instrument loop lag and attribute p99 spikes to a disk flush, name lookup or compute burst inside a handler.",
+          "likely_misconceptions": [
+            "Marking a function async makes its blocking calls non-blocking",
+            "epoll makes regular-file I/O non-blocking"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Offload Pools and Cooperative Yielding",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "blocking offload pool",
+            "completion wake-up of the loop",
+            "chunked computation"
+          ],
+          "target_mental_model": "Move blocking work off the loop, return results safely, and predict where queueing now occurs.",
+          "likely_misconceptions": [
+            "Offloading removes the bottleneck even with an unbounded pool queue"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Unaided Refactor: Rescue a Reactor's p99",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch06.it02",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "tail-latency budget",
+            "scheduling-model justification"
+          ],
+          "target_mental_model": "Diagnose an unseen async service, decide what stays on the loop, and show p99 meets budget under open-loop load.",
+          "likely_misconceptions": [
+            "Improving mean latency also fixes p99"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Crash Safety: Write-Ahead Logging and Recovery",
+      "summary": "Only bytes forced to stable storage, in a verifiable order, can be trusted after a crash.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Autopsy of a Missing-fsync Corruption",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "process crash vs power loss",
+            "volatile page cache",
+            "acknowledged but lost write"
+          ],
+          "target_mental_model": "Step through a write, acknowledge, power-cut trace and predict which bytes survive each kind of crash.",
+          "likely_misconceptions": [
+            "A successful write() means the data is on disk"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Durability Path: fsync and Directory Entries",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "fsync and fdatasync",
+            "directory fsync",
+            "fsync failure treated as fatal"
+          ],
+          "target_mental_model": "For each call sequence, mark how far the data has traveled and predict what a power cut destroys.",
+          "likely_misconceptions": [
+            "close() or fflush() guarantees durability",
+            "A failed fsync can simply be retried until it succeeds"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cross-section of process buffer, page cache, device cache and stable media, showing how far fflush, write and fsync push a record and what a power cut erases.",
+            "why_not_mermaid": "Durability is depth of penetration through nested layers with an erase line, which a chain of boxes flattens."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Write-Ahead Rule",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "write-ahead invariant",
+            "redo record",
+            "acknowledge after durable"
+          ],
+          "target_mental_model": "Given an ordering of log, sync, apply and reply, find any crash point that breaks the promise made to the client.",
+          "likely_misconceptions": [
+            "Updating state and then logging it is equivalent because both happen"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Frame a Log Record: Length, Checksum, Sequence",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "C basics (pointers, structs, malloc/free, compile and run)",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "on-disk record encoding",
+            "CRC checksum",
+            "log sequence number"
+          ],
+          "target_mental_model": "Design and encode a byte-exact record format and predict which corruptions each field detects.",
+          "likely_misconceptions": [
+            "A record is either entirely written or not written at all",
+            "Dumping a C struct's raw bytes is a safe on-disk format"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Recovery: Torn Tails, Truncation and Replay",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "torn tail",
+            "truncation of an invalid tail",
+            "idempotent replay"
+          ],
+          "target_mental_model": "Write the recovery scan, tell a torn tail from mid-log damage, and predict state after a second crash during recovery.",
+          "likely_misconceptions": [
+            "Recovery should skip a bad record and keep applying later ones",
+            "Recovery runs only once, so replay need not be repeatable"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Group Commit: Share the Cost of fsync",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04",
+            "ch06.it07",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "batched fsync",
+            "commit waiters",
+            "durability latency vs throughput"
+          ],
+          "target_mental_model": "Predict throughput from sync time and batch size, then build a log writer that releases acknowledgments only after the shared sync.",
+          "likely_misconceptions": [
+            "Batching fsyncs weakens durability even when acknowledgments wait for the batch"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it02",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Snapshots and Log Compaction",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "snapshot covered index",
+            "temp file then atomic rename",
+            "safe log truncation"
+          ],
+          "target_mental_model": "Order snapshot, sync, rename and truncate so a crash at any step recovers the same state.",
+          "likely_misconceptions": [
+            "Overwriting the old snapshot in place is safe if done quickly",
+            "rename() alone makes the new snapshot durable"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Crash Injection: Prove Recovery by Breaking It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "kill points",
+            "simulated loss of unsynced writes",
+            "durability invariant check"
+          ],
+          "target_mental_model": "Build a harness that stops execution at chosen points and checks that every acknowledged write survives.",
+          "likely_misconceptions": [
+            "Testing with kill -9 covers power-loss behavior"
+          ],
+          "spiral_links": [
+            "ch03.it07",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Unaided Build: A Crash-Safe Key-Value Store",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch07.it06",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "durability contract",
+            "recovery acceptance test"
+          ],
+          "target_mental_model": "State the store's promise, build it from a blank file on the reactor, and defend it against injected crashes.",
+          "likely_misconceptions": [
+            "A clean happy-path restart shows the store is crash-safe"
+          ],
+          "spiral_links": [
+            "ch05.it09",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Replicated Logs: Delivery, Determinism and Commit",
+      "summary": "Replicas agree only when they apply the same durably committed commands in the same order, with each retried request taking effect once.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Autopsy of a Split-Brain Stale Write",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "CAP trade-off under partition (reading level)",
+            "ch01.it01",
+            "ch07.it09"
+          ],
+          "concepts_introduced": [
+            "partial failure and partition",
+            "unreachable vs crashed",
+            "divergent acknowledged writes"
+          ],
+          "target_mental_model": "Trace a naive failover during a partition and identify the first acknowledgment that breaks a single consistent history.",
+          "likely_misconceptions": [
+            "A node that stops answering has crashed",
+            "A cut-off primary knows it has been replaced"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Five replicas split by a severed link into two-node and three-node sides, each with its own clients and a node claiming leadership.",
+            "why_not_mermaid": "Who can reach whom is a topology with a physical boundary; message ordering stays in a separate sequence diagram."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Delivered Is Not Processed: TCP Stops at the Kernel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "POSIX basics (file descriptors, read/write, TCP sockets)",
+            "ch05.it07",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "transport acknowledgment",
+            "application acknowledgment",
+            "ambiguous outcome"
+          ],
+          "target_mental_model": "Place crashes between send, kernel receipt, application read, durable log and reply, and predict what the client can know at each.",
+          "likely_misconceptions": [
+            "TCP guarantees a message is processed even if the receiver crashes",
+            "A timeout means the request did not happen"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A letter stamped as delivered into a mailbox while the house loses power before anyone opens it.",
+            "why_not_mermaid": "It separates two custodians and two kinds of receipt before the crash-point sequence is diagrammed."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Safe Retries with Request Identifiers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "at-least-once delivery",
+            "request identifier",
+            "durable deduplication table"
+          ],
+          "target_mental_model": "Predict the effect of retries across a server restart and make each command change state only once.",
+          "likely_misconceptions": [
+            "The network can deliver every request exactly once",
+            "Deduplication state can live only in memory"
+          ],
+          "spiral_links": [
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Deterministic State Machines",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "command log",
+            "deterministic apply",
+            "sources of nondeterminism"
+          ],
+          "target_mental_model": "Apply one log on three replicas and spot the command whose clock, randomness or iteration order makes them diverge.",
+          "likely_misconceptions": [
+            "Replicas may read their own clocks inside apply"
+          ],
+          "spiral_links": [
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Leader Appends and the Previous-Entry Check",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Quorum majority intersection (reading level)",
+            "ch06.it04",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "leader and follower roles",
+            "index and term tag per entry",
+            "previous-entry consistency check"
+          ],
+          "target_mental_model": "Given leader and follower logs, predict accept or reject for each append and write the follower handler.",
+          "likely_misconceptions": [
+            "In-order TCP delivery alone keeps follower logs identical to the leader's"
+          ],
+          "spiral_links": [
+            "ch07.it04",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Commit Index: From Quorum Theory to Code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Quorum majority intersection (reading level)",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "per-follower match index",
+            "commit index",
+            "apply pointer"
+          ],
+          "target_mental_model": "Update all pointers as acknowledgments arrive out of order and predict when a client may be answered.",
+          "likely_misconceptions": [
+            "An entry is committed once the leader writes it",
+            "The leader must wait for every follower before committing"
+          ],
+          "spiral_links": [
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Repair a Diverged Follower",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "conflicting suffix",
+            "next-index backtracking",
+            "durable truncate and append"
+          ],
+          "target_mental_model": "Walk the leader's probe back to the last matching entry and predict which follower entries are discarded.",
+          "likely_misconceptions": [
+            "A follower should truncate everything after the previous index on every append",
+            "Any entry a follower has stored must be kept"
+          ],
+          "spiral_links": [
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Persist Before You Reply",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it06",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "persist-then-send ordering",
+            "persistent vs volatile replica state",
+            "batched replication"
+          ],
+          "target_mental_model": "Classify each replica field as must-survive or rebuildable and find the crash that breaks a reply sent before sync.",
+          "likely_misconceptions": [
+            "With copies in three machines' memory, fsync is unnecessary"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it09",
+          "item_index": 9,
+          "title": "Unaided Build: Static-Leader Replicated Store",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it09",
+            "ch08.it03",
+            "ch08.it07",
+            "ch08.it08"
+          ],
+          "concepts_introduced": [
+            "log matching invariant check",
+            "follower restart catch-up"
+          ],
+          "target_mental_model": "Build three replicas from a blank file and show they converge after follower crashes and dropped connections.",
+          "likely_misconceptions": [
+            "A restarted follower can simply resume from the newest entry"
+          ],
+          "spiral_links": [
+            "ch07.it08",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "chapter_index": 9,
+      "title": "Leader Election, Partition Edge Cases and Capstone",
+      "summary": "Safety under partition comes from terms, persisted votes and overlapping majorities, while timeouts govern only how soon progress resumes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch09.it01",
+          "item_index": 1,
+          "title": "Replay the Split Brain with Terms as Fences",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it09"
+          ],
+          "concepts_introduced": [
+            "monotonic term",
+            "step down on a higher term",
+            "stale-message rejection"
+          ],
+          "target_mental_model": "Attach terms to the split-brain trace and predict which messages each node now rejects.",
+          "likely_misconceptions": [
+            "Wall-clock timestamps can reliably decide which leader is newer"
+          ],
+          "spiral_links": [
+            "ch08.it01",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A door guard who remembers the newest badge generation seen and turns away a manager holding an older badge that the manager still believes is valid.",
+            "why_not_mermaid": "Fencing rests on the receiver's memory rather than the sender's belief, an asymmetry a concrete gatekeeper scene grounds."
+          }
+        },
+        {
+          "id": "ch09.it02",
+          "item_index": 2,
+          "title": "Heartbeats and Randomized Election Timeouts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch09.it01"
+          ],
+          "concepts_introduced": [
+            "heartbeat and candidate state",
+            "randomized timeout",
+            "safety vs liveness"
+          ],
+          "target_mental_model": "Simulate timers across a cluster and predict split votes, spurious elections and when progress resumes.",
+          "likely_misconceptions": [
+            "A missed heartbeat proves the leader crashed",
+            "Safety depends on choosing the right timeout value"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it03",
+          "item_index": 3,
+          "title": "One Durable Vote per Term",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Quorum majority intersection (reading level)",
+            "ch08.it08",
+            "ch09.it02"
+          ],
+          "concepts_introduced": [
+            "vote grant rule",
+            "persisted voted-for field",
+            "majority election"
+          ],
+          "target_mental_model": "Show how a voter that forgets its vote on restart can create two leaders in one term, then write the handler that prevents it.",
+          "likely_misconceptions": [
+            "Votes can stay in memory because elections are rare"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch08.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it04",
+          "item_index": 4,
+          "title": "The Up-to-Date Log Restriction",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it07",
+            "ch09.it03"
+          ],
+          "concepts_introduced": [
+            "last-term then last-index comparison",
+            "leader completeness",
+            "vote refusal"
+          ],
+          "target_mental_model": "Given five logs, predict who can win an election and why committed entries are not lost.",
+          "likely_misconceptions": [
+            "The longest log is always the most up to date"
+          ],
+          "spiral_links": [
+            "ch08.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it05",
+          "item_index": 5,
+          "title": "The Old-Term Commit Trap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it06",
+            "ch09.it04"
+          ],
+          "concepts_introduced": [
+            "overwritable majority-stored entry",
+            "current-term commit rule",
+            "new-leader no-op entry"
+          ],
+          "target_mental_model": "Trace how an old-term entry stored on a majority can still be erased, and state the rule that closes the gap.",
+          "likely_misconceptions": [
+            "Once a majority stores any entry it can never be overwritten"
+          ],
+          "spiral_links": [
+            "ch08.it06",
+            "ch09.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it06",
+          "item_index": 6,
+          "title": "Stale Reads and Client Redirection",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it03",
+            "ch09.it02"
+          ],
+          "concepts_introduced": [
+            "linearizable read",
+            "majority confirmation of leadership",
+            "redirect and retry"
+          ],
+          "target_mental_model": "Predict when a deposed leader returns old data and add the confirmation step that prevents it.",
+          "likely_misconceptions": [
+            "A read served by a node that believes it is leader is always fresh"
+          ],
+          "spiral_links": [
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it07",
+          "item_index": 7,
+          "title": "Deterministic Partition Testing",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it08",
+            "ch09.it04",
+            "ch09.it05",
+            "ch09.it06"
+          ],
+          "concepts_introduced": [
+            "simulated lossy network",
+            "virtual clock and random seed",
+            "safety invariant checker"
+          ],
+          "target_mental_model": "Replay any failing schedule from its seed and determine which invariant broke first.",
+          "likely_misconceptions": [
+            "Running a localhost cluster for a while tests partition safety",
+            "A suite with no failures proves the protocol safe"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it08",
+          "item_index": 8,
+          "title": "Capstone I: Diagnose and Refactor an Unseen Backend",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it08",
+            "ch02.it08",
+            "ch03.it07",
+            "ch05.it09",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "multi-fault triage",
+            "impact-ordered fixes"
+          ],
+          "target_mental_model": "Profile a service with contention, bloat and loop stalls at once, then isolate and repair each in an evidence-backed order.",
+          "likely_misconceptions": [
+            "Changing several things at once is the fastest way to fix a service"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch09.it09",
+          "item_index": 9,
+          "title": "Capstone II: Build the Replicated State Machine Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it07",
+            "ch07.it09",
+            "ch09.it07",
+            "ch09.it08"
+          ],
+          "concepts_introduced": [
+            "end-to-end correctness contract",
+            "design defense under fault injection"
+          ],
+          "target_mental_model": "From a blank file, deliver a bounded, crash-safe replicated service with election, and explain which invariant each mechanism protects.",
+          "likely_misconceptions": [
+            "Performance optimizations can be added later without revisiting crash and partition safety"
+          ],
+          "spiral_links": [
+            "ch05.it09",
+            "ch07.it06",
+            "ch08.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

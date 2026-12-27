@@ -1,0 +1,386 @@
+{
+  "topic": "syseng_01_systems_performance_concurrency_and_distributed_backends",
+  "label": "SysEng 01 — Systems Performance, Concurrency and Distributed Backends",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pre-Training: Clocks, Cores, Caches, Stacks and CAS",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Latency, Throughput and Percentiles by Hand"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Threads on Cores: Running, Runnable, Blocked"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Memory-Hierarchy Latency Orders of Magnitude"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Call Stacks and Sampling: Reading a Flamegraph"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Lost Updates: Why count++ Is Not One Step"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Atomic Compare-and-Swap and the Retry Loop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "From Broken Traces to CPU Profiles",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Four Broken Backends: A Trace Autopsy"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Write a Load Harness That Reproduces the Stall"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Triage by Layer: Utilization, Saturation, Errors"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capture an On-CPU Flamegraph with perf"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Isolate the Hot Path and Confirm It"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Off-CPU Time: The Stall a CPU Profile Cannot See"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Derive the Speedup Ceiling Before You Optimize"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Drill: Triage an Unlabeled Slow Endpoint"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Memory Bloat and Syscall I/O Profiling",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Read an RSS Growth Trace to an OOM Kill"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Allocation Profiling: Who Holds the Bytes?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Fragmentation and Buffer Reuse"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cache Locality and Counting Misses"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Syscall Tracing: What the Service Asks the Kernel"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Batching, Buffering and Partial Transfers"
+        },
+        {
+          "item_index": 7,
+          "item_title": "I/O Waits: Page Cache, Device and Network"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Drill: Localize Bloat and I/O Stalls"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Lock Contention: Convoys, Critical Sections and Shards",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Trace a Mutex Convoy Stall"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why More Threads Can Mean Less Throughput"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Shrink the Critical Section Without Breaking Invariants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fine-Grained Locks and Deadlock"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sharding: One Hot Lock into Many"
+        },
+        {
+          "item_index": 6,
+          "item_title": "False Sharing: Different Variables, Same Cache Line"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Refactor: Dissolve a Convoy"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Atomics, Memory Ordering and Lock-Free State",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Hot Counter: Atomic and Striped Updates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Publication Bugs: Writes Seen Out of Order"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Acquire and Release: A Safe Handoff"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Build a Single-Producer Single-Consumer Ring Buffer"
+        },
+        {
+          "item_index": 5,
+          "item_title": "CAS on Pointers: A Lock-Free Stack"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The ABA Problem and Safe Reclamation"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Build: Lock, Shard or Lock-Free?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Queues, Little's Law and Backpressure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Autopsy of an Unbounded-Channel OOM"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Derive Little's Law by Counting"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Latency Cliff Near Saturation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Build a Bounded Blocking Queue"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Full Queue: Block, Reject or Drop"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Backpressure End to End"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Deadlines, Retries and Retry Storms"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Close the Loop: Adaptive Concurrency Limits"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided Overload Defense: Survive a 3x Spike"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Schedulers: Thread Pools, Reactors and Async Tail Latency",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Trace a Stalled Event Loop"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Thread Pools and Sizing from First Principles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Non-Blocking Sockets and epoll Readiness"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Write a Reactor with Per-Connection State"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Async/Await Is a State Machine in Disguise"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Hunt Hidden Blocking Calls in the Loop"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Offload Pools and Cooperative Yielding"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Refactor: Rescue a Reactor's p99"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Crash Safety: Write-Ahead Logging and Recovery",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Autopsy of a Missing-fsync Corruption"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Durability Path: fsync and Directory Entries"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Write-Ahead Rule"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Frame a Log Record: Length, Checksum, Sequence"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Recovery: Torn Tails, Truncation and Replay"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Group Commit: Share the Cost of fsync"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Snapshots and Log Compaction"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Crash Injection: Prove Recovery by Breaking It"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided Build: A Crash-Safe Key-Value Store"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Replicated Logs: Delivery, Determinism and Commit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Autopsy of a Split-Brain Stale Write"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Delivered Is Not Processed: TCP Stops at the Kernel"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Safe Retries with Request Identifiers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deterministic State Machines"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Leader Appends and the Previous-Entry Check"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Commit Index: From Quorum Theory to Code"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Repair a Diverged Follower"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Persist Before You Reply"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided Build: Static-Leader Replicated Store"
+        }
+      ]
+    },
+    {
+      "chapter_index": 9,
+      "chapter_title": "Leader Election, Partition Edge Cases and Capstone",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Replay the Split Brain with Terms as Fences"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Heartbeats and Randomized Election Timeouts"
+        },
+        {
+          "item_index": 3,
+          "item_title": "One Durable Vote per Term"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Up-to-Date Log Restriction"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Old-Term Commit Trap"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Stale Reads and Client Redirection"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Deterministic Partition Testing"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Capstone I: Diagnose and Refactor an Unseen Backend"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Capstone II: Build the Replicated State Machine Unaided"
+        }
+      ]
+    }
+  ]
+}
