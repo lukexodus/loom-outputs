@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-ops_01_systems_flow_bottlenecks_quality",
+  "topic_slug": "ops_01_systems_flow_bottlenecks_quality",
+  "topic_label": "Ops 01 - Systems Flow, Bottlenecks & Quality",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch02": "paired_contrast",
+        "ch03": "thermal_delay",
+        "ch05": "paired_contrast",
+        "ch07": "error_trace",
+        "ch08": "discovery_scene"
+      },
+      "rationale": "Novices need to recognise the same system behaviour across very different settings (bathtub, road, kitchen, workshop, clinic). One shared schematic language with fixed visual meanings supports that transfer and spares them from relearning a style in each chapter. Overrides apply only where the learning task changes: ch02 and ch05 need controlled side-by-side reading, ch03 needs literal temperature colour, ch07 traces an error through successive stages, and ch08 must let learners find the clues without being shown the answer. Chapters not listed use the base profile."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Flow Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector instructional illustration: simplified, recognisable objects drawn with schematic clarity",
+        "palette": [
+          "`#FAF8F3` warm off-white (background)",
+          "`#2B2D33` charcoal (outlines and labels)",
+          "`#D9DBDF` light grey (equipment and structure)",
+          "`#8A8F98` mid grey (secondary or inactive elements)",
+          "`#2F6DB5` blue (flow, movement, water)",
+          "`#E69F00` amber (items or people waiting, piled-up work)",
+          "`#D55E00` vermillion (disturbance, defect, stop)"
+        ],
+        "lighting_mood": "Even, flat and calm, with no directional light and at most a faint contact shadow to ground objects",
+        "composition": "One causal idea per image. Use a side cutaway or top-down view as the subject requires, with minimal perspective. Flow reads left to right. Keep generous negative space so that gaps, queues and empty capacity are easy to see. Place each label directly beside its referent, with at most one short leader line and no separate legend. Aim for no more than four labels unless the concept requires more. Group things that count together by proximity or one thin bracket, and keep excluded things clearly apart.",
+        "linework_texture": "Uniform medium-weight charcoal outlines, solid flat fills, no texture or hatching",
+        "typography_policy": "short labels only (<=5 words, English)",
+        "recurring_elements": [
+          "Solid blue arrow for actual flow, used only where direction is not already obvious",
+          "Waiting items drawn as countable, amber-filled units so pile size can be compared",
+          "Vermillion always paired with a shape cue (cross, brake lamp, flag or stop bar), never colour alone",
+          "Dashed line for a hypothetical or alternative state",
+          "Water stays blue even when it accumulates; show its level with a clear waterline",
+          "Simple figures with minimal faces and varied skin tones; posture and hand position show busy, idle or waiting"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds, scenery or props that carry no information",
+          "Gradients, glossy 3D rendering or photorealism",
+          "Exaggerated cartoon expressions or mascots",
+          "Titles, captions or explanatory sentences inside the image",
+          "Ornamental icons, motion blur or speed effects",
+          "Logos or brand marks"
+        ],
+        "rationale": "Stable meanings for colour and shape turn each new setting into another instance of the same flow model. Sparse composition and labels placed at their referents reduce search and split attention. The colours are backed by shape and position so that meaning does not depend on colour vision."
+      },
+      {
+        "id": "paired_contrast",
+        "name": "Controlled Contrast",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "When two cases are compared, stack them as equal-height rows with identical viewpoint, scale, station positions and figure design, so that only the causal difference changes. Align matching stations vertically, separate the rows with white space or one thin rule, and label each case briefly at its left edge. For a single case, use one top-down or three-quarter overhead layout with stations in process order from left to right. Draw a protective buffer as a small squared stack and excess work as a large irregular heap. Both use countable amber units.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "Identical workstation shapes across compared rows",
+          "Countable amber units for every queue or pile",
+          "Outlined square for a marked buffer slot, left visibly empty when unoccupied",
+          "Vermillion cross on a defective item, kept visible even when buried in a stack",
+          "Equal output drawn with the same number of finished items in both cases"
+        ],
+        "aspect_ratio": null,
+        "avoid": [
+          "Differences between rows in decoration, pose or zoom that are unrelated to the concept",
+          "Verdict marks such as ticks, crosses or thumbs that judge a whole case"
+        ],
+        "rationale": "Contrasting cases teach best when learners can compare matching positions directly and attribute the difference in outcome to the one thing that changed."
+      },
+      {
+        "id": "thermal_delay",
+        "name": "Delayed Feedback Thermal",
+        "extends": "base",
+        "medium": null,
+        "palette": [
+          "`#FAF8F3` warm off-white (background)",
+          "`#2B2D33` charcoal (outlines and labels)",
+          "`#D9DBDF` light grey (fixtures)",
+          "`#A4161A` deep red (hottest water, near the tap)",
+          "`#F08A24` orange (warm water, midway)",
+          "`#A9D3F5` pale blue (cool water, at the shower head)"
+        ],
+        "lighting_mood": null,
+        "composition": "Side view with the tap, the long pipe and the shower head all visible at once. The looping transparent pipe is the dominant shape and can be followed as one unbroken path. The temperature bands run in order from tap to shower head. The hand on the tap and the shivering person are both prominent, so that action and felt result are read as separated by the length of the pipe.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "One continuous transparent pipe with loops that do not ambiguously cross",
+          "Small arrows inside the pipe showing direction of travel",
+          "A curved arrow at the tap showing the turn toward hotter",
+          "Shiver shown by hunched posture and two or three short lines"
+        ],
+        "aspect_ratio": null,
+        "avoid": [
+          "Heavy steam or splashes that hide the pipe colours",
+          "Red or orange on anything other than the water"
+        ],
+        "rationale": "Here colour means temperature, a literal local code that replaces the course-wide amber and vermillion meanings. Showing the whole pipeline at once makes the heat still in transit visible."
+      },
+      {
+        "id": "error_trace",
+        "name": "Error Path Trace",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Wide left-to-right layout with one unmistakable path. For a journey, use evenly spaced stages joined by a single line, repeat the same box and vermillion label at every stage, and show visibly more boxes and people involved the later the stage. For layered defences, stand three separated slices at a slight shared angle so every hole and arrow endpoint is unambiguous. Label each slice directly. The arrow that gets through is solid and passes cleanly through aligned holes. Blocked arrows end in a flat stop bar on the slice surface.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "The same vermillion-flagged item carried through every stage",
+          "Affected boxes and people that accumulate from stage to stage",
+          "Light grey defence slices with a few large, clearly separated holes",
+          "A consistent customer parcel as the end point of harm"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Depictions of injury or medical emergency",
+          "Blame cues such as pointing fingers or angry faces",
+          "Photorealistic cheese texture"
+        ],
+        "rationale": "A single traceable path lets learners see how the cost of an error grows with late detection, and why harm requires gaps in several defences to line up."
+      },
+      {
+        "id": "discovery_scene",
+        "name": "Unannotated Discovery Scene",
+        "extends": "base",
+        "medium": null,
+        "palette": [
+          "`#FAF8F3` warm off-white (background)",
+          "`#2B2D33` charcoal (outlines)",
+          "`#D9DBDF` light grey (walls and furniture)",
+          "`#8A8F98` mid grey (secondary details)",
+          "`#7FA7C9` muted blue (clothing)",
+          "`#B7A58F` muted taupe (clothing and paper)"
+        ],
+        "lighting_mood": null,
+        "composition": "One wide, single-moment cutaway of the clinic with rooms in their physical positions, entrance at the left. Give every area equal line weight, contrast and detail. Make the clues countable and unobstructed: occupied chairs, standing patients, lit empty rooms, the idle clinician, the chart stack, the interrupted nurse, the form being rewritten and the single front-desk clerk.",
+        "linework_texture": null,
+        "typography_policy": "no text",
+        "recurring_elements": [
+          "The same simple figure design as the rest of the course",
+          "Posture and gaze that show what each person is doing",
+          "Open doors and lit rooms that show available capacity"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Flow arrows, callouts, numbering or highlights",
+          "Accent colour, spotlighting or enlargement that singles out the constraint",
+          "Signs, posters or screens containing writing",
+          "Extra staff or activity that adds false clues"
+        ],
+        "rationale": "Learners should build the flow model from evidence before seeing a diagram. Neutral emphasis and no labels preserve that reasoning work, while clear separation of the clues keeps the search manageable for novices."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it03.v1",
+      "unit_id": "ch00.it03",
+      "chapter_index": 0,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_warmup_counting_things_that_move/03_what_piles_up_stocks_and_flows.md",
+      "attachment_rel_base": "chapters/00_warmup_counting_things_that_move/Attachments/ch00_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that water enters by one path and leaves by another, while the water inside is what accumulates.",
+        "subject": "Simple cutaway side view of a partly filled bathtub with a running tap at one end and an open drain pipe at the other",
+        "composition_notes": "Flat side view with direct leader lines to the tap stream, the body of water and the drain pipe. One arrow entering at the tap and one leaving through the drain. No people, numbers or background scenery.",
+        "labels": [
+          "Tap: inflow",
+          "Water inside: stock",
+          "Drain: outflow"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The tap adds, the drain removes, and the water inside is what piles up.",
+        "alt": "A bathtub seen from the side. Water enters from a tap, collects in the tub and leaves through a drain.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_when_lines_explode/02_why_nearlyfull_systems_stop_recovering.md",
+      "attachment_rel_base": "chapters/01_when_lines_explode/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that open gaps let a brief disturbance die out, while a packed road turns the same disturbance into a lasting jam.",
+        "subject": "Two one-lane road segments seen from above, both with traffic moving left to right. In each, one highlighted car shows brake lights at the same position. The top road has generous gaps, and only the car just behind slows slightly while the rest flow normally. The bottom road is bumper to bumper, with a long chain of brake lights stretching backward (to the left) from the highlighted car.",
+        "composition_notes": "Stacked panels of equal road length, braking cars vertically aligned so the only visible difference is spacing. Direct leader lines from each label to the braking car, the open gap, the free-moving cars, the missing gaps and the backward chain of brake lights. No numbers or charts.",
+        "labels": [
+          "Same brake tap",
+          "Gap absorbs it",
+          "Traffic keeps moving",
+          "No gaps left",
+          "Jam spreads backward"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The same brake tap fades where there is room and lingers where there is none.",
+        "alt": "Top road: widely spaced cars, one braking, with the gap behind absorbing the slowdown. Bottom road: tightly packed cars, one braking, with brake lights spreading backward through the queue behind it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_when_lines_explode/03_same_average_longer_line.md",
+      "attachment_rel_base": "chapters/01_when_lines_explode/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that capacity passing while nobody waits is lost and cannot serve a later crowd.",
+        "subject": "Side view of a ski chairlift: several empty chairs have already left and are travelling up the hill, while a newly arrived crowd of skiers lines up at the bottom where only one chair can load at a time.",
+        "composition_notes": "Bottom station at left with the crowd in a line; one chair loading; empty chairs receding up the slope to the right. Direct leader lines to each labeled part.",
+        "labels": [
+          "Empty chairs: gone",
+          "One chair loads now",
+          "Late-arriving crowd"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Seats that left empty cannot come back for the crowd that arrives later.",
+        "alt": "A chairlift with empty chairs moving uphill and a line of skiers waiting at the bottom for the next single chair.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_the_step_that_sets_the_pace/01_speeding_up_the_wrong_station.md",
+      "attachment_rel_base": "chapters/02_the_step_that_sets_the_pace/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that sandwiches pile up before the slowest station while the station after it waits with nothing to do.",
+        "subject": "Overhead view of a three-station sandwich line: an assembler building sandwiches, a small toaster with a tall pile of untoasted sandwiches waiting in front of it, and a wrapper at an empty table waiting for work.",
+        "composition_notes": "Single left-to-right line seen from directly above with arrows between stations. The tall pile sits between assembler and toaster. The space between toaster and wrapper is empty. The wrapper stands idle beside blank wrapping paper. Direct leader lines connect each label to its part. No countable numbers on the pile.",
+        "labels": [
+          "Assembler: 60 per hour",
+          "Toaster: 40 per hour",
+          "Wrapper: 90 per hour",
+          "Pile waiting for toaster",
+          "Idle, waiting for work"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Work piles up in front of the slow toaster; the wrapper after it runs short of work.",
+        "alt": "Top view of a sandwich line. The assembler handles 60 per hour, the toaster 40, and the wrapper 90. A tall pile waits before the toaster, and the wrapper stands idle with an empty table.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_the_step_that_sets_the_pace/02_the_busy_trap.md",
+      "attachment_rel_base": "chapters/02_the_step_that_sets_the_pace/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two workshop floors ship bags at the same pace while only one accumulates a pile before sewing.",
+        "subject": "Two top-down views of the same bag workshop, each with a cutting table, one sewing machine, a packing table and an exit door. The upper floor has a large heap of cut fabric before the sewing machine. The lower floor has no heap. Both exits show the same short row of finished bags.",
+        "composition_notes": "Stack the two floors vertically with identical layouts, flow running left to right, and direct leader lines to the labels.",
+        "labels": [
+          "Busy cutter",
+          "Paced cutter",
+          "Growing pile",
+          "Sewing sets pace",
+          "Same output"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "Extra cutting changes the pile, not the number of bags leaving.",
+        "alt": "Two identical workshop layouts. One has a heap of cut pieces before sewing and the other has none, while both send out the same number of finished bags.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_loops_and_lags/02_the_slow_shower_delay_makes_correction_overshoot.md",
+      "attachment_rel_base": "chapters/03_loops_and_lags/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that corrections already made are still travelling and cannot yet be felt, so turning the tap again stacks more heat behind them.",
+        "subject": "A shower fed by a very long transparent looping pipe. A hand at the tap turns it hotter. Water near the tap is deep red, water midway is orange, and water leaving the shower head is pale blue. A person under the shower shivers.",
+        "composition_notes": "Side view, tap at left, shower head at right, long pipe clearly visible between them. Colour shifts from red at the tap to blue at the head, with arrows showing flow toward the head. Short leader lines to each label. No numbers.",
+        "labels": [
+          "Tap: latest turn",
+          "Hot water still travelling",
+          "Cool water arriving now",
+          "What your skin feels"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The heat you asked for is on its way, but your skin only reports what has already arrived.",
+        "alt": "A hand turns a shower tap hotter. A long clear pipe holds red hot water near the tap that has not reached the shivering person, who is still getting cool blue water.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_inventory_whiplash/01_play_the_ordering_game.md",
+      "attachment_rel_base": "chapters/04_inventory_whiplash/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that stock on order includes goods on trucks and goods the supplier still owes, but not goods on the shelf.",
+        "subject": "A supplier's warehouse with an unfilled order slip, two delivery trucks on a road, and a shop shelf holding crates",
+        "composition_notes": "Left to right: supplier with order slip, truck farther from shop, truck nearer to shop, shop shelf. One bracket spans the slip and both trucks and excludes the shelf. Direct leader lines to each label.",
+        "labels": [
+          "Supplier's backorder",
+          "Truck: 2 weeks away",
+          "Truck: 1 week away",
+          "Your shelf",
+          "Stock on order"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Stock on order is what is on the way plus what your supplier still owes you.",
+        "alt": "A supplier holds an unfilled order slip, two trucks travel toward a shop, and the shop shelf holds crates. A bracket labeled stock on order covers the slip and trucks only.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_inventory_whiplash/04_buffers_that_protect_buffers_that_bury.md",
+      "attachment_rel_base": "chapters/04_inventory_whiplash/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that deep stock hides problems, while lowering it before removing them stops the flow.",
+        "subject": "Side-view cutaway of a river with a small cargo boat floating above three submerged rocks of different heights. The current water line is high enough to clear every rock. A dashed lower water line falls below the top of the tallest rock, showing where the boat would run aground.",
+        "composition_notes": "Single cutaway, boat moving left to right. Solid high water line and dashed low water line. Direct leader lines to the water, boat, each of the three rocks and the dashed line. Plain background with no numbers or extra objects.",
+        "labels": [
+          "Water: stock on hand",
+          "Boat: work flowing",
+          "Late supplier",
+          "Defects",
+          "Machine breakdowns",
+          "Too low: boat grounds"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Stock is like water: depth hides the rocks, and draining past a rock you have not removed grounds the boat.",
+        "alt": "A boat floats over three hidden rocks labeled late supplier, defects and machine breakdowns. A dashed lower water line shows that the boat would hit the tallest rock if stock were drained too far.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it01.v1",
+      "unit_id": "ch05.it01",
+      "chapter_index": 5,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_flow_without_waste/01_follow_one_order.md",
+      "attachment_rel_base": "chapters/05_flow_without_waste/Attachments/ch05_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one order can sit untouched while the people and machines around it are occupied elsewhere or available.",
+        "subject": "A small sign-engraving shop at a single moment: one tagged order folder lies untouched in a review tray, a designer works on a different drawing, an engraving machine stands switched off, and a finisher packs a different sign.",
+        "composition_notes": "Wide single-room view. The untouched order folder is the focal point in the foreground, with direct leader lines to each labeled element. No charts, numbers or decorative detail.",
+        "labels": [
+          "Order 118: sitting",
+          "Review tray",
+          "Designer: other order",
+          "Engraver: idle",
+          "Finisher: other order"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Watch the order, not the people: nobody is touching order 118.",
+        "alt": "An order folder waits in a review tray while a designer and a finisher work on other orders and the engraving machine is idle.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_flow_without_waste/02_lean_naming_the_waste_you_have_seen.md",
+      "attachment_rel_base": "chapters/05_flow_without_waste/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast a small protective stack at the bottleneck with a large excess pile of cut work.",
+        "subject": "A small tailoring workshop with a cutting table, a sewer at a sewing machine, a small neat stack of cut shirt pieces beside the machine, and a large untidy pile of cut pieces between the two stations.",
+        "composition_notes": "Side view, cutting table on the left and sewing machine on the right. The large pile sits between them and visibly dwarfs the small stack next to the machine. Direct leader lines to each label.",
+        "labels": [
+          "Cutting station",
+          "Excess pile",
+          "Small ready stack",
+          "Sewing bottleneck"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The small ready stack keeps the sewer supplied; the excess pile only waits.",
+        "alt": "A cutter on the left, a large pile of cut fabric in the middle, and a sewer on the right with a small neat stack ready beside the machine.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it03.v1",
+      "unit_id": "ch05.it03",
+      "chapter_index": 5,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_flow_without_waste/03_small_batches_and_pull.md",
+      "attachment_rel_base": "chapters/05_flow_without_waste/Attachments/ch05_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that large pushed batches build piles that hide an early mistake, while one-item pull with marked slots exposes it quickly.",
+        "subject": "The same three booklet workstations (printer, folding table, packing table) drawn twice. Top version: tall loose stacks of booklets between stations, with one booklet marked by a red cross buried deep inside a stack. Bottom version: a single outlined square slot on the bench between neighbouring stations, holding at most one booklet, one slot visibly empty, and the red-crossed booklet in the hands of the worker at the packing table who is noticing it.",
+        "composition_notes": "Two horizontal rows with identical station positions, work moving left to right. Top row labelled for batch push, bottom row for one-item pull. Short leader lines from each label to the pile, buried mistake, empty slot and noticed mistake. Plain background, no decorative elements, no numbers.",
+        "labels": [
+          "Batch-of-ten push",
+          "Piles between stations",
+          "Early mistake buried",
+          "One-item pull",
+          "Marked empty slot",
+          "Mistake surfaces quickly"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same stations, different rules: piles hide the mistake; small marked slots bring it into view.",
+        "alt": "Two rows of the same three workstations. The top row has tall booklet piles with a faulty booklet buried inside. The bottom row has one-booklet slots, one empty, and a worker at packing spotting the faulty booklet.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_why_projects_run_late/02_good_estimates_late_finish.md",
+      "attachment_rel_base": "chapters/06_why_projects_run_late/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that where separate paths join, early arrivals wait and the last arrival alone sets the start time.",
+        "subject": "A restaurant table set for five with no food served yet. Four friends sit waiting, looking idle, while the fifth chair is empty. Through a window, the fifth friend is held up on a separate street. Faint distinct routes lead from different directions to the same table.",
+        "composition_notes": "Table and four waiting friends on the left two thirds, empty chair clearly visible. Delayed friend on the right, on a route visibly separate from the others. Direct leader lines from each label to its part. No clocks with readable times, no numbers, no extra text.",
+        "labels": [
+          "Early guests waiting",
+          "Head start wasted",
+          "Empty chair",
+          "Separate route, delayed",
+          "Start waits for last"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The table is a merge point: the latest arrival sets the start, however early the others were.",
+        "alt": "Four friends wait at a dinner table with one empty chair while the fifth friend is delayed on a separate street.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_defects_from_escape_to_prevention/01_one_wrong_label_five_price_tags.md",
+      "attachment_rel_base": "chapters/07_defects_from_escape_to_prevention/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the longer a wrong allergen label goes unnoticed, the more boxes and people are pulled into dealing with it.",
+        "subject": "A meal box with a wrong allergen label followed from a kitchen packing bench through an end-of-line check, a dispatch dock and a customer's doorstep to a family dinner table",
+        "composition_notes": "One continuous left-to-right scene with five connected stops. The first stop shows one worker relabelling one box. Each later stop shows visibly more boxes and more people involved: a small stack, loaded crates and several staff, a driver collecting boxes from several doors, then a household at dinner with a person about to eat while a phone rings. The same highlighted label is visible at every stop. No numbers, no prices, no graphic medical imagery.",
+        "labels": [
+          "Packing bench",
+          "End-of-line check",
+          "Dispatch dock",
+          "Doorstep",
+          "Dinner table",
+          "Wrong allergen label"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One labelling mistake, five places to catch it: the further it gets, the more there is to undo.",
+        "alt": "Five connected scenes from packing bench to dinner table. A single mislabelled meal box at the bench grows into stacks, crates and many deliveries, with more people involved at each stop.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_defects_from_escape_to_prevention/04_past_someone_made_a_mistake.md",
+      "attachment_rel_base": "chapters/07_defects_from_escape_to_prevention/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an error reaches the customer only when gaps in every successive defense line up.",
+        "subject": "Three upright cheese-like slices standing one behind another, viewed at a slight angle, representing shelf layout, barcode scan and packing check. Each slice has a few holes. One straight arrow passes through a labeled hole in all three slices and reaches a customer parcel. Two other arrows pass through an earlier hole and stop against a later slice.",
+        "composition_notes": "Left-to-right flow from a wrong item to the customer. Direct leader lines to the labeled hole on each slice: first slice look-alike bins, second slice skipped check, third slice rush. The escaping arrow is bold; the blocked arrows are thinner and visibly stop.",
+        "labels": [
+          "Wrong item",
+          "Look-alike bins",
+          "Skipped check",
+          "Rush",
+          "Error caught",
+          "Customer"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Shelf layout, scan and packing check: the error escapes only where all three gaps align.",
+        "alt": "Three slices with holes in a row. One arrow passes through holes labeled look-alike bins, skipped check and rush to reach the customer, while other arrows are stopped by a later slice.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it04.v1",
+      "unit_id": "ch08.it04",
+      "chapter_index": 8,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_diagnose_the_unseen_system/04_capstone_unaided_diagnosis.md",
+      "attachment_rel_base": "chapters/08_diagnose_the_unseen_system/Attachments/ch08_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Let the learner gather clues from a realistic clinic and build the flow model before any diagram is shown.",
+        "subject": "A busy walk-in medical clinic in late morning, seen in a single cutaway view: a crowded waiting area with every chair taken and people standing; two exam rooms with open doors, empty and lit, a clinician waiting idle in one; a single nurse desk with a tall stack of patient charts, the nurse turning to answer a standing patient; another patient at a side counter rewriting a paper form; a front desk with one clerk near the entrance.",
+        "composition_notes": "Wide realistic view with all areas visible at once. Short leader lines from each label to its object. No arrows between areas, no flow lines, no numbers, and nothing highlighted as the cause.",
+        "labels": [
+          "Packed waiting area",
+          "Empty exam rooms",
+          "Chart stack at desk",
+          "Patient redoing form"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Walk-in clinic, late morning. Where does work pile up, and where does capacity sit idle?",
+        "alt": "A walk-in clinic with a packed waiting area, empty exam rooms, a tall chart stack at the nurse desk where a patient is interrupting the nurse, and another patient rewriting a form.",
+        "style_ref": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "topic": "ops_01_systems_flow_bottlenecks_quality",
+  "label": "Ops 01 - Systems Flow, Bottlenecks & Quality",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Warm-Up: Counting Things That Move",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Rates: How Fast Work Arrives and Leaves"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Work on a Path: Steps, Handoffs and Demand"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Piles Up: Stocks and Flows"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Write the Rule, Run the Table"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Pictures of Change Over Time"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Typical, Spread and How Often"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "When Lines Explode",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Coffee Counter Collapse"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Nearly-Full Systems Stop Recovering"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Same Average, Longer Line"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Three Gauges of Flow"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Counting Item-Minutes Two Ways"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The Step That Sets the Pace",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Speeding Up the Wrong Station"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Busy Trap"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hunting the Constraint in Messy Evidence"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Theory of Constraints: Squeeze Before You Spend"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Protecting the Bottleneck"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Loops and Lags",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Loops That Amplify, Loops That Correct"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Slow Shower: Delay Makes Correction Overshoot"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Collapse Loops: Call-Backs and Retries"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reading Loop Fingerprints on a Graph"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Inventory Whiplash",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Play the Ordering Game"
+        },
+        {
+          "item_index": 2,
+          "item_title": "How a Ripple Becomes a Wave"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Write an Ordering Rule That Doesn't Panic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Buffers That Protect, Buffers That Bury"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shorten the Loop"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Flow Without Waste",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Follow One Order"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Lean: Naming the Waste You Have Seen"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Small Batches and Pull"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Taming Variability at the Source"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Why Projects Run Late",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Tasks That Wait on Tasks"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Good Estimates, Late Finish"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Too Many Things Started"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Shared People and a Shared Buffer"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When the Rescue Makes It Later"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Defects: From Escape to Prevention",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Wrong Label, Five Price Tags"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Yield Through Many Steps"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Normal Wobble or Real Change?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Past 'Someone Made a Mistake'"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fixes That Hold"
+        },
+        {
+          "item_index": 6,
+          "item_title": "FMEA: Fail It on Paper First"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Diagnose the Unseen System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Complaint to Hypotheses"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Choosing the Highest-Leverage Fix"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mixed Cases: Same Symptom, Different Structure"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capstone: Unaided Diagnosis"
+        }
+      ]
+    }
+  ]
+}

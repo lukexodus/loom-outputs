@@ -1,0 +1,1281 @@
+{
+  "schema_version": 2,
+  "topic": "Ops 01 - Systems Flow, Bottlenecks & Quality",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen operational bottleneck, project delay, inventory spike, or recurring defect report, diagnose the system constraint, feedback delay, variance driver, and highest-leverage fix unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Whole-number and decimal arithmetic",
+    "Rearranging a single equation for one unknown",
+    "Everyday experience of waiting in a line",
+    "Reading a simple table of rows and columns"
+  ],
+  "pretraining_gaps": [
+    "Rates and unit conversion",
+    "Process vocabulary: work item, step, handoff, demand",
+    "Accumulation: stocks, inflows and outflows",
+    "Writing an update rule and tracing it step by step in a table",
+    "Reading and sketching quantity-over-time graphs",
+    "Typical value, spread and long-run fractions without statistics formalism"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Warm-Up: Counting Things That Move",
+      "summary": "Build the rate, accumulation, table-tracing and graph tools every later diagnosis depends on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Rates: How Fast Work Arrives and Leaves",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Whole-number and decimal arithmetic",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Rate (quantity per unit time)",
+            "Time per item versus items per time",
+            "Unit conversion"
+          ],
+          "target_mental_model": "Can turn minutes per order into orders per hour, derive quantity = rate × time from repeated counting, and rearrange it to find any one of the three.",
+          "likely_misconceptions": [
+            "Minutes per item and items per minute are interchangeable numbers",
+            "Rates in different time units can be compared directly"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Work on a Path: Steps, Handoffs and Demand",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "Everyday experience of waiting in a line"
+          ],
+          "concepts_introduced": [
+            "Work item",
+            "Process step and handoff",
+            "Demand"
+          ],
+          "target_mental_model": "Can describe an everyday service as one item travelling through ordered steps, marking each handoff and where requests originate.",
+          "likely_misconceptions": [
+            "A process is the people or the org chart, not the path the work takes"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "What Piles Up: Stocks and Flows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Stock (accumulation)",
+            "Inflow and outflow",
+            "Net flow"
+          ],
+          "target_mental_model": "Can predict whether a bathtub, inbox or stockroom rises, falls or holds from its inflow and outflow rates.",
+          "likely_misconceptions": [
+            "If inflow is falling, the stock must be falling",
+            "A stock holds steady only when nothing is flowing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Write the Rule, Run the Table",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "Reading a simple table of rows and columns"
+          ],
+          "concepts_introduced": [
+            "State carried between time steps",
+            "Update rule",
+            "Limits such as never below zero"
+          ],
+          "target_mental_model": "Can author a spreadsheet-style update formula from a plain-words description, including a never-below-zero guard, and trace it row by row without a template.",
+          "likely_misconceptions": [
+            "Each row can be computed from the starting value instead of the previous row",
+            "You can serve more items than are actually present"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Pictures of Change Over Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Time-series graph",
+            "Steepness as change per step",
+            "Level versus rate of change"
+          ],
+          "target_mental_model": "Can sketch a stock's graph from its flows and read back from its steepness when inflow exceeded outflow.",
+          "likely_misconceptions": [
+            "A stock peaks at the moment its inflow peaks"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Typical, Spread and How Often",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Whole-number and decimal arithmetic",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Average and median",
+            "Spread (range)",
+            "Long-run fraction and percentage"
+          ],
+          "target_mental_model": "Can build two data sets with the same average but very different spread, and read 3 in 100 as an expected count over many tries.",
+          "likely_misconceptions": [
+            "If the average looks fine, every day is fine",
+            "A 1-in-10 event happens exactly once in every ten tries"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "When Lines Explode",
+      "summary": "Collapse a small queue by hand and discover how capacity, slack and variability govern waiting before naming any law.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Coffee Counter Collapse",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Arrival rate",
+            "Service capacity",
+            "Queue backlog"
+          ],
+          "target_mental_model": "Can write and trace a minute-by-minute line-length rule for a morning rush and predict whether the line clears, holds or grows without limit.",
+          "likely_misconceptions": [
+            "A long line proves the staff are working slowly",
+            "The line vanishes as soon as the rush ends"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Why Nearly-Full Systems Stop Recovering",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Utilization",
+            "Spare capacity",
+            "Recovery time"
+          ],
+          "target_mental_model": "Can derive recovery time = backlog ÷ (capacity − arrival rate) from the table and predict why the same rush takes far longer to clear at 95% busy than at 70%.",
+          "likely_misconceptions": [
+            "100% busy is the ideal operating point",
+            "Going from 90% to 95% busy adds only a little delay"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two roads after the same brief brake tap: one with gaps absorbs it and keeps moving, one packed bumper-to-bumper hardens into a standing jam. A fuller road carries less flow.",
+            "why_not_mermaid": "The insight is physical crowding and missing gaps; nodes and arrows cannot show why a fuller space moves less."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Same Average, Longer Line",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Arrival variability",
+            "Service-time variability",
+            "Idle capacity cannot be saved for later"
+          ],
+          "target_mental_model": "Can run two rushes with identical averages, explain why the uneven one queues, and say whether arrivals or service times supply the spread.",
+          "likely_misconceptions": [
+            "If average demand is below capacity, no queue can form",
+            "A quiet spell banks capacity for the next rush"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Three Gauges of Flow",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Throughput",
+            "Work-in-progress (WIP)",
+            "Flow time"
+          ],
+          "target_mental_model": "Can measure finish rate, items inside and time inside from a ledger, and keep the three distinct when one of them changes.",
+          "likely_misconceptions": [
+            "Starting more work raises the rate of finishing",
+            "Throughput and flow time are two names for speed"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Counting Item-Minutes Two Ways",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Item-time tally",
+            "Little's Law (WIP = throughput × flow time)"
+          ],
+          "target_mental_model": "Can derive the law by totalling item-minutes by row and by column, predict an unseen wait from counts alone, and judge when the system is too unsteady to trust it.",
+          "likely_misconceptions": [
+            "It works over any short window, even while the queue is still ballooning",
+            "You must know the arrival pattern before you can use it"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The Step That Sets the Pace",
+      "summary": "Use a multi-step line to see why one constraint governs total output and why keeping everyone busy backfires.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Speeding Up the Wrong Station",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Process flow map",
+            "Bottleneck",
+            "System capacity"
+          ],
+          "target_mental_model": "Given step capacities, can predict total output, where work piles up and which station starves, and show that upgrading a non-bottleneck changes nothing.",
+          "likely_misconceptions": [
+            "Improving any step improves the whole line",
+            "Line capacity is the average of the step capacities"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A three-station sandwich line seen from above: a tall pile waiting before the slow toaster, an idle wrapper after it, and each station's hourly capacity labeled.",
+            "why_not_mermaid": "Piles and starved stations are spatial evidence the learner must learn to read; a flowchart shows order but not accumulation."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Busy Trap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Local utilization",
+            "Overproduction",
+            "Pacing release to the bottleneck"
+          ],
+          "target_mental_model": "Can show with a trace and Little's Law that running upstream stations flat out adds WIP and delay but no output.",
+          "likely_misconceptions": [
+            "Maximizing every station's utilization maximizes system throughput",
+            "Idle time at any station is waste to be eliminated"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Hunting the Constraint in Messy Evidence",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Load-to-capacity ratio",
+            "Policy constraint",
+            "Demand constraint",
+            "Shifting bottleneck"
+          ],
+          "target_mental_model": "Can locate the constraint from queue counts, idle time and work mix, even when it is an approval rule or weak demand, and name evidence that would disprove the guess.",
+          "likely_misconceptions": [
+            "A constraint is always a person or a machine",
+            "Once found, the bottleneck stays in the same place"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Theory of Constraints: Squeeze Before You Spend",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Theory of Constraints focusing cycle",
+            "Exploit the constraint",
+            "Elevate the constraint"
+          ],
+          "target_mental_model": "Can sequence identify, exploit, subordinate, elevate and repeat for a new line, and justify why recovering lost bottleneck minutes comes before buying capacity.",
+          "likely_misconceptions": [
+            "The first fix for a bottleneck is to buy or hire more capacity"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Protecting the Bottleneck",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Bottleneck time lost is system time lost",
+            "Constraint buffer",
+            "Quality check before the constraint"
+          ],
+          "target_mental_model": "Can place a small buffer and a check where they protect output, and explain why the same stock elsewhere only adds delay.",
+          "likely_misconceptions": [
+            "A buffer reduces risk equally wherever it sits",
+            "A bad item costs the same before and after the bottleneck"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Loops and Lags",
+      "summary": "Trace how circular cause and delayed information make systems amplify, correct, overshoot or collapse.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Loops That Amplify, Loops That Correct",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Causal link direction",
+            "Reinforcing loop",
+            "Balancing loop"
+          ],
+          "target_mental_model": "Can draw a loop from a story and classify it by nudging one variable and following the effect all the way back around.",
+          "likely_misconceptions": [
+            "Reinforcing means beneficial and balancing means harmful",
+            "Cause runs in a straight line from one culprit to one symptom"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Slow Shower: Delay Makes Correction Overshoot",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Feedback delay",
+            "Overshoot",
+            "Oscillation"
+          ],
+          "target_mental_model": "Can trace a delayed correction rule by hand, predict the swings, and compare reacting more gently with shortening the delay.",
+          "likely_misconceptions": [
+            "Reacting harder always settles a system sooner",
+            "Oscillating results must come from oscillating outside demand"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A shower fed by a very long see-through pipe: a hand keeps turning the tap hotter while scalding water already in the pipe has not yet arrived.",
+            "why_not_mermaid": "Seeing the water in transit makes the delay, and later the idea of ordered-but-not-arrived stock, physically intuitive."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Collapse Loops: Call-Backs and Retries",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Timeout and retry",
+            "Retry amplification",
+            "Congestion collapse",
+            "Admission limit"
+          ],
+          "target_mental_model": "Can trace how callers who give up and redial, or computer requests that time out and resend, push arrivals past capacity, and predict how capping intake breaks the loop.",
+          "likely_misconceptions": [
+            "A collapse ends by itself once the original surge passes",
+            "Accepting every request is always best for customers"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Reading Loop Fingerprints on a Graph",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Runaway-growth shape",
+            "Goal-seeking shape",
+            "Delayed-oscillation shape"
+          ],
+          "target_mental_model": "From an unfamiliar behavior-over-time graph, can propose the dominant loop, estimate the lag and name an observation that separates rival explanations.",
+          "likely_misconceptions": [
+            "Every rising line is a reinforcing loop",
+            "Whatever happened just before a change caused it"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Inventory Whiplash",
+      "summary": "Play a short ordering chain, watch a tiny demand change become a glut, then redesign its loop and buffers.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Play the Ordering Game",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch03.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Order lead time",
+            "Stock on order (pipeline)",
+            "Backorder"
+          ],
+          "target_mental_model": "Can keep weekly ledgers for a shop → wholesaler → bakery → mill chain after one small demand step and record the swings at each stage.",
+          "likely_misconceptions": [
+            "A small change in customer demand stays small all the way up the chain"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "How a Ripple Becomes a Wave",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Bullwhip effect",
+            "Ignored pipeline stock",
+            "Order batching",
+            "Shortage gaming"
+          ],
+          "target_mental_model": "Can trace an upstream spike to lag, forgotten on-order stock, batching or inflated orders rather than to fickle customers or careless staff.",
+          "likely_misconceptions": [
+            "A warehouse spike proves end-customer demand spiked",
+            "If each stage orders sensibly from its own view, the whole chain behaves sensibly"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Write an Ordering Rule That Doesn't Panic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Inventory position",
+            "Order-up-to target with safety stock",
+            "Partial correction"
+          ],
+          "target_mental_model": "Can derive a target from demand over the lead time and order interval plus a cushion, write the ordering rule unaided and stress-test it against a demand step.",
+          "likely_misconceptions": [
+            "Each week, order the whole gap between shelf stock and target",
+            "Goods already on order do not count yet"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Buffers That Protect, Buffers That Bury",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Buffer forms: stock, capacity, time",
+            "Carrying and obsolescence cost",
+            "Buffers mask problems and slow feedback"
+          ],
+          "target_mental_model": "Can predict when extra stock absorbs variation and when it instead lengthens flow time, delays discovery of bad news and sets up the next glut.",
+          "likely_misconceptions": [
+            "Adding more buffer always reduces risk",
+            "Inventory on the shelf is free insurance"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it05",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A boat over hidden rocks labeled late supplier, defects and long setups: the water is inventory. Lowering it reveals rocks to remove, while draining it too fast grounds the boat.",
+            "why_not_mermaid": "Depth concealing hazards is a spatial analogy for stock hiding problems, with a two-sided trade-off that boxes and arrows cannot convey."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Shorten the Loop",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Shared end-demand information",
+            "Lead-time reduction",
+            "Smaller, more frequent orders"
+          ],
+          "target_mental_model": "Can rank chain fixes by which delay or loop each one changes and test the ranking by re-running the ledger.",
+          "likely_misconceptions": [
+            "A better forecast alone removes the bullwhip",
+            "Ordering less often in bigger lots calms the chain"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Flow Without Waste",
+      "summary": "Follow one order to expose waiting, then use pull, small batches and reduced variability to make work flow.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Follow One Order",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Value-adding time",
+            "Flow efficiency",
+            "Value-stream map"
+          ],
+          "target_mental_model": "Can map an order's whole journey, split hands-on time from waiting, compute flow efficiency and point to where most delay lives.",
+          "likely_misconceptions": [
+            "Faster hands-on work is the main way to cut delivery time"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Lean: Naming the Waste You Have Seen",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Lean and customer-defined value",
+            "Overproduction and excess inventory waste",
+            "Waiting, motion and handoff waste",
+            "Rework and over-processing waste"
+          ],
+          "target_mental_model": "Can classify observed waste from the customer's point of view and separate it from slack or checks that protect flow.",
+          "likely_misconceptions": [
+            "Lean means cutting staff and running with zero slack",
+            "Anything that adds no value can simply be deleted"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Small Batches and Pull",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Batch size and changeover",
+            "Pull signal (kanban)",
+            "WIP limit"
+          ],
+          "target_mental_model": "Can trace batch-push against pull flow, predict WIP and time to first finished item, and set a limit that balances changeover cost against delay.",
+          "likely_misconceptions": [
+            "Big batches are always more efficient",
+            "Capping work-in-progress must cut output"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same three stations side by side: batch-of-ten push with piles between them and an early mistake buried inside, versus one-item pull with marked slots where the mistake surfaces at once.",
+            "why_not_mermaid": "The contrast lives in physical piles and empty marked slots; two flowcharts of the same steps would look identical."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Taming Variability at the Source",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Demand leveling",
+            "Standard work",
+            "Pooled queue"
+          ],
+          "target_mental_model": "Can diagnose whether arrivals, work method or routing drives the spread and choose leveling, standardizing or pooling to match.",
+          "likely_misconceptions": [
+            "Variability is fate, and only more stock or staff can absorb it",
+            "A separate line for each server is faster than one shared line"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Why Projects Run Late",
+      "summary": "Treat a project as flow through dependencies, where paths, shared people, variability and rescue loops set the finish date.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Tasks That Wait on Tasks",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "Whole-number and decimal arithmetic"
+          ],
+          "concepts_introduced": [
+            "Dependency network",
+            "Critical path",
+            "Slack time"
+          ],
+          "target_mental_model": "Can compute earliest finishes by hand across a new dependency network and say which slips move the end date.",
+          "likely_misconceptions": [
+            "Any late task delays the whole project",
+            "The longest single task defines the critical path"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Good Estimates, Late Finish",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Merge-point delay",
+            "Early finishes that are not passed on",
+            "Task-duration variability"
+          ],
+          "target_mental_model": "Using an outcome tally, can show that merging paths lowers the chance of finishing on time and that lateness travels downstream more reliably than earliness.",
+          "likely_misconceptions": [
+            "If each task is likely on time, the project is likely on time",
+            "Early finishes cancel out late ones"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A group dinner that cannot start until everyone arrives: early guests sit waiting while one friend delayed on a separate route sets the start time.",
+            "why_not_mermaid": "Seeing early arrivals' head start go to waste grounds why merges discard earliness; a network diagram shows only joining arrows."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Too Many Things Started",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Multitasking",
+            "Switching cost",
+            "Stop starting, start finishing"
+          ],
+          "target_mental_model": "Can schedule one person across three projects both ways, show the later finish dates caused by juggling and justify a cap on active projects.",
+          "likely_misconceptions": [
+            "Starting every project early gets all of them finished sooner"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Shared People and a Shared Buffer",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Resource-constrained chain (critical chain)",
+            "Pooled project buffer",
+            "Buffer consumption signal"
+          ],
+          "target_mental_model": "Can find the chain set by a shared specialist, move hidden task padding into one visible buffer and use its consumption to decide when to intervene.",
+          "likely_misconceptions": [
+            "Padding every task estimate is the safest protection",
+            "The dependency diagram alone reveals the constraint, whoever does the work"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "When the Rescue Makes It Later",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Onboarding and coordination drag",
+            "Rework cycle",
+            "Schedule-pressure loop"
+          ],
+          "target_mental_model": "Can trace how added people, overtime or corner-cutting feed delayed loops and predict when a rescue helps or hurts.",
+          "likely_misconceptions": [
+            "Adding people to a late project always pulls it in",
+            "Overtime yields output in proportion to hours"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Defects: From Escape to Prevention",
+      "summary": "Watch one defect grow costlier downstream, separate noise from change, dig past blame and design prevention.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "One Wrong Label, Five Price Tags",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Defect escape",
+            "Cost escalation with distance from source",
+            "Detection delay"
+          ],
+          "target_mental_model": "Can trace one defect from creation to customer, cost each possible catch point and explain why late discovery lets more bad items accumulate.",
+          "likely_misconceptions": [
+            "A defect costs about the same wherever it is found",
+            "A final inspection is enough to guarantee quality"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A meal box with a wrong allergen label followed from packing bench to dispatch, doorstep and dinner table, with affected boxes and people pulled in multiplying at each stop.",
+            "why_not_mermaid": "Growing physical consequences and human effort are felt in a grounded scene; boxes with cost figures jump straight to the abstraction."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Yield Through Many Steps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "First-pass yield",
+            "Compounded yield",
+            "Hidden rework loop"
+          ],
+          "target_mental_model": "Can derive end-to-end yield by following 1,000 items through each step and show how rework quietly consumes bottleneck capacity.",
+          "likely_misconceptions": [
+            "Ten steps that are each 98% good give about 98% good output",
+            "Rework is free because the item ends up fine"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Normal Wobble or Real Change?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Run chart",
+            "Common-cause variation",
+            "Special-cause variation",
+            "Tampering"
+          ],
+          "target_mental_model": "From a defect run chart, can decide whether to investigate a specific event or redesign the process, and show why adjusting after every blip widens the spread.",
+          "likely_misconceptions": [
+            "Every spike has its own specific cause to chase",
+            "Correcting after each bad reading reduces variation"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Past 'Someone Made a Mistake'",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Branching why-chain",
+            "Latent system conditions",
+            "Layered defenses",
+            "Cause-category map (fishbone)"
+          ],
+          "target_mental_model": "Given a report that blames a person, can extend and branch the chain into design, workload, information and incentive conditions, then test whether removing each would prevent recurrence.",
+          "likely_misconceptions": [
+            "Root-cause chains end at human error",
+            "Each incident has exactly one root cause"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Successive defense slices with holes labeled rush, look-alike bins and skipped check; an error reaches the customer only where the holes line up.",
+            "why_not_mermaid": "Alignment of gaps across layers is spatial, while a linear cause chain would reinforce the single-culprit misconception."
+          }
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Fixes That Hold",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Mistake-proofing (poka-yoke)",
+            "Stop-and-signal (andon)",
+            "Fix-strength ladder"
+          ],
+          "target_mental_model": "Can rank fixes from reminders and retraining up through detection, forcing functions and elimination, and choose the strongest feasible one.",
+          "likely_misconceptions": [
+            "Retraining or a warning sign permanently fixes a recurring error",
+            "Stopping to fix a problem always lowers long-run output"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "FMEA: Fail It on Paper First",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Failure mode, effect and cause",
+            "Severity, occurrence and detection ratings",
+            "Risk priority score and its limits"
+          ],
+          "target_mental_model": "Can build a small FMEA for an unfamiliar process, rank risks without letting a multiplied score bury a severe one and assign preventive actions.",
+          "likely_misconceptions": [
+            "The highest multiplied score is always the most urgent risk",
+            "FMEA is paperwork filled in after a failure"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Diagnose the Unseen System",
+      "summary": "Interleave all four problem families and require a complete, defensible diagnosis with scaffolding removed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "From Complaint to Hypotheses",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch03.it04",
+            "ch05.it04",
+            "ch06.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Symptom triage",
+            "Evidence request",
+            "Competing hypotheses"
+          ],
+          "target_mental_model": "Can turn a vague complaint into a flow map, a short list of counts and timestamps to collect, and rival explanations for constraint, delay and variance.",
+          "likely_misconceptions": [
+            "Where the symptom is loudest is where the cause lives",
+            "One favorite framework fits every problem"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Choosing the Highest-Leverage Fix",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch04.it05",
+            "ch06.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Leverage ladder",
+            "Second-order side effects",
+            "Verification measure"
+          ],
+          "target_mental_model": "Can compare adding capacity or stock with changing information, delays, rules or design, predict side effects and define the measure that would show the fix failed.",
+          "likely_misconceptions": [
+            "The highest-leverage fix is the biggest investment",
+            "When unsure, adding a buffer is the safe default"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Mixed Cases: Same Symptom, Different Structure",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Cross-domain structural matching",
+            "Look-alike symptom discrimination"
+          ],
+          "target_mental_model": "Given shuffled bottleneck, project-delay, inventory and defect cases with no chapter cues, can pick the right lenses and explain why look-alikes differ.",
+          "likely_misconceptions": [
+            "The industry or setting determines which method applies",
+            "Each case involves only one mechanism"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it02",
+            "ch06.it02",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Capstone: Unaided Diagnosis",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Coupled constraint-and-loop problems",
+            "Defensible diagnosis brief"
+          ],
+          "target_mental_model": "From raw notes, counts and graphs on a never-seen operation, can write up the constraint, feedback delay, variance driver and highest-leverage fix unaided, with predictions and a falsification check.",
+          "likely_misconceptions": [
+            "Evidence against the first diagnosis can be explained away",
+            "Once fixed, the constraint stays fixed"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A busy walk-in clinic with evidence to read: a packed waiting area, empty exam rooms, a chart stack at one desk and a patient redoing a form.",
+            "why_not_mermaid": "The learner must extract evidence from a realistic space and build the flow model themselves; a diagram would hand them the structure."
+          }
+        }
+      ]
+    }
+  ]
+}
