@@ -1,0 +1,260 @@
+{
+  "topic": "gov_01_political_institutions_state_capacity",
+  "label": "Gov 01 - Political Institutions & State Capacity",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "The Working Parts of a Government Story",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Decision, Many Hands"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Who Actually Delivers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Choices Under Constraints"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rules of the Game and the Players"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Status Quo and Preferred Points"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Counting Who You Need"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Explaining, Not Blaming"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Why Capable Governments Choose Badly",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Crop Board: Testing the Ignorance Story"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Loud Winners, Scattered Losers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Three Ways a Policy Fails"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Four Questions for Any Failure"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Deadlock: Who Can Say No?",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of a Government Shutdown"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Spotting the Veto Players"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Zone of Agreement"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Some Systems Freeze"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Traps Between Levels of Government"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "When the Number Becomes the Goal",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Rat-Tail Bounty"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Goodhart's and Campbell's Laws"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Four Ways to Game a Number"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What You Don't Measure Withers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Building a Harder-to-Game Scorecard"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Delegation Gaps and Oversight",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Gap Between Order and Action"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Wrong Hire or Hidden Slack"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Police Patrols and Fire Alarms"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Many Bosses, More Slack"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Discretion at the Counter"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tracing a Delegation Chain"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Can the State Deliver? Capacity and Implementation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Spoils or Merit"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why an Agency Is Not a Firm"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Capacity Is Made Of"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Autonomy or Capture"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Oakland's Chain of Clearances"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Likely Steps, Unlikely Success"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Launch Day: Auditing a Rollout"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Staying in Power: Selectorate Incentives",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Whom Must a Leader Keep?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Envelopes or Roads?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Loyalty Norm"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Bad Policy, Good Politics"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Will the Leader Back the Reform?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Paper Rules, Real Power",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same Text, Different Power"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Separated or Fused Powers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Recounting Veto Players After an Election"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Restraint and Hardball"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Building a Governing Coalition"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Coalitions Crack"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "The Full Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Choosing Lenses and Ranking Causes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Unaided Case: A Policy Reform"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Unaided Case: A Coalition Breakdown"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Unaided Case: A Bureaucratic Failure"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cold Diagnosis: Unlabeled Cases"
+        }
+      ]
+    }
+  ]
+}

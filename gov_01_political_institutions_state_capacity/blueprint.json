@@ -1,0 +1,1384 @@
+{
+  "schema_version": 2,
+  "topic": "Gov 01 - Political Institutions & State Capacity",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen policy reform, coalition breakdown, or bureaucratic failure, diagnose the veto players, selectorate incentives, principal-agent gaps, and implementation constraints unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Political Science | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "General adult reading comprehension of short narrative accounts",
+    "Whole-number arithmetic, simple fractions, and percentages",
+    "Everyday experience of following rules, relying on others to do tasks, and making group decisions"
+  ],
+  "pretraining_gaps": [
+    "Branches, levels, and parties in government, and what each does",
+    "Agencies, political appointees, career civil servants, and frontline workers",
+    "Explaining behavior through actors, incentives, and constraints",
+    "Institutions (formal rules and informal norms) versus organizations",
+    "Status quo, preferred positions on a line, and comparing distances",
+    "Decision thresholds, coalitions, and shares as odds, without probability formalism",
+    "Causal mechanisms, counterfactuals, and rival explanations, without statistics"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "The Working Parts of a Government Story",
+      "summary": "Before any theory, learn to name who acts, what they want, which rules bind them, and how to test an explanation.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "One Decision, Many Hands",
+          "knowledge_type": "factual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Policy",
+            "Legislative, executive, and judicial roles",
+            "National, regional, and local government",
+            "Political party"
+          ],
+          "target_mental_model": "Trace a concrete decision, such as closing a school, and say which branch and level can make it, carry it out, and review it, and which parties have a stake.",
+          "likely_misconceptions": [
+            "'The government' is a single actor with one mind"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Who Actually Delivers",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Public agency",
+            "Political appointee vs. career civil servant",
+            "Frontline worker"
+          ],
+          "target_mental_model": "For a permit, vaccination, or road repair, name the agency, who leads it politically, who stays through elections, and who meets the public.",
+          "likely_misconceptions": [
+            "Elected leaders personally carry out policy",
+            "Everyone who works for government is a politician"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Choices Under Constraints",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Actor",
+            "Incentive",
+            "Constraint"
+          ],
+          "target_mental_model": "Predict what a specific mayor or inspector will do by listing what they want, what rewards or punishes them, and what they cannot do.",
+          "likely_misconceptions": [
+            "Officials simply do what their job description says",
+            "Incentives mean money only"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Rules of the Game and the Players",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Institution",
+            "Formal rule vs. informal norm",
+            "Organization"
+          ],
+          "target_mental_model": "Sort each feature of a story into written rule, unwritten norm, or player, and predict what changes when a norm stops being honored.",
+          "likely_misconceptions": [
+            "'Institution' just means a building or organization",
+            "Unwritten expectations do not really bind anyone"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Status Quo and Preferred Points",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Status quo",
+            "Preferred position on a line",
+            "Closer-than-status-quo test"
+          ],
+          "target_mental_model": "Place an actor's favorite speed limit and today's limit on a number line, then compare distances to decide whether they would accept a proposal.",
+          "likely_misconceptions": [
+            "An actor accepts any move in their preferred direction, even one that overshoots"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Counting Who You Need",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Decision threshold",
+            "Coalition",
+            "Share of a group as odds"
+          ],
+          "target_mental_model": "Given a group and the number of supporters needed, build winning coalitions and count any one member's odds of being included.",
+          "likely_misconceptions": [
+            "A larger pool of possible supporters makes each one's place more secure"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Explaining, Not Blaming",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Causal mechanism",
+            "Counterfactual question",
+            "Rival explanation"
+          ],
+          "target_mental_model": "Write the step-by-step chain behind an outcome, ask which single change would have altered it, and state one competing account.",
+          "likely_misconceptions": [
+            "Naming a villain explains the outcome",
+            "Whatever happened just before must have caused it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Why Capable Governments Choose Badly",
+      "summary": "Many policy failures are chosen or tolerated by informed actors responding to who gains, who loses, and who can act.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Crop Board: Testing the Ignorance Story",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Ignorance explanation",
+            "Incentive explanation",
+            "Information test"
+          ],
+          "target_mental_model": "Ask whether perfect information would change a decision; if not, trace who benefits from it, as when post-independence crop boards underpaid farmers to keep city food cheap.",
+          "likely_misconceptions": [
+            "Bad policy happens mainly because officials don't know better",
+            "Publishing better evidence is enough to end a harmful policy"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A farmer selling a sack of crop to a state buying station at a low posted price while trucks carry produce to a crowded, restless city, so gainers and losers appear as people in places",
+            "why_not_mermaid": "The explanation hinges on picturing a scattered rural seller against a dense urban crowd that can riot; boxes and arrows erase that asymmetry."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Loud Winners, Scattered Losers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Concentrated benefits",
+            "Diffuse costs",
+            "Free-rider problem"
+          ],
+          "target_mental_model": "Divide a policy's total gain and total loss by the number of people on each side and predict which side will organize to act.",
+          "likely_misconceptions": [
+            "Whatever hurts the majority will be reversed because the majority is larger"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Three Ways a Policy Fails",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Adoption failure",
+            "Delivery failure",
+            "Backfire"
+          ],
+          "target_mental_model": "Sort a failed reform into never adopted, adopted but never delivered, or delivered but self-defeating, and name the evidence that tells them apart.",
+          "likely_misconceptions": [
+            "Once a law passes, the policy has happened"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Four Questions for Any Failure",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Blocker question",
+            "Survival question",
+            "Delegation question",
+            "Delivery question"
+          ],
+          "target_mental_model": "Run four questions on a fresh news story (who can block, whom must leaders keep, who acts out of sight, can the machinery deliver) and draft a testable hypothesis for each.",
+          "likely_misconceptions": [
+            "One cause is enough to explain any policy failure"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Deadlock: Who Can Say No?",
+      "summary": "Policy stays put when no possible change is preferred by every actor whose consent is required.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Anatomy of a Government Shutdown",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Deadlock",
+            "Veto player",
+            "Default outcome"
+          ],
+          "target_mental_model": "In a standoff, list every actor whose consent is required and state what happens if no one budges, then explain how that default shapes each side's bargaining.",
+          "likely_misconceptions": [
+            "Deadlock only happens because politicians are irrational or childish",
+            "If talks fail, things always continue as before"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A door to a new budget with several different locks, each key held by a different actor, and a darkening office on the near side showing the default while the door stays shut",
+            "why_not_mermaid": "Lock-and-keys makes 'every consent is necessary' physically obvious, whereas flowchart arrows are easily read as alternative routes."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Spotting the Veto Players",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Institutional veto player",
+            "Partisan veto player",
+            "Agenda setter"
+          ],
+          "target_mental_model": "From a narrative, separate offices with formal consent from parties whose votes are needed, and identify who gets to make the take-it-or-leave-it offer.",
+          "likely_misconceptions": [
+            "Only actors named in the constitution can block change",
+            "Everyone with a loud opinion is a veto player"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Zone of Agreement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Acceptance range",
+            "Win set",
+            "Agenda-setter advantage"
+          ],
+          "target_mental_model": "Draw each veto player's acceptance range on a line, find the overlap, and predict the offer a strategic agenda setter will make.",
+          "likely_misconceptions": [
+            "Splitting the difference between two sides always passes",
+            "The final policy lands at the average of everyone's preferences"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Why Some Systems Freeze",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Number of veto players",
+            "Distance between veto players",
+            "Policy stability"
+          ],
+          "target_mental_model": "Predict how adding a veto player or moving two further apart can shrink the win set, and why stability protects bad policies as well as good ones.",
+          "likely_misconceptions": [
+            "More checks and balances always produce better policy"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two rooms with the same crate: two movers who favor nearby corners easily agree on a new spot, while four who each want it nearer a different wall find no spot all accept",
+            "why_not_mermaid": "The contrast is about spread and tension between people in space, which side-by-side physical scenes convey and node diagrams flatten."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Traps Between Levels of Government",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Intergovernmental veto",
+            "Joint-decision trap",
+            "Blame shifting"
+          ],
+          "target_mental_model": "For a program that national and state governments must decide jointly, as in German federal-state bargaining, predict where it stalls and which level will blame the other.",
+          "likely_misconceptions": [
+            "A national government can always order lower levels to comply",
+            "Sharing responsibility across levels speeds up solutions"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "When the Number Becomes the Goal",
+      "summary": "Attach rewards to a measure and people improve the measure, sometimes by damaging what it was meant to track.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Rat-Tail Bounty",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Proxy measure",
+            "Gaming",
+            "Perverse incentive"
+          ],
+          "target_mental_model": "Given a reward tied to a count, as with Hanoi's 1902 bounty on rat tails, invent the cheapest way to raise the count without serving the goal.",
+          "likely_misconceptions": [
+            "A clear numeric target guarantees progress toward the goal"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bounty desk busily paying for rat tails while live tailless rats scurry past the window, the tally rising as the problem grows",
+            "why_not_mermaid": "Seeing thriving tailless rats beside a thriving payment desk makes the gap between counted proxy and real goal vivid in a way a feedback-loop diagram does not."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Goodhart's and Campbell's Laws",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Goodhart's Law",
+            "Campbell's Law",
+            "High-stakes pressure"
+          ],
+          "target_mental_model": "Explain why an indicator that tracked reality while merely observed can drift once jobs or budgets depend on it.",
+          "likely_misconceptions": [
+            "A precise enough metric cannot be gamed",
+            "Only dishonest people game numbers"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Four Ways to Game a Number",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Record falsification",
+            "Cream-skimming",
+            "Threshold bunching",
+            "Reclassification"
+          ],
+          "target_mental_model": "Classify a suspicious improvement in wait times, test scores, or crime figures and name the trace each gaming tactic would leave in the records.",
+          "likely_misconceptions": [
+            "Better numbers mean better service"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "What You Don't Measure Withers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Multitasking",
+            "Unmeasured output",
+            "Effort substitution"
+          ],
+          "target_mental_model": "For a teacher or police officer with several duties, predict which duties shrink when only one is rewarded.",
+          "likely_misconceptions": [
+            "Rewarding one good behavior leaves other duties unchanged",
+            "Public servants can be paid on commission like salespeople"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Building a Harder-to-Game Scorecard",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Paired measures",
+            "Random audit",
+            "Qualitative review"
+          ],
+          "target_mental_model": "Redesign a failing metric unaided, then attack your own design for the next cheapest way to game it.",
+          "likely_misconceptions": [
+            "The cure for gaming is to stop measuring",
+            "A well-designed metric is game-proof"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Delegation Gaps and Oversight",
+      "summary": "Principals must rely on agents whose goals and knowledge differ from theirs, and oversight narrows but never erases that gap.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Gap Between Order and Action",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Principal and agent",
+            "Goal divergence",
+            "Information asymmetry"
+          ],
+          "target_mental_model": "For any instruction, name who delegates, who acts, what each wants, and what the principal cannot see.",
+          "likely_misconceptions": [
+            "If an agency drifts, its staff must be corrupt or disloyal",
+            "Giving an order is the same as getting it done"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cutaway building where the principal's office has one small window onto a busy workshop, leaving most of the agent's work outside the line of sight",
+            "why_not_mermaid": "Information asymmetry is about what can be seen from where; a cutaway shows blind spots that a principal-to-agent arrow hides."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Wrong Hire or Hidden Slack",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Adverse selection",
+            "Moral hazard",
+            "Bureaucratic drift"
+          ],
+          "target_mental_model": "Decide whether a failure came from picking the wrong agent or from the agent's unseen choices, since each needs a different fix.",
+          "likely_misconceptions": [
+            "Careful hiring removes the need to monitor"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Police Patrols and Fire Alarms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Police-patrol oversight",
+            "Fire-alarm oversight",
+            "Advance (ex ante) procedural control"
+          ],
+          "target_mental_model": "Design oversight for a water agency by asking who can notice harm, what routine checks cost, and whether alarms get answered, as residents' warnings in Flint long were not.",
+          "likely_misconceptions": [
+            "Overseers who don't constantly inspect aren't overseeing",
+            "Once citizens can complain, problems get fixed"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Many Bosses, More Slack",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Multiple principals",
+            "Conflicting mandates",
+            "Discretion zone"
+          ],
+          "target_mental_model": "When a legislature and executive disagree, mark the agency actions they cannot jointly overturn and predict where the agency settles.",
+          "likely_misconceptions": [
+            "More overseers always means tighter control"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Discretion at the Counter",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Street-level discretion",
+            "Coping routines",
+            "Policy as delivered"
+          ],
+          "target_mental_model": "Predict how an overloaded caseworker rations time and how those routines quietly change the policy citizens actually receive.",
+          "likely_misconceptions": [
+            "Frontline staff simply apply the written rules"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Tracing a Delegation Chain",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Delegation chain",
+            "Weakest link",
+            "Gap-to-remedy matching"
+          ],
+          "target_mental_model": "Map a new case from voters to frontline, locate the widest gap, and propose a remedy that fits its type while naming a likely side effect.",
+          "likely_misconceptions": [
+            "More monitoring fixes every delegation problem"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Can the State Deliver? Capacity and Implementation",
+      "summary": "Delivery depends on who staffs the state, what it can see and reach, and how many fragile handoffs separate a decision from a citizen.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Spoils or Merit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Patronage appointment",
+            "Merit recruitment",
+            "Tenure protection"
+          ],
+          "target_mental_model": "Predict how loyalty, skill, and institutional memory change when jobs follow election wins versus exams and protected careers, as in US reform from 1883.",
+          "likely_misconceptions": [
+            "Job protection mainly breeds laziness",
+            "Loyal appointees always carry out a leader's goals better"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Why an Agency Is Not a Firm",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Multiple vague goals",
+            "Missing profit signal",
+            "Captive clientele",
+            "Fairness and process obligations"
+          ],
+          "target_mental_model": "Test a 'run it like a business' reform by asking what plays the role of price, profit, customer exit, and a single owner, and what breaks where nothing does.",
+          "likely_misconceptions": [
+            "Public agencies can be managed like private firms",
+            "Red tape exists only because bureaucrats like paperwork"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A coffee shop with one owner, a till, and customers free to walk next door, beside a licensing office with a thick rulebook, several overseers, and a queue with nowhere else to go",
+            "why_not_mermaid": "Side-by-side workplaces let learners spot each missing management lever themselves, while a boxed list of differences hands them the answer."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "What Capacity Is Made Of",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "State capacity",
+            "Legibility",
+            "Territorial reach",
+            "Professional expertise"
+          ],
+          "target_mental_model": "Before judging an ambitious program's design, check whether the state can identify its targets, physically reach them, and staff the technical work.",
+          "likely_misconceptions": [
+            "A bigger budget or payroll automatically means more capacity",
+            "A strong state just means a coercive one"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A territory seen through a state registry: some households recorded and connected by road, others missing from the ledger or cut off, so programs cannot find or reach them",
+            "why_not_mermaid": "Legibility and reach are geographic; a map-like schematic shows blind spots that a list of capacity boxes cannot."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Autonomy or Capture",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Bureaucratic autonomy",
+            "Regulatory capture",
+            "Embedded autonomy"
+          ],
+          "target_mental_model": "Judge whether a regulator's industry ties supply needed information or buy its loyalty, using the US offshore drilling regulator before the 2010 Gulf spill.",
+          "likely_misconceptions": [
+            "Agencies stay honest only by cutting all contact with those they regulate"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Oakland's Chain of Clearances",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Clearance point",
+            "Implementation chain",
+            "Compounding delay"
+          ],
+          "target_mental_model": "List the sign-offs between a funded federal jobs program and actual jobs in Oakland, and explain how willing, honest actors could still stall it.",
+          "likely_misconceptions": [
+            "Implementation fails only when someone sabotages it"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Likely Steps, Unlikely Success",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Per-step success rate",
+            "Multiplying across steps"
+          ],
+          "target_mental_model": "Start with 100 attempts, remove the share that stalls at each step, and derive why ten steps that each pass 90% let only about 35 through.",
+          "likely_misconceptions": [
+            "If every step is 90% likely, the whole program is about 90% likely"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Launch Day: Auditing a Rollout",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch05.it02",
+            "ch05.it03",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Single accountable integrator",
+            "Capacity bottleneck",
+            "Pilot-to-scale gap"
+          ],
+          "target_mental_model": "Using the 2013 HealthCare.gov launch, audit a rollout for its tightest bottleneck, its missing owner, and the risks that small-scale testing could not reveal.",
+          "likely_misconceptions": [
+            "A successful pilot guarantees success at scale",
+            "Big technology failures come from bad code alone"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Staying in Power: Selectorate Incentives",
+      "summary": "Leaders survive by keeping an essential group loyal, and that group's size shapes whether they buy loyalty privately or serve the public.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Whom Must a Leader Keep?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Selectorate",
+            "Winning coalition",
+            "Regime survival"
+          ],
+          "target_mental_model": "For any leader, from a military ruler to an elected prime minister, name who has a say in choosing them and the smaller group whose loyalty is essential.",
+          "likely_misconceptions": [
+            "Dictators rule alone and need no one",
+            "In a democracy the winning coalition is every citizen"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A leader's chair resting on a few load-bearing pillars amid a much larger crowd: the chair tips if pillars leave, while most of the crowd bears no weight",
+            "why_not_mermaid": "Load-bearing support versus mere presence is a physical intuition; nested set circles show size but not what topples the leader."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Envelopes or Roads?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Private goods to supporters",
+            "Public goods",
+            "Private share per supporter"
+          ],
+          "target_mental_model": "Divide a fixed fund by coalition size, watch each private share shrink as the coalition grows, and explain when public goods become the better way to keep support.",
+          "likely_misconceptions": [
+            "Large-coalition leaders provide public goods mainly because they are more virtuous"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The Loyalty Norm",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Challenger's promise",
+            "Loyalty norm"
+          ],
+          "target_mental_model": "Derive, by counting who gets back in under a challenger, why a member of a small coalition drawn from a huge selectorate may stick with even a poor leader.",
+          "likely_misconceptions": [
+            "Supporters abandon a leader as soon as policy turns bad"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Bad Policy, Good Politics",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Survival-driven harmful policy",
+            "Income independent of citizens"
+          ],
+          "target_mental_model": "Revisit the crop board and resource-funded regimes as cases where keeping dangerous groups quiet or supporters paid can outweigh national decline.",
+          "likely_misconceptions": [
+            "A leader presiding over economic decline must simply be incompetent"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Will the Leader Back the Reform?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Elite defection threat",
+            "Mass uprising threat",
+            "Removal channel"
+          ],
+          "target_mental_model": "Forecast whether a leader will back a proposed reform by asking which essential supporters or crowds lose and how each could remove the leader.",
+          "likely_misconceptions": [
+            "Leaders adopt any reform that grows the economy"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Paper Rules, Real Power",
+      "summary": "Constitutions name offices, but parties, majorities, and unwritten norms shape who actually holds power and when coalitions break.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Same Text, Different Power",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Formal power",
+            "Effective power",
+            "Dominant party"
+          ],
+          "target_mental_model": "Explain how Mexico's constitution supported a dominant president under one-party rule and a far more constrained one after that party lost its lower-house majority in 1997.",
+          "likely_misconceptions": [
+            "The constitutional text tells you who holds power"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The identical three-branch building drawn twice: one with a single party's color in every office and inner doors propped open, one with offices split and doors that must be negotiated",
+            "why_not_mermaid": "Holding the structure fixed while changing only its occupants is the whole point, and twin drawings make that invariance visible."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Separated or Fused Powers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Presidential separation of powers",
+            "Parliamentary fusion of powers",
+            "Confidence vote",
+            "Semi-presidential hybrid"
+          ],
+          "target_mental_model": "Say who can remove the executive in a given system and therefore whether a hostile legislature produces a standoff or a change of government.",
+          "likely_misconceptions": [
+            "Parliamentary governments face no checks on power"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Recounting Veto Players After an Election",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Party discipline",
+            "Divided government and cohabitation",
+            "Absorbed veto player"
+          ],
+          "target_mental_model": "Merge institutions controlled by one disciplined party, split them when majorities diverge, as in French cohabitation, and recount the real veto players.",
+          "likely_misconceptions": [
+            "Each branch or chamber is always a separate veto player"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Restraint and Hardball",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Forbearance",
+            "Constitutional hardball",
+            "Informal channel of power"
+          ],
+          "target_mental_model": "Predict how outcomes shift when actors abandon restraint or route decisions through informal networks while staying within the written rules.",
+          "likely_misconceptions": [
+            "If an action is legal, the institutions are working as intended"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Building a Governing Coalition",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it03",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Minimal winning coalition",
+            "Policy-connected coalition",
+            "Portfolio bargaining"
+          ],
+          "target_mental_model": "From seat counts and party positions, as after the UK's 2010 election left no majority party, list the possible majority coalitions and argue which is likeliest.",
+          "likely_misconceptions": [
+            "The largest party automatically leads the government"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Why Coalitions Crack",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Outside option",
+            "Pivotal partner",
+            "Credible exit threat"
+          ],
+          "target_mental_model": "Diagnose a breakdown, such as Germany's three-party government in 2024, by asking which partner now expects more from conflict or exit than from staying, and what changed.",
+          "likely_misconceptions": [
+            "Coalitions collapse mainly because leaders dislike each other"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "The Full Diagnosis",
+      "summary": "Combine veto players, survival incentives, delegation gaps, and delivery constraints, then test rival explanations on cases never seen before.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Choosing Lenses and Ranking Causes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it04",
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Lens triage",
+            "Binding constraint",
+            "Rival-lens test"
+          ],
+          "target_mental_model": "For a new case, pick the lenses that apply, draft competing explanations, and use counterfactuals to rank which constraint actually binds.",
+          "likely_misconceptions": [
+            "Every lens matters equally in every case"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One busy, unlabeled reform scene with a clue for each lens (a split chamber, a leader glancing at a few backers, a scoreboard being polished, an overloaded service counter) for learners to mark up",
+            "why_not_mermaid": "Diagnosis starts with noticing unlabeled clues in a messy setting, and a pre-structured diagram would give the categories away."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Unaided Case: A Policy Reform",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Feasibility forecast",
+            "Loser compensation",
+            "Reform sequencing"
+          ],
+          "target_mental_model": "Forecast whether an unseen reform will pass and work, and propose one design change that wins over a veto player or closes a delivery gap.",
+          "likely_misconceptions": [
+            "A technically sound design guarantees adoption and success"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it03",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Unaided Case: A Coalition Breakdown",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Trigger vs. underlying cause",
+            "Successor-government forecast"
+          ],
+          "target_mental_model": "Separate the headline trigger from the shift in incentives that made exit rational, then forecast which government can form next.",
+          "likely_misconceptions": [
+            "The scandal or quarrel just before a collapse is its cause"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Unaided Case: A Bureaucratic Failure",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch04.it06",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "System diagnosis vs. blame",
+            "Layered failure"
+          ],
+          "target_mental_model": "Reconstruct an unseen agency failure across metrics, delegation, capacity, and clearances, and test whether replacing one official would prevent a repeat.",
+          "likely_misconceptions": [
+            "Replacing the responsible official fixes the failure"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it06",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Cold Diagnosis: Unlabeled Cases",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Case-type recognition",
+            "Disconfirming evidence"
+          ],
+          "target_mental_model": "Without being told the case type, write a ranked four-lens diagnosis, name the evidence that would overturn it, and test it against a rival account.",
+          "likely_misconceptions": [
+            "One confident story beats a ranked diagnosis that admits gaps"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
