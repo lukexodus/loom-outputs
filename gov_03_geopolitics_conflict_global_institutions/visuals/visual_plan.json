@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-gov_03_geopolitics_conflict_global_institutions",
+  "topic_slug": "gov_03_geopolitics_conflict_global_institutions",
+  "topic_label": "Gov 03 - Geopolitics, Conflict & Global Institutions",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch01": "schematic_map",
+        "ch07": "physical_metaphor",
+        "ch08": "physical_metaphor"
+      },
+      "rationale": "Novices are learning abstract strategic and legal logic, so one flat, diagrammatic language lets them spend attention on the relationships rather than on decoding a new style each time. Color roles, line meanings and panel grammar stay fixed across the course. In comparisons, everything is held identical except the variable being taught, so the contrast itself carries the lesson [P2].\n\nLabels sit directly on or beside what they name, with no detached legends where a direct label will fit [P8]. Ornament, dramatic lighting and combat spectacle are excluded because they compete for working memory and can tilt a neutral analysis toward one side.\n\nTwo child profiles tune the base without breaking it. 'schematic_map' serves geographic reasoning (ch01). 'physical_metaphor' serves cause-and-effect analogies (ch07, ch08). Chapters with mixed visual types stay on 'base'. Where item-level style references are supported, use 'schematic_map' for ch02.it03 and ch03.it02, and 'physical_metaphor' for ch02.it02, ch02.it04, ch03.it05 and ch04.it03."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Analyst's Field Schematic",
+        "extends": null,
+        "medium": "Flat vector editorial diagram with simplified, recognizable forms and minimal depth cues",
+        "palette": [
+          "#FAF8F3 (paper background)",
+          "#22303C (ink: outlines and labels)",
+          "#1F5A85 (actor A, deep blue)",
+          "#B4482F (actor B, brick)",
+          "#E3A81B (gold: the one mechanism to notice)",
+          "#CFE0E8 (water)",
+          "#E6DCC3 (land)",
+          "#9AA3A8 (inactive or background elements)"
+        ],
+        "lighting_mood": "Even, neutral, shadowless or with very soft contact shadows; calm and analytical",
+        "composition": "One teaching point per figure, with a clear focal point and generous negative space. Comparisons use equal-sized panels with matching viewpoint, scale and element positions, so only the taught variable differs. Order panels left to right. Use a 4:3 frame when panels must be stacked.",
+        "linework_texture": "Crisp, uniform medium-weight outlines and flat fills, with no grain or texture. Solid lines show physical things. Dashed lines show projected movement, reach, legal limits or an absent element.",
+        "typography_policy": "short labels only (<=5 words, English); clean sans-serif, sentence case, horizontal, placed next to the referent; no titles or captions inside the image",
+        "recurring_elements": [
+          "Blue and brick distinguish the two parties within a figure and never imply good or bad",
+          "Every color distinction is repeated by shape, position, pattern or label, for color-blind and grayscale legibility",
+          "Gold marks only the causal hinge, such as the pin, the thrown wheel or the weak pier",
+          "Plain, consistent human and vehicle silhouettes",
+          "Stated counts, positions and relative sizes are drawn exactly"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Photorealism and cinematic rendering",
+          "Gore, casualties, explosions or heroic combat imagery",
+          "National flags, insignia or caricatures of leaders or peoples",
+          "Decorative borders, background scenery, compass flourishes or parchment effects",
+          "Gradients, glows and 3D bevels",
+          "Legends where direct labels fit",
+          "Invented figures, dates, place names or extra text"
+        ],
+        "rationale": "A restrained schematic style supports dual coding: each shape stands for one idea in the accompanying text. Stable color and line conventions are learned once and then reused across all chapters."
+      },
+      {
+        "id": "schematic_map",
+        "name": "Strategic Schematic Map",
+        "extends": "base",
+        "medium": "Flat schematic chart, top-down, or a shallow oblique view when coastal action must be visible",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "North up on real geography. Keep relative positions and coastlines faithful enough to be recognized, and simplify everything else. Enlarge key units beyond true scale so they read at phone size. Show movement with a few directional arrows and reach or limits with dashed arcs. Invented places must not resemble real coastlines.",
+        "linework_texture": "Smooth, simplified coastlines; flat land and water fills; solid unit silhouettes; dashed arcs and routes; no terrain relief or dense gridlines",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [],
+        "rationale": "Arguments about distance, position and who must move next are spatial, so a clean map lets learners read them directly from the layout."
+      },
+      {
+        "id": "physical_metaphor",
+        "name": "Tangible Mechanism",
+        "extends": "base",
+        "medium": "Flat vector illustration of everyday objects and simple figures, with slight volume where it clarifies weight, tension or slope",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Side or three-quarter view on a near-empty background. Exaggerate the causal feature (rope slack or tension, pier thinness, water level, detached part) so the mechanism is readable at a glance. Keep figures' poses and expressions simple and legible.",
+        "linework_texture": "Same ink outlines and flat fills as base, with soft contact shadows only to ground objects",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [],
+        "rationale": "A visible physical cause and effect gives novices a concrete anchor for an abstract strategic relationship. Sparse staging keeps incidental details of the analogy from being mistaken for part of the lesson."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_deterrence_inside_real_crises/01_cuba_1962_reconstructing_the_choices.md",
+      "attachment_rel_base": "chapters/01_deterrence_inside_real_crises/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that once the quarantine line was announced, a meeting at sea depended on Soviet ships continuing toward it, so the next move was Moscow's.",
+        "subject": "Schematic top-down sea chart of Cuba and the western Atlantic on 22 October 1962: southern Florida to the north, missile sites marked in western and central Cuba, a dashed arc in open water around the north-eastern and eastern approaches, and a few Soviet cargo ships still outside the arc heading toward the island.",
+        "composition_notes": "Flat, plain nautical-chart style, north up. Cuba left of centre with its long axis running roughly west to east; tip of Florida above its western half. Missile-site markers only in western and central Cuba. Dashed arc well offshore. Ships at upper right, outside the arc, with short arrows pointing southwest. No combat, explosions, flags or distance figures. Direct leader lines to labels. Schematic, not to scale.",
+        "labels": [
+          "Florida",
+          "Cuba",
+          "Missile sites",
+          "Quarantine line",
+          "Soviet cargo ships"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Washington's picture at the announcement, 22 October 1962 (schematic, not to scale).",
+        "alt": "Sea chart with Florida north of Cuba, missile sites in western and central Cuba, a dashed quarantine arc east of the island, and Soviet cargo ships outside the arc heading toward Cuba.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it04.v1",
+      "unit_id": "ch01.it04",
+      "chapter_index": 1,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_deterrence_inside_real_crises/04_denial_versus_punishment.md",
+      "attachment_rel_base": "chapters/01_deterrence_inside_real_crises/Attachments/ch01_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that denial stops the attack at the point of landing, while punishment allows the landing and imposes a cost later and elsewhere.",
+        "subject": "Two side-by-side coastal scenes with the same attacking fleet. Left: a defended coast with sea mines offshore and truck-mounted missile launchers inland, with landing craft turning back before reaching the beach. Right: a lightly defended coast where landing craft have arrived and attacking troops hold the port, while a distant launcher fires a missile on a long dashed arc toward a refinery in the attacker's homeland across the sea.",
+        "composition_notes": "Two equal panels with a clear vertical divider, same viewpoint and scale. Direct leader lines from labels to features. The dashed arc in the right panel reads as a later event. Schematic style, no casualties, no flags, no real geography.",
+        "labels": [
+          "Ardent: denial",
+          "Landing fails offshore",
+          "Beryl: punishment",
+          "Landing takes port",
+          "Later, distant strike",
+          "Attacker's homeland"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Ardent threatens failure at the shore. Beryl threatens a price after the port is gone.",
+        "alt": "Side-by-side coasts. On the left, mines and mobile launchers turn a landing back. On the right, the landing takes the port, and a missile launched from far away later heads toward the attacker's refinery.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_credibility_commitment_and_alliances/02_tying_hands_and_sinking_costs.md",
+      "attachment_rel_base": "chapters/02_credibility_commitment_and_alliances/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Make felt that visibly giving up the option to swerve shifts the burden of avoiding a crash onto the other driver.",
+        "subject": "Two cars on a straight road heading directly toward each other. The driver of the left car has an arm out of the window, throwing a detached steering wheel clearly into the air. The driver of the right car is wide-eyed, gripping an intact steering wheel, with a clear patch of road shoulder available to swerve into.",
+        "composition_notes": "Side-elevated view, left car and flying wheel on the left third, right car on the right third, open road shoulder beside the right car. Direct leader lines to the wheel, each driver and the shoulder. No decorative scenery.",
+        "labels": [
+          "Wheel thrown away",
+          "Driver A: cannot swerve",
+          "Driver B: must choose",
+          "Only remaining exit"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A gives up the exit where B can see it, so avoiding the crash now depends on B.",
+        "alt": "Two cars approach head-on. The left driver throws a steering wheel out of the window. The right driver still holds a wheel and has a shoulder to swerve onto.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_credibility_commitment_and_alliances/03_extended_deterrence_and_tripwires.md",
+      "attachment_rel_base": "chapters/02_credibility_commitment_and_alliances/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why the garrison could not defend West Berlin yet could not be bypassed by anyone attacking the city.",
+        "subject": "A simple schematic map of Cold War Germany: West Berlin as a small isolated enclave deep inside East German territory, holding a few soldier figures, ringed by many more opposing soldier and tank figures, with West Germany far to the west.",
+        "composition_notes": "Not to scale. Flat schematic style. West Germany as a separate region on the left edge, East Germany filling most of the frame, West Berlin as a small contrasting island right of centre with East Berlin adjoining its eastern side unlabeled. Show a clear wide gap between West Germany and the enclave. Direct leader lines to each label. No numbers, flags or dense text.",
+        "labels": [
+          "West Berlin enclave",
+          "Small Allied garrison",
+          "Surrounding Soviet forces",
+          "East Germany",
+          "West Germany: distant help"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The garrison cannot hold the city, but the city cannot be taken without fighting the garrison.",
+        "alt": "Schematic map showing West Berlin as a small enclave with a few Western soldiers, encircled by much larger Soviet forces inside East Germany, far from West Germany.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_credibility_commitment_and_alliances/04_the_alliance_dilemma.md",
+      "attachment_rel_base": "chapters/02_credibility_commitment_and_alliances/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same tight tie that helps a slipping partner can also drag the helper into danger.",
+        "subject": "Two side-by-side mountain scenes of two roped climbers: one with a short taut rope, one with a long slack rope",
+        "composition_notes": "Left panel: taut rope holds a slipping climber while pulling the other toward the edge. Right panel: slack rope leaves the helper stable while the slipping climber falls farther. Direct leader lines to labels.",
+        "labels": [
+          "Tight tie",
+          "Partner gets caught",
+          "Helper gets pulled",
+          "Loose tie",
+          "Helper stays safer",
+          "Partner more exposed"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A tighter tie protects one climber while exposing the other.",
+        "alt": "A taut rope catches a slipping climber but drags the helper; a slack rope keeps the helper stable but leaves the slipping climber exposed.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_escalation_and_crisis_management/02_the_security_dilemma_and_spirals.md",
+      "attachment_rel_base": "chapters/03_escalation_and_crisis_management/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that one unchanged weapon with one unchanged reach supports a defensive reading by its owner and a threatening reading by its neighbor.",
+        "subject": "Two side-by-side top-down maps of the same invented coastline. In both, an identical mobile coastal missile battery sits at the same spot on Avila's shore with an identical 300 km reach arc. A shipping lane crosses inside the arc about 120 km offshore, carrying fuel tankers toward Borun.",
+        "composition_notes": "Geography, battery position and arc size must match exactly in both panels. Left panel highlights the water near Avila's coast, with a small shield motif and approaching warships held off. Right panel highlights the tankers in the shipping lane, with a small spear motif pointing from the battery toward them. Use direct leader lines. Invented coastlines only.",
+        "labels": [
+          "Avila sees: a shield",
+          "Borun sees: a spear",
+          "Same battery",
+          "Same 300 km reach",
+          "Avila's home waters",
+          "Shared fuel lane"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Nothing physical differs between the panels, only which part of the reach the viewer worries about.",
+        "alt": "Two identical maps show one coastal missile battery and its range. The left map stresses protection of Avila's home waters. The right map stresses the threat to tankers heading to Borun.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it05.v1",
+      "unit_id": "ch03.it05",
+      "chapter_index": 3,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_escalation_and_crisis_management/05_brinkmanship_threats_that_leave_something_to_chance.md",
+      "attachment_rel_base": "chapters/03_escalation_and_crisis_management/Attachments/ch03_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one side can deliberately raise a danger that falls on both and that neither fully controls.",
+        "subject": "Two climbers tied together by one clearly visible rope on a rocky slope that gradually steepens toward a cliff drop. One climber deliberately steps downhill toward the edge, dislodging loose gravel, while the other braces higher up and watches.",
+        "composition_notes": "Side view with the slope running from safe ground on the left to the drop on the right. The stepping climber is nearer the edge. The rope is continuous and unobstructed. A smooth steepening profile shows danger rising by degrees. Direct leader lines connect each label to its part. No numbers.",
+        "labels": [
+          "Deliberate step closer",
+          "Shared rope",
+          "Loose gravel: chance",
+          "Partner asked to yield",
+          "Danger rises by degrees"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One climber chooses the step; neither chooses whether the ground holds.",
+        "alt": "Two roped climbers on a steepening slope above a drop. One steps toward the edge and loosens gravel while the other braces higher up.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it06.v1",
+      "unit_id": "ch03.it06",
+      "chapter_index": 3,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_escalation_and_crisis_management/06_nuclear_forces_and_crisis_stability.md",
+      "attachment_rel_base": "chapters/03_escalation_and_crisis_management/Attachments/ch03_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one limited missile defense fails against a large strike but can absorb a weakened retaliation.",
+        "subject": "Two side-by-side schematic panels showing the same small missile shield over a city. Left panel: a large volley of incoming warheads, a few stopped and most passing through. Right panel: a sparse, weakened volley, all stopped at the shield. No national flags, no explosions, no numbers.",
+        "composition_notes": "Equal-sized panels with identical city and shield. Direct leader lines from labels to the incoming volleys, the shield and the outcomes.",
+        "labels": [
+          "Full first strike",
+          "Ragged retaliation",
+          "Same limited defense",
+          "Most get through",
+          "Little or nothing lands"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A shield too weak to stop a first strike may still be strong enough to blunt the reply to one.",
+        "alt": "Two panels with the same missile shield. It is overwhelmed by a large incoming volley on the left and stops a small volley on the right.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_structured_intelligence_judgment/03_key_assumptions_check_yom_kippur_1973.md",
+      "attachment_rel_base": "chapters/04_structured_intelligence_judgment/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that removing one small supporting part lets the whole conclusion come off while the evidence stays in place.",
+        "subject": "Two side-by-side views of a wooden cart wheel on an axle: on the left a linchpin holds the wheel on; on the right the pin is removed and the wheel is sliding off the same unchanged axle.",
+        "composition_notes": "Plain flat schematic, two equal panels, identical viewpoint. Direct leader lines from labels to wheel, pin and axle. No scenery.",
+        "labels": [
+          "Wheel: the conclusion",
+          "Pin: key assumption",
+          "Axle: the evidence",
+          "Pin removed",
+          "Conclusion comes off"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The evidence can stay exactly where it is while the conclusion falls off.",
+        "alt": "Left: a wheel held on an axle by a pin. Right: the pin is gone and the wheel slides off the unchanged axle.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it06.v1",
+      "unit_id": "ch04.it06",
+      "chapter_index": 4,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_structured_intelligence_judgment/06_indicators_warning_and_deception.md",
+      "attachment_rel_base": "chapters/04_structured_intelligence_judgment/Attachments/ch04_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how physical form, placement and signs of use help separate costly preparations from possible cheap fakes.",
+        "subject": "An invented, clearly illustrative overhead reconnaissance view of a rural border area: a river forming the border; a field hospital of connected large tents with ambulances and a helicopter pad; a fuel depot of large flexible fuel bladders inside earth walls with tanker trucks; heavily worn dirt tracks linking the hospital and depot to a road; and, apart from these, a very neat row of identical tank shapes on undisturbed grass with soft rounded edges and no tracks leading to them. No national flags or insignia.",
+        "composition_notes": "Top-down view, border river along the top edge. Hospital and depot on the left joined by dense tracks; suspected decoys on the right on smooth grass so the contrast is obvious. Short direct leader lines from each label to its feature. Plain, uncluttered terrain.",
+        "labels": [
+          "Field hospital",
+          "Fuel depot",
+          "Worn vehicle tracks",
+          "Suspected inflatable decoys",
+          "No tracks",
+          "Border river"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Invented scene: supporting facilities with signs of use, beside tank shapes that nothing appears to have driven to.",
+        "alt": "Overhead illustration of a border area. On the left, a tented field hospital and a walled fuel depot are linked by worn vehicle tracks. On the right, a neat row of tank shapes sits on undisturbed grass. A river marks the border.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_law_and_treaties_without_a_world_sovereign/02_compliance_without_a_police_force.md",
+      "attachment_rel_base": "chapters/05_law_and_treaties_without_a_world_sovereign/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the central difference between domestic and international compliance is a missing enforcer, replaced by states that choose whether to apply pressure.",
+        "subject": "Two parallel scenes. Left: a court order on a desk and a uniformed officer carrying property out of a house while the debtor watches. Right: a broken treaty document on a desk, an empty dashed outline where the officer would stand, and several government delegates at a table, some reaching for levers and others holding back.",
+        "composition_notes": "Equal left and right panels with matching layout and a thin divider. The officer on the left and the dashed empty outline on the right occupy the same position. Short leader lines to labels. No flags or identifiable people.",
+        "labels": [
+          "Court order",
+          "Officer enforces",
+          "Broken treaty duty",
+          "No officer here",
+          "States choose pressure"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Domestic law has someone to carry out the order. Between states, pressure happens only if states choose to apply it.",
+        "alt": "Left panel shows an officer seizing property under a court order. Right panel shows a broken treaty, an empty outline where the officer would be, and state delegates deciding whether to apply pressure.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_law_and_treaties_without_a_world_sovereign/04_law_of_the_sea_zones_and_features.md",
+      "attachment_rel_base": "chapters/05_law_and_treaties_without_a_world_sovereign/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how tide height and natural feature type determine which maritime zones are generated.",
+        "subject": "Side-view ocean cross-section. Main panel: a mainland coast with a baseline at the low-water mark, a marker at 12 nautical miles and a marker at 200 nautical miles, not to scale. Below it, three separate side-by-side cutaways, each showing a high-tide line and a low-tide line: a vegetated island with a freshwater spring and small village, above high tide, with two horizontal brackets (short 12 and long 200); a small bare rock above high tide with only the short 12 bracket; a reef visible at low tide and covered at high tide, far from any land, with no bracket.",
+        "composition_notes": "Top half: coast on the left, open sea to the right, two clearly spaced distance markers. Bottom half: three equal cutaways kept visually separate so their zones never overlap. Direct leader lines from labels to parts. Identical tide-line heights across the three cutaways.",
+        "labels": [
+          "Baseline",
+          "12 nm limit",
+          "200 nm limit",
+          "High tide",
+          "Low tide",
+          "Island: 12 + 200",
+          "Rock: 12 only",
+          "Low-tide elevation: none"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Natural feature status sets the zones: island, two; rock, one; isolated low-tide elevation, none (distances not to scale).",
+        "alt": "Cross-section of a coast with 12 and 200 nautical mile markers, above three features: an inhabited island with both zones, a bare rock with only the 12 mile zone, and a reef submerged at high tide with no zone.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_law_and_treaties_without_a_world_sovereign/05_the_south_china_sea_arbitration.md",
+      "attachment_rel_base": "chapters/05_law_and_treaties_without_a_world_sovereign/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the legal status of a reef and physical control of it are separate layers over the same place.",
+        "subject": "Two matching schematic views of one reef off a coastline. Left view is a legal chart with a dashed resource zone extending from the coast and enclosing the reef. Right view is the physical scene with a built-up artificial island, a runway and patrol ships on the same reef.",
+        "composition_notes": "Identical coastline and reef position in both panels, not to scale, with direct leader lines to each labeled part. No national flags.",
+        "labels": [
+          "Philippine coast",
+          "Philippine resource zone",
+          "Mischief Reef",
+          "Chinese-built island",
+          "Chinese vessels"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same reef, two layers: the zone it falls in by law, and who occupies it in fact. Schematic, not to scale.",
+        "alt": "Side-by-side schematic. On the left, a reef sits inside the Philippines' dashed resource zone. On the right, the same reef holds a Chinese-built island with vessels around it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it01.v1",
+      "unit_id": "ch06.it01",
+      "chapter_index": 6,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_security_institutions_as_contrasting_designs/01_who_decides_by_what_rule_with_what_tools.md",
+      "attachment_rel_base": "chapters/06_security_institutions_as_contrasting_designs/Attachments/ch06_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same objection from the same member produces different outcomes under three decision rules.",
+        "subject": "Three side-by-side meeting rooms, each with the same proposal document and five seats marked A to E, where only seat B raises a no card. Room one: seat B has a special shield marker and the proposal is stopped at a barrier. Room two: all seats are identical and the single no card stops the proposal at a barrier. Room three: each seat has a chip stack of different height (A tallest, then B, C, D, E shortest), and the combined yes stacks rise past a horizontal pass line so the proposal goes through.",
+        "composition_notes": "Three equal panels left to right with identical seating positions. Highlight seat B in the same way in all panels. Short leader lines to the blocking marker, the no card and the pass line. No numbers, flags or decorative scenery.",
+        "labels": [
+          "Blocking seat: stopped",
+          "Consensus: stopped",
+          "Weighted: passes",
+          "B says no",
+          "Pass line"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same members, same objection. Only the rule differs.",
+        "alt": "Three rooms receive one proposal with member B objecting. It stops in the blocking-seat room and the consensus room, and passes in the weighted-vote room because the yes stacks cross the pass line.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it06.v1",
+      "unit_id": "ch07.it06",
+      "chapter_index": 7,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_economic_institutions_interdependence_and_coercion/06_does_trade_prevent_war.md",
+      "attachment_rel_base": "chapters/07_economic_institutions_interdependence_and_coercion/Attachments/ch07_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Make asymmetric dependence tangible by showing who holds the shut-off valves and who goes dry if they close.",
+        "subject": "A two-panel cutaway of two neighbouring houses joined by water pipes fitted with hand-wheel valves. Left panel: the valves are divided equally between the two houses and water flows both ways. Right panel: House B holds most of the valves and has posted a closure notice, while House A's water tank is visibly running low and House B's tank stays nearly full.",
+        "composition_notes": "Two side-by-side panels with identical house positions so only valve control, notice and tank levels change. Short direct leader lines from labels to houses, pipes, valves and notice. Plain background, no decorative scenery, no national symbols.",
+        "labels": [
+          "House A",
+          "House B",
+          "Shared pipes",
+          "Valves split evenly",
+          "B holds most valves",
+          "Closure announced"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The same pipes restrain both houses when control is balanced, and squeeze one house when control is lopsided and closure is expected.",
+        "alt": "Two panels of two houses linked by water pipes. In the first, valve control is equal. In the second, House B holds most valves and announces closure while House A's tank runs low.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_integrated_judgment_on_unseen_cases/02_norms_identity_and_leaders.md",
+      "attachment_rel_base": "chapters/08_integrated_judgment_on_unseen_cases/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each school brings a different cause of the same standoff into focus and leaves other causes in the background.",
+        "subject": "One coastal standoff, a large patrol ship facing a small guard outpost on a reef, seen three times side by side, each time through a large hand-held magnifying lens that sharpens different features of the identical scene.",
+        "composition_notes": "Three equal panels with identical scene geometry. Lens one sharpens only the relative size of the ship and outpost. Lens two sharpens only a signed document on a table in the foreground and cargo vessels travelling a shared shipping lane. Lens three sharpens only the flags, the faces of sailors and guards, and a memorial on the nearer shore. Everything outside the sharp features is softly blurred but still recognizable. One short leader line per label.",
+        "labels": [
+          "Same crisis scene",
+          "Force balance",
+          "Rules and ties",
+          "Identities and norms"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each lens sharpens one kind of cause in the same standoff. Blurred does not mean absent.",
+        "alt": "Three views of one reef standoff through magnifying lenses. The first sharpens the size gap between ship and outpost, the second a signed document and shared shipping, the third flags, faces, and a memorial.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it05.v1",
+      "unit_id": "ch08.it05",
+      "chapter_index": 8,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_integrated_judgment_on_unseen_cases/05_unseen_case_treaty_standoff_and_intelligence_estimate.md",
+      "attachment_rel_base": "chapters/08_integrated_judgment_on_unseen_cases/Attachments/ch08_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the weakest assumption is the one carrying heavy load on thin support.",
+        "subject": "A bridge deck representing a judgment, held up by three piers representing assumptions. The middle pier is very thin and cracked yet sits under the heaviest part of the deck. The two other piers are sturdy or lightly loaded.",
+        "composition_notes": "Flat side view. Large weight on the deck directly above the thin middle pier. Direct leader lines from labels to parts. No scenery.",
+        "labels": [
+          "Judgment",
+          "Launchers usable",
+          "Refusal hides deployment",
+          "Belcor accepts response",
+          "Heaviest load"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The linchpin to test first carries the most weight on the least support.",
+        "alt": "Bridge diagram with three supports. The thin cracked middle support, labeled as the assumption that the refusal hides a deployment, bears the heaviest load.",
+        "style_ref": null
+      }
+    }
+  ]
+}

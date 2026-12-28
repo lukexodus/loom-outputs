@@ -1,0 +1,288 @@
+{
+  "topic": "gov_03_geopolitics_conflict_global_institutions",
+  "label": "Gov 03 - Geopolitics, Conflict & Global Institutions",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Tools for Reading a Crisis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "States, Sovereignty, and No World Police"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Actors, Interests, and Capabilities on a Timeline"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When My Best Move Depends on Yours"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Observed, Inferred, or Assumed"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Likelihood as Counts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Leverage: Trade, Sanctions, and Chokepoints"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Deterrence Inside Real Crises",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cuba 1962: Reconstructing the Choices"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Deterrence as Changing the Calculation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deriving How Believable a Threat Must Be"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Denial versus Punishment"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Deterrence versus Compellence"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Deterrence Fails: Korea 1950 and the Falklands 1982"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Credibility, Commitment, and Alliances",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cheap Talk versus Costly Signals"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tying Hands and Sinking Costs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Extended Deterrence and Tripwires"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Alliance Dilemma"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reading Commitment Texts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Escalation and Crisis Management",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Thresholds and Escalation Ladders"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Security Dilemma and Spirals"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Greedy or Insecure? Diagnosing the Adversary"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Inadvertent and Accidental Escalation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Brinkmanship: Threats That Leave Something to Chance"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Nuclear Forces and Crisis Stability"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Gray-Zone Pressure and Salami Tactics"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Off-Ramps and De-escalation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Structured Intelligence Judgment",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Grading Sources and Reports"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Mirror Imaging, Confirmation, and Anchoring"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Key Assumptions Check: Yom Kippur 1973"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Analysis of Competing Hypotheses"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Estimative Language: Likelihood versus Confidence"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Indicators, Warning, and Deception"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Post-Mortem: Iraq Weapons Estimate, 2002"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Law and Treaties Without a World Sovereign",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Where International Obligations Come From"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Compliance Without a Police Force"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Courts and Tribunals: Borrowed Jurisdiction"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Law of the Sea: Zones and Features"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The South China Sea Arbitration"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Treaties Break Down"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Verification and Arms Control"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Security Institutions as Contrasting Designs",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Who Decides, by What Rule, With What Tools"
+        },
+        {
+          "item_index": 2,
+          "item_title": "UN Security Council: The Veto by Design"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Law on Using Force"
+        },
+        {
+          "item_index": 4,
+          "item_title": "NATO: Consensus, Article 5, and Allied Forces"
+        },
+        {
+          "item_index": 5,
+          "item_title": "ASEAN: Consensus and Non-Interference"
+        },
+        {
+          "item_index": 6,
+          "item_title": "African Union: Power to Intervene on Paper"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Economic Institutions, Interdependence, and Coercion",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "EU: Pooled Sovereignty and Supranational Law"
+        },
+        {
+          "item_index": 2,
+          "item_title": "WTO: Disputes and the Missing Appeal"
+        },
+        {
+          "item_index": 3,
+          "item_title": "IMF: Weighted Votes and Conditions"
+        },
+        {
+          "item_index": 4,
+          "item_title": "APEC: Voluntary Commitments Among Economies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Eight Designs Side by Side"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Does Trade Prevent War?"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Sanctions and Weaponized Networks"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Integrated Judgment on Unseen Cases",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Naming the Lenses: Realism and Liberal Institutionalism"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Norms, Identity, and Leaders"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Full Crisis Assessment"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Unseen Case: Crisis and Alliance Dispute"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unseen Case: Treaty Standoff and Intelligence Estimate"
+        }
+      ]
+    }
+  ]
+}

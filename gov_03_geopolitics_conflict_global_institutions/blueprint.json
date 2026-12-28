@@ -1,0 +1,1609 @@
+{
+  "schema_version": 2,
+  "topic": "Gov 03 - Geopolitics, Conflict & Global Institutions",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen geopolitical crisis, alliance dispute, treaty standoff, or intelligence estimate, evaluate escalation dynamics, deterrence credibility, and multilateral constraints unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Reading comprehension of adult-level English prose",
+    "Basic arithmetic including fractions and percentages",
+    "Rearranging a single equation with one unknown",
+    "Reading a labeled map and a simple table"
+  ],
+  "pretraining_gaps": [
+    "What states and sovereignty are, and why relations between states lack a higher enforcer",
+    "Turning a crisis report into actors, interests, capabilities, and a dated timeline",
+    "Strategic choice where each side's best move depends on the other's",
+    "Separating what was observed from what was inferred or assumed",
+    "Reasoning about likelihood with counts, base rates, and updating",
+    "Trade, tariffs, sanctions, and chokepoints as sources of leverage"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Tools for Reading a Crisis",
+      "summary": "Before any theory, learners build the habits needed to describe who can do what to whom and how sure anyone can be.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "States, Sovereignty, and No World Police",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Reading comprehension of adult-level English prose"
+          ],
+          "concepts_introduced": [
+            "State",
+            "Sovereignty",
+            "Anarchy as no higher enforcer"
+          ],
+          "target_mental_model": "Given the same theft between two households and between two countries, predict who can force a remedy in each and why.",
+          "likely_misconceptions": [
+            "Anarchy means constant chaos",
+            "The United Nations is a world government standing above states"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Actors, Interests, and Capabilities on a Timeline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading a labeled map and a simple table"
+          ],
+          "concepts_introduced": [
+            "Actor and interest",
+            "Capability versus intention",
+            "Crisis timeline"
+          ],
+          "target_mental_model": "From a one-page dossier, write an actor table and dated timeline that keeps what each side can do separate from what it says it wants.",
+          "likely_misconceptions": [
+            "Having a capability proves an intention to use it",
+            "A state has one obvious, unified motive"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "When My Best Move Depends on Yours",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "Basic arithmetic including fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "Payoff ranking",
+            "Best response",
+            "Mutually worse outcome"
+          ],
+          "target_mental_model": "Build a two-side, two-choice table from a plain story, find each best response, and predict when sensible choices leave both worse off.",
+          "likely_misconceptions": [
+            "One side can choose the outcome alone",
+            "If both sides are rational, the result must be good for both"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Observed, Inferred, or Assumed",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Observation",
+            "Inference",
+            "Assumption"
+          ],
+          "target_mental_model": "Tag each sentence of a crisis report as observed, inferred, or assumed, and rewrite every inference so its evidence is visible.",
+          "likely_misconceptions": [
+            "A confident official statement proves the fact it asserts"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Likelihood as Counts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "Basic arithmetic including fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "Natural frequency",
+            "Base rate",
+            "Updating on a warning sign"
+          ],
+          "target_mental_model": "Using 100 imagined cases, count how often a sign is followed by attack and explain why a vivid clue does not erase a low base rate.",
+          "likely_misconceptions": [
+            "The chance of the sign given an attack equals the chance of an attack given the sign",
+            "A dramatic clue makes a rare event likely"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Leverage: Trade, Sanctions, and Chokepoints",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "Reading a labeled map and a simple table"
+          ],
+          "concepts_introduced": [
+            "Imports and exports",
+            "Tariff and sanction",
+            "Chokepoint"
+          ],
+          "target_mental_model": "From a simple map and trade table, identify who can hurt whom by cutting a flow and what the cut costs the side that makes it.",
+          "likely_misconceptions": [
+            "Cutting trade hurts only the target"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Deterrence Inside Real Crises",
+      "summary": "Reconstructing standoffs shows deterrence as an attempt to change what an adversary expects to gain or lose by acting.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Cuba 1962: Reconstructing the Choices",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Status quo",
+            "Challenger and defender",
+            "Crisis stakes"
+          ],
+          "target_mental_model": "At each decision point, list each side's options and stakes using only what it knew then, including the public pledge and private understanding that ended the crisis.",
+          "likely_misconceptions": [
+            "The stronger side simply forced a one-sided retreat",
+            "The outcome was inevitable"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A schematic sea chart showing Cuba, its missile sites, the quarantine line, and approaching cargo ships, so the learner sees that the next move fell to the other side.",
+            "why_not_mermaid": "Approach, distance, and a physical line that must be crossed are spatial relations that boxes and arrows flatten."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Deterrence as Changing the Calculation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Deterrence",
+            "Resolve",
+            "Acting versus waiting comparison"
+          ],
+          "target_mental_model": "Judge whether a threat deters by comparing, from the challenger's viewpoint, the expected result of acting with the value of not acting.",
+          "likely_misconceptions": [
+            "Deterrence just means having overwhelming force",
+            "A frightening threat deters even when waiting is intolerable to the challenger"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Deriving How Believable a Threat Must Be",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05",
+            "Rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "Expected value",
+            "Probability of resistance",
+            "Credibility threshold"
+          ],
+          "target_mental_model": "Derive line by line the minimum probability of resistance that makes a challenge unprofitable, then compute and interpret it for a new case.",
+          "likely_misconceptions": [
+            "Credibility is all-or-nothing, so a doubtful threat never deters",
+            "Payoff numbers are measured facts rather than contestable judgments"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Denial versus Punishment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Deterrence by denial",
+            "Deterrence by punishment"
+          ],
+          "target_mental_model": "For a force posture, predict whether it lowers the attacker's chance of success or raises the price afterward, and which threat is easier to doubt.",
+          "likely_misconceptions": [
+            "Only the power to destroy cities deters"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two coastlines side by side: defenses that make a landing fail, versus a landing that succeeds but triggers a costly strike from a distant force.",
+            "why_not_mermaid": "The contrast is about where and when the cost lands, which paired spatial scenes show at a glance."
+          }
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Deterrence versus Compellence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Compellence",
+            "Deadline",
+            "Cost of visible reversal"
+          ],
+          "target_mental_model": "Classify a demand as deterrent or compellent and use the 1990-91 Gulf ultimatum to predict why forcing a reversal is usually harder than preventing a move.",
+          "likely_misconceptions": [
+            "Every threat is deterrence"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "When Deterrence Fails: Korea 1950 and the Falklands 1982",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Unclear commitment",
+            "Misjudged resolve",
+            "Unacceptable status quo"
+          ],
+          "target_mental_model": "Diagnose a failure by testing rival explanations against a dossier and stating which evidence would separate them.",
+          "likely_misconceptions": [
+            "A failed deterrent shows the attacker was irrational",
+            "Military superiority guarantees deterrence"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Credibility, Commitment, and Alliances",
+      "summary": "A threat or promise moves an adversary only when believed, and belief depends on what backing down would cost and who else is bound.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Cheap Talk versus Costly Signals",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Cheap talk",
+            "Costly signal",
+            "Bluff"
+          ],
+          "target_mental_model": "Rank statements and actions by how much each should raise an adversary's estimate of resistance, asking whether a bluffer would also send it.",
+          "likely_misconceptions": [
+            "Louder or more extreme rhetoric is more credible"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Tying Hands and Sinking Costs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Sunk-cost signal",
+            "Tied hands",
+            "Audience cost"
+          ],
+          "target_mental_model": "For each signal, predict what the sender pays now, what it pays only if it backs down, and how much room to retreat it has given up.",
+          "likely_misconceptions": [
+            "Keeping every option open always strengthens a position"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two cars on a collision course, one driver visibly throwing the steering wheel out of the window, so losing the option to swerve shifts the burden to the other.",
+            "why_not_mermaid": "The insight is an embodied loss of control that a decision tree can state but not make felt."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Extended Deterrence and Tripwires",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Extended deterrence",
+            "Tripwire force",
+            "Decoupling"
+          ],
+          "target_mental_model": "Predict whether an adversary will believe a patron would fight for a distant ally, using the Berlin garrison, and what would raise or lower that belief.",
+          "likely_misconceptions": [
+            "A forward force too small to win is useless"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "West Berlin as a small enclave deep inside opposing territory, its garrison annotated as unable to win yet impossible to attack without hitting the patron's soldiers.",
+            "why_not_mermaid": "Encirclement and distance explain both why defense was hopeless and why the tripwire still mattered."
+          }
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "The Alliance Dilemma",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Abandonment risk",
+            "Entrapment risk",
+            "Burden-sharing"
+          ],
+          "target_mental_model": "Given an alliance dispute, predict how tightening or loosening a commitment shifts each ally's fear of being deserted or dragged into war.",
+          "likely_misconceptions": [
+            "Allies share identical interests",
+            "A stronger commitment costs the guarantor nothing"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Reading Commitment Texts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Mutual-defense clause",
+            "Security assurance",
+            "Strategic ambiguity"
+          ],
+          "target_mental_model": "Compare NATO Article 5, the 1951 US-Philippines Mutual Defense Treaty, and the 1994 Budapest Memorandum, and predict what each obliges, leaves open, and invites an adversary to test.",
+          "likely_misconceptions": [
+            "A security assurance is a promise to fight",
+            "NATO Article 5 automatically sends every member to war"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Escalation and Crisis Management",
+      "summary": "Crises climb through thresholds, and fear, misperception, chance, and deliberate risk-taking can push both sides further than either planned.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Thresholds and Escalation Ladders",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Escalation",
+            "Threshold",
+            "Vertical and horizontal escalation"
+          ],
+          "target_mental_model": "Place each move of a crisis against salient thresholds and predict which responses become thinkable once one is crossed.",
+          "likely_misconceptions": [
+            "Escalation is a smooth dial with equal steps",
+            "Every escalation is an irrational loss of temper"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Security Dilemma and Spirals",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Security dilemma",
+            "Spiral model",
+            "Offense-defense distinguishability"
+          ],
+          "target_mental_model": "Predict how a defensive buildup can leave both sides less secure, and what features would let the other side recognize it as defensive.",
+          "likely_misconceptions": [
+            "Defensive intentions are obvious to the other side"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One coastal missile battery drawn twice: as its owner sees it, a shield over home waters, and as the neighbor sees it, a spear over shared sea lanes.",
+            "why_not_mermaid": "The same object read two ways is a perceptual contrast that node labels can only assert."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Greedy or Insecure? Diagnosing the Adversary",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Deterrence model versus spiral model",
+            "Motive-diagnostic evidence",
+            "Reassurance"
+          ],
+          "target_mental_model": "Write greedy-state and insecure-state accounts of one behavior, name the evidence that separates them, and predict how firmness or reassurance can backfire under each.",
+          "likely_misconceptions": [
+            "Firmness is right whatever the adversary's motive",
+            "Any concession invites further aggression"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Inadvertent and Accidental Escalation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Misperception under time pressure",
+            "Loss of control",
+            "Inadvertent escalation"
+          ],
+          "target_mental_model": "Mark where events could outrun leaders, using the 1962 U-2 incidents and the debated Able Archer 83 scare, and predict which safeguard would interrupt each chain.",
+          "likely_misconceptions": [
+            "Wars start only when leaders deliberately choose them"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Brinkmanship: Threats That Leave Something to Chance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Brinkmanship",
+            "Shared risk",
+            "Risk manipulation"
+          ],
+          "target_mental_model": "Explain how a side coerces by raising a danger neither fully controls, and predict who is likelier to yield given stakes and risk tolerance.",
+          "likely_misconceptions": [
+            "A threat that would also ruin the threatener can never influence anyone"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two climbers roped together near a cliff edge, one stepping closer to the drop to raise the shared chance of a fall.",
+            "why_not_mermaid": "A graded, shared, partly uncontrollable risk is physical and continuous, unlike discrete nodes."
+          }
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Nuclear Forces and Crisis Stability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Second-strike capability",
+            "First-strike incentive",
+            "Crisis stability"
+          ],
+          "target_mental_model": "Predict whether a change in forces or defenses raises or lowers each side's temptation to strike first during a crisis.",
+          "likely_misconceptions": [
+            "More weapons always means more stability",
+            "Missile defenses are purely defensive and therefore always stabilizing"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Gray-Zone Pressure and Salami Tactics",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Gray-zone action",
+            "Salami slicing",
+            "Fait accompli"
+          ],
+          "target_mental_model": "Predict how moves below a treaty trigger shift the status quo, using Crimea 2014 and South China Sea coast-guard pressure, and design a response that neither overreacts nor acquiesces.",
+          "likely_misconceptions": [
+            "Anything short of armed attack has no strategic weight",
+            "Alliance trigger wording automatically covers coercion short of force"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Off-Ramps and De-escalation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Off-ramp",
+            "Face-saving concession",
+            "Crisis communication channel"
+          ],
+          "target_mental_model": "Design a sequence of moves that lets each side step back without appearing defeated, and name what would make either side reject it.",
+          "likely_misconceptions": [
+            "De-escalation requires one side to admit defeat"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Structured Intelligence Judgment",
+      "summary": "Analysts turn partial and possibly deceptive evidence into auditable estimates that state likelihood, confidence, and what would change the judgment.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Grading Sources and Reports",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Source reliability",
+            "Information credibility",
+            "Circular reporting"
+          ],
+          "target_mental_model": "Grade each dossier item separately on source and content and detect when two apparent confirmations trace to one origin.",
+          "likely_misconceptions": [
+            "A reliable source cannot be wrong",
+            "Matching reports prove independent confirmation"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Mirror Imaging, Confirmation, and Anchoring",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Mirror imaging",
+            "Confirmation bias",
+            "Anchoring"
+          ],
+          "target_mental_model": "Identify which trap shaped a flawed assessment and rewrite the reasoning so the trap no longer drives the conclusion.",
+          "likely_misconceptions": [
+            "Experts with more information are immune to bias"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Key Assumptions Check: Yom Kippur 1973",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Key assumption",
+            "Linchpin test",
+            "Governing concept"
+          ],
+          "target_mental_model": "List the assumptions an estimate rests on, find the one whose failure flips the conclusion, and name the observation that would break it.",
+          "likely_misconceptions": [
+            "Surprise attacks happen because there were no warning signs"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Analysis of Competing Hypotheses",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Competing hypotheses",
+            "Diagnostic evidence",
+            "Disconfirmation"
+          ],
+          "target_mental_model": "Build a hypothesis-by-evidence matrix unaided, set aside items consistent with every hypothesis, and rank hypotheses by the evidence against them.",
+          "likely_misconceptions": [
+            "The hypothesis with the most supporting items wins"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Estimative Language: Likelihood versus Confidence",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Estimative probability terms",
+            "Analytic confidence",
+            "Calibration"
+          ],
+          "target_mental_model": "Write a key judgment that states likelihood and confidence separately, names its main evidence gap, and can later be scored against outcomes.",
+          "likely_misconceptions": [
+            "High confidence means high likelihood",
+            "A phrase like serious possibility means the same to every reader"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Indicators, Warning, and Deception",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Indicator",
+            "Warning threshold",
+            "Denial and deception"
+          ],
+          "target_mental_model": "Write in advance observable indicators that separate hypotheses and predict how each could be faked or hidden, using the 2021-22 Ukraine buildup and a Second World War deception.",
+          "likely_misconceptions": [
+            "Troop movements alone reveal intent"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An overhead reconnaissance frame of a border area with annotated field hospitals, fuel depots, and inflatable decoys, separating costly preparations from cheap fakes.",
+            "why_not_mermaid": "Reading physical signs requires seeing their form and placement, not a list of labels."
+          }
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Post-Mortem: Iraq Weapons Estimate, 2002",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Collection gap",
+            "Alternative analysis",
+            "Hindsight bias"
+          ],
+          "target_mental_model": "Audit a flawed estimate with the chapter's checks and write a better judgment using only information available at the time.",
+          "likely_misconceptions": [
+            "The correct answer was obvious at the time"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Law and Treaties Without a World Sovereign",
+      "summary": "International law works through consent, reciprocity, reputation, and lawful self-help rather than a global police force, and agreements can erode or end in distinct ways.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Where International Obligations Come From",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Treaty",
+            "Customary international law",
+            "State consent"
+          ],
+          "target_mental_model": "Determine whether an obligation rests on a treaty, on custom, or on neither, and which states it binds.",
+          "likely_misconceptions": [
+            "UN General Assembly resolutions are binding legislation",
+            "A treaty binds non-parties simply because most states joined it"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Compliance Without a Police Force",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Reciprocity",
+            "Reputation cost",
+            "Countermeasure"
+          ],
+          "target_mental_model": "Given a violation, predict which states can respond with which lawful tools and whether the cost is large enough to change the violator's behavior.",
+          "likely_misconceptions": [
+            "International law has a sovereign enforcer like domestic courts and police",
+            "Without an enforcer, international law never changes behavior"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A domestic judgment carried out by an officer seizing property, beside an international award where the officer's place is empty and other states decide whether to apply pressure.",
+            "why_not_mermaid": "The missing enforcer is clearest as a visible gap in an otherwise parallel scene."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Courts and Tribunals: Borrowed Jurisdiction",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Consent to jurisdiction",
+            "Binding judgment versus advisory opinion",
+            "Non-participation"
+          ],
+          "target_mental_model": "Decide whether a body can hear a case, whether its answer binds, and what happens when a party stays away, comparing the ICJ, UNCLOS arbitration, and the ICC.",
+          "likely_misconceptions": [
+            "Refusing to participate voids a ruling",
+            "Any state can take any other to the International Court of Justice"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Law of the Sea: Zones and Features",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch05.it01",
+            "Reading a labeled map and a simple table"
+          ],
+          "concepts_introduced": [
+            "Territorial sea",
+            "Exclusive economic zone",
+            "Maritime feature status"
+          ],
+          "target_mental_model": "Given a coast and a feature, determine which zones it generates and what rights a claimant holds in each.",
+          "likely_misconceptions": [
+            "Building on a reef gives it a 200-nautical-mile zone",
+            "An exclusive economic zone is sovereign territory"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A coast-to-ocean cross-section with 12 and 200 nautical mile limits and an island, a rock, and a low-tide elevation, each showing which zones it generates.",
+            "why_not_mermaid": "Distance bands and tide levels are spatial quantities a flowchart cannot depict."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "The South China Sea Arbitration",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Arbitral award",
+            "Historic-rights claim",
+            "Legal entitlement versus physical control"
+          ],
+          "target_mental_model": "Separate what the 2016 award decided from what it could not decide, and explain why control at sea can diverge from the ruling.",
+          "likely_misconceptions": [
+            "The award decided who owns the disputed islands and reefs",
+            "A favorable award enforces itself"
+          ],
+          "spiral_links": [
+            "ch03.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "When Treaties Break Down",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Material breach",
+            "Withdrawal clause",
+            "Suspension",
+            "Expiry"
+          ],
+          "target_mental_model": "Classify how an agreement is ending, using the ABM withdrawal, the INF breach dispute, and New START's suspension and 2026 expiry, and predict the strategic effects.",
+          "likely_misconceptions": [
+            "Leaving a treaty is always illegal",
+            "A treaty's collapse automatically starts an arms race"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Verification and Arms Control",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it06",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Verification",
+            "Breakout time",
+            "Political commitment versus treaty"
+          ],
+          "target_mental_model": "Predict what cheating an inspection regime would catch, how fast, and whether detection would deter it, contrasting a treaty with the 2015 Iran nuclear deal.",
+          "likely_misconceptions": [
+            "Verification must be perfect to be worthwhile",
+            "An agreement without inspections constrains as much as one with them"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Security Institutions as Contrasting Designs",
+      "summary": "The UN, NATO, ASEAN, and African Union distribute votes, obligations, and capabilities differently, so member power passes through each in a different way.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Who Decides, by What Rule, With What Tools",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Decision rule",
+            "Delegated authority",
+            "Means of implementation"
+          ],
+          "target_mental_model": "For any multilateral body, predict when it can act by asking who decides, under what voting rule, and whose forces or money carry out the decision.",
+          "likely_misconceptions": [
+            "Multilateral bodies act independently of member power",
+            "Multilateral bodies are mere puppets with no effect of their own"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One proposal in three rooms: a single veto card stops it, it passes only if no seat objects, or weighted vote stacks carry it past a line.",
+            "why_not_mermaid": "Identical inputs meeting different rules side by side make the design difference visible."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "UN Security Council: The Veto by Design",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Permanent-member veto",
+            "Chapter VII resolution",
+            "General Assembly alternative route"
+          ],
+          "target_mental_model": "From permanent members' interests, predict whether the Council can act, using Korea 1950, Libya 2011, and Ukraine 2022, and what the Assembly can still do if it cannot.",
+          "likely_misconceptions": [
+            "The veto is a malfunction rather than a deliberate design choice",
+            "The UN has a standing army it can deploy on its own"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The Law on Using Force",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Prohibition on force",
+            "Self-defense",
+            "Council authorization"
+          ],
+          "target_mental_model": "Classify a military action as claimed self-defense, authorized, or neither, and identify the disputed facts and legal readings that decide it.",
+          "likely_misconceptions": [
+            "Claiming self-defense makes a use of force lawful",
+            "Any state may use force to punish a breach of international law"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "NATO: Consensus, Article 5, and Allied Forces",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Article 4 consultation",
+            "Integrated command",
+            "National force contribution"
+          ],
+          "target_mental_model": "Predict what an incident obliges each ally to do and where politics rather than text decides, using the post-9/11 invocation and France's 1966 exit from the integrated command.",
+          "likely_misconceptions": [
+            "NATO's military power belongs to the organization rather than its members"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "ASEAN: Consensus and Non-Interference",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Non-interference",
+            "ASEAN centrality",
+            "Dialogue forum function"
+          ],
+          "target_mental_model": "Predict what ASEAN can do when interests diverge, using the 2012 failed joint communiqué and the South China Sea Code of Conduct talks that missed their 2026 target.",
+          "likely_misconceptions": [
+            "A forum that cannot reach consensus has no function"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "African Union: Power to Intervene on Paper",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Article 4(h) intervention",
+            "Peace and Security Council",
+            "Suspension for unconstitutional change"
+          ],
+          "target_mental_model": "Compare the AU's written powers with its practice in Burundi 2015-16 and predict whether consent, capacity, or funding binds in a new crisis.",
+          "likely_misconceptions": [
+            "A written right to intervene means the organization will intervene"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Economic Institutions, Interdependence, and Coercion",
+      "summary": "The EU, WTO, IMF, and APEC show how economic ties create rules and leverage without guaranteeing peace.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "EU: Pooled Sovereignty and Supranational Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Supranationalism",
+            "Qualified majority voting",
+            "Primacy of EU law"
+          ],
+          "target_mental_model": "Predict which EU decisions one member can block and which bind it against its vote, and contrast this with ASEAN.",
+          "likely_misconceptions": [
+            "The EU decides everything by unanimity",
+            "EU law binds members no differently from an ordinary treaty"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "WTO: Disputes and the Missing Appeal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch05.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Dispute panel",
+            "Authorized retaliation",
+            "Appeal into the void"
+          ],
+          "target_mental_model": "Trace a trade dispute to its remedy and predict how the non-functioning Appellate Body and the interim appeal arrangement change each side's incentives.",
+          "likely_misconceptions": [
+            "The WTO can fine a country or force it to change its law"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "IMF: Weighted Votes and Conditions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "Basic arithmetic including fractions and percentages"
+          ],
+          "concepts_introduced": [
+            "Quota-weighted voting",
+            "Supermajority blocking power",
+            "Loan conditionality"
+          ],
+          "target_mental_model": "From voting shares and thresholds, derive who can block a decision and predict how major shareholders' interests can shape lending terms.",
+          "likely_misconceptions": [
+            "Each IMF member has one equal vote",
+            "IMF lending decisions are purely technical"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "APEC: Voluntary Commitments Among Economies",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Non-binding commitment",
+            "Member economy",
+            "Peer pressure"
+          ],
+          "target_mental_model": "Predict what an APEC leaders' declaration can and cannot change, and why a forum without legal obligations can still shape behavior.",
+          "likely_misconceptions": [
+            "A leaders' declaration is a binding treaty"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Eight Designs Side by Side",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it04",
+            "ch06.it05",
+            "ch06.it06",
+            "ch07.it01",
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Binding-to-voluntary spectrum",
+            "Blocking power",
+            "Forum choice"
+          ],
+          "target_mental_model": "Place the UN, NATO, ASEAN, AU, EU, WTO, IMF, and APEC from memory by bindingness and blocking power, and predict which forum a state would choose in a new dispute.",
+          "likely_misconceptions": [
+            "Stronger legal obligation is always better design",
+            "Institutions are interchangeable stages that yield the same outcome"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Does Trade Prevent War?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Opportunity cost of war",
+            "Trade expectations",
+            "Asymmetric dependence",
+            "Reverse causation"
+          ],
+          "target_mental_model": "Using 1914 and Japan 1941, predict whether trade ties and expectations about them restrain, matter little, or add pressure to act, and state how contested the evidence is.",
+          "likely_misconceptions": [
+            "Trade interdependence prevents war",
+            "Trade has no bearing on war"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two houses linked by water pipes with shut-off valves, first with valves split evenly, then mostly held by one side as it announces closure.",
+            "why_not_mermaid": "Who holds the valve and what closure would cost are tangible relations that make asymmetric dependence felt."
+          }
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Sanctions and Weaponized Networks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Economic compellence",
+            "Network chokepoint",
+            "Target adaptation"
+          ],
+          "target_mental_model": "Predict whether economic pressure will change a target's behavior from its stakes, substitutes, partners, and the sender's own costs.",
+          "likely_misconceptions": [
+            "Sanctions that cause heavy economic pain reliably change behavior"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Integrated Judgment on Unseen Cases",
+      "summary": "Theory labels arrive only after their mechanisms are familiar, and learners then assess unfamiliar cases end to end without scaffolding.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Naming the Lenses: Realism and Liberal Institutionalism",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch07.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Realism",
+            "Liberal institutionalism"
+          ],
+          "target_mental_model": "Recast familiar mechanisms as each school's predictions and derive where the two would disagree about a new case.",
+          "likely_misconceptions": [
+            "A school of thought is a proven description of the world rather than a partial model"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch06.it01",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Norms, Identity, and Leaders",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Constructivism",
+            "Norms and identity",
+            "Leader-level explanation"
+          ],
+          "target_mental_model": "State what norm-based and leader-based accounts predict that power and institution accounts miss, and what evidence would test each.",
+          "likely_misconceptions": [
+            "Norms are only rhetoric and never constrain action"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One crisis scene viewed through three lenses that sharpen force balances, rules and ties, or identities respectively, while blurring the rest.",
+            "why_not_mermaid": "Selective focus conveys that each school is partial better than a comparison grid."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "The Full Crisis Assessment",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it04",
+            "ch03.it08",
+            "ch04.it05",
+            "ch05.it06",
+            "ch07.it05",
+            "ch07.it07",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Assessment protocol",
+            "Scenario branches",
+            "Scenario signposts"
+          ],
+          "target_mental_model": "Produce from a blank page an assessment of stakes, credibility, escalation paths, off-ramps, legal and institutional constraints, and an estimate with likelihood and confidence.",
+          "likely_misconceptions": [
+            "A good assessment delivers one certain forecast"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Unseen Case: Crisis and Alliance Dispute",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Analogy testing",
+            "Counter-estimate"
+          ],
+          "target_mental_model": "Assess a fresh crisis with an intra-alliance split, test the tempting historical analogy, and defend the judgment against a self-drafted counter-estimate.",
+          "likely_misconceptions": [
+            "The most familiar historical analogy settles the new case"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it08",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Unseen Case: Treaty Standoff and Intelligence Estimate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Estimate critique",
+            "Revision on new reporting"
+          ],
+          "target_mental_model": "Critique a supplied estimate of a treaty standoff, expose its weakest assumption, and revise the judgment with reasons when new reporting arrives.",
+          "likely_misconceptions": [
+            "Changing an estimate after new evidence shows weak analysis"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
