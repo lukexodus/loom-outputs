@@ -1,0 +1,268 @@
+{
+  "topic": "legal_reasoning_property_regulatory_design",
+  "label": "Legal Reasoning, Property & Regulatory Design",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Toolkit: Reading Rules, Counting Risk, Predicting Choices",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "'No Parking, $50 Fine': The Anatomy of a Rule"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Refund 'If Damaged and Unused': AND, OR, UNLESS"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Loud Party Next Door: Who Writes, Decides, and Enforces"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Last Tenant's Case and Yours: Precedent and Analogy"
+        },
+        {
+          "item_index": 5,
+          "item_title": "100 Parcels Shipped, 3 Broken: Risk as Counting"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Risk the Ticket or Pay the Garage: Incentives at the Margin"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Selling a Used Bike: Gains From Exchange"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Rules Meet Behavior: The Three-Question Audit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same Sign, Two Streets: Law on Paper vs Law in Action"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Borrowed Camera Falls in the River: Who Bears the Loss?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "'No Vehicles in the Park': Purpose, Gaps, and Loopholes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "'Speed Limit 40' vs 'Drive Reasonably': Rules and Standards"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Gym Waiver: Your First Three-Question Audit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Fighting Over Words: Formation and Ambiguity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "'Deal, 200 for the Laptop': When Does a Promise Bind?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Two Ships Named Peerless: Diagnosing Ambiguity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Counts as 'Chicken'? Text, Context, and Tie-Breakers"
+        },
+        {
+          "item_index": 4,
+          "item_title": "'The Salesman Promised Free Repairs': What the Signed Paper Shuts Out"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stress-Testing a Delivery Clause: Who Will Exploit the Second Reading?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Contracts as Risk-Allocation Machines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Caterer and the Power Cut: Gaps and Default Rules"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Flooded Warehouse, Faulty Pump: Force Majeure and Warranties"
+        },
+        {
+          "item_index": 3,
+          "item_title": "An Injured Guest Sues the Venue: Indemnities and Liability Caps"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Fully Covered Rental Car: When Protection Changes Behavior"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Supplier Gets a Better Offer: Remedies for Breach"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Non-Refundable Deposit: Penalties, Unfair Terms, and Bluff Clauses"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Property as a Bundle: Access, Easements, and Shared Land",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One House, Four Claimants: Property as a Bundle of Rights"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Shared Driveway: Easement or Mere Permission?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Landlocked Lot: Rights That Arise Without Paper"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Twenty Years Across the Field: Long Use and Adverse Possession"
+        },
+        {
+          "item_index": 5,
+          "item_title": "From Footpath to Delivery Trucks: Scope and End of an Easement"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Buyer Who Never Saw the Path: Records and Notice"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Colliding Uses: Nuisance, Bargaining, and Takings",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Welding Shop Beside a Music School: Nuisance"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Paying the Neighbor for Quiet: Bargaining and Transaction Costs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Shut the Cement Plant or Make It Pay? Property vs Liability Rules"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Last House in the Road's Path: Holdouts and Eminent Domain"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Beach Lot You May Not Build On: Regulatory Takings"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Accidents: Liability Rules as Prices on Harm",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Slip on a Wet Shop Floor: The Building Blocks of Negligence"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Unattended Barge: Deriving the Reasonable-Care Test"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Reservoir That Flooded a Mine: Strict Liability"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Skier Hits Snow Cannon: Victim Care, Shared Fault, and Waivers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Dropped Match, Burned Block: How Far Does Causation Reach?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Broke Contractor: When Liability Fails to Bite"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Designing Regulation: Tools, Rulemaking, and Capture",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Tannery, a River, and No Lawsuit: Why Regulate"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Mandate the Filter, Cap the Smoke, or Label the Box?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Two Factories, Unequal Cleanup Costs: Fees and Tradable Caps"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Ride-Hailing Rule Fight: Delegation, Comment, and Review"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Three Industry Teams, Millions of Absent Buyers: Regulatory Capture"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Real Enforcement: Deterrence, Gaming, and Cold Audits",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Dumping Waste at Night: Deriving the Expected Penalty"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Vendor Ban That Emptied the Registry: When Stricter Backfires"
+        },
+        {
+          "item_index": 3,
+          "item_title": "One Firm Becomes Three: Gaming Thresholds and Metrics"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Five Inspectors, 2,000 Kitchens: Enforcing on a Budget"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Warning, Fine, Shutdown: The Enforcement Ladder"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cold Audit I: A New Lease Clause and a New Boundary Fight"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Cold Audit II: A New Liability Rule and Agency Regulation"
+        }
+      ]
+    }
+  ]
+}

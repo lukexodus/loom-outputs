@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-legal_reasoning_property_regulatory_design",
+  "topic_slug": "legal_reasoning_property_regulatory_design",
+  "topic_label": "Legal Reasoning, Property & Regulatory Design",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch00": "base",
+        "ch01": "base",
+        "ch02": "case_scene",
+        "ch03": "mechanism_model",
+        "ch04": "land_plan",
+        "ch05": "base",
+        "ch06": "case_scene",
+        "ch07": "regulatory_system",
+        "ch08": "regulatory_system"
+      },
+      "rationale": "One shared schematic language lets a novice learn the visual code once (boundary, contested right, water, harm, parties) and reuse it in every chapter. Child profiles change only viewpoint, level of detail and composition to suit four tasks: reading case facts, reading a mechanical analogy, reading land rights in space, and tracing regulatory observation and behavior. Contrasting cases hold geometry, viewpoint and scale constant so that the legally relevant difference is the main visible change."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Legal Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector instructional illustration with simple geometric forms and restrained detail",
+        "palette": [
+          "`#FFFFFF` background",
+          "`#222222` ink and outlines",
+          "`#E8E4DC` neutral ground and buildings",
+          "`#9A9A9A` secondary context",
+          "`#E69F00` contested right, rule or focal feature",
+          "`#56B4E9` water",
+          "`#0072B2` first party",
+          "`#009E73` second party",
+          "`#D55E00` harm, damage or blockage"
+        ],
+        "lighting_mood": "Even, neutral, shadow-free; calm and non-judgmental",
+        "composition": "One teaching point per image. Focal relationship largest and highest in contrast. Labels placed directly beside their referents, using short leader lines only when needed. Comparisons use equal-sized panels with matched viewpoint, scale and object positions, read left to right. Generous white space. Must remain legible at mobile width.",
+        "linework_texture": "Uniform clean dark outlines, flat fills, no surface texture. Hatching and line style duplicate every meaning carried by color.",
+        "typography_policy": "Short labels only (<=5 words, English), horizontal sans-serif, high contrast. Include only supplied labels and text named in the subject. No titles, captions or paragraphs inside images.",
+        "recurring_elements": [
+          "Property boundary: dashed dark line",
+          "Right of way or access strip: amber fill with diagonal hatching",
+          "Movement or flow: solid arrow in the direction of travel",
+          "Harm or blockage: vermillion outline with a distinct burst or bar shape",
+          "People: simple faceless figures distinguished by role prop, silhouette and position",
+          "Same party keeps the same color across panels of one image"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Decorative borders, ornaments or background scenery",
+          "Gavels, scales of justice, courthouse columns and other legal cliches",
+          "Gradients, glossy 3D rendering or photorealism",
+          "Detached legends or numbered keys",
+          "Meaning conveyed by color alone",
+          "Checkmarks, crosses or winner and loser cues that pre-decide the legal question",
+          "Invented text, pseudo-lettering or extra signage"
+        ],
+        "rationale": "Coherence and spatial contiguity keep working memory on the legal distinction. The colorblind-aware palette with redundant patterns gives each recurring concept a stable appearance."
+      },
+      {
+        "id": "case_scene",
+        "name": "Case Facts Scene",
+        "extends": "base",
+        "medium": "Flat vector scene or cross-section with slightly richer physical detail and light tonal layering",
+        "palette": null,
+        "lighting_mood": "Soft, even daylight; flat cool overcast where the subject specifies winter",
+        "composition": "Clear foreground, action and context layers. Causal chain readable in a single sweep. Physically plausible relative positions. Two same-named or competing objects receive equal size and emphasis. Cross-sections use a level ground line and an uninterrupted traceable path.",
+        "linework_texture": null,
+        "typography_policy": "Short labels only (<=5 words, English). Names painted on objects are spelled exactly as given. Documents show one legible key term, with all other writing as plain ruled lines.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Cinematic drama, heavy shadows or sepia nostalgia",
+          "Crowd or cargo detail that competes with the causal objects",
+          "Period details where the subject names no era",
+          "Invented dates, flags, names or document wording",
+          "Depicting injury or impact on people"
+        ],
+        "rationale": "Cases need concrete physical referents before abstraction, but only details that bear on reference, causation or control."
+      },
+      {
+        "id": "mechanism_model",
+        "name": "Tabletop Mechanism Model",
+        "extends": "base",
+        "medium": "Flat vector cutaway and simple isometric models of tangible mechanisms",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Each analogy is one physically workable object. Parts that map to legal ideas are separated, amber-highlighted and labeled in place. Flow paths are continuous, with one arrow per distinct route. Literal fact scenes use matched side-by-side panels.",
+        "linework_texture": "Crisp outlines with section hatching on cut surfaces; no material texture",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Surreal or personified objects",
+          "Extra pipes, gears or parts with no legal counterpart",
+          "Mixing a second metaphor into the same image"
+        ],
+        "rationale": "A visibly workable mechanism supports analogy mapping: each part the learner sees corresponds to one element of the rule."
+      },
+      {
+        "id": "land_plan",
+        "name": "Parcel Rights Plan",
+        "extends": "base",
+        "medium": "Simplified site plan, top-down or high-angle cutaway as the subject specifies",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Parcel is the dominant shape with its whole boundary visible. Roads and neighbors give orientation only. Each right occupies a distinct traceable area or line. Buried features appear as section cutaways. Before and after plans are geometrically identical, with only owner labels changed. Sightline limits are shown by actual building placement.",
+        "linework_texture": "Consistent plan linework: solid building outlines, dashed boundaries, long-dash buried pipes, hatched access strips, stippled worn paths",
+        "typography_policy": null,
+        "recurring_elements": [
+          "Property boundary: dashed dark line",
+          "Access or crossing strip: amber with diagonal hatching",
+          "Exclusively occupied area: fenced outline with cross-hatching",
+          "Water pipe: sky-blue line in a sectioned trench",
+          "Same house and road symbols across all plans"
+        ],
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Survey measurements, coordinates or compass ornaments",
+          "Landscaping that hides boundaries or paths",
+          "Changes of geometry between paired plans"
+        ],
+        "rationale": "Stable map conventions let learners see that rights attach to places, can overlap, and are distinct from ownership of the whole parcel."
+      },
+      {
+        "id": "regulatory_system",
+        "name": "Civic Systems View",
+        "extends": "base",
+        "medium": "Flat vector side-view or elevated axonometric scene with small repeated figures and buildings",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Actors, activity and observation points are spatially separate and visible together. Inspector keeps an identical silhouette and route. What each observer can see is indicated by a pale sightline wedge. Numerical asymmetry is shown through true differences in figure count and coin size. Paired districts share one base drawing.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "Inspector: same first-party blue figure with clipboard",
+          "Observation: pale sightline wedge or magnifying glass",
+          "Behavior shift: solid arrow",
+          "Hidden activity: fully drawn, placed outside the inspector's sightline"
+        ],
+        "aspect_ratio": null,
+        "avoid": [
+          "Villain or hero caricatures of regulators, firms or vendors",
+          "Dense crowds that merge into texture",
+          "National flags, real agency seals or brand marks",
+          "Implying that unobserved activity has stopped"
+        ],
+        "rationale": "Regulatory design depends on who can see what, who shows up and where behavior moves, so position and visibility carry the explanation."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it03.v1",
+      "unit_id": "ch00.it03",
+      "chapter_index": 0,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_toolkit_reading_rules_counting_risk_predicting_choices/03_the_loud_party_next_door_who_writes_decides_and_enforces.md",
+      "attachment_rel_base": "chapters/00_toolkit_reading_rules_counting_risk_predicting_choices/Attachments/ch00_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that different people hold different rights over the same piece of land.",
+        "subject": "Top-down view of one residential lot with a fenced boundary, a house in the middle, a narrow side path running from a small back house behind the lot, across the lot, to the street in front",
+        "composition_notes": "Flat plan view. Lot boundary clearly outlined. Side path highlighted in a distinct tone, starting at the back house and ending at the street. Leader lines point to the lot boundary, the main house, the path, and the back house.",
+        "labels": [
+          "Olive owns the lot",
+          "Rosa rents the house",
+          "Sam may cross here",
+          "Sam's home",
+          "Street"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One lot, several rights: owning, living in, and crossing are held by different people.",
+        "alt": "Plan of a lot owned by Olive with a house rented by Rosa and a side path that Sam, who lives behind the lot, may use to reach the street.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it04.v1",
+      "unit_id": "ch00.it04",
+      "chapter_index": 0,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_toolkit_reading_rules_counting_risk_predicting_choices/04_the_last_tenants_case_and_yours_precedent_and_analogy.md",
+      "attachment_rel_base": "chapters/00_toolkit_reading_rules_counting_risk_predicting_choices/Attachments/ch00_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two identical-looking worn carpet strips can have different causes and therefore different legal arguments.",
+        "subject": "Two identical apartment hallways side by side, each with a beige carpet and the same worn strip. Left: a resident walking in socks, with a multi-year calendar. Right: a resident pushing a heavily loaded hand cart, with a few-month calendar.",
+        "composition_notes": "Two equal panels with matching camera angle and matching strip. Leader lines point to each strip and cause. A verdict label sits beneath each panel.",
+        "labels": [
+          "Same worn strip",
+          "Years of walking",
+          "Months of cart hauling",
+          "Follow Ota",
+          "Distinguish Ota"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The marks match, but the facts that produced the first result do not.",
+        "alt": "Two matching hallways with identical worn carpet strips, one caused by years of walking and one by months of pushing a loaded cart.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_rules_meet_behavior_the_threequestion_audit/01_same_sign_two_streets_law_on_paper_vs_law_in_action.md",
+      "attachment_rel_base": "chapters/01_rules_meet_behavior_the_threequestion_audit/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that an identical written rule can sit beside very different behavior when follow-through differs.",
+        "subject": "Two similar city street segments side by side, each with the exact same sign reading NO PARKING $50 FINE. On the left, a parking warden writes a ticket for one stopped car and the rest of the curb is empty. On the right, no warden is present and a row of cars is parked along the curb beneath the sign.",
+        "composition_notes": "Split view with matching camera angle, street width, buildings, daylight and sign position, so the only salient differences are the warden and the parked cars. Signs large and legible, with identical wording. Direct leader lines to labeled parts.",
+        "labels": [
+          "Identical $50 sign",
+          "Patrolled street",
+          "Warden writing ticket",
+          "Clear curb",
+          "Unpatrolled street",
+          "Parked cars"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same words on both signs; different follow-through and different curbs.",
+        "alt": "Two matching streets with identical no-parking signs. The patrolled street has a warden ticketing a car and an otherwise clear curb. The unpatrolled street has no warden and a line of parked cars.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_fighting_over_words_formation_and_ambiguity/02_two_ships_named_peerless_diagnosing_ambiguity.md",
+      "attachment_rel_base": "chapters/02_fighting_over_words_formation_and_ambiguity/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Make failure of reference physical: one name in a contract points to two separate ships, and each party pictured only one.",
+        "subject": "A mid-19th-century cotton sale contract in the foreground naming the ship Peerless. Behind it, Bombay harbor holds two clearly separate sailing cargo ships, each with PEERLESS painted on the hull, with cotton bales on the quay.",
+        "composition_notes": "Contract at bottom center with two leader lines branching from the word Peerless, one to each ship. October ship on the left, tagged as the buyers' choice. December ship on the right, tagged as carrying the seller's cotton. Different hull colors so they read as two vessels. Illustrative, not a historical likeness.",
+        "labels": [
+          "Contract: \"ex Peerless\"",
+          "Peerless, sailed October",
+          "Peerless, sailed December",
+          "Buyers meant this ship",
+          "Seller's cotton was here"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One name, two ships. They are shown side by side for comparison, but sailed two months apart.",
+        "alt": "A cotton contract naming the Peerless, with lines leading to two different ships of that name: an October ship the buyers meant and a December ship carrying the seller's cotton.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_contracts_as_riskallocation_machines/01_the_caterer_and_the_power_cut_gaps_and_default_rules.md",
+      "attachment_rel_base": "chapters/03_contracts_as_riskallocation_machines/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that default rules show through gaps while mandatory rules override written terms.",
+        "subject": "Cutaway view of a floor: a solid base floor, loose tiles laid on it with one tile missing so the base shows through, and a steel plate bolted over one tile so the tile beneath has no effect on the walking surface.",
+        "composition_notes": "Side-angled cutaway with three clearly separated layers and direct leader lines from each label to its part.",
+        "labels": [
+          "Written terms",
+          "Gap",
+          "Default rule",
+          "Mandatory rule"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Defaults lie beneath the written terms; mandatory rules sit on top of them.",
+        "alt": "A tiled floor where a missing tile exposes a base layer labeled default rule, and a bolted steel plate labeled mandatory rule covers one written tile.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_contracts_as_riskallocation_machines/02_flooded_warehouse_faulty_pump_force_majeure_and_warranties.md",
+      "attachment_rel_base": "chapters/03_contracts_as_riskallocation_machines/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast a flood that blocks delivery with a flood caused by a defective delivered pump.",
+        "subject": "Two side-by-side scenes: left, river water filling a supplier's storeroom around an undelivered crated pump; right, a buyer's warehouse filling with water beside an installed pump with a cracked seal.",
+        "composition_notes": "Equal left and right panels with a clear divider; direct leader lines to each label; water visibly comes from the river on the left and from the failed pump area on the right.",
+        "labels": [
+          "Flood blocks delivery",
+          "Undelivered pump",
+          "Defect causes flood",
+          "Cracked seal"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: ask about excuse. Right: ask about the promise.",
+        "alt": "Left, a river floods a storeroom holding a crated pump. Right, an installed pump with a cracked seal sits in a flooded warehouse.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_contracts_as_riskallocation_machines/03_an_injured_guest_sues_the_venue_indemnities_and_liability_caps.md",
+      "attachment_rel_base": "chapters/03_contracts_as_riskallocation_machines/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that capped loss above the rim spills back to the venue, while carved-out loss bypasses the rim and stays with the organizer.",
+        "subject": "A jug representing a guest's claim pours water into two routes. One route fills the organizer's bucket, which has a clearly marked rim; excess water spills over into a shallow tray on the venue's side. The other route is a separate pipe that bypasses the bucket and flows into a large open tank on the organizer's side.",
+        "composition_notes": "Side view, left to right. Jug at top center. Venue's tray at lower left, organizer's bucket at center, organizer's tank at right. Draw a visible dividing line between the venue side and the organizer side. Water visibly overflows the bucket rim toward the venue. Direct leader lines to labels. No numbers, people, or decoration.",
+        "labels": [
+          "Guest's claim",
+          "Organizer's bucket",
+          "Cap: the rim",
+          "Overflow: venue bears it",
+          "Carve-out pipe",
+          "Organizer's uncapped tank"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The cap sends excess back to the venue; the carve-out pipe goes around the cap.",
+        "alt": "Water representing a claim splits into two streams. One fills the organizer's bucket and overflows its rim into the venue's tray. The other runs through a pipe around the bucket into an open tank on the organizer's side.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/01_one_house_four_claimants_property_as_a_bundle_of_rights.md",
+      "attachment_rel_base": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that different people hold different rights that overlap on the same physical parcel.",
+        "subject": "A cutaway three-quarter view of one residential parcel: a single house with its back room visibly opened to show a rented bedroom, a driveway running along one side toward a neighboring garage just past the boundary, and a water pipe shown in section buried under the side yard and leading to the neighbor's lot. A dashed line marks the parcel boundary.",
+        "composition_notes": "One continuous scene, not separate panels. Direct leader lines from each label to its part. The lender label points to the dashed outline around the entire parcel to show its claim covers everything. The neighbor's garage sits outside the boundary. Plain background, no decorative elements, no other text.",
+        "labels": [
+          "House: Olivia owns",
+          "Back room: Theo rents",
+          "Driveway: Olivia and Nadia",
+          "Buried pipe: Nadia's",
+          "Whole parcel: bank's claim",
+          "Property boundary"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One parcel, four claimants: the rights overlap in the same space.",
+        "alt": "Cutaway of a house and yard. The house is labeled as Olivia's, its back room as rented by Theo, the driveway as used by Olivia and Nadia, a buried pipe as Nadia's, and the whole bounded parcel as subject to the bank's claim.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/02_the_shared_driveway_easement_or_mere_permission.md",
+      "attachment_rel_base": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a right of crossing written for the lots stays on the same strip when both owners change.",
+        "subject": "Two matching top-down land plans side by side. Each shows a road along the bottom edge, a front lot touching the road, and a back lot directly behind it. A narrow shaded strip runs along one side of the front lot from the back lot to the road. The left plan shows the original owners Ana (front) and Ben (back). The right plan shows the later owners Carla (front) and Dino (back). Lot shapes and strip are identical in both.",
+        "composition_notes": "Flat plan view, left panel 'before sale', right panel 'after sale', one arrow between panels. The strip lies wholly inside the front lot boundary and has the same position in both panels. Direct leader lines to labels.",
+        "labels": [
+          "Road",
+          "Front lot: burdened",
+          "Back lot: benefited",
+          "Crossing strip",
+          "Before: Ana, Ben",
+          "After: Carla, Dino"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Under Note E, the people change but the strip and the two lots' roles do not.",
+        "alt": "Two identical plans of a back lot reaching the road by a shaded strip across a front lot. The owners are Ana and Ben before the sales and Carla and Dino after.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/04_twenty_years_across_the_field_long_use_and_adverse_possession.md",
+      "attachment_rel_base": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast merely crossing another's land with occupying part of it as an owner would.",
+        "subject": "Simple overhead view of one large field, a neighbor's house just outside its boundary, a road with a bus stop on the far side, a worn footpath cutting across one corner of the field, and a separate narrow fenced vegetable strip along the shared boundary inside the field.",
+        "composition_notes": "Flat top-down schematic. Footpath runs from the house to the road. Fenced strip is clearly enclosed and separate from the path. Direct leader lines to each label.",
+        "labels": [
+          "Rosa's field",
+          "Ben's house",
+          "Path: Ben crosses",
+          "Strip: Ben occupies",
+          "Road"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Two kinds of long use on one field: passing over it, and holding part of it.",
+        "alt": "Overhead view of Rosa's field with a footpath crossing one corner from Ben's house to the road, and a separate fenced vegetable strip that Ben occupies along the boundary.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it06.v1",
+      "unit_id": "ch04.it06",
+      "chapter_index": 4,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/06_the_buyer_who_never_saw_the_path_records_and_notice.md",
+      "attachment_rel_base": "chapters/04_property_as_a_bundle_access_easements_and_shared_land/Attachments/ch04_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how physical features of land can warn a buyer about another person's right before any document is read.",
+        "subject": "Angled overhead view of two neighboring houses separated by a fence. A clearly worn gravel path starts at the neighbor's back door, passes through a gate in the fence, crosses the back yard of the house being sold, and reaches a street with a bus stop. The front of the sold house faces away from the path, so the path cannot be seen from the front.",
+        "composition_notes": "Path is the most prominent line in the scene. Direct leader lines to each labeled part. Plain background, no people, no decorative detail.",
+        "labels": [
+          "House being sold",
+          "Neighbor's house",
+          "Worn gravel path",
+          "Gate in fence",
+          "Bus stop",
+          "Front view only"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The front view shows nothing; a walk around the back shows a reason to ask.",
+        "alt": "Two houses with a worn path running from the neighbor's door through a fence gate, across the back yard of the house for sale, to a bus stop.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/02_paying_the_neighbor_for_quiet_bargaining_and_transaction_costs.md",
+      "attachment_rel_base": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the effort of making a deal grows sharply when many people must be found, brought to agree, and paid, compared with two neighbors talking over one fence.",
+        "subject": "Two side-by-side scenes. Left: two neighbors calmly talking across a low backyard fence, one holding a single sheet of paper. Right: one factory with a smoking chimney facing a wide hillside dotted with many separate houses, with a single factory representative at the foot of the hill holding a thick stack of papers, some doors open, some shut, some windows dark, and winding separate paths to each house.",
+        "composition_notes": "Equal-width panels with a clear divider. Left panel uncluttered with one short direct line between the two people. Right panel shows many long branching paths from the representative to separate houses so the friction is visible. Direct leader lines from labels to the relevant parts. No money figures, charts, or extra text.",
+        "labels": [
+          "One neighbor, one deal",
+          "One factory",
+          "Many households",
+          "Find them all",
+          "Get everyone to agree",
+          "Split and pay"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same kind of conflict, very different cost of reaching a deal.",
+        "alt": "Left: two neighbors talk over a fence with one sheet of paper. Right: a factory representative faces a hillside of many scattered houses, with a separate path to each and a thick stack of papers.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it03.v1",
+      "unit_id": "ch05.it03",
+      "chapter_index": 5,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/03_shut_the_cement_plant_or_make_it_pay_property_vs_liability_rules.md",
+      "attachment_rel_base": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/Attachments/ch05_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Contrast three ways a right can be protected by showing whether and how another person may get through to it.",
+        "subject": "Three side-by-side paths to the same small plot of land. Left: a locked gate with the landholder holding the key while a visitor negotiates. Middle: a toll gate where a visitor drops coins into a box whose price sign is set by a judge figure, and the landholder cannot stop them. Right: a solid wall with no gate, a visitor offering money and the landholder willing, both unable to pass it.",
+        "composition_notes": "Three equal panels, left to right, same plot of land behind each barrier, short leader lines to labels, flat clean style, no extra scenery.",
+        "labels": [
+          "Locked gate: ask first",
+          "Owner holds key",
+          "Toll gate: pay, pass",
+          "Court sets toll",
+          "Wall: no sale"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Property rule, liability rule, inalienability: who can open the way, and at whose price?",
+        "alt": "Three panels showing a locked gate opened only by the landholder, a toll gate with a court-set price, and a solid wall that blocks any sale.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/05_the_beach_lot_you_may_not_build_on_regulatory_takings.md",
+      "attachment_rel_base": "chapters/05_colliding_uses_nuisance_bargaining_and_takings/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that three rules remove different things from the same owned lot.",
+        "subject": "The same rectangular beach lot drawn three times: with a public walking strip across it, with no building allowed, and with a low one-storey house.",
+        "composition_notes": "Three equal panels, identical lot outline and shoreline in each. Panel one shows walkers on a highlighted strip. Panel two shows an empty lot with a house outline crossed out. Panel three shows a one-storey house with a faded second storey above it. One leader-line label per panel and one shared ownership label.",
+        "labels": [
+          "Public path: outsiders enter",
+          "House ban: use gone",
+          "Height limit: use reduced",
+          "Deed stays with you"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same owner, same deed, three different things removed.",
+        "alt": "Three views of one beach lot showing a public path, a total building ban, and a one-storey height limit.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_accidents_liability_rules_as_prices_on_harm/02_the_unattended_barge_deriving_the_reasonablecare_test.md",
+      "attachment_rel_base": "chapters/06_accidents_liability_rules_as_prices_on_harm/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Give physical referents to the cost of a watch, the chance of harm and the size of the loss before symbols appear.",
+        "subject": "Illustrative 1940s winter harbor: a cargo barge loaded with flour sacks has broken loose from a pier and drifts toward the stern of a moored tanker. The barge's small attendant cabin is visibly empty. A mooring line is stretched and parting. Other barges and tugboats crowd the water.",
+        "composition_notes": "Wide elevated view. Barge in the center foreground, drifting right toward the tanker's stern, with the propeller faintly visible just below the waterline. Open cabin door showing an empty stool. Parting line trailing left to the pier. Flour sacks visible through an open hatch. Thin leader lines to five labels. No people aboard the drifting barge.",
+        "labels": [
+          "Empty attendant's cabin",
+          "Parting mooring line",
+          "Drifting barge",
+          "Flour cargo at stake",
+          "Tanker's propeller"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "An illustrative reconstruction, not a historical image: what would an attendant have cost, and what could he have saved?",
+        "alt": "A loaded barge with an empty attendant's cabin has broken from its mooring in a crowded winter harbor and is drifting toward a tanker's propeller.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_accidents_liability_rules_as_prices_on_harm/03_the_reservoir_that_flooded_a_mine_strict_liability.md",
+      "attachment_rel_base": "chapters/06_accidents_liability_rules_as_prices_on_harm/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how water stored on one owner's land could travel unseen through old shafts into a neighbor's mine.",
+        "subject": "Side cross-section of ground: a filled reservoir on the left, old vertical shafts loosely packed with soil directly beneath it, underground passages running sideways to a working coal mine on the right, and a dashed vertical property boundary between the two holdings. Arrows trace the water's path down the shafts and across into the mine.",
+        "composition_notes": "Single cross-section, water path as one continuous arrow from upper left to lower right, direct leader lines to each labeled part, no decorative scenery.",
+        "labels": [
+          "Mill owner's reservoir",
+          "Old filled shafts",
+          "Underground passages",
+          "Neighbor's coal mine",
+          "Property boundary"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The hazard lay under the reservoir, and the harm landed across the property boundary.",
+        "alt": "Cross-section showing water leaving a reservoir, dropping through old soil-filled shafts, and flowing through passages across a property boundary into a coal mine.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it04.v1",
+      "unit_id": "ch06.it04",
+      "chapter_index": 6,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_accidents_liability_rules_as_prices_on_harm/04_skier_hits_snow_cannon_victim_care_shared_fault_and_waivers.md",
+      "attachment_rel_base": "chapters/06_accidents_liability_rules_as_prices_on_harm/Attachments/ch06_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the resort and the skier each control different causes of the same collision.",
+        "subject": "A ski trail seen from slightly above, with a snow cannon at its edge and one skier approaching it along a fast, close path.",
+        "composition_notes": "Snow cannon on the right, skier upper left, dotted path leading toward the cannon. Direct leader lines from each label to its part. Resort-controlled labels grouped near the cannon, skier-controlled labels near the skier.",
+        "labels": [
+          "Resort: padding",
+          "Resort: warning marker",
+          "Skier: speed",
+          "Skier: chosen line",
+          "Collision zone"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One collision, two sets of hands on the controls.",
+        "alt": "A skier heads toward a snow cannon beside a trail. Labels show padding and marker controlled by the resort, and speed and path controlled by the skier.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_designing_regulation_tools_rulemaking_and_capture/02_mandate_the_filter_cap_the_smoke_or_label_the_box.md",
+      "attachment_rel_base": "chapters/07_designing_regulation_tools_rulemaking_and_capture/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each regulatory tool directs the inspector to a different physical point along the same chain from factory to buyer.",
+        "subject": "Simple side-view scene: a small tannery building with a cutaway showing a water filter machine inside, a drain pipe running from it into a river, and separately a shop shelf holding a leather bag with a hang tag. Three identical magnifying glasses, one over the filter machine, one over the pipe outlet, one over the hang tag.",
+        "composition_notes": "Read left to right: factory and filter, pipe outlet and river, then shop and tag. Direct short leader lines from each label to its magnifying glass or object. Flat, clean, uncluttered, no people, no extra text.",
+        "labels": [
+          "Mandate: filter installed?",
+          "Performance: test outlet",
+          "Disclosure: check tag",
+          "River",
+          "Buyer's shop"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same pollution problem, three different things to inspect.",
+        "alt": "A tannery with a filter inside, a pipe into a river, and a tagged leather bag in a shop, with a magnifying glass over the filter, the pipe outlet and the tag.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_designing_regulation_tools_rulemaking_and_capture/05_three_industry_teams_millions_of_absent_buyers_regulatory_capture.md",
+      "attachment_rel_base": "chapters/07_designing_regulation_tools_rulemaking_and_capture/Attachments/ch07_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a few parties with large stakes fill the rulemaking room while a huge public with tiny individual stakes stays outside.",
+        "subject": "A public hearing room on a refrigerator spare-parts rule. Three small industry teams with thick binders crowd the long front table facing an official who holds a draft. One chair marked for the public is empty. Through large windows, a very large crowd goes about daily life, shopping, commuting and carrying children, each person associated with a single small coin.",
+        "composition_notes": "Wide view. Industry table large in the foreground, official to one side, empty chair clearly visible, dense crowd receding into the distance outside the windows. Direct leader lines from labels to the parts. No company logos, no real people, no other text.",
+        "labels": [
+          "Three industry teams",
+          "Thick evidence binders",
+          "Draft rule",
+          "Empty buyer seat",
+          "Millions of buyers",
+          "Small stake each"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Few people with much at stake fill the room; many with little at stake stay away.",
+        "alt": "Three teams with thick binders sit at a hearing table before an official holding a draft rule. The public's chair is empty. Outside the windows a vast crowd goes about daily life, each with only a small coin at stake.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/02_the_vendor_ban_that_emptied_the_registry_when_stricter_backfires.md",
+      "attachment_rel_base": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a near-ban moves vending away from the places inspectors look, so what inspectors record diverges from what happens.",
+        "subject": "The same small market district drawn twice from an identical elevated viewpoint. Left: a modest permit rule, with many food stalls lining the main street, each showing a small permit card, and an inspector walking that street. Right: a near-ban, with only a few well-equipped stalls on the main street, many small stalls tucked into narrow back alleys behind buildings, several home windows handing out packed food, and the inspector walking the same main-street route.",
+        "composition_notes": "Two equal side-by-side panels with identical building layout and identical inspector route drawn as a dashed path. Alleys clearly hidden from the route by building walls. Direct leader lines to labeled items. No numbers, charts, or decorative scenery.",
+        "labels": [
+          "Modest permit",
+          "Near-ban",
+          "Inspector route",
+          "Registered stall",
+          "Hidden alley stall",
+          "Home seller"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same district, same inspector route: under the near-ban, much of the selling happens where the route does not reach. Stall counts are illustrative.",
+        "alt": "Two views of one market district. Under a modest permit rule, permitted stalls fill the main street along the inspector's route. Under a near-ban, few stalls remain there, while others operate in back alleys or from home windows.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it04.v1",
+      "unit_id": "ch08.it04",
+      "chapter_index": 8,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/04_five_inspectors_2000_kitchens_enforcing_on_a_budget.md",
+      "attachment_rel_base": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/Attachments/ch08_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that different people can detect different violations because each is positioned to see a different part of a restaurant's activity.",
+        "subject": "Cutaway side view of a small restaurant with an inspector at the front door, a kitchen worker beside a walk-in fridge at night, a diner at home feeling ill, and a neighbor in a side alley where grease bins block her gate.",
+        "composition_notes": "Single clear cross-section: inspector at front left, kitchen interior in center, diner's home at far right, alley and neighbor's gate at the side. One direct leader line from each label to its person. No other text.",
+        "labels": [
+          "Inspector: visit day only",
+          "Worker: sees every shift",
+          "Diner: feels harm later",
+          "Neighbor: sees the alley"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each observer sees a different slice of what the kitchen does.",
+        "alt": "A restaurant cutaway showing an inspector at the door, a worker by the fridge, an ill diner at home and a neighbor at a blocked alley gate.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it07.v1",
+      "unit_id": "ch08.it07",
+      "chapter_index": 8,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/07_cold_audit_ii_a_new_liability_rule_and_agency_regulation.md",
+      "attachment_rel_base": "chapters/08_real_enforcement_deterrence_gaming_and_cold_audits/Attachments/ch08_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that pressing down one route of avoidance can push behaviour into another route.",
+        "subject": "A soft waterbed seen from the side. A hand presses down one raised bulge while a second bulge rises elsewhere on the same mattress.",
+        "composition_notes": "Single side view. Leader line from the hand to the patch, from the flattened spot to the closed gap, and from the rising bulge to the new route. One curved arrow from pressed spot to new bulge.",
+        "labels": [
+          "Enforcer's patch",
+          "Closed gap",
+          "New route",
+          "Same underlying incentive"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A patch can move avoidance without removing the reason for it.",
+        "alt": "A hand pushes down one bulge on a waterbed and another bulge rises elsewhere, showing avoidance shifting after a rule is patched.",
+        "style_ref": null
+      }
+    }
+  ]
+}

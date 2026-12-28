@@ -1,0 +1,1504 @@
+{
+  "schema_version": 2,
+  "topic": "Legal Reasoning, Property & Regulatory Design",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen contract clause, property/land dispute, liability rule, or agency regulation, evaluate how legal rules allocate risk, create loopholes, and perform under real enforcement limits unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Careful reading of everyday English",
+    "Arithmetic with whole numbers, decimals, and percentages",
+    "Rearranging a single linear equation for one unknown",
+    "Everyday experience of buying, renting, borrowing, and living near neighbors"
+  ],
+  "pretraining_gaps": [
+    "Anatomy of a rule: trigger, duty or permission, consequence",
+    "Conditions, exceptions, and defined terms in rule text",
+    "Sources of rules, decision-makers, remedies, and who must act to enforce",
+    "Reasoning from decided cases by analogy and distinction",
+    "Probability as frequency and expected loss",
+    "Incentives, opportunity cost, and marginal comparison",
+    "Gains from exchange: willingness to pay, willingness to accept, surplus"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Toolkit: Reading Rules, Counting Risk, Predicting Choices",
+      "summary": "Build the shared toolkit: how a rule is assembled and read, who acts on it, and how to reason about chance, choice, and exchange.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "'No Parking, $50 Fine': The Anatomy of a Rule",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Careful reading of everyday English"
+          ],
+          "concepts_introduced": [
+            "Trigger: the facts that switch a rule on",
+            "Duty or permission",
+            "Consequence of breaking it"
+          ],
+          "target_mental_model": "Split any sign, house rule, or lease sentence into when it applies, what it requires or allows, and what follows if broken, and flag whichever part is missing.",
+          "likely_misconceptions": [
+            "Writing 'must not' is enough to stop the behavior"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "A Refund 'If Damaged and Unused': AND, OR, UNLESS",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "All-of versus any-of conditions",
+            "Exception (carve-out)",
+            "Defined term"
+          ],
+          "target_mental_model": "Run a short clause against several fact patterns, check each condition, exception, and definition, and state whether the rule fires in each.",
+          "likely_misconceptions": [
+            "Swapping 'and' for 'or' rarely changes who wins",
+            "Exceptions are minor footnotes rather than possible escape routes"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "The Loud Party Next Door: Who Writes, Decides, and Enforces",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Sources of rules: private agreement, statute, agency regulation, court decision",
+            "Court or tribunal and its remedies: pay money, or do or stop something",
+            "Claimant or enforcer who must act"
+          ],
+          "target_mental_model": "For a neighbor complaint, name where the rule comes from, who decides what it means, what they can order, and who must act before anything happens.",
+          "likely_misconceptions": [
+            "Police or courts automatically detect and punish every broken rule",
+            "Legal rules are the same everywhere"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "The Last Tenant's Case and Yours: Precedent and Analogy",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Material facts",
+            "Holding (what the case decided)",
+            "Analogy versus distinction"
+          ],
+          "target_mental_model": "Given a decided mini-case and a new one, write which facts drove the first outcome and argue why the new case should or should not follow it.",
+          "likely_misconceptions": [
+            "Cases that look alike on the surface must come out the same way"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "100 Parcels Shipped, 3 Broken: Risk as Counting",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with whole numbers, decimals, and percentages"
+          ],
+          "concepts_introduced": [
+            "Probability as a frequency",
+            "Expected loss (chance × size), built from a 100-case tally",
+            "Risk bearer"
+          ],
+          "target_mental_model": "Derive the average loss per shipment from a tally and say who absorbs the rare bad outcomes.",
+          "likely_misconceptions": [
+            "The expected loss is what will happen in any one case",
+            "A small chance of a huge loss can safely be ignored"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Risk the Ticket or Pay the Garage: Incentives at the Margin",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Incentive",
+            "Opportunity cost",
+            "Marginal comparison: is one more step worth it?"
+          ],
+          "target_mental_model": "Predict how a self-interested person's choice shifts when a cost, benefit, or chance of being caught changes.",
+          "likely_misconceptions": [
+            "Rules are obeyed automatically, whatever obeying them costs",
+            "One more step is worth it whenever total benefit beats total cost"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Selling a Used Bike: Gains From Exchange",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "Everyday experience of buying, renting, borrowing, and living near neighbors"
+          ],
+          "concepts_introduced": [
+            "Willingness to pay",
+            "Willingness to accept",
+            "Surplus (joint gain)"
+          ],
+          "target_mental_model": "From a buyer's maximum and a seller's minimum, predict whether a deal happens, the possible price range, and the value it creates.",
+          "likely_misconceptions": [
+            "Every trade has a winner and a loser"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Rules Meet Behavior: The Three-Question Audit",
+      "summary": "A rule matters through the behavior it produces, so audit every rule for who bears the risk, how it can be sidestepped, and whether it will be enforced.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Same Sign, Two Streets: Law on Paper vs Law in Action",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Law on the books versus law in action",
+            "Chance of enforcement",
+            "Compliance as a choice"
+          ],
+          "target_mental_model": "Predict how behavior differs under identical rule text when detection and follow-through differ.",
+          "likely_misconceptions": [
+            "Law is just the text on paper, whether or not anyone enforces it",
+            "Printing a bigger fine is enough to stop violations"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two street segments with the identical no-parking sign: one patrolled, with a warden ticketing and a clear curb; one unpatrolled and lined with parked cars",
+            "why_not_mermaid": "The learner must see that the text is visibly identical while the surroundings and behavior differ; labeled boxes would only assert it"
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Borrowed Camera Falls in the River: Who Bears the Loss?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Risk allocation",
+            "Cheapest risk avoider",
+            "Best risk bearer (pooling or insuring)"
+          ],
+          "target_mental_model": "Say who bears a loss under a rule, who could prevent it most cheaply, and who could best absorb it, then predict how care changes if the rule flips.",
+          "likely_misconceptions": [
+            "Whoever physically caused a loss automatically pays for it",
+            "Assigning risk only moves money and leaves behavior unchanged"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "'No Vehicles in the Park': Purpose, Gaps, and Loopholes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Rule purpose",
+            "Over-inclusion and under-inclusion",
+            "Loophole: meets the words, defeats the purpose"
+          ],
+          "target_mental_model": "Invent a case that obeys a rule's words but defeats its goal, and a harmless case the words wrongly catch.",
+          "likely_misconceptions": [
+            "Loopholes come only from careless writing",
+            "Obeying the letter guarantees the purpose is served"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "'Speed Limit 40' vs 'Drive Reasonably': Rules and Standards",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Bright-line rule",
+            "Open-ended standard",
+            "Predictability versus fit"
+          ],
+          "target_mental_model": "Predict which version is easier to game, cheaper to enforce, and worse on unusual facts, and who bears the uncertainty.",
+          "likely_misconceptions": [
+            "A more precise rule is always a better rule"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "The Gym Waiver: Your First Three-Question Audit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Risk question: who pays?",
+            "Loophole question: how is it sidestepped?",
+            "Enforcement question: what happens in practice?"
+          ],
+          "target_mental_model": "Unaided, audit a new short rule with all three questions and commit to a prediction of behavior before seeing the outcome.",
+          "likely_misconceptions": [
+            "Evaluating a rule means deciding whether it sounds fair"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Fighting Over Words: Formation and Ambiguity",
+      "summary": "Contracts are fought at the edges of words, and how a clash between two readings is resolved decides who pays.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "'Deal, 200 for the Laptop': When Does a Promise Bind?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Offer and acceptance",
+            "Exchange (consideration)",
+            "Writing requirements for certain deals, such as land"
+          ],
+          "target_mental_model": "Read a message thread, decide whether and when a binding deal formed, and say what risk each side carried before that moment.",
+          "likely_misconceptions": [
+            "Only a signed formal document can be a contract",
+            "A bare promise of a gift binds like a bargain"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Two Ships Named Peerless: Diagnosing Ambiguity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Word or reference ambiguity",
+            "Structural ambiguity (grammar or commas)",
+            "Vagueness (fuzzy boundary)"
+          ],
+          "target_mental_model": "For an unseen clause, produce the competing readings and a concrete fact on which they pick different winners.",
+          "likely_misconceptions": [
+            "Wording that feels clear has only one reading",
+            "Ambiguity and vagueness are the same problem"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cotton contract naming the ship Peerless beside a harbor holding two different ships of that name, one sailing in October and one in December",
+            "why_not_mermaid": "Two real ships answering to one name make the failure of reference physical; two abstract meaning nodes lose the sense that each party pictured only one ship"
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "What Counts as 'Chicken'? Text, Context, and Tie-Breakers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Ordinary meaning",
+            "Context evidence: past dealings and trade usage",
+            "Reading against the drafter (contra proferentem)"
+          ],
+          "target_mental_model": "Weigh words, context, purpose, and authorship to predict which reading prevails and what new evidence would flip it.",
+          "likely_misconceptions": [
+            "Courts simply look words up in a dictionary",
+            "A party's unspoken intention controls the meaning"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "'The Salesman Promised Free Repairs': What the Signed Paper Shuts Out",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Entire-agreement clause",
+            "Limits on outside evidence (parol evidence)",
+            "Exceptions for fraud or unclear terms"
+          ],
+          "target_mental_model": "Predict whether a spoken promise survives a signed form and who carried the risk of relying on it.",
+          "likely_misconceptions": [
+            "Everything said before signing is part of the contract",
+            "Standard entire-agreement boilerplate excuses even outright fraud"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Stress-Testing a Delivery Clause: Who Will Exploit the Second Reading?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Opportunistic reading",
+            "Leverage once the other side is committed",
+            "A patch and the new gap it opens"
+          ],
+          "target_mental_model": "Unaided, predict which party exploits an unseen clause when circumstances change, then test your own one-sentence repair for new exits.",
+          "likely_misconceptions": [
+            "Adding more words always closes loopholes"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Contracts as Risk-Allocation Machines",
+      "summary": "Contract terms and background rules move risk between people, and each move changes how carefully and loyally they behave.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Caterer and the Power Cut: Gaps and Default Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Incomplete contract",
+            "Default rule: applies unless changed",
+            "Mandatory rule: cannot be waived"
+          ],
+          "target_mental_model": "When a contract is silent, predict what fills the gap, whether the parties could have agreed otherwise, and which side would want to.",
+          "likely_misconceptions": [
+            "If the contract is silent, nobody owes anything",
+            "Every legal rule can be contracted around"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Flooded Warehouse, Faulty Pump: Force Majeure and Warranties",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Force majeure clause",
+            "Warranty: a promise about facts or quality",
+            "Disclaimer"
+          ],
+          "target_mental_model": "Run a flood, strike, price spike, or defect through the clause and state who absorbs the loss and what care each side now has reason to take.",
+          "likely_misconceptions": [
+            "Force majeure excuses anything that makes performance harder or costlier"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "An Injured Guest Sues the Venue: Indemnities and Liability Caps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Indemnity: one party covers the other's claims",
+            "Liability cap",
+            "Carve-out from the cap"
+          ],
+          "target_mental_model": "Compute who finally pays when a claim exceeds the cap, including carve-outs and an indemnifier who cannot pay.",
+          "likely_misconceptions": [
+            "An indemnity protects you even if the promising party has no money"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Loss as water poured into one party's bucket: the cap is the rim where overflow spills onto the other side, and a carve-out is a pipe that bypasses the rim",
+            "why_not_mermaid": "Overflow and bypass concern amounts crossing a ceiling; a flowchart shows branches but not how much loss lands where"
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "The Fully Covered Rental Car: When Protection Changes Behavior",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Moral hazard",
+            "Adverse selection",
+            "Shared stake (deductible)"
+          ],
+          "target_mental_model": "Predict how full protection changes both care and who chooses to buy in, and pick a term that restores incentives.",
+          "likely_misconceptions": [
+            "Moving all risk onto the stronger party is always the best design"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The Supplier Gets a Better Offer: Remedies for Breach",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it01",
+            "Rearranging a single linear equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Expectation damages",
+            "Specific performance (ordered to deliver)",
+            "Efficient breach"
+          ],
+          "target_mental_model": "Derive the payment that leaves the other side as well off as performance would have, then predict whether breach still pays once suing is costly.",
+          "likely_misconceptions": [
+            "Breach is punished with far more than the loss it causes",
+            "A court will always force a promise to be performed"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "The Non-Refundable Deposit: Penalties, Unfair Terms, and Bluff Clauses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Pre-agreed (liquidated) damages",
+            "Penalty limits",
+            "Unfair or unconscionable terms"
+          ],
+          "target_mental_model": "Unaided, judge whether a court would enforce, reduce, or strike a term, and predict its effect on people who never challenge it.",
+          "likely_misconceptions": [
+            "Anything both sides sign is enforceable as written",
+            "An unenforceable term has no effect on behavior"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Property as a Bundle: Access, Easements, and Shared Land",
+      "summary": "Ownership is a bundle of separable rights that different people can hold over the same land at the same time.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "One House, Four Claimants: Property as a Bundle of Rights",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Right to exclude",
+            "Right to use and earn income",
+            "Right to transfer"
+          ],
+          "target_mental_model": "For one parcel with an owner, tenant, lender, and neighbor, list who holds which specific right and predict what each can block.",
+          "likely_misconceptions": [
+            "Property is a single indivisible right that lets the owner do anything"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One parcel with house, rented room, driveway, and buried pipe, each part tagged with the different people who may exclude, use, or transfer it",
+            "why_not_mermaid": "Overlapping rights attach to the same physical space; a tree of rights would picture them as separate things instead of coexisting on one plot"
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "The Shared Driveway: Easement or Mere Permission?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Easement: limited right over another's land",
+            "License: revocable permission",
+            "Benefited and burdened land",
+            "Running with the land to new owners"
+          ],
+          "target_mental_model": "Predict whether buyers of either house inherit the right to cross or the duty to allow it.",
+          "likely_misconceptions": [
+            "Any arrangement between neighbors ends when one of them sells",
+            "Holding an easement makes you part-owner of the neighbor's land"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Top-down plan of a back lot reaching the road across a front lot, with the crossing strip shaded and benefited and burdened lots marked, repeated after both are sold",
+            "why_not_mermaid": "An easement is geometric (which strip, across whose land, serving which lot), and a plan view shows it staying with the land while the people change"
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Landlocked Lot: Rights That Arise Without Paper",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Express versus implied easement",
+            "Easement implied from earlier use",
+            "Right of way by necessity"
+          ],
+          "target_mental_model": "From how the land was divided and used, argue which route, if any, created a right to cross and which fact would defeat it.",
+          "likely_misconceptions": [
+            "Without a written grant there can be no right over someone else's land"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Twenty Years Across the Field: Long Use and Adverse Possession",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Long-use (prescriptive) right",
+            "Adverse possession",
+            "Owner's time limit to object"
+          ],
+          "target_mental_model": "Where a jurisdiction allows it, predict when open, unpermitted, continuous use reshapes rights and how granting permission changes the result.",
+          "likely_misconceptions": [
+            "Paper title stays safe however long the owner ignores others' use"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "From Footpath to Delivery Trucks: Scope and End of an Easement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Scope of use",
+            "Overburdening",
+            "Termination: release, abandonment, merger"
+          ],
+          "target_mental_model": "Decide whether a new use, such as a rental business on a family path, fits the grant, and predict what a court could order.",
+          "likely_misconceptions": [
+            "Once you have access rights, any use of the path is allowed"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "The Buyer Who Never Saw the Path: Records and Notice",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Deeds and public land records",
+            "Notice: what a buyer knew or should have seen",
+            "Protection for good-faith buyers"
+          ],
+          "target_mental_model": "Unaided, predict whether an unrecorded right survives a sale and which party was best placed to prevent the loss.",
+          "likely_misconceptions": [
+            "A buyer takes the land free of anything the deed does not mention"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Colliding Uses: Nuisance, Bargaining, and Takings",
+      "summary": "When land uses or public goals collide, ask who holds the right, how it is protected, and what bargaining cannot fix.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Welding Shop Beside a Music School: Nuisance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Nuisance: unreasonable interference",
+            "Reciprocal harm",
+            "Entitlement: who holds the right"
+          ],
+          "target_mental_model": "Show that ruling either way imposes a loss, and compare what each side gives up under each assignment.",
+          "likely_misconceptions": [
+            "One side is always the obvious wrongdoer who must simply stop",
+            "Whoever was there first automatically wins"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Paying the Neighbor for Quiet: Bargaining and Transaction Costs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Bargaining over a right",
+            "Transaction costs",
+            "Coase insight: the starting right shapes final use mainly when bargaining is costly"
+          ],
+          "target_mental_model": "Simulate the deal with numbers under each starting assignment, and predict final use and who pays whom when bargaining is cheap versus costly.",
+          "likely_misconceptions": [
+            "The court's ruling fixes the final land use no matter what",
+            "If parties can bargain, it matters to no one who gets the right first"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two neighbors settling over a fence, beside one factory facing a whole hillside of households who cannot easily be gathered, brought to agree, or paid",
+            "why_not_mermaid": "The crowd makes transaction costs felt as friction and holdouts, which an arrow labeled high cost cannot"
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Shut the Cement Plant or Make It Pay? Property vs Liability Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Property rule: consent required, backed by a stop order",
+            "Liability rule: take and pay a court-set price",
+            "Inalienability: sale forbidden"
+          ],
+          "target_mental_model": "Choose a protection given bargaining costs and how well a court can price harm, and predict holdout or undercompensation.",
+          "likely_misconceptions": [
+            "A stop order and a damages award lead to the same outcome"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Last House in the Road's Path: Holdouts and Eminent Domain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Holdout problem",
+            "Compulsory purchase (eminent domain)",
+            "Compensation versus the owner's own value"
+          ],
+          "target_mental_model": "Predict why assembling many parcels by consent stalls, what payment leaves out, and when a buyer with compulsion power will overuse it.",
+          "likely_misconceptions": [
+            "Paying market value always leaves the owner whole"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "The Beach Lot You May Not Build On: Regulatory Takings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch04.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Physical occupation versus use restriction",
+            "Loss of all economic use",
+            "Case-by-case balancing of loss, expectations, and public purpose"
+          ],
+          "target_mental_model": "Unaided, argue whether a new building ban or forced access path requires compensation, and predict how each answer changes owners' and officials' behavior.",
+          "likely_misconceptions": [
+            "Every rule that lowers property value must be compensated",
+            "Government takes property only when it seizes title"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it01",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Accidents: Liability Rules as Prices on Harm",
+      "summary": "Liability rules put a price on accidents that shapes how carefully and how often people act, but only to the extent they actually pay it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Slip on a Wet Shop Floor: The Building Blocks of Negligence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Tort: a wrong you can sue over without a contract",
+            "Duty and breach of reasonable care",
+            "Causation and harm"
+          ],
+          "target_mental_model": "Check each requirement against the facts and predict which missing one defeats the claim.",
+          "likely_misconceptions": [
+            "Any injury on someone's premises makes the owner liable"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Unattended Barge: Deriving the Reasonable-Care Test",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Burden of precaution (B)",
+            "Expected harm (P × L)",
+            "Step-by-step (marginal) comparison"
+          ],
+          "target_mental_model": "Build a precaution table, derive why each extra step is reasonable only if it costs less than the expected harm it removes, and pick the level without calculus.",
+          "likely_misconceptions": [
+            "Reasonable care means removing every risk",
+            "Comparing total precaution cost with total harm identifies the right level"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A crowded harbor where an unattended barge has broken loose toward a tanker, showing the empty watchman's post, the strained mooring, and the cargo at stake",
+            "why_not_mermaid": "B, P, and L need physical referents before the inequality appears, and one scene lets the learner re-imagine it with changed facts"
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The Reservoir That Flooded a Mine: Strict Liability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Strict liability",
+            "Care level versus activity level",
+            "Unusually dangerous activities"
+          ],
+          "target_mental_model": "Predict how carefully and how often someone runs a risky activity under negligence versus strict liability, and who bears accidents that reasonable care cannot prevent.",
+          "likely_misconceptions": [
+            "Strict liability always produces more care per act than a well-set negligence rule"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Skier Hits Snow Cannon: Victim Care, Shared Fault, and Waivers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it06",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Two-sided precaution",
+            "Contributory versus comparative fault",
+            "Assumed risk and waivers"
+          ],
+          "target_mental_model": "Predict both injurer and victim behavior under each defense and compute a shared-fault split.",
+          "likely_misconceptions": [
+            "Only the injurer's incentives matter",
+            "A signed waiver removes all liability"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Dropped Match, Burned Block: How Far Does Causation Reach?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "But-for cause",
+            "Foreseeable scope (proximate cause)",
+            "Intervening act"
+          ],
+          "target_mental_model": "Trace a chain of events, argue where responsibility stops, and name the changed fact that would move the line.",
+          "likely_misconceptions": [
+            "Anyone whose act was a necessary step pays for every consequence"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "The Broke Contractor: When Liability Fails to Bite",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01",
+            "ch03.it04",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Judgment-proof defendant",
+            "Claims never brought",
+            "Liability insurance effects"
+          ],
+          "target_mental_model": "Unaided, estimate how much of the expected harm an injurer actually expects to pay and predict too little care or too much activity when it is far less.",
+          "likely_misconceptions": [
+            "A liability rule on the books automatically deters harm",
+            "Insurance always makes the insured careless"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it04",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Designing Regulation: Tools, Rulemaking, and Capture",
+      "summary": "Regulation can act in advance where private law falls short, and its design reflects both the problem and who shapes the drafting.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "A Tannery, a River, and No Lawsuit: Why Regulate",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Externality",
+            "Information asymmetry",
+            "Diffuse harm no one will sue over"
+          ],
+          "target_mental_model": "Diagnose why contracts, property rights, or lawsuits fail in a case and which failure a regulation must fix.",
+          "likely_misconceptions": [
+            "Every harm calls for a new regulation",
+            "Lawsuits alone can handle any harm"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it02",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Mandate the Filter, Cap the Smoke, or Label the Box?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Design (technology) mandate",
+            "Performance standard",
+            "Disclosure rule"
+          ],
+          "target_mental_model": "Predict what a firm will optimize, ignore, or redesign under each tool and what an inspector must measure.",
+          "likely_misconceptions": [
+            "Disclosure protects people because they read and understand it"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Two Factories, Unequal Cleanup Costs: Fees and Tradable Caps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Per-unit pollution fee",
+            "Tradable permit cap",
+            "Cost-effective cutting: cheaper cleaners cut more"
+          ],
+          "target_mental_model": "Compute who cuts under a uniform mandate, a fee, or a tradable cap, and derive why shifting cuts to the cheaper firm reaches the same total at lower cost.",
+          "likely_misconceptions": [
+            "Letting firms trade permits raises total pollution above the cap",
+            "Equal cuts by every firm are the cheapest way to hit a target"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Ride-Hailing Rule Fight: Delegation, Comment, and Review",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Delegated authority",
+            "Notice and public comment",
+            "Court review of agency action"
+          ],
+          "target_mental_model": "Given a proposed rule, predict who comments, what they argue, and on what grounds a court could set it aside.",
+          "likely_misconceptions": [
+            "Agencies may regulate whatever they judge to be good policy",
+            "Courts always accept an agency's reading of its own powers"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Three Industry Teams, Millions of Absent Buyers: Regulatory Capture",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Concentrated gains, diffuse costs",
+            "Regulatory capture",
+            "Dependence on the regulated for information"
+          ],
+          "target_mental_model": "Unaided, predict how a draft rule drifts before it is final when a few firms gain much and many people lose a little, and which design features resist the drift.",
+          "likely_misconceptions": [
+            "Capture only means bribery",
+            "Public comment works like a majority vote"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A public hearing where a few industry teams with thick binders fill the front table while a vast public, each losing only a coin, goes about daily life outside",
+            "why_not_mermaid": "The mismatch between stake per person and headcount is a crowding effect; equal-sized boxes hide exactly the inequality the learner must see"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Real Enforcement: Deterrence, Gaming, and Cold Audits",
+      "summary": "A rule performs only as well as detection, penalties, and resistance to gaming allow, and this is the test applied to unseen cases.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Dumping Waste at Night: Deriving the Expected Penalty",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it01",
+            "Rearranging a single linear equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Detection probability (p)",
+            "Penalty size (F)",
+            "Deterrence condition: p × F versus gain"
+          ],
+          "target_mental_model": "Derive from 100 violations that deterring a profit-counting violator needs p × F above the gain, solve for the minimum fine, and predict conduct when that fine cannot be collected.",
+          "likely_misconceptions": [
+            "A large fine on paper deters however rarely violators are caught"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The Vendor Ban That Emptied the Registry: When Stricter Backfires",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch07.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Evasion and concealment",
+            "Exit to unregulated substitutes",
+            "Reluctance to enforce harsh rules"
+          ],
+          "target_mental_model": "Predict how a tougher penalty or standard shifts compliance, hiding, reporting, and substitution, and identify when compliance or safety falls.",
+          "likely_misconceptions": [
+            "Stricter rules always raise compliance"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same market district under a modest permit rule, with registered stalls open to inspection, and under a near-ban, with stalls pushed into back alleys",
+            "why_not_mermaid": "Activity moving out of sight is spatial; watching it leave the places inspectors look shows why recorded and actual violations can diverge"
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "One Firm Becomes Three: Gaming Thresholds and Metrics",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Threshold gaming (splitting or bunching)",
+            "Metric gaming (Goodhart's law)",
+            "Regulatory arbitrage"
+          ],
+          "target_mental_model": "Invent the cheapest route around a threshold or metric, propose a counter-design, then predict the next workaround.",
+          "likely_misconceptions": [
+            "Closing one loophole ends the gaming"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Five Inspectors, 2,000 Kitchens: Enforcing on a Budget",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Risk-based targeting",
+            "Self-reporting and whistleblowers",
+            "Private enforcement"
+          ],
+          "target_mental_model": "Allocate scarce detection effort and predict how violators adapt, including to a targeting formula they can guess.",
+          "likely_misconceptions": [
+            "Spreading inspections evenly is always the best use of limited staff"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Warning, Fine, Shutdown: The Enforcement Ladder",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Escalating (responsive) enforcement",
+            "Marginal deterrence",
+            "Legitimacy and voluntary compliance"
+          ],
+          "target_mental_model": "Predict how firms behave under a staged ladder versus a single maximum penalty, including who exploits the lenient first rung.",
+          "likely_misconceptions": [
+            "The harshest penalty for every violation gives the most deterrence"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Cold Audit I: A New Lease Clause and a New Boundary Fight",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it03",
+            "ch03.it04",
+            "ch03.it06",
+            "ch04.it04",
+            "ch04.it05",
+            "ch04.it06",
+            "ch05.it05",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Selecting the relevant tools",
+            "Changed-fact stress test",
+            "Verdict with stated uncertainty"
+          ],
+          "target_mental_model": "With no prompts, map rights and risks, find the exits, predict conduct under realistic enforcement, and say what fact would reverse your call.",
+          "likely_misconceptions": [
+            "Legal reasoning means recalling the one right answer rather than defending a conditional prediction"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Cold Audit II: A New Liability Rule and Agency Regulation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch06.it05",
+            "ch06.it06",
+            "ch07.it03",
+            "ch07.it05",
+            "ch08.it03",
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Second-round responses",
+            "Redesign trade-off"
+          ],
+          "target_mental_model": "Unaided, evaluate both, simulate two rounds of adaptation by the regulated and the enforcer, and propose a repair while naming its new costs and loopholes.",
+          "likely_misconceptions": [
+            "Closing the loophole you found automatically improves the rule",
+            "Wording, strictness, and enforcement can be judged separately"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
