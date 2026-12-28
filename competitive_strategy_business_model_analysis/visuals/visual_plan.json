@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-competitive_strategy_business_model_analysis",
+  "topic_slug": "competitive_strategy_business_model_analysis",
+  "topic_label": "Competitive Strategy & Business Model Analysis",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "global",
+      "default_profile": "base",
+      "chapter_profiles": {},
+      "rationale": "[Inference] This entire plan, including all style choices and expected learning effects, is professional design judgment and has not been tested with learners. One global style suits novices because metaphors return across chapters: buckets (ch00, ch02, ch05) and moated castles (ch01, ch08). A stable visual grammar lets learners spend attention on what changes in the idea rather than on a new art style. Dual coding comes from pairing each structural drawing with short labels placed on the parts they name. Coherence comes from removing scenery and ornament that carry no causal meaning. Comparisons hold everything constant except the variable being taught."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Strategy Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector editorial schematic with simple, concrete objects and people, drawn as side views, cutaways, plan maps, or exploded views as each subject requires",
+        "palette": [
+          "#FAF8F3 warm off-white: background",
+          "#243447 deep navy-charcoal: outlines and labels",
+          "#C9CED6 light grey: neutral structures and inactive items",
+          "#7FB3E6 light blue: customers, customer share, customer-pool water",
+          "#0F6E64 dark teal: focal firm, firm share, retained industry profit",
+          "#8A6BBE violet: suppliers and supplier share",
+          "#E8742C orange: the single trait or change under examination",
+          "#B23A48 crimson: rivals, copycats, challengers",
+          "#E3B62F gold: prize or treasure only"
+        ],
+        "lighting_mood": "Even, shadowless light with a calm, neutral, explanatory mood",
+        "composition": "One teaching idea per image. Read left to right, or top to bottom for stacked structures. Comparison panels use identical scale, viewpoint, baseline, and object design, so only the taught difference varies. Show steady levels with a dashed level line, and show flow rate with arrow thickness. Keep generous negative space and separate panels with whitespace or one thin divider.",
+        "linework_texture": "Uniform medium-weight outlines, solid flat fills, no grain or gradients. Water is a flat fill with a crisp surface line.",
+        "typography_policy": "Short labels only (<=5 words, English), in one sans-serif, sentence case, placed beside their referents. Use no legends where direct labels fit. No titles or paragraphs inside images. Add labels as editable overlays after rendering to protect spelling and alignment.",
+        "recurring_elements": [
+          "One bucket design with the same rim, handle, and tap in every bucket image",
+          "Bucket water color follows its meaning: light blue for customers, dark teal for profit, always with a label",
+          "One castle and moat design shared by ch01 and ch08",
+          "One simple human figure style with minimal facial detail",
+          "One arrow style: solid for movement of goods, people, or water; thin leader lines for labels",
+          "Color is always backed by position, shape, or a label, so meaning survives color-vision differences and grayscale printing"
+        ],
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Decorative backgrounds, skies, or scenery with no teaching role",
+          "3D rendering, photorealism, gradients, glows, and drop shadows",
+          "Real logos, brands, trademarks, or recognizable products",
+          "Mascots, jokes, or extra characters",
+          "Unrequested icons, numbers, charts, or callouts",
+          "Differences between comparison panels other than the taught variable",
+          "Using crimson or orange for decoration",
+          "Long captions or text baked into objects"
+        ],
+        "rationale": "[Inference] Flat shapes and consistent color meanings should make causal structure easier to see for novices. Reusing the same bucket and castle should help learners connect a new idea to one they have already met, while labels prevent the reused water metaphor from blurring customers with profit."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it05.v1",
+      "unit_id": "ch00.it05",
+      "chapter_index": 0,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_business_arithmetic_and_vocabulary_from_zero/05_a_customer_is_a_stream_not_a_sale.md",
+      "attachment_rel_base": "chapters/00_business_arithmetic_and_vocabulary_from_zero/Attachments/ch00_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a customer pool stays level when new arrivals replace those leaking out.",
+        "subject": "A bucket holding water, filled from a tap above and leaking through a hole near the bottom, with the water level holding constant.",
+        "composition_notes": "Side view. Tap at top left pouring in, bucket in the centre, leak stream at lower right. A dashed line marks the constant water level. Direct leader lines to each label. Inflow and outflow streams drawn at equal thickness.",
+        "labels": [
+          "Tap: new customers",
+          "Bucket: customer pool",
+          "Leak: churned customers",
+          "Steady water level"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "When inflow equals leak, the level holds while the water inside keeps being replaced.",
+        "alt": "A leaking bucket refilled by a tap at the same rate it leaks, so its water level stays constant.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_same_game_opposite_fates/01_three_pairs_one_puzzle_walmart_and_kmart_airbnb_and_homejoy_tempur_sealy_and_casper.md",
+      "attachment_rel_base": "chapters/01_same_game_opposite_fates/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that studying only surviving firms hides failed firms that carried the same trait.",
+        "subject": "A side view of water: a few small shopfronts float above the surface, many more identical shopfronts lie sunk below, and every shopfront above and below flies the same orange flag.",
+        "composition_notes": "Horizontal waterline across the middle. Few shops above, many below. An observer on the surface looks only upward-facing shops. Leader lines from labels to the floating shops, the waterline, the sunken shops and one flag on each side.",
+        "labels": [
+          "Surviving firms",
+          "What gets studied",
+          "Failed firms",
+          "Same trait, both sides"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The flag looks like a winning trait only if you never look below the water.",
+        "alt": "A few shopfronts with orange flags float above a waterline while many more shopfronts with the same flags are sunk beneath it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it04.v1",
+      "unit_id": "ch01.it04",
+      "chapter_index": 1,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_same_game_opposite_fates/04_moat_or_good_year_the_benefitandbarrier_test.md",
+      "attachment_rel_base": "chapters/01_same_game_opposite_fates/Attachments/ch01_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a rich prize and a real obstacle to taking it are separate things, and that the prize is safe only when both are present.",
+        "subject": "Two matching stone castles side by side, each with an identical open treasury of gold. The left castle is ringed by a wide, deep water moat, with copycat raiders stopped on the far bank. The right castle has only a shallow dry ditch, and copycat raiders stroll across it and carry gold away.",
+        "composition_notes": "Equal left-right split with identical castle size and treasure piles, so the only important difference is the ditch. Direct leader lines from labels to treasure, water, dry ditch and raiders. Plain background with no ornamental detail.",
+        "labels": [
+          "Treasure: benefit",
+          "Water: barrier",
+          "Dry ditch: no barrier",
+          "Copycat rivals"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same treasure, opposite fates: only the water stops the copycats.",
+        "alt": "Two castles hold equal treasure. A water moat keeps raiders away from the left castle, while raiders cross a dry ditch and take gold from the right castle.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_creating_value_is_not_keeping_it/02_the_value_stick_slicing_what_a_product_is_worth.md",
+      "attachment_rel_base": "chapters/02_creating_value_is_not_keeping_it/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that moving price only re-divides a fixed length, while raising willingness to pay lengthens the whole value stick.",
+        "subject": "Three vertical measuring sticks side by side on one shared baseline. Each stick has four horizontal marks, from top to bottom: willingness to pay, price, cost, willingness to sell. The three segments between marks have distinct flat colors: top is customer share, middle is firm share, bottom is supplier share. Stick 1 is the starting case. Stick 2 has identical top, bottom and cost marks, with only the price mark higher, so the top segment is shorter and the middle segment longer. Stick 3 has the same price, cost and bottom marks as stick 1, with the top mark clearly higher, so the stick is taller and only the top segment has grown.",
+        "composition_notes": "Flat, clean textbook diagram on a plain background. Faint horizontal guide lines across all three sticks show which marks stayed level. Direct leader lines from the labels to the marks and segments on stick 1. Small arrows show the price mark moving up on stick 2 and the top mark moving up on stick 3. No numbers, no people, no decoration.",
+        "labels": [
+          "Willingness to pay",
+          "Price",
+          "Cost",
+          "Willingness to sell",
+          "Customer share",
+          "Firm share",
+          "Supplier share"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Moving price (middle stick) re-slices the same length. Raising willingness to pay (right stick) lengthens it.",
+        "alt": "Three value sticks. The second is as tall as the first but has a higher price mark, giving the firm a bigger slice and the customer a smaller one. The third is taller because willingness to pay is higher, with a larger customer slice.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_creating_value_is_not_keeping_it/04_leaks_in_the_bucket_why_airlines_struggle_to_keep_profit.md",
+      "attachment_rel_base": "chapters/02_creating_value_is_not_keeping_it/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that three pressures cap how high profit can rise while two others drain what is inside.",
+        "subject": "A cutaway water bucket. Three open overflow spouts sit on one side at three clearly different heights, with the water level resting at the lowest spout. Two small holes near the bottom leak water. The water represents profit kept by an industry.",
+        "composition_notes": "Side view. Highest spout labeled for substitutes, middle spout for entry, lowest spout for rivalry, water surface exactly at the lowest spout. Two bottom leaks labeled for buyers and suppliers. Direct leader lines, plain background, no other objects.",
+        "labels": [
+          "Substitutes: highest spout",
+          "Entry: middle spout",
+          "Rivalry: lowest spout",
+          "Buyer leak",
+          "Supplier leak",
+          "Profit kept"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Spouts cap the water level; holes drain what is left.",
+        "alt": "Bucket with overflow spouts at three heights for substitutes, entry and rivalry, and two bottom leaks for buyers and suppliers.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_strategy_is_choosing_what_not_to_do/03_why_blockbuster_couldnt_simply_copy_netflix.md",
+      "attachment_rel_base": "chapters/03_strategy_is_choosing_what_not_to_do/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that copying the mail model would put the store chain's own leased shelves and late-fee income at risk.",
+        "subject": "Two physical operations side by side. Left: a cutaway of an unbranded video-rental store with leased storefront, rows of disc shelves, and a counter till collecting late-fee coins. Right: an unbranded mail-order disc warehouse with sorting bins, plain envelopes travelling to a home mailbox, and a monthly calendar marked with a single payment. No logos or trademarks.",
+        "composition_notes": "Equal left and right panels. A dashed warning outline surrounds the store shelves and till. One arrow shows a customer figure moving from the store to the mail service. Short leader lines connect labels to parts.",
+        "labels": [
+          "Leased store shelves",
+          "Late-fee till",
+          "Mail-order warehouse",
+          "Flat monthly fee",
+          "Copying puts these at risk"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Copying the mail service pulls customers away from the shelves and till that already earn money.",
+        "alt": "A video-rental store with shelves and a late-fee till beside a mail-order disc warehouse charging a flat monthly fee. The store's shelves and till are outlined as being at risk from copying.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_supplyside_barriers_scale_density_scarcity_knowhow/01_walmart_and_kmart_revisited_density_versus_sheer_size.md",
+      "attachment_rel_base": "chapters/04_supplyside_barriers_scale_density_scarcity_knowhow/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two chains with the same number of stores can need very different driving distances and numbers of warehouses.",
+        "subject": "Two side-by-side schematic regional maps of equal size, each with exactly twelve identical store icons. Left map: all twelve stores tightly clustered around one warehouse icon, joined by short closed truck loops. Right map: the twelve stores spread across the whole map in four far-apart groups of three, each group with its own warehouse icon, joined by long thin truck routes.",
+        "composition_notes": "Flat, clean schematic with equal panels split by a vertical divider. Identical store and warehouse icons on both sides. Fictional terrain, no real geography or company logos. Direct leader lines from labels to parts. No numbers or formulas.",
+        "labels": [
+          "Dense chain",
+          "Scattered chain",
+          "Warehouse",
+          "Short truck loops",
+          "Long, thin routes",
+          "Same store count"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same number of stores, different geography: the clustered chain shares one warehouse and drives less. Schematic only, not a map of Walmart or Kmart.",
+        "alt": "Two schematic maps with twelve stores each. On the left, stores cluster around one warehouse with short truck loops. On the right, stores are spread in four distant groups, each with its own warehouse and long routes.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it01.v1",
+      "unit_id": "ch05.it01",
+      "chapter_index": 5,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_demandside_barriers_and_the_firstmover_myth/01_first_is_not_forever_friendster_altavista_and_their_followers.md",
+      "attachment_rel_base": "chapters/05_demandside_barriers_and_the_firstmover_myth/Attachments/ch05_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that arriving first protects a position only when what is taken cannot also be taken by a later arrival.",
+        "subject": "Two side-by-side shore scenes. Left: a wide open beach where the first boat has landed and several later boats land freely beside it. Right: a narrow rocky cove with a single dock, occupied by the first boat, while a second boat waits offshore with nowhere to tie up.",
+        "composition_notes": "Equal left and right panels, same boat style for first arrivals and followers, short leader lines from labels to the beach, dock and boats.",
+        "labels": [
+          "Open beach",
+          "Followers land freely",
+          "Only one dock",
+          "First boat",
+          "Follower shut out"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Arriving first matters when it takes the only dock, not merely the first footprint.",
+        "alt": "On the left, many boats share an open beach. On the right, one boat occupies the only dock in a cove while another waits offshore.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_demandside_barriers_and_the_firstmover_myth/02_switching_costs_why_unhappy_customers_stay.md",
+      "attachment_rel_base": "chapters/05_demandside_barriers_and_the_firstmover_myth/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that leaving an embedded work system means cutting and rebuilding several separate ties, while removing a simple app cuts none.",
+        "subject": "A small clinic front desk with an aging computer whose software is tangled by physical-looking cables into a patient file cabinet, a receptionist's sticky notes and keyboard routine, a billing printer, and a reminder telephone; beside it, a loose smartphone showing one app icon being removed by a single finger tap.",
+        "composition_notes": "Old computer at center-left with four distinct cables, each ending in one labeled object with a direct leader line. Smartphone isolated on the right with clear empty space around it and no cables. No charts, figures or currency.",
+        "labels": [
+          "Patient records",
+          "Staff habits",
+          "Billing setup",
+          "Appointment reminders",
+          "Phone app: one tap"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Every cable is a cost of leaving. The phone app has none.",
+        "alt": "A clinic's old computer is cabled to patient records, staff habits, billing and reminders, while a nearby phone app is removed with a single tap.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_demandside_barriers_and_the_firstmover_myth/05_your_turn_does_this_head_start_convert.md",
+      "attachment_rel_base": "chapters/05_demandside_barriers_and_the_firstmover_myth/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that two firms with equal active customers can differ sharply in how fast they lose them.",
+        "subject": "Two identical buckets side by side, each fed by a tap and filled to the same height; the left has one tiny leak, the right has several large leaks and a much stronger tap flow to keep its level.",
+        "composition_notes": "Matched side-by-side view with a shared dashed line marking equal water height. Short leader lines to tap, water, small leak and large leak.",
+        "labels": [
+          "New sign-ups",
+          "Active customers",
+          "Same level",
+          "Small leak",
+          "Large leaks"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Equal water levels can hide very different leaks.",
+        "alt": "Two buckets hold water at the same height. One leaks slightly; the other leaks heavily and needs a much stronger tap to stay full.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it01.v1",
+      "unit_id": "ch06.it01",
+      "chapter_index": 6,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_platforms_and_network_effects_strong_weak_and_leaky/01_uber_and_airbnb_two_marketplaces_two_kinds_of_network.md",
+      "attachment_rel_base": "chapters/06_platforms_and_network_effects_strong_weak_and_leaky/Attachments/ch06_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that ride-hailing value stays mostly within each city while home-rental connections cross between cities, which changes what a challenger must build.",
+        "subject": "Two side-by-side simplified maps with the same set of city positions. Left: each city is a separate island containing riders and cars linked only within that island; one island is highlighted as entered by a challenger. Right: the same cities joined by many crisscrossing travel routes running from travelers in one city to homes in other cities, forming one connected surface.",
+        "composition_notes": "Flat, clean diagrammatic maps with identical city placement in both panels and a clear divider. Short leader lines from labels to parts. No company logos, no real country borders, no decoration. On the right, show routes crossing many different city pairs, not a single central hub.",
+        "labels": [
+          "Ride-hailing: city islands",
+          "Nearby drivers matter",
+          "Challenger takes one island",
+          "Home-rental: linked cities",
+          "Guests travel between cities"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: many mostly separate networks. Right: one widely connected network.",
+        "alt": "Two maps of the same cities. In the ride-hailing map each city is an isolated island and a challenger has entered just one. In the home-rental map travel routes link travelers in each city to homes in many other cities.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_platforms_and_network_effects_strong_weak_and_leaky/03_leaky_networks_two_apps_on_one_dashboard.md",
+      "attachment_rel_base": "chapters/06_platforms_and_network_effects_strong_weak_and_leaky/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show two everyday ways business escapes a platform: using a rival alongside it, and dealing directly after the first match.",
+        "subject": "Two side-by-side everyday scenes. Left: a driver sits in a parked car with two phones mounted on the dashboard, each showing a differently colored generic ride request. Right: at an apartment doorstep, a cleaner with a supply caddy and a client hold their phones close, exchanging contact numbers, while a third screen showing a generic booking app lies unused on a nearby shelf. No real brands or logos.",
+        "composition_notes": "Equal halves divided by a thin line. Direct leader lines from each label to the two phones, the number exchange, and the unused booking app. Keep backgrounds plain so the phones stand out.",
+        "labels": [
+          "Ride app A",
+          "Ride app B",
+          "Numbers swapped directly",
+          "Booking app ignored"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: one driver, two rival apps. Right: a match that no longer needs its matchmaker.",
+        "alt": "A parked driver watches two ride-app phones on the dashboard. Beside this, a cleaner and client exchange numbers at a door while a booking app sits unused.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/01_who_got_rich_from_the_pc_ibm_versus_microsoft_and_intel.md",
+      "attachment_rel_base": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the hard-to-replace layers of a 1990s PC are supplied by firms other than the one whose name is on the box.",
+        "subject": "Exploded view of a generic unbranded 1990s beige desktop computer: outer case with a blank badge, monitor, power supply, motherboard with a central processor lifted above it, memory modules, hard drive, and a floppy disk representing the operating system. No real company logos.",
+        "composition_notes": "Parts separated in space with direct leader lines to each label. Processor and operating system disk highlighted in one strong accent color; all other parts in muted neutral tones. Plain background, no extra text.",
+        "labels": [
+          "Processor: control point",
+          "Operating system: control point",
+          "Memory: many suppliers",
+          "Hard drive: many suppliers",
+          "Power supply: many suppliers",
+          "Monitor: many suppliers",
+          "PC maker's badge"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The name on the box is not where the hardest-to-replace parts come from.",
+        "alt": "Exploded 1990s desktop PC. The processor and operating system disk are highlighted as control points. Memory, hard drive, power supply and monitor are marked as having many suppliers. The case carries a blank maker's badge.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it03.v1",
+      "unit_id": "ch07.it03",
+      "chapter_index": 7,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/03_tollgates_app_stores_retail_shelves_and_paid_search.md",
+      "attachment_rel_base": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/Attachments/ch07_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a crowd of look-alike sellers at the only route raises the toll, while a usable second route pulls it down.",
+        "subject": "Two side-by-side scenes of a river and a market town full of shoppers. Left scene: a single toll bridge into the town, a long queue of nearly identical merchant carts, and a toll keeper raising a large fee marker. Right scene: the same town with a second open bridge, carts split between the two, and the toll keeper lowering the fee marker.",
+        "composition_notes": "Matched left and right panels with the town in the same position. Fee shown only as a high or low marker with an up or down arrow, no numbers. Direct leader lines to labeled parts. Plain, uncluttered style.",
+        "labels": [
+          "Town: the buyers",
+          "Only bridge: gatekeeper",
+          "Look-alike sellers queue",
+          "Toll goes up",
+          "Usable second bridge",
+          "Toll comes down"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A crowded single route lets the toll rise; a second route that works limits it.",
+        "alt": "Left: many similar carts queue at one bridge to a market town while the toll keeper raises the fee. Right: a second bridge splits the carts and the fee is lowered.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it05.v1",
+      "unit_id": "ch07.it05",
+      "chapter_index": 7,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/05_your_turn_redraw_the_profit_pool_after_a_shakeup.md",
+      "attachment_rel_base": "chapters/07_where_value_accrues_layers_complements_and_gatekeepers/Attachments/ch07_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that widening the narrowest section of a chain moves the constraint to a different section.",
+        "subject": "Two horizontal water pipes stacked, each with four sections. In the top pipe the second section is pinched narrow. In the bottom pipe that second section is wide and the fourth section is now the narrowest.",
+        "composition_notes": "Top pipe marked Before, bottom pipe marked After, sections aligned vertically. Direct leader lines to the two narrow points and the widened section.",
+        "labels": [
+          "Before",
+          "After",
+          "Old narrow point",
+          "Now widened",
+          "New narrow point"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Remove one constraint and another becomes the limit.",
+        "alt": "Two pipes compared: the pinched section moves from the second position before a change to the fourth position after it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_break_the_model_countermoves_and_the_final_verdict/02_flank_attacks_craigslist_and_classifieds_minimills_and_big_steel.md",
+      "attachment_rel_base": "chapters/08_break_the_model_countermoves_and_the_final_verdict/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that small low-cost mills climb product tiers while large mills retreat upward and hold fewer of them.",
+        "subject": "A staircase of four equally sized steps rising left to right, representing steel products from reinforcing bar through bars and rods, structural beams, and sheet steel. Small simple mills occupy the three lower steps and are stepping upward. One large mill complex is crowded onto the top step, with no further step above it.",
+        "composition_notes": "Side view, clean flat style. All four steps the same width so that size does not suggest market volume. Direct leader lines from labels to steps. One upward arrow following the small mills, a second upward arrow showing the large mill's retreat. A faint outline behind the large mill spans all four steps to show the ground it once held. Empty space beyond the top step.",
+        "labels": [
+          "Rebar: thinnest margin",
+          "Bars and rods",
+          "Structural beams",
+          "Sheet: richest margin",
+          "Small mills climb",
+          "Big mills retreat"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each step up raises the big mill's margin and shrinks the ground it holds. Step size does not show market size.",
+        "alt": "Four-step staircase from rebar to sheet steel. Small mills climb the lower steps while a large mill, which once covered all four, is left on the top step.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it04.v1",
+      "unit_id": "ch08.it04",
+      "chapter_index": 8,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_break_the_model_countermoves_and_the_final_verdict/04_how_moats_die_kodak_fujifilm_and_shifting_ground.md",
+      "attachment_rel_base": "chapters/08_break_the_model_countermoves_and_the_final_verdict/Attachments/ch08_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a moat can stay intact while the traffic that made the castle valuable moves elsewhere.",
+        "subject": "A castle with a wide, full moat on an old road that is now nearly empty. A busy new road passes far from the castle, carrying travellers to another town. A rival army is stopped at the moat's edge.",
+        "composition_notes": "Elevated side view. Castle and moat on the left, faded old road leading to it, busy new road curving away to the right. Direct leader lines to each labelled part.",
+        "labels": [
+          "Moat still intact",
+          "Rival still blocked",
+          "Old road empties",
+          "Customers' new road"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The barrier holds, but the value it guarded has moved.",
+        "alt": "A castle with an intact moat blocks a rival army, while travellers have left the castle's road for a new one that bypasses it.",
+        "style_ref": null
+      }
+    }
+  ]
+}

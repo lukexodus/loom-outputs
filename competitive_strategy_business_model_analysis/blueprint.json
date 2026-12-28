@@ -1,0 +1,1329 @@
+{
+  "schema_version": 2,
+  "topic": "Competitive Strategy & Business Model Analysis",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen company pitch, industry shakeup, or distribution model, judge whether a durable moat exists, where value will accrue, and which competitive counter-moves can break the model unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic: add, subtract, multiply, divide, and percentages",
+    "Rearranging a single equation with one unknown",
+    "Everyday experience as a customer of shops, apps, and subscriptions",
+    "Reading short company descriptions and business news in plain English"
+  ],
+  "pretraining_gaps": [
+    "Revenue, cost, profit, profit margin, and market share",
+    "Fixed versus variable costs, contribution per unit, and break-even",
+    "Willingness to pay, willingness to sell, and surplus",
+    "Demand response to price, substitutes, complements, and commodities",
+    "Churn, customer lifetime value, and acquisition cost",
+    "Invested capital, return on capital, and cost of capital",
+    "Value chains, distribution channels, revenue models, and business models"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Business Arithmetic and Vocabulary from Zero",
+      "summary": "Build the few money, customer, and value-chain ideas from which every later verdict is reasoned.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "One Stall, One Day: Revenue, Profit, Margin, Share",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic: add, subtract, multiply, divide, and percentages"
+          ],
+          "concepts_introduced": [
+            "Revenue",
+            "Profit",
+            "Profit margin",
+            "Market share"
+          ],
+          "target_mental_model": "Builds revenue from price times quantity, subtracts costs to get profit, divides to get margin and share, and predicts how each moves when price or volume changes.",
+          "likely_misconceptions": [
+            "A business with large sales must be making money",
+            "Profit and profit margin are the same measure"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Costs That Grow With Sales and Costs That Don't",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "Fixed cost",
+            "Variable cost",
+            "Contribution per unit",
+            "Break-even quantity"
+          ],
+          "target_mental_model": "Derives break-even quantity by setting (price minus variable cost) times quantity, minus fixed cost, equal to zero, and predicts what one extra sale does to profit.",
+          "likely_misconceptions": [
+            "Every extra sale adds its full price to profit",
+            "A fixed cost stays fixed however large the firm grows"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "What Buyers and Suppliers Would Accept: Value Before Price",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday experience as a customer of shops, apps, and subscriptions"
+          ],
+          "concepts_introduced": [
+            "Willingness to pay",
+            "Willingness to sell",
+            "Surplus from a trade"
+          ],
+          "target_mental_model": "For a single trade, marks the most the buyer would pay and the least the supplier or worker would accept, then predicts whether the trade happens and who is better off.",
+          "likely_misconceptions": [
+            "Price and value are the same thing",
+            "A sale creates value only for the seller"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Why Prices Get Pushed Down",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Demand response to price",
+            "Substitute",
+            "Complement",
+            "Commodity"
+          ],
+          "target_mental_model": "Predicts how sales change when a product's own price, a substitute's price, or a complement's price moves, and why sellers of identical goods undercut each other toward cost.",
+          "likely_misconceptions": [
+            "Substitutes are only products that look like yours",
+            "Customers always choose the best product over a cheaper good-enough one"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "A Customer Is a Stream, Not a Sale",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Churn rate",
+            "Average customer lifetime",
+            "Customer lifetime value",
+            "Customer acquisition cost"
+          ],
+          "target_mental_model": "Derives average lifetime as one divided by churn from a customer pool turning over at a steady rate, builds lifetime value from contribution per period, and compares it with acquisition cost.",
+          "likely_misconceptions": [
+            "Lifetime value is all the revenue a customer will ever pay",
+            "A cheap first sale proves the model works"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Money Tied Up: Is This Profit Good Enough?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Invested capital",
+            "Return on capital",
+            "Cost of capital"
+          ],
+          "target_mental_model": "Compares yearly profit with the money tied up to earn it and judges whether it beats what that money could earn in its next-best use.",
+          "likely_misconceptions": [
+            "Any positive profit means the business is succeeding"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Who Sells to Whom: Chains, Channels, and Business Models",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Value chain",
+            "Distribution channel",
+            "Revenue model",
+            "Business model"
+          ],
+          "target_mental_model": "Traces a product from raw input to end user, names who pays whom (sale, subscription, commission, advertising) through which route (direct, retail, marketplace), and restates any company in those terms.",
+          "likely_misconceptions": [
+            "The brand the customer sees keeps most of the money",
+            "A business model is just the product being sold"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Same Game, Opposite Fates",
+      "summary": "Paired winners and margin-crushed peers show that competition drains profit unless something specific stops it, and that running well is not that something.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Three Pairs, One Puzzle: Walmart and Kmart, Airbnb and Homejoy, Tempur Sealy and Casper",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07",
+            "Reading short company descriptions and business news in plain English"
+          ],
+          "concepts_introduced": [
+            "Paired-case contrast",
+            "Persistent profit gap",
+            "Survivorship trap"
+          ],
+          "target_mental_model": "States the profit gap that needs explaining, records a first-guess cause to revisit in later chapters, and rejects any cause that the loser also had.",
+          "likely_misconceptions": [
+            "Winners win mainly through better leaders, hustle, or culture",
+            "Studying only successful firms reveals what causes success"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Copy Machine: How Rivals Compete Profit Away",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Incumbent and entrant",
+            "Imitation",
+            "Profit erosion toward the cost of capital"
+          ],
+          "target_mental_model": "Simulates rounds of entry and price cuts in a market where anyone can copy the leader, and predicts where price and returns settle.",
+          "likely_misconceptions": [
+            "A profitable market stays profitable for whoever is already in it"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Better Looms, Same Margins: Operational Excellence Is Not Strategy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Operational effectiveness",
+            "Strategic difference",
+            "Pass-through of shared gains to customers"
+          ],
+          "target_mental_model": "Works the numbers to show that when every rival adopts the same cost saving and competes on price, the gain flows to customers, then predicts which gains one firm could keep.",
+          "likely_misconceptions": [
+            "Operational excellence is a strategy",
+            "The most efficient firm is automatically protected"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Moat or Good Year? The Benefit-and-Barrier Test",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Moat",
+            "Benefit-and-barrier test",
+            "Durability signals"
+          ],
+          "target_mental_model": "For an unseen claimed advantage, writes unaided what improves price or cost and what stops a copier, and uses pricing power, share stability, and lasting returns to separate protection from a windfall.",
+          "likely_misconceptions": [
+            "Large market share or fast growth is itself a moat",
+            "Any lead over rivals is a moat even if they can copy it"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two castles with equally rich treasuries, one ringed by a wide water moat and one by a dry ditch that copycats stroll across. Treasure is labeled benefit and water is labeled barrier.",
+            "why_not_mermaid": "The lesson is that a rich prize and a real obstacle are separate physical things; an undefended treasury is visible at a glance in a scene and invisible in a node graph."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Creating Value Is Not Keeping It",
+      "summary": "Follow each unit of value to see how customers, suppliers, rivals, and the firm divide it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Same Cola, Different Fortunes: Concentrate Makers and Bottlers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Profit pool",
+            "Value capture",
+            "Structural bargaining position"
+          ],
+          "target_mental_model": "Explains why two partners selling the same drink earn very different returns by asking which one could more easily replace the other.",
+          "likely_misconceptions": [
+            "Whoever does the most work or owns the most equipment earns the most profit"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Value Stick: Slicing What a Product Is Worth",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Total value created",
+            "Customer share",
+            "Firm share",
+            "Supplier share"
+          ],
+          "target_mental_model": "Derives total value as the sum of three gaps between willingness to pay, price, cost, and willingness to sell, then predicts which shares grow or merely trade places when a mark moves.",
+          "likely_misconceptions": [
+            "Raising price creates more value",
+            "A firm can only gain at the customer's expense"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A vertical value stick with marks for willingness to pay, price, cost, and willingness to sell. A second stick shows that moving price only re-slices, while raising willingness to pay lengthens the whole stick.",
+            "why_not_mermaid": "The shares are lengths on one common scale; position and length carry the idea, and boxes and arrows discard both."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Added Value: What Vanishes If You Walk Away",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Added value",
+            "Capture ceiling",
+            "Interchangeable player"
+          ],
+          "target_mental_model": "Computes total value with and without a given player and uses the difference as the most that player can expect to capture.",
+          "likely_misconceptions": [
+            "Being essential, like water, guarantees high profit",
+            "A popular product automatically has high added value"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Leaks in the Bucket: Why Airlines Struggle to Keep Profit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Rivalry intensity",
+            "Threat of entry",
+            "Threat of substitutes",
+            "Buyer and supplier power"
+          ],
+          "target_mental_model": "Predicts which parties will drain an industry's profit pool, ranks the biggest leak, and keeps industry attractiveness separate from one firm's moat.",
+          "likely_misconceptions": [
+            "A fast-growing industry is automatically profitable",
+            "An attractive industry and a firm's moat are the same thing"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Your Turn: Who Gets the Money in Music Streaming?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Supplier concentration",
+            "Value-capture forecast"
+          ],
+          "target_mental_model": "Produces unaided a value split among listeners, the streaming service, and rights holders, and predicts how it would shift if rights were spread across many small owners.",
+          "likely_misconceptions": [
+            "The most visible app must be capturing most of the value"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Strategy Is Choosing What Not to Do",
+      "summary": "A position becomes hard to copy when imitating it would force a rival to give up something it already profits from.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Southwest and the Airline That Tried to Be Both",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Activity system and fit",
+            "Trade-off",
+            "Straddling"
+          ],
+          "target_mental_model": "Predicts what breaks when a full-service carrier bolts a low-fare unit onto its existing operation, as Continental did with Continental Lite.",
+          "likely_misconceptions": [
+            "Copying a winner's visible features copies its strategy"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Two Routes to a Wider Slice: Lower Cost or Higher Willingness to Pay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Cost advantage",
+            "Differentiation",
+            "Segment focus",
+            "Stuck in the middle"
+          ],
+          "target_mental_model": "Places a firm on the value stick and says whether its edge comes from cost, willingness to pay, a narrow segment, or none of these.",
+          "likely_misconceptions": [
+            "The best strategy is to be cheapest and best for everyone",
+            "Differentiation means adding more features"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Why Blockbuster Couldn't Simply Copy Netflix",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Counter-positioning",
+            "Cannibalization",
+            "Incumbent's dilemma"
+          ],
+          "target_mental_model": "Computes what an incumbent gains and loses by copying an attacker's model, and predicts delay even when its managers see the threat.",
+          "likely_misconceptions": [
+            "Incumbents lose only because managers are asleep or foolish",
+            "Any new business model counter-positions the incumbent"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An unbranded video-rental store, fed by leases, shelves, and a late-fee till, beside an unbranded mail-order disc warehouse on a flat monthly fee. The till and stores are marked as what copying would destroy.",
+            "why_not_mermaid": "The point is a concrete sacrifice of assets and income, which two physical operations side by side show far better than a flowchart."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Your Turn: Copyable Edge or Real Trade-Off?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Imitation-cost audit",
+            "Falsifiable advantage claim"
+          ],
+          "target_mental_model": "On an unseen attacker-versus-incumbent pitch, writes what a copier would have to give up and what evidence would show the edge is not real.",
+          "likely_misconceptions": [
+            "If something can be copied in theory, rivals will copy it",
+            "If rivals have not copied it yet, they cannot"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Supply-Side Barriers: Scale, Density, Scarcity, Know-How",
+      "summary": "A cost or access advantage lasts only if a rival cannot reach the same volume, territory, asset, or skill without losing money.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Walmart and Kmart Revisited: Density Versus Sheer Size",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Average cost per unit",
+            "Economies of scale",
+            "Local density advantage"
+          ],
+          "target_mental_model": "Derives average cost as fixed cost divided by volume plus variable cost, and predicts which of two equally large chains is cheaper to run from how tightly its volume clusters.",
+          "likely_misconceptions": [
+            "Bigger companies always have lower costs",
+            "National size matters more than share where costs are actually shared"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two regional maps with the same number of stores: one clustered around a warehouse with short truck loops, one scattered across a wide area with long, thin routes.",
+            "why_not_mermaid": "Density is literally distance and clustering, which automatic graph layouts throw away."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Can a Newcomer Ever Get Big Enough?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Minimum efficient scale",
+            "Market size relative to efficient scale",
+            "Entrant's cost handicap"
+          ],
+          "target_mental_model": "Builds an incumbent-versus-entrant cost table at different shares and predicts whether entry can pay, both today and after the market grows.",
+          "likely_misconceptions": [
+            "Any large fixed cost creates a moat",
+            "A scale advantage survives however fast the market grows"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Taxi Medallion: Scarce Rights and Their Undoing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Cornered resource",
+            "Regulatory barrier",
+            "Asset price soaking up the advantage"
+          ],
+          "target_mental_model": "Predicts whether the holder, the buyer, or the earlier seller of a scarce right captures its value, and what happens when the protecting rule is bypassed.",
+          "likely_misconceptions": [
+            "A legal barrier is permanent",
+            "Owning a scarce asset guarantees high returns even after paying full price for it"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Process Power: Why Rivals Could Tour Toyota and Still Lag",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Process power",
+            "Tacit know-how",
+            "Learning curve"
+          ],
+          "target_mental_model": "Separates know-how that rivals need years to rebuild from best practices they can buy next quarter.",
+          "likely_misconceptions": [
+            "Any well-run operation has process power",
+            "Whoever starts down the learning curve first stays ahead forever"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Your Turn: Stress-Test a 'We Will Win on Scale' Pitch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Break-even market share",
+            "Scale-claim audit"
+          ],
+          "target_mental_model": "On an unseen delivery-startup pitch, finds which costs really spread with volume, derives the share needed to break even, and rules on the claim.",
+          "likely_misconceptions": [
+            "Losses spent on growth automatically turn into scale advantages later"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Demand-Side Barriers and the First-Mover Myth",
+      "summary": "A head start protects profit only when it becomes a switching cost, trust, or another barrier that a later rival cannot cheaply overcome.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "First Is Not Forever: Friendster, AltaVista, and Their Followers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "First-mover advantage",
+            "Fast follower",
+            "Head-start conversion"
+          ],
+          "target_mental_model": "Predicts whether a pioneer stays ahead by naming what its head start has secured that a follower cannot also get.",
+          "likely_misconceptions": [
+            "First-mover advantage is durable by default",
+            "Followers always beat pioneers"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Switching Costs: Why Unhappy Customers Stay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Switching cost",
+            "Lock-in",
+            "Installed-base pricing power"
+          ],
+          "target_mental_model": "Adds up a customer's money, time, data, and retraining costs of leaving and predicts how large a price rise they will tolerate.",
+          "likely_misconceptions": [
+            "A subscription creates a switching cost by itself",
+            "Retained customers must be satisfied customers"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A small clinic's front desk where old software is wired into patient records, staff habits, billing, and reminders, each cable labeled as a cost of leaving, beside a phone app removed with one tap.",
+            "why_not_mermaid": "Switching costs are hidden entanglement in a real workplace; a tidy list of nodes makes them look small and separable."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Brand Is Trust That Commands a Premium",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Brand premium",
+            "Buyer uncertainty reduction",
+            "Awareness versus willingness to pay"
+          ],
+          "target_mental_model": "Tests a brand claim by asking whether buyers pay more for the name on an otherwise identical offer, and why a new rival cannot manufacture that quickly.",
+          "likely_misconceptions": [
+            "A well-known name is automatically a strong brand",
+            "Heavy advertising buys a durable brand"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Direct-to-Consumer Shakeout: Mattresses and Razors",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Low barrier to launch",
+            "Rented customer access",
+            "Acquisition-cost inflation"
+          ],
+          "target_mental_model": "Predicts how acquisition cost and lifetime value behave when many look-alike brands bid for the same buyers, contrasting rare-purchase mattresses with repeat-purchase razors.",
+          "likely_misconceptions": [
+            "Selling direct removes the middleman and keeps that margin",
+            "A viral launch proves a defensible business"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Your Turn: Does This Head Start Convert?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Conversion-mechanism test",
+            "Retention evidence"
+          ],
+          "target_mental_model": "On an unseen first-in-category pitch, names the mechanism that would convert the lead or shows that none exists, and states which retention figures would change the verdict.",
+          "likely_misconceptions": [
+            "A large early user count proves lock-in"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Platforms and Network Effects: Strong, Weak, and Leaky",
+      "summary": "A network protects a platform only to the extent that users gain from one another, cannot cheaply use rivals too, and cannot route around it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Uber and Airbnb: Two Marketplaces, Two Kinds of Network",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it07",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Platform",
+            "Network effect",
+            "Local versus global network"
+          ],
+          "target_mental_model": "Predicts how many separate battles a challenger must win from whether users need other users nearby or anywhere.",
+          "likely_misconceptions": [
+            "Network effects are automatically defensible",
+            "Every new user anywhere makes the service better for everyone"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two maps side by side: ride-hailing as separate city islands where only nearby drivers matter, and home-sharing where travelers from any city connect to homes in any other.",
+            "why_not_mermaid": "Geographic reach and separability are spatial: isolated islands versus one linked surface is lost in node-and-edge layouts."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Shapes of Network Value",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Same-side network effect",
+            "Cross-side network effect",
+            "Saturation",
+            "Negative network effect"
+          ],
+          "target_mental_model": "Sketches how one more user changes value for each side, including where the gain flattens or turns negative.",
+          "likely_misconceptions": [
+            "Network value keeps rising steeply with every added user"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Leaky Networks: Two Apps on One Dashboard",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Multi-homing",
+            "Multi-homing cost",
+            "Disintermediation"
+          ],
+          "target_mental_model": "Predicts pressure on a platform's commission from how easily each side uses rivals too or deals directly after the first match.",
+          "likely_misconceptions": [
+            "Platform users stick to one platform",
+            "After making a match, a platform keeps earning from that relationship"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A parked car with two phones pinging two different ride apps, paired with a doorstep where a cleaner and client swap numbers while the booking app sits ignored.",
+            "why_not_mermaid": "Leakage is everyday behavior outside the platform's view; a concrete scene makes the bypass memorable in a way an extra edge does not."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "eBay and Taobao: How a Leading Network Lost China",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Cold-start problem",
+            "Market tipping",
+            "Winner-take-most conditions"
+          ],
+          "target_mental_model": "Predicts whether a market will tip to one platform or support several, and which entry tactic could get a rival network started.",
+          "likely_misconceptions": [
+            "The platform with the most users has already won",
+            "Every network market ends with a single winner"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Your Turn: Grade a Network-Effect Pitch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Network defensibility scorecard",
+            "Kill condition"
+          ],
+          "target_mental_model": "On an unseen marketplace pitch, rates network strength, reach, multi-homing, and bypass risk, then states the single change that would break it.",
+          "likely_misconceptions": [
+            "A rising user count proves a network effect exists"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Where Value Accrues: Layers, Complements, and Gatekeepers",
+      "summary": "Profit collects at the hardest-to-replace point in a chain and moves when a layer becomes a commodity or someone new controls access to the customer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Who Got Rich From the PC? IBM Versus Microsoft and Intel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Control point",
+            "Modular versus integrated design",
+            "Layer commoditization"
+          ],
+          "target_mental_model": "Splits a product into layers, marks which have many substitutes, and predicts where margins will be fat or thin.",
+          "likely_misconceptions": [
+            "The firm that assembles or brands the final product earns the most",
+            "Opening a standard benefits every layer equally"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An exploded view of a generic 1990s desktop computer, each part tagged as many-supplier or hard-to-replace, with the processor and operating system highlighted as control points.",
+            "why_not_mermaid": "The surprise is that the profitable parts sit inside another company's box, which a physical exploded view makes literal."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Commoditize Your Complement: Why Give Android Away?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Complementor",
+            "Complement strategy",
+            "Profit migration"
+          ],
+          "target_mental_model": "Predicts who gains and who is squeezed when a firm deliberately makes a neighboring layer cheap or free.",
+          "likely_misconceptions": [
+            "Giving a product away means it earns the firm nothing",
+            "A partner is never a strategic threat"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Tollgates: App Stores, Retail Shelves, and Paid Search",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Gatekeeper",
+            "Auction for customer access",
+            "Private label"
+          ],
+          "target_mental_model": "Predicts how much of a seller's margin a channel owner can take, based on how many other routes to the customer exist and how many sellers want through.",
+          "likely_misconceptions": [
+            "The internet removes intermediaries",
+            "A better product always escapes the channel owner's toll"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One toll bridge into a market town, with look-alike sellers queuing and the toll keeper raising the fee as the queue grows. A second bridge is shown pulling the toll down.",
+            "why_not_mermaid": "Crowding that raises the toll, and an alternative route that lowers it, are intuitive in a physical scene; arrows show access but not the squeeze."
+          }
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Owning the Customer: Aggregators and Their Suppliers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch06.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Aggregator",
+            "Ownership of demand",
+            "Supplier counter-integration"
+          ],
+          "target_mental_model": "Predicts when hotels, studios, or publishers will be squeezed by an intermediary that owns demand, and which moves could win value back.",
+          "likely_misconceptions": [
+            "Whoever makes the product or content controls the value"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Your Turn: Redraw the Profit Pool After a Shakeup",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Scarcity shift",
+            "Before-and-after value map"
+          ],
+          "target_mental_model": "Given an unseen technology or rule change, predicts which layer becomes abundant, which becomes scarce, and where profit moves next.",
+          "likely_misconceptions": [
+            "A technology that creates huge value must enrich the firms that build it"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Break the Model: Counter-Moves and the Final Verdict",
+      "summary": "A moat verdict is finished only after you have played the attacker, tested the defender's reply, and named what would prove you wrong.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Head-On Attacks: Teams and Slack, Stories and Snapchat, Amazon and Diapers.com",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it03",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Bundling",
+            "Copying backed by distribution",
+            "Price-war attack"
+          ],
+          "target_mental_model": "Predicts which barriers survive when a larger rival bundles, clones, or underprices an offer, and which do not.",
+          "likely_misconceptions": [
+            "A better product is enough to survive a bundled rival",
+            "A well-funded rival can copy its way past any moat"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Flank Attacks: Craigslist and Classifieds, Minimills and Big Steel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Unbundling",
+            "Low-end disruption",
+            "Asymmetric motivation"
+          ],
+          "target_mental_model": "Predicts why an incumbent may retreat instead of fight when an attacker takes its least attractive slice first, and where that retreat can end.",
+          "likely_misconceptions": [
+            "Disruption means any big change or new technology",
+            "Incumbents always lose to newcomers"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Steel market tiers rising from low-margin reinforcing bar to high-margin sheet, with small mills climbing and large mills retreating upward onto ever narrower ground.",
+            "why_not_mermaid": "Upmarket retreat is movement across ordered tiers with shrinking footing; a staircase shows both height and area."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "War-Game the Reply: Able, Willing, Fast Enough?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Capability to respond",
+            "Incentive to respond",
+            "Response speed",
+            "Second-round counter-move"
+          ],
+          "target_mental_model": "Plays two rounds of attacker and defender moves and predicts which reply is likely to happen, not merely which is possible.",
+          "likely_misconceptions": [
+            "Rivals stand still while you execute your plan",
+            "Rivals always retaliate with everything they have"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "How Moats Die: Kodak, Fujifilm, and Shifting Ground",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Technology shift",
+            "Rule or demand shift",
+            "Early warning indicator"
+          ],
+          "target_mental_model": "For each barrier type, predicts which outside change would drain it and what could be observed before profits fall.",
+          "likely_misconceptions": [
+            "A moat proven in the past will keep holding",
+            "Seeing a shift coming is enough to survive it"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone I: A Cold Read of an Unseen Company Pitch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04",
+            "ch03.it04",
+            "ch04.it05",
+            "ch05.it05",
+            "ch06.it05",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Three-question verdict memo",
+            "Stated confidence and reversal trigger"
+          ],
+          "target_mental_model": "Writes unaided a memo that commits to a moat verdict, names who will capture the value, identifies the most dangerous counter-move, and says what evidence would reverse the call.",
+          "likely_misconceptions": [
+            "Running every framework in turn is the same as reaching a judgment",
+            "A strong verdict expresses no uncertainty"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone II: An Industry Shock and a New Distribution Model",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Shock-to-moat tracing",
+            "Channel stress test"
+          ],
+          "target_mental_model": "For an unseen shakeup and an unseen route to market, chooses without prompting the few tools that matter and predicts winners, losers, and the likely next move.",
+          "likely_misconceptions": [
+            "The winners before a shock will be the winners after it"
+          ],
+          "spiral_links": [
+            "ch07.it05",
+            "ch08.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

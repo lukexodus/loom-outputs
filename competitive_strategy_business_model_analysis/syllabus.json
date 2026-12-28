@@ -1,0 +1,244 @@
+{
+  "topic": "competitive_strategy_business_model_analysis",
+  "label": "Competitive Strategy & Business Model Analysis",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Business Arithmetic and Vocabulary from Zero",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Stall, One Day: Revenue, Profit, Margin, Share"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Costs That Grow With Sales and Costs That Don't"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Buyers and Suppliers Would Accept: Value Before Price"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Prices Get Pushed Down"
+        },
+        {
+          "item_index": 5,
+          "item_title": "A Customer Is a Stream, Not a Sale"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Money Tied Up: Is This Profit Good Enough?"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Who Sells to Whom: Chains, Channels, and Business Models"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Same Game, Opposite Fates",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Three Pairs, One Puzzle: Walmart and Kmart, Airbnb and Homejoy, Tempur Sealy and Casper"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Copy Machine: How Rivals Compete Profit Away"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Better Looms, Same Margins: Operational Excellence Is Not Strategy"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Moat or Good Year? The Benefit-and-Barrier Test"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Creating Value Is Not Keeping It",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same Cola, Different Fortunes: Concentrate Makers and Bottlers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Value Stick: Slicing What a Product Is Worth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Added Value: What Vanishes If You Walk Away"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Leaks in the Bucket: Why Airlines Struggle to Keep Profit"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Turn: Who Gets the Money in Music Streaming?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Strategy Is Choosing What Not to Do",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Southwest and the Airline That Tried to Be Both"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Two Routes to a Wider Slice: Lower Cost or Higher Willingness to Pay"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Why Blockbuster Couldn't Simply Copy Netflix"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Your Turn: Copyable Edge or Real Trade-Off?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Supply-Side Barriers: Scale, Density, Scarcity, Know-How",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Walmart and Kmart Revisited: Density Versus Sheer Size"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Can a Newcomer Ever Get Big Enough?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Taxi Medallion: Scarce Rights and Their Undoing"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Process Power: Why Rivals Could Tour Toyota and Still Lag"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Turn: Stress-Test a 'We Will Win on Scale' Pitch"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Demand-Side Barriers and the First-Mover Myth",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "First Is Not Forever: Friendster, AltaVista, and Their Followers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Switching Costs: Why Unhappy Customers Stay"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Brand Is Trust That Commands a Premium"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Direct-to-Consumer Shakeout: Mattresses and Razors"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Turn: Does This Head Start Convert?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Platforms and Network Effects: Strong, Weak, and Leaky",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Uber and Airbnb: Two Marketplaces, Two Kinds of Network"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Shapes of Network Value"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Leaky Networks: Two Apps on One Dashboard"
+        },
+        {
+          "item_index": 4,
+          "item_title": "eBay and Taobao: How a Leading Network Lost China"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Turn: Grade a Network-Effect Pitch"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Where Value Accrues: Layers, Complements, and Gatekeepers",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Who Got Rich From the PC? IBM Versus Microsoft and Intel"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Commoditize Your Complement: Why Give Android Away?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tollgates: App Stores, Retail Shelves, and Paid Search"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Owning the Customer: Aggregators and Their Suppliers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Turn: Redraw the Profit Pool After a Shakeup"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Break the Model: Counter-Moves and the Final Verdict",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Head-On Attacks: Teams and Slack, Stories and Snapchat, Amazon and Diapers.com"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Flank Attacks: Craigslist and Classifieds, Minimills and Big Steel"
+        },
+        {
+          "item_index": 3,
+          "item_title": "War-Game the Reply: Able, Willing, Fast Enough?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "How Moats Die: Kodak, Fujifilm, and Shifting Ground"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone I: A Cold Read of an Unseen Company Pitch"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone II: An Industry Shock and a New Distribution Model"
+        }
+      ]
+    }
+  ]
+}
