@@ -1,0 +1,1602 @@
+{
+  "schema_version": 2,
+  "topic": "Econ 03 - Public Finance & Economic Development",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen tax proposal, sovereign budget, subsidy scheme, or national industrial policy, judge its true economic incidence, fiscal sustainability, and growth-trap failure modes unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Reading everyday English",
+    "Basic arithmetic (add, subtract, multiply, divide)",
+    "Rearranging one simple equation for one unknown",
+    "Everyday experience of prices, wages, and taxes"
+  ],
+  "pretraining_gaps": [
+    "Percentages, percentage points, and shares",
+    "Time-labelled symbols and substituting one expression into another",
+    "Growth rates, interest, compounding, and present value",
+    "GDP, inflation, real vs. nominal values, and exchange rates",
+    "Stocks vs. flows, and government revenue, spending, deficit, and debt",
+    "Willingness to pay, cost, demand and supply, market price, and price–quantity graphs",
+    "Opportunity cost, one-more-unit thinking, and counterfactual comparison"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Numbers and Market Building Blocks",
+      "summary": "Build the arithmetic and market vocabulary that every later argument runs on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Percentages, Points, and Shares",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)"
+          ],
+          "concepts_introduced": [
+            "Percentage change",
+            "Percentage points",
+            "Share of a total"
+          ],
+          "target_mental_model": "Unaided, computes shares and changes, and can say why a rate moving from 10% to 12% is 2 points but a 20% increase.",
+          "likely_misconceptions": [
+            "A 50% fall followed by a 50% rise gets you back to the start",
+            "Going from 10% to 12% is a 2% increase"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Reading Formulas Without Fear",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)",
+            "Rearranging one simple equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Time-labelled symbols (this year vs. last year)",
+            "Substitution",
+            "Plug-in number check"
+          ],
+          "target_mental_model": "Turns a sentence into an equation, substitutes one expression into another one line at a time, and tests the result with easy numbers.",
+          "likely_misconceptions": [
+            "A symbol with a different year label is the same quantity",
+            "A formula is something to memorise rather than rebuild"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Growth, Interest, and the Value of Later Money",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Growth and interest rates",
+            "Compounding",
+            "Present value"
+          ],
+          "target_mental_model": "Builds a year-by-year table, derives the compounding formula from repeated multiplication, and runs it backward to value a future payment today.",
+          "likely_misconceptions": [
+            "5% a year for 20 years adds up to exactly 100%",
+            "A payment in ten years is worth the same as one today"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "National Income, Prices, and Currencies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "GDP as total output and income",
+            "Real vs. nominal values (inflation)",
+            "Exchange rate"
+          ],
+          "target_mental_model": "Splits money growth into price rises and real growth by deriving the link from numbers, and predicts what a weaker currency does to a debt owed in foreign money.",
+          "likely_misconceptions": [
+            "GDP is money the government has",
+            "A bigger money figure always means more goods"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Stocks, Flows, and the Government's Books",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Stock vs. flow",
+            "Revenue and spending",
+            "Deficit vs. debt"
+          ],
+          "target_mental_model": "Updates a debt total from yearly revenue and spending, and explains why a shrinking deficit still adds to debt.",
+          "likely_misconceptions": [
+            "Halving the deficit halves the debt",
+            "Deficit and debt mean the same thing"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Who Buys, Who Sells, and at What Price",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)",
+            "Everyday experience of prices, wages, and taxes"
+          ],
+          "concepts_introduced": [
+            "Willingness to pay vs. cost",
+            "Demand and supply curves",
+            "Market-clearing price"
+          ],
+          "target_mental_model": "From lists of buyers' limits and sellers' costs, works out which trades happen and at what price, then draws the same lists as a graph.",
+          "likely_misconceptions": [
+            "Sellers can charge whatever they like",
+            "Demand means what people want regardless of price"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Compared to What?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Opportunity cost",
+            "One-more-unit (marginal) reasoning",
+            "Counterfactual baseline"
+          ],
+          "target_mental_model": "States what would have happened without a policy before crediting or blaming it, and separates before-and-after from with-and-without.",
+          "likely_misconceptions": [
+            "Whatever followed a policy was caused by it",
+            "Money already spent should drive the next decision"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Who Really Pays? Tax Incidence",
+      "summary": "The law names who sends the money, but the ability to walk away decides who ends up poorer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Cases: The Law Picks One Payer, the Market Another",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Statutory incidence",
+            "Economic incidence",
+            "Tax shifting"
+          ],
+          "target_mental_model": "For the 1990 US yacht tax, a split payroll tax, and a landlord tax, predicts who ends up poorer by asking who can change behaviour, while separating out other causes such as the 1990–91 recession.",
+          "likely_misconceptions": [
+            "Whoever is legally charged a tax bears it",
+            "A tax aimed at rich buyers can only hurt rich buyers"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A boatyard where a wealthy buyer strolls off toward a used boat while idle boatbuilders stand beside an unsold new yacht.",
+            "why_not_mermaid": "The learner needs to see one person leave and others stuck with the cost before meeting any abstract arrows."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Tax Wedge",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Tax wedge",
+            "Buyer price vs. seller price",
+            "Invariance to who remits"
+          ],
+          "target_mental_model": "Given buyer and seller lists and a per-unit tax, finds the new quantity and both prices, then shows that billing buyers instead gives the same result in this competitive case.",
+          "likely_misconceptions": [
+            "A $1 tax raises the buyer's price by exactly $1",
+            "Moving the legal bill from sellers to buyers changes who bears it"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Who Can Walk Away? Elasticity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Price elasticity",
+            "Elastic vs. inelastic response",
+            "Outside options"
+          ],
+          "target_mental_model": "Computes elasticity as a ratio of percentage changes and predicts which side absorbs more by listing each side's substitutes.",
+          "likely_misconceptions": [
+            "Elasticity is just how steep the line looks",
+            "Buyers of necessities can easily dodge a tax by cutting back"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Buyer and seller juggling a hot tax parcel: one stands before many open doors, the other in a room with one narrow exit, and the parcel stays mostly with whoever cannot leave.",
+            "why_not_mermaid": "Elasticity as freedom to escape is a spatial analogy that nodes and arrows cannot convey."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Deriving the Burden Split",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Pass-through rate",
+            "Burden-share formula",
+            "Limiting cases"
+          ],
+          "target_mental_model": "From 'quantity wanted equals quantity offered' after a small tax, derives buyer share = supply elasticity ÷ (supply + demand elasticity), checks the extremes, and rebuilds it unaided.",
+          "likely_misconceptions": [
+            "Burdens split 50/50 unless the law says otherwise",
+            "The more elastic side bears more"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Short Run, Long Run, and Prices of Assets",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Short-run vs. long-run incidence",
+            "Factor mobility",
+            "Capitalisation into asset prices"
+          ],
+          "target_mental_model": "Traces how a rental-housing tax migrates as supply adjusts, and uses present value to show why a new land tax hits today's owner through a lower sale price.",
+          "likely_misconceptions": [
+            "Incidence is fixed the day a tax starts",
+            "Each later buyer of taxed land bears an old land tax afresh"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Firms Don't Bear Taxes, People Do",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Owners, workers, and customers behind a firm",
+            "Corporate income tax shifting",
+            "Payroll tax shifting"
+          ],
+          "target_mental_model": "For any business tax, traces which people could absorb it, using German local business tax and contrasting payroll tax episodes to show that the split depends on setting.",
+          "likely_misconceptions": [
+            "Taxing corporations spares households",
+            "The employer share of a payroll tax always comes out of profits"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "When the Simple Model Bends",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Pass-through under market power",
+            "Tax salience",
+            "Asymmetric price adjustment",
+            "When legal assignment matters"
+          ],
+          "target_mental_model": "Uses the French restaurant VAT cut, a shelf-tag sales tax experiment, and a fuel-tax evasion case to say when the competitive prediction fails and how to revise it.",
+          "likely_misconceptions": [
+            "A tax cut reaches consumers just as a tax rise does",
+            "Who remits can never matter"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it08",
+          "item_index": 8,
+          "title": "Your Incidence Call, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it07",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Incidence audit routine",
+            "Evidence that would overturn the call"
+          ],
+          "target_mental_model": "For an unseen proposal, writes the legal payer, the likely bearers in short and long run, the assumptions, and the observation that would change the verdict.",
+          "likely_misconceptions": [
+            "Naming the legal payer answers the question",
+            "One verdict holds at every time horizon"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "What a Tax Costs Beyond the Money It Raises",
+      "summary": "Taxes change behaviour, destroy some trades, raise less than their rates suggest, and land unevenly across incomes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Bricked-Up Windows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Behavioural response to tax",
+            "Deadweight loss",
+            "Transfer vs. destroyed value"
+          ],
+          "target_mental_model": "From England's window tax and a trade list, separates money moved to the treasury from value that vanishes because people avoid the taxed thing.",
+          "likely_misconceptions": [
+            "A tax costs only what it collects",
+            "A tax raising little revenue does little harm"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A Georgian-era house with several windows bricked up and a dim room inside: nothing is collected from those openings, yet the light and air are gone.",
+            "why_not_mermaid": "A visibly sealed window makes 'destroyed, not transferred' tangible."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Why Double the Rate Is More Than Double the Harm",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Lost-trade triangle",
+            "Rate-squared growth of loss",
+            "Broad base, low rate"
+          ],
+          "target_mental_model": "Derives the loss as half × tax × lost quantity, shows that doubling the tax roughly quadruples it with straight-line curves, and compares taxing elastic and inelastic bases.",
+          "likely_misconceptions": [
+            "Deadweight loss rises in step with the rate",
+            "The least distorting tax is automatically the fairest"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Marginal, Average, and Progressive",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Marginal vs. average tax rate",
+            "Progressive, proportional, regressive",
+            "Effective marginal rate with benefit phase-outs"
+          ],
+          "target_mental_model": "Computes tax across brackets, finds where withdrawn benefits punish extra earnings, and classifies a tax by its share of income.",
+          "likely_misconceptions": [
+            "Entering a higher bracket taxes all your income at the higher rate",
+            "A flat sales tax falls evenly across incomes"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Revenue: A Rate Times a Moving Base",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Mechanical vs. behavioural revenue effect",
+            "Revenue-maximising rate",
+            "Avoidance vs. evasion"
+          ],
+          "target_mental_model": "Estimates a rate change with and without base response, and explains why the revenue peak depends on how easily the base can move.",
+          "likely_misconceptions": [
+            "Doubling a rate doubles revenue",
+            "Tax cuts generally pay for themselves"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Taxes and Transfers Together",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Burden by income group",
+            "Net fiscal incidence",
+            "Equity–efficiency trade-off"
+          ],
+          "target_mental_model": "Nets transfers against taxes for sample households, for instance a value-added tax paired with cash payments, to see who gains or loses overall.",
+          "likely_misconceptions": [
+            "One regressive tax makes the whole budget regressive",
+            "Seeing who pays tells you who gains overall"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Score a Tax Proposal, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Four-lens scorecard (incidence, efficiency, revenue, fairness)",
+            "Trade-off verdict"
+          ],
+          "target_mental_model": "Writes a verdict on an unseen reform, such as swapping a property tax for a land tax, naming what is gained, what is sacrificed, and for whom.",
+          "likely_misconceptions": [
+            "A good tax proposal wins on every lens"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Public Goods, Spillovers, and Subsidies",
+      "summary": "Find what markets underprovide, then test whether public money fixes it and who pockets it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Flood Wall Nobody Wants to Fund",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Non-excludability",
+            "Non-rivalry",
+            "Free-rider problem"
+          ],
+          "target_mental_model": "Simulates a voluntary collection for a town levee, predicts the shortfall, and uses lighthouse history to separate the problem from who must provide the good.",
+          "likely_misconceptions": [
+            "A public good is whatever government provides",
+            "If people value something, a market will supply enough of it"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Clubs and Commons",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Club goods",
+            "Common-pool resources",
+            "Community governance of commons"
+          ],
+          "target_mental_model": "Classifies an unfamiliar good by excludability and rivalry, and contrasts the Newfoundland cod collapse with farmer-run irrigation that lasted.",
+          "likely_misconceptions": [
+            "Shared resources and public goods are the same thing",
+            "A commons is doomed unless privatised or state-run"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Four tangible goods placed by whether people can be shut out and whether one use leaves less for others: a bakery loaf, a ticketed cinema with empty seats, an open fishing ground, and a lighthouse beam.",
+            "why_not_mermaid": "A grid of labels invites memorising, while concrete objects in space let the learner infer both dimensions."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Spillovers and Corrective Prices",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "External cost",
+            "External benefit",
+            "Corrective tax or subsidy"
+          ],
+          "target_mental_model": "Adds a spillover to private costs or values, sizes the fix for congestion or vaccination, and explains why a corrective tax can raise total value.",
+          "likely_misconceptions": [
+            "The right amount of pollution is always zero",
+            "Every tax creates deadweight loss"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Subsidies: Who Captures the Money?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Subsidy wedge",
+            "Subsidy incidence",
+            "Subsidy capitalisation"
+          ],
+          "target_mental_model": "Flips the sign of the tax derivation to split a subsidy, and predicts capture in housing vouchers, farm payments, and wage subsidies.",
+          "likely_misconceptions": [
+            "The named recipient gets the subsidy's full value",
+            "A subsidy lowers the price by its full amount"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Renters holding identical new vouchers queue outside the same few doors while the landlord raises the posted rent and no new building appears.",
+            "why_not_mermaid": "Capture happens because the number of homes is visibly fixed, and a scene makes that inelastic side physical."
+          }
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Did the Subsidy Buy Anything New?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Additionality",
+            "Targeting and leakage",
+            "Fiscal cost per additional unit"
+          ],
+          "target_mental_model": "Strips out people who would have acted anyway, prices each extra unit, and checks who benefits by income using electric-vehicle credits and fuel subsidies.",
+          "likely_misconceptions": [
+            "High uptake proves a subsidy worked",
+            "Universal fuel subsidies mainly help the poor"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Audit a Subsidy Scheme, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it05",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Cost–benefit test including the cost of raising public funds",
+            "Government failure"
+          ],
+          "target_mental_model": "For an unseen scheme, names the market failure or its absence, traces capture and additionality, counts the tax distortion needed to fund it, and gives a verdict.",
+          "likely_misconceptions": [
+            "Finding a market failure proves intervention will help",
+            "A tax-funded dollar costs the economy exactly one dollar"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Appropriations Politics: How Budgets Get Made",
+      "summary": "Budgets are bargains, so trace who gains, who pays, what is locked in, and what is hidden.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Bridge to Nowhere and the Shared Bill",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Concentrated benefits, diffuse costs",
+            "Pork-barrel projects",
+            "Fiscal common-pool problem"
+          ],
+          "target_mental_model": "Starting from Alaska's proposed Gravina Island bridge, computes a district's payoff when costs are split nationally and predicts support for projects that lose value overall.",
+          "likely_misconceptions": [
+            "Projects pass only if national benefits exceed costs",
+            "Wasteful spending exists only because officials are corrupt"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A long table splitting one bill equally, each diner tempted to order lobster because their own share barely moves, as the total balloons.",
+            "why_not_mermaid": "The contrast between a tiny personal share and a swelling shared bill is felt in a scene and flattened in a flowchart."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Reading a Sovereign Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Mandatory vs. discretionary spending",
+            "Tax expenditures",
+            "Interest and the primary balance"
+          ],
+          "target_mental_model": "From a budget table, computes overall and primary balances, spots tax breaks acting as subsidies, and ranks lines by how hard they are to change.",
+          "likely_misconceptions": [
+            "Tax breaks are not a form of spending",
+            "Trimming small 'waste' lines can close any deficit"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "From Proposal to Appropriation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Authorisation vs. appropriation",
+            "Logrolling",
+            "Veto points and shutdowns",
+            "Status-quo defaults"
+          ],
+          "target_mental_model": "Maps the hurdles a budget line must clear and predicts what happens without agreement, contrasting US stopgaps and shutdowns with a parliamentary system.",
+          "likely_misconceptions": [
+            "Authorising a programme funds it",
+            "Budgets are rebuilt from zero each year"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Deficit Bias, Fiscal Rules, and Hidden Spending",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Deficit bias",
+            "Fiscal rules and escape clauses",
+            "Off-budget and creative accounting",
+            "Independent fiscal watchdogs"
+          ],
+          "target_mental_model": "Predicts how politicians respond to a given rule, using the Swiss debt brake and Greece's misreported deficits to judge credibility.",
+          "likely_misconceptions": [
+            "A balanced-budget rule guarantees balanced budgets",
+            "Balancing every single year is always prudent"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Diagnose a Budget's Politics, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it04",
+            "ch01.it08"
+          ],
+          "concepts_introduced": [
+            "Beneficiary–payer map",
+            "Commitment credibility"
+          ],
+          "target_mental_model": "For an unseen budget summary, names who gains and pays now and later, which lines are politically locked, and where future deficit pressure sits.",
+          "likely_misconceptions": [
+            "The headline deficit captures everything a budget commits"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Debt Crises and Debt Dynamics",
+      "summary": "Start with governments that could not refinance, then derive when debt outgrows the economy that carries it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Cities in Crisis: New York and Detroit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Liquidity vs. solvency",
+            "Rollover need",
+            "Shrinking tax-base spiral"
+          ],
+          "target_mental_model": "Explains how New York in 1975 and Detroit in 2013 lost the ability to refinance, and why higher rates on a departing base can backfire.",
+          "likely_misconceptions": [
+            "A government can always tax enough to repay",
+            "Crises happen only when debt is enormous"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A city block half turned to vacant lots while the same road, water mains, and streetlamps run past the few remaining occupied homes.",
+            "why_not_mermaid": "Fixed costs spread over a thinning base is a spatial squeeze the learner can see."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Argentina, Greece, and the Japan Puzzle",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Currency of the debt",
+            "Creditor base and maturity",
+            "Sovereign default"
+          ],
+          "target_mental_model": "Explains why Japan has carried very high debt while others defaulted at lower ratios, by comparing currency, lenders, and repayment dates.",
+          "likely_misconceptions": [
+            "One debt-to-GDP threshold predicts crisis",
+            "Countries cannot default"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "The Bathtub That Grows",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch04.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Debt-to-GDP ratio",
+            "Interest snowball vs. economic growth",
+            "Year-by-year debt simulation"
+          ],
+          "target_mental_model": "Simulates by hand how interest and the primary balance change debt while growth enlarges income, and predicts whether the ratio rises.",
+          "likely_misconceptions": [
+            "Any deficit makes the debt ratio rise",
+            "Debt must be repaid to zero to be safe"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A slowly enlarging bathtub with an interest tap that runs harder as the water rises, a government-controlled tap and drain for the primary balance, and a depth mark relative to tub size.",
+            "why_not_mermaid": "Water level relative to a growing container is a spatial ratio that boxes and arrows cannot show."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Deriving the Debt Dynamics Equation",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Debt law of motion",
+            "Interest–growth gap (r − g)",
+            "Debt-stabilising primary balance"
+          ],
+          "target_mental_model": "Derives this year's ratio = last year's × (1+r)/(1+g) − primary balance ratio, line by line, and solves for the balance that holds it steady.",
+          "likely_misconceptions": [
+            "The interest rate alone decides sustainability",
+            "A real growth rate can be set against a nominal interest rate"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Spirals and Surprises",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Self-fulfilling interest spiral",
+            "Contingent liabilities",
+            "Debt jumps outside the deficit"
+          ],
+          "target_mental_model": "Uses Ireland's bank guarantee, the euro-area borrowing-cost spike, and Argentina's currency break to show how debt risk can jump suddenly.",
+          "likely_misconceptions": [
+            "Debt changes only through annual deficits",
+            "Today's low borrowing cost is locked in forever"
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Stress-Test a Sovereign Budget, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it05",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Scenario projection",
+            "Fragility-aware sustainability verdict"
+          ],
+          "target_mental_model": "Writes their own table or spreadsheet formulas, projects debt under baseline and shocks to interest, growth, and budget, and states what would break the path.",
+          "likely_misconceptions": [
+            "One baseline forecast settles sustainability"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Austerity, Default, and Who Bears Adjustment",
+      "summary": "For every way out of debt trouble, ask what happens to the ratio and who pays.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Two Consolidations: Canada and Greece",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Fiscal consolidation",
+            "External tailwinds and headwinds",
+            "Recession feedback"
+          ],
+          "target_mental_model": "Compares Canada in the 1990s with Greece in the 2010s on export demand, borrowing costs, currency, and slump, keeping Greek debt restructuring separate from budget cuts.",
+          "likely_misconceptions": [
+            "Austerity always shrinks debt-to-GDP",
+            "Austerity can never bring the ratio down"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Fiscal Multiplier",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Re-spending chain",
+            "Fiscal multiplier",
+            "Conditions that change its size"
+          ],
+          "target_mental_model": "Traces spending rounds, derives the simple multiplier from them, and adjusts it for idle capacity, saving, imports, and offsetting policy (central bank mechanics left to Econ 02).",
+          "likely_misconceptions": [
+            "A dollar of public spending adds exactly a dollar of output",
+            "The multiplier is a fixed constant"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "When Cutting Raises the Ratio",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Debt effect vs. income effect",
+            "Self-defeating threshold",
+            "First-year vs. longer-run effect"
+          ],
+          "target_mental_model": "With numbers, derives when a spending cut shrinks income enough to raise debt-to-GDP, including lost tax revenue, and how the result can reverse later.",
+          "likely_misconceptions": [
+            "A smaller deficit always means a lower ratio at once",
+            "A first-year rise proves consolidation can never work"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "The earlier bathtub now shrinking as water is drained: there is less water, yet the waterline sits higher on the smaller tub.",
+            "why_not_mermaid": "The surprise is spatial: the amount falls while the relative level rises."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Designing an Adjustment",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch02.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Timing and pace",
+            "Tax vs. spending mix",
+            "Protecting public investment",
+            "Market credibility"
+          ],
+          "target_mental_model": "Compares two packages of equal size and predicts differences in growth, fairness, staying power, and borrowing cost.",
+          "likely_misconceptions": [
+            "Only the size of the package matters",
+            "Cutting public investment is painless because few notice"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Who Pays When Government Does Not",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch01.it06",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Restructuring and haircuts",
+            "Inflation erosion of debt",
+            "Domestic vs. foreign loss-bearers"
+          ],
+          "target_mental_model": "Treats default and surprise inflation like taxes, tracing losses to banks, savers, pensioners, and foreign lenders, plus the cost of future borrowing.",
+          "likely_misconceptions": [
+            "Default is free for citizens because foreigners take the loss",
+            "Inflation makes debt vanish with nobody paying"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Judge an Adjustment Plan, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it04",
+            "ch06.it05",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Plan stress test",
+            "Burden-and-risk verdict"
+          ],
+          "target_mental_model": "For an unseen plan, tests the ratio under less rosy growth, identifies who carries the burden, and names what breaks first.",
+          "likely_misconceptions": [
+            "The plan's own growth forecast can be taken as given"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch01.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Divergent Development and Growth Traps",
+      "summary": "Compare economies that started alike and finished far apart, then explain take-off, stalling, and traps.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Similar Start, Different Finish",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Income per person",
+            "Economic divergence",
+            "Rival explanations"
+          ],
+          "target_mental_model": "From South Korea and the Philippines, East Asia and Latin America, and Botswana against other resource exporters, lists competing explanations and the evidence that would separate them.",
+          "likely_misconceptions": [
+            "One factor such as culture, resources, or a single policy explains divergence",
+            "Resource wealth guarantees prosperity"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two unnamed economies side by side: similar fields and small workshops at first, then one dense with export factories and the other with a largely unchanged production mix.",
+            "why_not_mermaid": "The puzzle must be seen as two physical landscapes before any causal arrows are proposed."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Tractors, Skills, and Diminishing Returns",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Capital accumulation",
+            "Diminishing returns",
+            "Productivity"
+          ],
+          "target_mental_model": "Adds tractors to a fixed farm in a table, sees gains fade, and explains why lasting growth also needs better methods.",
+          "likely_misconceptions": [
+            "More investment buys proportionally more growth forever",
+            "Productivity just means working harder"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Moving Workers: Structural Transformation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Sector productivity gaps",
+            "Structural transformation",
+            "Premature deindustrialisation"
+          ],
+          "target_mental_model": "Computes how average output per worker rises just by moving people between sectors, and spots a factory job share peaking unusually early.",
+          "likely_misconceptions": [
+            "Growth comes only from each sector improving",
+            "Every move out of farming raises productivity"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Rules, Skills, and State Capacity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Institutions and secure property",
+            "Human capital",
+            "State capacity"
+          ],
+          "target_mental_model": "Predicts whether a reform will bite by asking who enforces it, who can override it, and whether officials can carry it out.",
+          "likely_misconceptions": [
+            "Copying a rich country's laws copies its institutions",
+            "Schooling alone produces growth"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Growth Traps",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Poverty trap",
+            "Middle-income trap (contested)",
+            "Resource curse and Dutch disease",
+            "Debt overhang"
+          ],
+          "target_mental_model": "States the self-reinforcing loop and observable warning signs of each trap, and separates a trap from ordinary slow growth.",
+          "likely_misconceptions": [
+            "Poor countries catch up automatically",
+            "A trap is permanent destiny"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A terrain with a deep hollow for poverty, a broad stalling ledge at middle height, a slick oil-stained slope for resource dependence, and a climber under a heavy debt pack, with paths that do lead out.",
+            "why_not_mermaid": "Basins and ledges make self-reinforcement and possible escape intuitive in a way loop diagrams do not."
+          }
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Find the Binding Constraint, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Binding constraint",
+            "Growth diagnostics"
+          ],
+          "target_mental_model": "For an unseen country profile, uses clues such as costly credit or unused graduates to find what holds growth back and which trap, if any, fits.",
+          "likely_misconceptions": [
+            "Reforming everything at once is always best"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Industrial Policy and the Full Audit",
+      "summary": "Judge when targeted support builds competitive industry or breeds dependence, then audit a whole national package.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Protected Industries, Opposite Fates",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it06",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Industrial policy instruments",
+            "Protection vs. competitiveness",
+            "Export discipline"
+          ],
+          "target_mental_model": "Contrasts South Korea's heavy industry push with Brazil's computer market reserve and India's licensing era, identifying differences in rivalry, performance demands, and exit.",
+          "likely_misconceptions": [
+            "Protectionism reliably builds competitive industries",
+            "Industrial policy always fails"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two factories behind identical tariff walls: one with an end date on its gate and a dock serving foreign buyers who can refuse it, the other with no dock, no date, and ageing machines.",
+            "why_not_mermaid": "The decisive differences are conditions surrounding the same protection, best compared side by side."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The Case for Intervention, Put to the Test",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch03.it03",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Learning-by-doing spillovers",
+            "Coordination failure",
+            "Infant-industry payoff test"
+          ],
+          "target_mental_model": "Names the specific market failure a policy claims to fix, and checks that the industry can later stand alone with gains exceeding costs in present value.",
+          "likely_misconceptions": [
+            "Any industry that learns deserves protection",
+            "Eventual survival proves the support was worth it"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Tariffs Are Taxes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it02",
+            "ch01.it07",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Tariff incidence",
+            "Downstream input costs",
+            "Retaliation"
+          ],
+          "target_mental_model": "Traces a tariff to exporters, importers, consumers, and downstream firms, compares how studies of the 2018–19 and 2025 US tariffs measure this, and weighs a production subsidy instead.",
+          "likely_misconceptions": [
+            "Foreign producers simply pay the tariff",
+            "Protecting an input industry raises manufacturing jobs overall"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Capture and the Exit Problem",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Rent-seeking",
+            "Policy capture",
+            "Soft budget constraint",
+            "Credible exit"
+          ],
+          "target_mental_model": "Uses Malaysia's national car and Indonesia's aircraft programme to predict who will lobby to keep support and whether government can actually withdraw it.",
+          "likely_misconceptions": [
+            "A real market failure guarantees a well-run policy",
+            "A written sunset clause ensures support ends"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Audit an Industrial Policy, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04",
+            "ch03.it06",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Failure–instrument–condition design test",
+            "Natural-experiment comparison",
+            "Output success vs. net national gain"
+          ],
+          "target_mental_model": "Judges an unseen policy's design and evidence, practising on research about Korea's heavy industry drive and French cotton spinning under the Napoleonic blockade.",
+          "likely_misconceptions": [
+            "Growth in the targeted industry proves the policy paid off",
+            "One flagship failure or success settles the whole programme"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it06",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: The National Dossier",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it06",
+            "ch06.it06",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Integrated incidence–sustainability–trap judgment",
+            "Confidence and reversal conditions"
+          ],
+          "target_mental_model": "With no scaffold, judges an unseen package of tax change, subsidy, tariff-backed industry plan, and borrowing, showing how the parts interact and what would reverse each verdict.",
+          "likely_misconceptions": [
+            "Each component can be judged in isolation",
+            "A sound verdict must be certain"
+          ],
+          "spiral_links": [
+            "ch01.it08",
+            "ch05.it06",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

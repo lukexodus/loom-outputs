@@ -1,0 +1,284 @@
+{
+  "topic": "econ_03_public_finance_economic_development",
+  "label": "Econ 03 - Public Finance & Economic Development",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Numbers and Market Building Blocks",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Percentages, Points, and Shares"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading Formulas Without Fear"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Growth, Interest, and the Value of Later Money"
+        },
+        {
+          "item_index": 4,
+          "item_title": "National Income, Prices, and Currencies"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stocks, Flows, and the Government's Books"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Who Buys, Who Sells, and at What Price"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Compared to What?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Who Really Pays? Tax Incidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cases: The Law Picks One Payer, the Market Another"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Tax Wedge"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Who Can Walk Away? Elasticity"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deriving the Burden Split"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Short Run, Long Run, and Prices of Assets"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Firms Don't Bear Taxes, People Do"
+        },
+        {
+          "item_index": 7,
+          "item_title": "When the Simple Model Bends"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Your Incidence Call, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "What a Tax Costs Beyond the Money It Raises",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bricked-Up Windows"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Double the Rate Is More Than Double the Harm"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Marginal, Average, and Progressive"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Revenue: A Rate Times a Moving Base"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Taxes and Transfers Together"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Score a Tax Proposal, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Public Goods, Spillovers, and Subsidies",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Flood Wall Nobody Wants to Fund"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Clubs and Commons"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Spillovers and Corrective Prices"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Subsidies: Who Captures the Money?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Did the Subsidy Buy Anything New?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Audit a Subsidy Scheme, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Appropriations Politics: How Budgets Get Made",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Bridge to Nowhere and the Shared Bill"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Reading a Sovereign Budget"
+        },
+        {
+          "item_index": 3,
+          "item_title": "From Proposal to Appropriation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deficit Bias, Fiscal Rules, and Hidden Spending"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Diagnose a Budget's Politics, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Debt Crises and Debt Dynamics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Cities in Crisis: New York and Detroit"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Argentina, Greece, and the Japan Puzzle"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Bathtub That Grows"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deriving the Debt Dynamics Equation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Spirals and Surprises"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Stress-Test a Sovereign Budget, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Austerity, Default, and Who Bears Adjustment",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Consolidations: Canada and Greece"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Fiscal Multiplier"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When Cutting Raises the Ratio"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Designing an Adjustment"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Who Pays When Government Does Not"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Judge an Adjustment Plan, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Divergent Development and Growth Traps",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Similar Start, Different Finish"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tractors, Skills, and Diminishing Returns"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Moving Workers: Structural Transformation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rules, Skills, and State Capacity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Growth Traps"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Find the Binding Constraint, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Industrial Policy and the Full Audit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Protected Industries, Opposite Fates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Case for Intervention, Put to the Test"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Tariffs Are Taxes"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capture and the Exit Problem"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit an Industrial Policy, Unaided"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: The National Dossier"
+        }
+      ]
+    }
+  ]
+}
