@@ -1,0 +1,1557 @@
+{
+  "schema_version": 2,
+  "topic": "Epidemiology, Clinical Evidence & Health Systems",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen medical study, screening test claim, outbreak metric, or health-financing proposal, judge the real effect size, predictive value, transmission risk, and system incentive flaws unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "plain-English reading",
+    "whole-number arithmetic with a calculator",
+    "everyday experience of shopping and visiting a clinic or pharmacy"
+  ],
+  "pretraining_gaps": [
+    "Proportions, percentages, and per-1,000 frequencies",
+    "Nested groups and two-way tables",
+    "Differences versus ratios, and rearranging a single equation",
+    "Rates over time, repeated multiplication, and linear versus ratio graph scales",
+    "Probability as a long-run share, averages, chance variation, and sample size",
+    "How an ordinary consumer market is supposed to work",
+    "Incentives, stocks and flows, and feedback loops"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pretraining: Counting, Comparing, and Tracing Cause",
+      "summary": "Every later judgment comes down to counting the right people, comparing the right groups, and tracing what pushes on what.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Out of 1,000 People: Fractions, Percentages, and Frequencies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "plain-English reading",
+            "whole-number arithmetic with a calculator"
+          ],
+          "concepts_introduced": [
+            "proportion as part over whole",
+            "percentage",
+            "per-1,000 natural frequency"
+          ],
+          "target_mental_model": "Turns any percentage into a head count in a crowd of chosen size and back again, always naming which whole it is a share of.",
+          "likely_misconceptions": [
+            "A percentage makes sense without saying what it is a percentage of",
+            "0.5% means one half"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Groups Inside Groups: The 'Of Those' Move",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "nested subgroup",
+            "two-way table",
+            "switching denominators"
+          ],
+          "target_mental_model": "Fills a 2x2 table from a verbal description and computes both the share of dog owners who jog and the share of joggers who own a dog.",
+          "likely_misconceptions": [
+            "The share of A that are B equals the share of B that are A"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Two Ways to Compare: Subtract or Divide",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "absolute difference",
+            "ratio",
+            "percent change",
+            "solving one equation for an unknown"
+          ],
+          "target_mental_model": "Reports both the gap and the ratio between two proportions, and rearranges ratio = new / old to recover whichever quantity is missing.",
+          "likely_misconceptions": [
+            "'50% higher' means 50 percentage points higher"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Adding Versus Multiplying Over Time",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "rate per unit of time",
+            "repeated multiplication",
+            "doubling time",
+            "linear versus ratio (log) axis"
+          ],
+          "target_mental_model": "Extends series under constant addition and constant multiplication by hand and predicts how each looks on an ordinary and a ratio-scaled axis.",
+          "likely_misconceptions": [
+            "Small early numbers mean growth is slow"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Luck Alone: Chance, Averages, and Wobbly Small Groups",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "probability as long-run share",
+            "average",
+            "random variation",
+            "sample size"
+          ],
+          "target_mental_model": "Predicts that coin-flip samples scatter widely when small and settle near the true share when large, even though nothing real differs between them.",
+          "likely_misconceptions": [
+            "Any gap between two groups must have a cause",
+            "After a run of heads, tails is due"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "How an Ordinary Market Is Supposed to Work",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "everyday experience of shopping and visiting a clinic or pharmacy"
+          ],
+          "concepts_introduced": [
+            "price as a signal",
+            "demand and supply response",
+            "informed buyer who can walk away"
+          ],
+          "target_mental_model": "Predicts what buyers and sellers do when the price of apples rises, and lists what a buyer must know and be free to do for that to work.",
+          "likely_misconceptions": [
+            "A higher price always signals higher quality"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Incentives and Feedback Loops",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "incentive",
+            "stock and flow",
+            "reinforcing loop",
+            "balancing loop"
+          ],
+          "target_mental_model": "Sketches who responds to which reward or cost and predicts whether a change will amplify itself or be pushed back.",
+          "likely_misconceptions": [
+            "A new rule changes only the behavior it names, and people do not adapt around it"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Positive-Test Paradox",
+      "summary": "A test result means little until you know how common the condition was among the people tested.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "A '99% Accurate' Test That Is Usually Wrong",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "base rate (prevalence)",
+            "true positive",
+            "false positive"
+          ],
+          "target_mental_model": "Walks 10,000 people (1 in 1,000 affected) through the test by hand and shows why about 100 false alarms swamp about 10 true finds.",
+          "likely_misconceptions": [
+            "A positive result on a 99% accurate test means a 99% chance of having the disease"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A metal detector sweeping a beach where lost rings are very rare and bottle caps are everywhere, so most beeps dig up junk even though the detector almost never misses a ring.",
+            "why_not_mermaid": "The insight is the felt mass of non-targets around a few targets; the exact counting tree stays in SVG."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Naming a Test's Hits and Misses",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "false negative",
+            "true negative",
+            "sensitivity",
+            "specificity"
+          ],
+          "target_mental_model": "Reads a 2x2 table down the truth columns to compute how often the test catches disease and how often it clears the healthy.",
+          "likely_misconceptions": [
+            "Sensitivity is the chance that a positive person is sick",
+            "A highly sensitive test cannot raise many false alarms"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Deriving Predictive Value From the Crowd",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "positive predictive value",
+            "negative predictive value",
+            "reading across results versus down truth"
+          ],
+          "target_mental_model": "Derives PPV = (sens x prev) / [(sens x prev) + (1 - spec) x (1 - prev)] line by line from a head-count table, then derives NPV the same way, without recalling either.",
+          "likely_misconceptions": [
+            "Predictive value is a fixed property of the test kit"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Same Test, Different Crowd",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "pre-test probability",
+            "post-test probability",
+            "mass versus targeted testing"
+          ],
+          "target_mental_model": "Predicts how both predictive values shift as one test moves from the general public to a high-risk group.",
+          "likely_misconceptions": [
+            "A test that performs well in a specialist clinic is just as informative when screening healthy people"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Testing Twice and Moving the Cutoff",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "confirmatory testing",
+            "independent versus shared errors",
+            "cutoff trade-off"
+          ],
+          "target_mental_model": "Predicts how much a second positive adds depending on whether it can fail for the same reason as the first, and how moving a cutoff trades missed cases for false alarms.",
+          "likely_misconceptions": [
+            "Repeating the same test always multiplies certainty",
+            "Moving the cutoff can shrink both kinds of error at once"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Auditing a Test Advertisement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "reference standard",
+            "spectrum effect",
+            "single-accuracy-figure trap"
+          ],
+          "target_mental_model": "Asks of an unseen test claim who it was validated on, against what truth, and who it is sold to, then computes what a positive result would mean for those users.",
+          "likely_misconceptions": [
+            "One accuracy percentage is enough to judge a test",
+            "Performance on very sick versus clearly healthy volunteers carries over to early, borderline cases"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Half of What? Reading Risk Claims",
+      "summary": "'Cuts risk in half' cannot be judged until you know half of what, for whom, and over how long.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "'Cuts Your Risk in Half!' as Head Counts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "baseline risk",
+            "absolute risk reduction",
+            "relative risk reduction"
+          ],
+          "target_mental_model": "Rewrites '50% lower risk' as events per 1,000 in each group and shows the same relative figure can spare 1 person or 100.",
+          "likely_misconceptions": [
+            "A 50% relative risk reduction means I personally have a 50% chance of benefiting"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Identical half-off tags on a cheap pencil and on an expensive car: the same relative cut with wildly different amounts saved, mirroring low and high baseline risk.",
+            "why_not_mermaid": "The analogy depends on instantly seeing how big the thing being halved is, which boxes and arrows cannot show."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Risk, Odds, and Their Ratios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "risk ratio",
+            "odds",
+            "odds ratio"
+          ],
+          "target_mental_model": "Computes risk and odds from the same counts and predicts that the odds ratio tracks the risk ratio for rare outcomes but exaggerates it for common ones.",
+          "likely_misconceptions": [
+            "An odds ratio of 3 always means three times the risk"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "How Many Must Be Treated for One to Benefit?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "number needed to treat",
+            "number needed to harm",
+            "time horizon"
+          ],
+          "target_mental_model": "Derives NNT as 1 / absolute risk reduction by asking how many treated people yield one spared event, then sets harms beside it over the same period.",
+          "likely_misconceptions": [
+            "A drug that works prevents the event in most people who take it",
+            "NNT is a fixed property of a drug, whatever the baseline risk or follow-up length"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Risk Over Time: Survival Curves and Hazard Ratios",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "person-time rate",
+            "survival curve",
+            "hazard ratio"
+          ],
+          "target_mental_model": "Reads two falling survival curves, turns the gap at a chosen time into head counts, and states what a hazard ratio does and does not say about time gained.",
+          "likely_misconceptions": [
+            "A hazard ratio of 0.75 means people live 25% longer",
+            "A hazard ratio of 0.75 means 25 fewer events per 100 people"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Your Baseline, Not the Trial's",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "applying a relative effect to a new baseline",
+            "constant-relative-effect assumption"
+          ],
+          "target_mental_model": "Applies one trial's relative effect to low-risk and high-risk groups to predict very different absolute benefits, stating the assumption that makes this legitimate.",
+          "likely_misconceptions": [
+            "The absolute benefit seen in a trial applies unchanged to everyone"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Rewrite the Headline, Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "mismatched framing of benefits and harms",
+            "missing-baseline detection"
+          ],
+          "target_mental_model": "Turns an unseen headline into a per-1,000 statement with baseline, time span, benefit, and harm, and says exactly what cannot be judged when a piece is missing.",
+          "likely_misconceptions": [
+            "If the number in a headline is accurate, the headline cannot mislead"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Does Screening Save Lives?",
+      "summary": "Earlier detection can raise survival statistics without postponing a single death, so screening must be judged by outcomes per person screened.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Survival Went Up. Did Anyone Live Longer?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "survival measured from diagnosis",
+            "lead time",
+            "lead-time bias"
+          ],
+          "target_mental_model": "Moves one person's diagnosis earlier while holding the death date fixed and shows five-year survival 'improving' with no extra life.",
+          "likely_misconceptions": [
+            "Screening always saves lives because it catches disease early",
+            "Higher five-year survival among screened patients proves they live longer"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Why Screening Catches the Slow Ones",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "detectable window",
+            "length-time bias",
+            "variation in disease speed"
+          ],
+          "target_mental_model": "Predicts that periodic checks preferentially catch slow-moving cases, so screen-found cases look better even if screening changed nothing.",
+          "likely_misconceptions": [
+            "Screen-found and symptom-found cases are otherwise alike"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A park path photographed once an hour: slow strollers show up in snapshots while sprinters dash through unseen, like slow disease lingering in the detectable window.",
+            "why_not_mermaid": "Dwell time in front of a periodic snapshot is a spatial intuition that a flow diagram flattens."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Finding Disease That Would Never Hurt",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "overdiagnosis",
+            "overtreatment harm",
+            "more diagnoses without fewer deaths"
+          ],
+          "target_mental_model": "Recognizes the warning signature of overdiagnosis: diagnoses jump and stay high after screening starts while advanced cases and deaths barely move.",
+          "likely_misconceptions": [
+            "Every detected abnormality would eventually have caused harm",
+            "Anyone treated after a screen-detected finding was saved by screening"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Count Deaths, Not Survival",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "disease-specific mortality",
+            "all-cause mortality",
+            "number needed to screen"
+          ],
+          "target_mental_model": "Compares deaths per 1,000 people in similar invited and not-invited groups, rather than survival among the diagnosed, and derives the number needed to screen.",
+          "likely_misconceptions": [
+            "Fewer deaths from one disease guarantees longer life overall"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The Screening Ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "benefit-harm ledger",
+            "follow-up cascade",
+            "criteria for a worthwhile program"
+          ],
+          "target_mental_model": "For an unseen screening proposal, tallies deaths averted, false alarms, follow-up procedures, and overdiagnoses per 1,000, and states which populations tilt the balance.",
+          "likely_misconceptions": [
+            "The only cost of screening is the test itself",
+            "Because screening statistics can mislead, no screening program works"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Is the Difference Real and Causal?",
+      "summary": "Before believing an effect, rule out luck, hidden third factors, natural change, and a lopsided comparison.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Could Luck Have Done This?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "no-effect world",
+            "label-shuffling simulation",
+            "p-value as surprise"
+          ],
+          "target_mental_model": "Imagines re-dealing outcomes between groups at random many times and reads a p-value as how often luck alone produces a gap at least this large.",
+          "likely_misconceptions": [
+            "p = 0.05 means a 5% chance the result is a fluke",
+            "A non-significant result proves there is no effect"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Ranges, Not Points",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "confidence interval",
+            "precision and sample size",
+            "statistical versus practical importance"
+          ],
+          "target_mental_model": "Reads an interval as the effects reasonably compatible with the data and judges whether each end of it would matter to a real person.",
+          "likely_misconceptions": [
+            "Statistically significant means large or important",
+            "An interval that includes no effect shows the intervention does nothing"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Coffee Drinkers Who Also Smoke",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it07",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "association versus causation",
+            "confounder",
+            "reverse causation",
+            "stratification"
+          ],
+          "target_mental_model": "Predicts that an apparent link between coffee and lung disease can vanish once people are sorted by smoking, and lists rival causal arrows for any association.",
+          "likely_misconceptions": [
+            "A strong association in a huge study must be causal",
+            "'Adjusted for confounders' means no confounding remains"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One mixed crowd where coffee and illness seem to travel together, beside the same people sorted into smoking and non-smoking rooms where the link disappears.",
+            "why_not_mermaid": "An arrow diagram names the confounder, but seeing the same people physically re-sorted shows why stratifying dissolves the link."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Who Got Counted, and How?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "selection and survivorship bias",
+            "healthy-user effect",
+            "recall and measurement bias",
+            "loss to follow-up"
+          ],
+          "target_mental_model": "Traces how the way people entered, stayed in, or were measured in a study can manufacture a difference that no intervention caused.",
+          "likely_misconceptions": [
+            "A bigger sample fixes bias"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A remedy shop wall crowded with glowing thank-you notes, while a larger group of unimpressed customers who never wrote stands faded and unnoticed outside the door.",
+            "why_not_mermaid": "The lesson is about who is absent from view, which a spatial scene makes visible and a flowchart does not."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Why Things Improve on Their Own",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "regression to the mean",
+            "natural recovery",
+            "expectation (placebo) response",
+            "concurrent control group"
+          ],
+          "target_mental_model": "Predicts that people enrolled at their worst tend to look better later with no effective treatment, so a before-and-after change alone is not an effect.",
+          "likely_misconceptions": [
+            "Feeling better after trying something shows that it worked"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Study Designs as Comparison Machines",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch04.it05",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "cohort study",
+            "case-control study",
+            "cross-sectional survey",
+            "ecological comparison"
+          ],
+          "target_mental_model": "Identifies the design behind a claim, predicts which biases it is most exposed to, and states which quantities it can legitimately report.",
+          "likely_misconceptions": [
+            "A typical case-control study can tell you what share of exposed people get sick",
+            "A pattern across countries must hold for individuals"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Randomization: Making Groups Alike on Purpose",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "random allocation",
+            "allocation concealment",
+            "blinding",
+            "intention-to-treat analysis"
+          ],
+          "target_mental_model": "Explains why a coin flip balances known and unknown confounders on average, and predicts what breaks when people can choose, peek, or be dropped after assignment.",
+          "likely_misconceptions": [
+            "Randomized means participants were randomly sampled from the public",
+            "Dropping people who did not follow their assignment gives a truer result"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it05",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Auditing the Evidence",
+      "summary": "A correct calculation can still answer the wrong question, so check what was measured, how it was analyzed, what stayed unpublished, and whom it applies to.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Better Number, Better Life?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it07",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "surrogate endpoint",
+            "composite endpoint",
+            "patient-important outcome"
+          ],
+          "target_mental_model": "Asks whether a measured marker or bundled outcome actually tracks living longer or better, and unpacks which component drove a composite result.",
+          "likely_misconceptions": [
+            "Improving a biomarker guarantees improved health"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Painting the Bullseye After Throwing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "multiple comparisons",
+            "planned versus after-the-fact analysis",
+            "subgroup mirage"
+          ],
+          "target_mental_model": "Derives that 20 tests of non-existent effects at a 5% threshold give one false hit on average, and at least one about 64% of the time if independent, then discounts surprise subgroups accordingly.",
+          "likely_misconceptions": [
+            "A striking subgroup result is a discovery rather than a lead to be tested"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A dart thrower painting a target around wherever the darts happened to cluster, then claiming perfect aim.",
+            "why_not_mermaid": "Seeing the target drawn after the throws conveys after-the-fact selection at a glance, which a process diagram cannot."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "The Studies You Never See",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "publication bias",
+            "selective outcome reporting",
+            "pre-registration",
+            "conflict of interest"
+          ],
+          "target_mental_model": "Predicts that if mostly exciting results surface, the visible literature overstates effects, and checks registries and funding for warning signs.",
+          "likely_misconceptions": [
+            "Peer review means a finding is reliable",
+            "Industry funding alone proves a result is false"
+          ],
+          "spiral_links": [
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Weighing a Body of Evidence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "systematic review",
+            "meta-analysis",
+            "certainty of evidence",
+            "external validity"
+          ],
+          "target_mental_model": "Judges a set of studies by risk of bias, consistency, precision, and fit to the target population rather than by counting headlines.",
+          "likely_misconceptions": [
+            "A meta-analysis is trustworthy even when its input studies are biased"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Audit an Unseen Study",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it04",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "question framing (population, intervention, comparator, outcome)",
+            "structured evidence verdict"
+          ],
+          "target_mental_model": "Writes an unaided verdict on a new study summary covering the question asked, absolute effect, uncertainty, main bias threats, and whether it should change a decision for a given group.",
+          "likely_misconceptions": [
+            "Finding one flaw makes a study worthless"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it03",
+            "ch04.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Outbreaks: Curves, Denominators, and Chains",
+      "summary": "An outbreak is a chain that multiplies, so judge it by who was counted, how fast it branches, and how many links are being cut.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Reading an Outbreak Curve",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "epidemic curve by onset date",
+            "incubation period",
+            "shared-source versus person-to-person pattern",
+            "reporting delay"
+          ],
+          "target_mental_model": "Reads onset-date bars to tell a single shared source from successive waves of spread, and predicts why the latest days look falsely low.",
+          "likely_misconceptions": [
+            "A dip in the most recent days means the outbreak is ending"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A picnic where one contaminated dish sickens many guests at once, beside an illness hopping household to household along a street.",
+            "why_not_mermaid": "Concrete places and people ground why the two curve shapes differ before the exact plots are drawn in SVG."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "New Cases, Existing Cases, and Attack Rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch01.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "incidence",
+            "prevalence as a stock",
+            "attack rate",
+            "secondary attack rate"
+          ],
+          "target_mental_model": "Treats prevalence as a tub filled by new cases and drained by recovery or death, and computes attack rates using only the people actually at risk.",
+          "likely_misconceptions": [
+            "Rising prevalence always means spread is accelerating"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Deadliness Depends on the Denominator",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "case fatality ratio",
+            "infection fatality ratio",
+            "under-ascertainment",
+            "death lag"
+          ],
+          "target_mental_model": "Predicts which way a fatality figure is distorted when mild infections go untested or recent cases have not yet resolved.",
+          "likely_misconceptions": [
+            "The case fatality ratio is your chance of dying if infected"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "R: How Many Does Each Case Infect?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "basic reproduction number",
+            "effective reproduction number",
+            "threshold at one"
+          ],
+          "target_mental_model": "Steps a chain generation by generation and predicts growth, plateau, or decline from whether R is above, at, or below 1.",
+          "likely_misconceptions": [
+            "R0 is a fixed property of the pathogen, the same in every setting",
+            "R just below 1 means new cases stop at once"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Speed Versus Reach",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "generation interval",
+            "serial interval",
+            "growth speed versus reproduction number"
+          ],
+          "target_mental_model": "Builds case series by hand to show that two outbreaks with the same R but different intervals double at very different speeds.",
+          "likely_misconceptions": [
+            "A higher R always means a faster-growing outbreak"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Firebreaks: Herd Immunity and Control Layers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "susceptible fraction",
+            "herd immunity threshold",
+            "layered transmission control"
+          ],
+          "target_mental_model": "Derives the threshold 1 - 1/R0 from R0 x susceptible share < 1 under even mixing, then multiplies imperfect, independent control layers to see whether R falls below 1.",
+          "likely_misconceptions": [
+            "Above the herd threshold nobody can catch the disease",
+            "A measure that is not 100% effective is useless"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A forest fire meeting cleared firebreaks: a few nearby trees may still burn, but with too few reachable trees the blaze dies out, as chains do among immune people.",
+            "why_not_mermaid": "Blocking is a spatial, crowd-level effect that a branching flowchart does not make felt."
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Averages Hide Superspreaders",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "overdispersion",
+            "superspreading event",
+            "backward contact tracing"
+          ],
+          "target_mental_model": "Predicts that with the same average R, spread concentrated in a few cases often fizzles yet occasionally explodes, which changes where control pays off.",
+          "likely_misconceptions": [
+            "If R is 2, each infected person passes it to about two others"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Judge an Outbreak Dashboard",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it05",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "test positivity",
+            "testing-effort artifact",
+            "excess mortality"
+          ],
+          "target_mental_model": "From unseen case, testing, death, and R figures, states unaided what is truly rising, what is a counting artifact, and how risky a specific setting plausibly is.",
+          "likely_misconceptions": [
+            "More reported cases always means more infections"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Why Health Care Is Not a Normal Market",
+      "summary": "When bills are unpredictable, someone else pays, and sellers know more than buyers, ordinary market logic bends.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "One Huge Bill Among a Thousand People",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "skewed health spending",
+            "risk pooling",
+            "break-even premium"
+          ],
+          "target_mental_model": "Derives a break-even premium for a crowd where a few people face enormous bills, and predicts why larger pools make the average cost steadier.",
+          "likely_misconceptions": [
+            "Insurance is wasted money if you stay healthy"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Free-Visit Case: When Someone Else Pays",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "third-party payment",
+            "moral hazard"
+          ],
+          "target_mental_model": "Predicts how choices change when the price at the door falls to zero, separating marginal extra use from needed care people had been skipping.",
+          "likely_misconceptions": [
+            "Moral hazard means insured people are behaving immorally",
+            "All extra use under insurance is waste"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A pay-per-plate diner stops early, a prepaid-buffet diner piles up extra plates, and a previously hungry diner finally eats, showing where the idea of pure waste breaks down.",
+            "why_not_mermaid": "Everyday eating makes the effect of price at the point of use tangible for a novice in a way an arrow diagram does not."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "What Gets Skipped When Patients Pay?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "deductibles and copayments",
+            "price response of care use",
+            "high-value versus low-value care"
+          ],
+          "target_mental_model": "Reads randomized insurance studies to predict that cost sharing can cut useful as well as low-value care unless designed to tell them apart.",
+          "likely_misconceptions": [
+            "Charging patients more makes them drop only unnecessary care"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Premium Death Spiral",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "hidden risk information",
+            "adverse selection",
+            "premium death spiral",
+            "mandates, subsidies, and risk adjustment"
+          ],
+          "target_mental_model": "Simulates premium rounds in which the healthiest leave and prices climb, and predicts which rules can break the loop and who then pays.",
+          "likely_misconceptions": [
+            "Adverse selection and moral hazard are the same problem",
+            "Letting people join only when they want to keeps premiums fair for everyone"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "When the Seller Also Says What You Need",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "information asymmetry",
+            "agency relationship",
+            "supplier-induced demand"
+          ],
+          "target_mental_model": "Predicts how a mechanic or clinician paid per job can shift what the buyer 'needs' when the buyer cannot check the recommendation.",
+          "likely_misconceptions": [
+            "Patients can shop for care the way they shop for phones"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A shopper comparing labeled phones on a shelf, beside a car owner staring into an unfamiliar engine while a paid mechanic says what must be replaced.",
+            "why_not_mermaid": "The contrast in what each buyer can see for themselves is inherently visual and anchors the market-failure argument."
+          }
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Which Market Assumptions Survive?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04",
+            "ch07.it05",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "externality",
+            "urgent, price-insensitive need",
+            "provider market power",
+            "assumption-by-assumption market test"
+          ],
+          "target_mental_model": "For any health service, checks which ordinary-market assumptions hold and which fail, and predicts where price competition can help and where it cannot.",
+          "likely_misconceptions": [
+            "Health care behaves like a normal consumer market once prices are published",
+            "Markets have no useful role anywhere in health care"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Judging Health-System Proposals",
+      "summary": "Every payment and financing rule rewards some behavior, so a sound judge predicts the adaptation before it happens.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Paid per Brick, per House, or per Month",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "fee-for-service",
+            "capitation",
+            "salary and global budget"
+          ],
+          "target_mental_model": "Predicts for each payment method whether providers gain by doing more, doing less, or preferring healthier patients.",
+          "likely_misconceptions": [
+            "Salaried or capitated providers face no incentive problems"
+          ],
+          "spiral_links": [
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three builders paid per brick, per finished house, and per month, producing an overbuilt wall, a corner-cut house, and an unhurried site.",
+            "why_not_mermaid": "Each payment rule's distortion becomes a visible physical result rather than an abstract arrow."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Gaming the Target",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "bundled payment",
+            "pay-for-performance",
+            "target gaming (Goodhart's law)",
+            "risk selection"
+          ],
+          "target_mental_model": "Given a metric tied to money, lists the cheapest ways to hit it without improving health, such as upcoding or avoiding sicker patients.",
+          "likely_misconceptions": [
+            "Paying for measured quality guarantees better care"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Who Pays, Who Provides, Who Waits?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "tax, social-insurance, and private financing",
+            "public versus private provision",
+            "rationing by price, queue, or rule",
+            "single-purchaser bargaining power"
+          ],
+          "target_mental_model": "Breaks any national system into funding, provision, purchasing, and rationing choices and predicts each mix's strengths and pressure points.",
+          "likely_misconceptions": [
+            "Universal coverage requires government-run hospitals",
+            "Only market-based systems ration care"
+          ],
+          "spiral_links": [
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "What Does the Extra Health Cost?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "incremental cost-effectiveness",
+            "quality-adjusted life year",
+            "opportunity cost",
+            "budget impact"
+          ],
+          "target_mental_model": "Derives extra cost divided by extra health from two options, and names what must be given up to fund the new one.",
+          "likely_misconceptions": [
+            "Prevention always saves money"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Audit a Financing Proposal",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "stakeholder adaptation trace",
+            "distributional effect",
+            "verdict-changing evidence"
+          ],
+          "target_mental_model": "For an unseen proposal, traces unaided how patients, providers, insurers, and funders will adapt, names who gains and who pays, and states what evidence would change the judgment.",
+          "likely_misconceptions": [
+            "A proposal can be judged by its stated intentions"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Unseen Claims, No Scaffolds",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch03.it05",
+            "ch05.it05",
+            "ch06.it08",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "matching the analysis to the claim",
+            "calibrated verdict with stated assumptions"
+          ],
+          "target_mental_model": "Sorts a shuffled set of screening, study, outbreak, and financing claims, chooses each analysis unaided, computes the key quantities, and writes verdicts that state their assumptions.",
+          "likely_misconceptions": [
+            "One checklist fits every health claim",
+            "Good skepticism means rejecting claims by default"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01",
+            "ch06.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

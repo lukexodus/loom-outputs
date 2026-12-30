@@ -1,0 +1,284 @@
+{
+  "topic": "epidemiology_clinical_evidence_health_systems",
+  "label": "Epidemiology, Clinical Evidence & Health Systems",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pretraining: Counting, Comparing, and Tracing Cause",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Out of 1,000 People: Fractions, Percentages, and Frequencies"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Groups Inside Groups: The 'Of Those' Move"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Two Ways to Compare: Subtract or Divide"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Adding Versus Multiplying Over Time"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Luck Alone: Chance, Averages, and Wobbly Small Groups"
+        },
+        {
+          "item_index": 6,
+          "item_title": "How an Ordinary Market Is Supposed to Work"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Incentives and Feedback Loops"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Positive-Test Paradox",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A '99% Accurate' Test That Is Usually Wrong"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Naming a Test's Hits and Misses"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deriving Predictive Value From the Crowd"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Same Test, Different Crowd"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Testing Twice and Moving the Cutoff"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Auditing a Test Advertisement"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Half of What? Reading Risk Claims",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "'Cuts Your Risk in Half!' as Head Counts"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Risk, Odds, and Their Ratios"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How Many Must Be Treated for One to Benefit?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Risk Over Time: Survival Curves and Hazard Ratios"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Your Baseline, Not the Trial's"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Rewrite the Headline, Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Does Screening Save Lives?",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Survival Went Up. Did Anyone Live Longer?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Screening Catches the Slow Ones"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Finding Disease That Would Never Hurt"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Count Deaths, Not Survival"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Screening Ledger"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Is the Difference Real and Causal?",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Could Luck Have Done This?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Ranges, Not Points"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Coffee Drinkers Who Also Smoke"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Who Got Counted, and How?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why Things Improve on Their Own"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Study Designs as Comparison Machines"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Randomization: Making Groups Alike on Purpose"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Auditing the Evidence",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Better Number, Better Life?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Painting the Bullseye After Throwing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Studies You Never See"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Weighing a Body of Evidence"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit an Unseen Study"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Outbreaks: Curves, Denominators, and Chains",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading an Outbreak Curve"
+        },
+        {
+          "item_index": 2,
+          "item_title": "New Cases, Existing Cases, and Attack Rates"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Deadliness Depends on the Denominator"
+        },
+        {
+          "item_index": 4,
+          "item_title": "R: How Many Does Each Case Infect?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Speed Versus Reach"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Firebreaks: Herd Immunity and Control Layers"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Averages Hide Superspreaders"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Judge an Outbreak Dashboard"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Why Health Care Is Not a Normal Market",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Huge Bill Among a Thousand People"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Free-Visit Case: When Someone Else Pays"
+        },
+        {
+          "item_index": 3,
+          "item_title": "What Gets Skipped When Patients Pay?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Premium Death Spiral"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When the Seller Also Says What You Need"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Which Market Assumptions Survive?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Judging Health-System Proposals",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Paid per Brick, per House, or per Month"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Gaming the Target"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Who Pays, Who Provides, Who Waits?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What Does the Extra Health Cost?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit a Financing Proposal"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Unseen Claims, No Scaffolds"
+        }
+      ]
+    }
+  ]
+}
