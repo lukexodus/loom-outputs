@@ -1,0 +1,1321 @@
+{
+  "schema_version": 2,
+  "topic": "Negotiation, Rhetoric & Organizational Power",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen multi-party negotiation, executive memo, organizational change conflict, or PR crisis, diagnose BATNA leverage, hidden incentives, rhetorical framing, and coalition dynamics unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "reading everyday English prose such as emails, news accounts, and short memos",
+    "basic arithmetic including percentages",
+    "reading a simple table",
+    "everyday experience of bargaining, disagreeing, and working in a group"
+  ],
+  "pretraining_gaps": [
+    "how organizations assign authority: reporting lines, sign-off, stakeholders",
+    "scoring options, including non-money terms, against a fallback",
+    "valuing an uncertain outcome with a weighted average derived from counted cases",
+    "splitting an argument into claim, reason, and unstated assumption",
+    "separating what was said or done from what is inferred about motives"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Groundwork: Authority, Scores, Odds, and Arguments",
+      "summary": "Every later case needs five tools: who can decide, what an option is worth, what a gamble is worth, what an argument assumes, and what the evidence shows.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Who Reports, Who Signs, Who Gets Hit",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "reading everyday English prose such as emails, news accounts, and short memos"
+          ],
+          "concepts_introduced": [
+            "reporting line",
+            "sign-off authority",
+            "stakeholder"
+          ],
+          "target_mental_model": "From a short workplace story, name who answers to whom, who can approve a spend or a hire, and who is affected without having any say.",
+          "likely_misconceptions": [
+            "The most senior person present can approve anything",
+            "Only people with a formal role in a decision are stakeholders"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Better Than What? Two Job Offers and a Do-Nothing Option",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic including percentages",
+            "reading a simple table"
+          ],
+          "concepts_introduced": [
+            "gain over a fallback",
+            "money-equivalent scoring"
+          ],
+          "target_mental_model": "Convert salary, commute, and flexibility into one score using stated exchange rates, then derive gain as the option's score minus the fallback's score.",
+          "likely_misconceptions": [
+            "The bigger headline number is the better offer",
+            "Terms without a price tag cannot be compared and can be ignored"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Pricing a Maybe: Should the Freelancer Sue?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "chance as a count out of many tries",
+            "weighted average of outcomes"
+          ],
+          "target_mental_model": "Derive a gamble's average value by imagining 10 identical lawsuits, totalling wins and losses, and dividing by 10; explain why a cautious person may accept less in exchange for certainty.",
+          "likely_misconceptions": [
+            "The most likely outcome is what the gamble is worth",
+            "A 70% chance of winning means this case will be won"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Taking a Pitch Apart",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "reading everyday English prose such as emails, news accounts, and short memos"
+          ],
+          "concepts_introduced": [
+            "claim",
+            "supporting reason",
+            "unstated assumption"
+          ],
+          "target_mental_model": "Split a one-paragraph pitch into its claim, its reasons, and the assumption that must hold for those reasons to support the claim.",
+          "likely_misconceptions": [
+            "Confident wording counts as a reason",
+            "If every stated fact is true, the conclusion must be true"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Said, Done, or Guessed?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "observation versus inference",
+            "rival explanation"
+          ],
+          "target_mental_model": "Tag each line of a case as a quote, an observed action, or an inferred motive, then give every inferred motive a rival explanation and a fact that would decide between them.",
+          "likely_misconceptions": [
+            "A stated motive is the real motive",
+            "A hidden motive that fits the story is thereby shown to be true"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Walking Away: Where Leverage Lives",
+      "summary": "Leverage comes largely from what each side can do if there is no deal, not from who sounds toughest at the table.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Lease That Would Not Close",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "everyday experience of bargaining, disagreeing, and working in a group",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "leverage",
+            "no-deal consequence"
+          ],
+          "target_mental_model": "In a stalled café lease, predict who gives way by asking what each side faces next month if talks end today.",
+          "likely_misconceptions": [
+            "The richer or bigger party automatically holds the power",
+            "The most stubborn negotiator has the most leverage"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "BATNA: The Best You Can Do Without Them",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "BATNA (best alternative to a negotiated agreement)",
+            "aspiration versus alternative"
+          ],
+          "target_mental_model": "List the actions open without the other side, pick the best one that can really be carried out, and keep it separate from the outcome hoped for.",
+          "likely_misconceptions": [
+            "My BATNA is the outcome I am aiming for",
+            "Any fallback I can imagine counts, whether or not I could carry it out"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two people at a table, each with an open door behind them: one door leads to a ready second café site, the other to a bare brick wall. What lies through the door, not the person's size or suit, sets leverage.",
+            "why_not_mermaid": "The felt contrast in the quality of each exit is spatial and analogical; a diagram would draw both alternatives as equal boxes."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Reservation Points and the Zone of Agreement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "reservation point",
+            "zone of possible agreement (ZOPA)",
+            "surplus"
+          ],
+          "target_mental_model": "Derive each side's walk-away number from its BATNA, including the cost of switching to it, find the overlap or its absence, and compute by subtraction what each side gains at a given price.",
+          "likely_misconceptions": [
+            "Two reasonable parties can always find a deal",
+            "The reservation point is the opening offer"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Reading the Other Side's Exits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "estimated range for the other side's limit",
+            "bluff versus verifiable alternative"
+          ],
+          "target_mental_model": "From vacancy signs, deadlines, and rival bids, build a range for the counterpart's reservation point, rate each clue's strength, and price uncertain alternatives with a weighted average.",
+          "likely_misconceptions": [
+            "Whatever the other side says its alternative is, it is",
+            "If their limit cannot be known exactly, estimating it is pointless"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Moving the Exits: The Supplier With One Customer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "BATNA improvement",
+            "weakening the other side's alternative",
+            "uneven time pressure"
+          ],
+          "target_mental_model": "Propose moves that shift each walk-away number, predict which way the zone moves, and write an unaided leverage diagnosis of a new case.",
+          "likely_misconceptions": [
+            "Leverage is a fixed property of the parties",
+            "Claiming a rival offer you do not have is as good as having one"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "A Bigger Pie Still Has to Be Cut",
+      "summary": "Trading on different priorities can enlarge what is available, but the parties still compete over who gets the gain.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Forty Rounds Over One Number",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "distributive (fixed-total) bargaining",
+            "anchor",
+            "concession pattern"
+          ],
+          "target_mental_model": "In a single-issue price fight, see that each unit one side gains the other loses, predict how a first number pulls the outcome, and read shrinking concessions as a possibly staged signal that a limit is near.",
+          "likely_misconceptions": [
+            "The first offer does not matter because the price ends at true value",
+            "Splitting the difference is automatically fair"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "'Final Offer' and Other Corners",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "threat credibility",
+            "commitment tactic",
+            "face-saving exit"
+          ],
+          "target_mental_model": "Judge whether a threat would actually be carried out, see how tying one's own hands raises both credibility and deadlock risk, and design a way for the other side to retreat without humiliation.",
+          "likely_misconceptions": [
+            "The harshest threat is the most effective",
+            "Cornering the other side forces agreement"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Payment-Terms Standoff",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "position",
+            "interest"
+          ],
+          "target_mental_model": "Turn each demand (30-day versus 90-day payment) into the need it serves, and find options that meet the needs even though both demands cannot be met.",
+          "likely_misconceptions": [
+            "Once interests are uncovered, they turn out to be compatible",
+            "Asking why reliably produces a candid answer"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Trade What Is Cheap to You for What Is Dear to Them",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "priority difference",
+            "package trade (logrolling)",
+            "joint value"
+          ],
+          "target_mental_model": "Score multi-issue packages for both sides from point tables and find a trade that leaves both better off than splitting every issue down the middle.",
+          "likely_misconceptions": [
+            "Meeting halfway on each issue is the best possible deal",
+            "Any gain for me on an issue makes the other side worse off overall"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Win-Win, and Then the Fight",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "no-waste deal",
+            "claiming the created value"
+          ],
+          "target_mental_model": "Among packages where neither side can gain without costing the other, show that the two rank them in opposite order, so BATNAs, anchors, and commitments still decide which is chosen.",
+          "likely_misconceptions": [
+            "Creating value makes distributive conflict disappear",
+            "Claiming tactics belong only to unsophisticated win-lose negotiators"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two panels with the same two people: first they tug over a small loaf; then, after a smart trade, over a visibly larger loaf, with both hands still on the knife.",
+            "why_not_mermaid": "The refutation depends on seeing the size grow while the contest persists in the same frame; a flowchart suggests creating replaces claiming."
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "The Negotiator's Dilemma",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "negotiator's dilemma",
+            "equivalent package offers",
+            "reciprocal disclosure"
+          ],
+          "target_mental_model": "Revealing priorities unlocks trades but invites exploitation; plan and write an opening that learns the other side's priorities while limiting your own exposure.",
+          "likely_misconceptions": [
+            "With a friendly counterpart, full transparency is always wise",
+            "Revealing nothing is always the safe choice"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Behind the Table: Hidden Incentives and Deadlock",
+      "summary": "Organizations do not negotiate by themselves; people with bonuses, bosses, and constituencies do.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Deal Both Firms Wanted and Nobody Signed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "individual incentive",
+            "gap between firm and personal interest"
+          ],
+          "target_mental_model": "Predict how a buyer scored on unit price and a seller racing a quarter-end will act from their own rewards and risks, even when both firms would gain from the deal.",
+          "likely_misconceptions": [
+            "A company negotiates as one mind with one interest",
+            "Stalling that hurts the firm proves the staller is irrational"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Agent Who Wants You to Say Yes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "principal and agent",
+            "information asymmetry"
+          ],
+          "target_mental_model": "Compute how little of a better price reaches the agent (3% of an extra 10,000 is 300) and predict when someone bargaining for you will advise settling early.",
+          "likely_misconceptions": [
+            "Someone paid a percentage wants exactly what I want",
+            "A hidden incentive implies dishonesty"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "The Table Behind the Table",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "ratification",
+            "set of approvable deals"
+          ],
+          "target_mental_model": "Treat an agreement as real only if it can pass each side's internal approval, and see why a negotiator with little freedom may be either stuck or harder to push.",
+          "likely_misconceptions": [
+            "A handshake between negotiators closes the deal",
+            "Less freedom to concede always means a weaker hand"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bargaining room with a door on each side into a back room where that negotiator's approvers sit; a proposed deal must fit through both doors, and one doorway is much narrower.",
+            "why_not_mermaid": "Rooms and doorway widths make the two-sided approval constraint and a narrowing approvable set spatially visible; nodes and edges cannot show fit."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "When the Number Becomes the Job",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "proxy metric",
+            "metric gaming"
+          ],
+          "target_mental_model": "Given a scorecard such as support tickets closed per day, forecast how behavior will bend to raise the number while the goal it stood for suffers.",
+          "likely_misconceptions": [
+            "If the metric improved, the thing it was meant to measure improved",
+            "Only bad employees game metrics"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Autopsy of a Stalled Deal",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it06",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "deadlock type",
+            "discriminating evidence"
+          ],
+          "target_mental_model": "Unaided, classify an unseen stall (no overlap, missing information, commitment trap, incentive conflict, approval block), cite what rules out the other causes, and match a remedy.",
+          "likely_misconceptions": [
+            "Every deadlock is cured by more concessions",
+            "A stall has exactly one cause"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Why the Better Argument Lost",
+      "summary": "Listeners weigh what accepting a conclusion would cost them, and that cost colors how they judge the reasons.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Flawless Consolidation Plan That Died",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "cost of agreeing",
+            "argument quality versus acceptance"
+          ],
+          "target_mental_model": "Before grading a proposal's logic, list what saying yes would cost each listener in budget, headcount, status, or blame, and predict the vote from that.",
+          "likely_misconceptions": [
+            "A sound argument with good data persuades reasonable people whatever their stake",
+            "Those who reject evidence simply did not understand it"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "When the Conclusion Is About Me",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "identity threat",
+            "motivated reasoning"
+          ],
+          "target_mental_model": "Predict harsher scrutiny of evidence when accepting it would mean admitting error or letting down one's group, so that piling on facts often changes little.",
+          "likely_misconceptions": [
+            "Enough facts will overcome identity-based resistance",
+            "Only emotional or uneducated people reason this way"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same chart shown to two colleagues: one with nothing at stake leans in; the other, whose team built the criticized system, folds their arms and hunts for a flaw in one data point.",
+            "why_not_mermaid": "Identical evidence meeting opposite human postures carries the lesson; boxes and arrows cannot show stance or scrutiny."
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Same Facts, Different Question",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "frame",
+            "gain versus loss framing",
+            "problem definition"
+          ],
+          "target_mental_model": "Rewrite one set of facts under two frames and predict which options each makes look reasonable, who looks responsible, and what drops out of view.",
+          "likely_misconceptions": [
+            "Framing is spin added after the facts are settled",
+            "A perfectly neutral wording exists and would end the dispute"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One factory yard seen through two differently placed window frames: one shows workers arriving for retained jobs, the other shows workers carrying boxes out.",
+            "why_not_mermaid": "A frame works like a crop; only a picture shows both views being accurate while each hides what the other shows."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Who Speaks, What Is at Stake, Why It Follows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "ethos (speaker credibility)",
+            "pathos (felt stakes)",
+            "logos (reasoning)"
+          ],
+          "target_mental_model": "Diagnose which appeal a message leans on and whether this speaker has the standing with this audience to carry it.",
+          "likely_misconceptions": [
+            "Emotional appeals are manipulation while logic is neutral",
+            "A job title alone gives credibility"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Change the Cost of Yes, Not Just the Words",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "identity-safe path to agreement",
+            "incentive redesign",
+            "trusted messenger"
+          ],
+          "target_mental_model": "Design and write an approach that first lowers what agreement costs the listener (shared credit, a revised metric, a messenger from their own side) and then refines the argument.",
+          "likely_misconceptions": [
+            "Persuasion is mainly a matter of better wording",
+            "Acknowledging the listener's concern weakens the case"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Reading the Executive Memo",
+      "summary": "A memo is a move aimed at several audiences, and its grammar, hedges, and silences are evidence.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The Realignment Memo Read Four Ways",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "layered audiences",
+            "signal"
+          ],
+          "target_mental_model": "For staff, managers, investors, and a rival department, predict what each takes the same memo to mean and what each does next.",
+          "likely_misconceptions": [
+            "A memo means only what its words literally say",
+            "A memo has one intended reader"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "'Reductions Will Be Implemented'",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "agentless sentence",
+            "nominalization (action turned into a noun)",
+            "euphemism"
+          ],
+          "target_mental_model": "Rewrite hidden-actor sentences so that someone does something to someone, then state what the original made harder to see or to blame.",
+          "likely_misconceptions": [
+            "Passive voice is only a style flaw",
+            "Vague wording is always accidental"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stage spotlight falls on a lever being pulled while the person pulling it stands just outside the light.",
+            "why_not_mermaid": "The vanished actor is concealment within a lit scene; a diagram must either draw the actor as a node or leave them out."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "What the Memo Does Not Say",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "strategic omission",
+            "hedge versus commitment",
+            "strategic ambiguity"
+          ],
+          "target_mental_model": "List the questions a worried reader would ask, mark each as answered, hedged, or skipped, and infer cautiously what the pattern protects.",
+          "likely_misconceptions": [
+            "Silence on a topic means it is not an issue",
+            "'No current plans' is a promise"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "The Memo as a Move",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "public commitment",
+            "preemption",
+            "fait accompli"
+          ],
+          "target_mental_model": "Explain what an announcement makes harder for others to do afterward, such as reversing it without loss of face or organizing against it before it takes effect.",
+          "likely_misconceptions": [
+            "Memos merely report decisions",
+            "Announcing a change makes it happen"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Cold Read: Dissect an Unseen Memo",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it04",
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "actor-audience audit",
+            "rival reading"
+          ],
+          "target_mental_model": "Unaided, write up a memo's frame, missing actors, omissions, audiences, and probable incentives, tagging each point as observed or inferred and testing it against a rival reading.",
+          "likely_misconceptions": [
+            "The most cynical reading is the most accurate",
+            "Naming the rhetorical devices completes the diagnosis"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "The Org Chart Is Not the Power Map",
+      "summary": "Real power follows whom others depend on and cannot route around, which the formal chart shows only in part.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The VP Who Could Not Get a Server",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "formal authority",
+            "informal influence"
+          ],
+          "target_mental_model": "Predict whether a request will move by tracing whom it must actually pass through, not just who sits above whom.",
+          "likely_misconceptions": [
+            "The org chart shows who has power",
+            "A senior title guarantees compliance"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: a framed org chart with the VP near the top. Right: the office that afternoon, with a queue at a mid-level infrastructure lead's desk and the VP's request waiting in a tray.",
+            "why_not_mermaid": "Bodies, queues, and place separate lived traffic from the official picture; two node graphs would look equally official."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Power Is Dependence",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "dependence",
+            "substitutability"
+          ],
+          "target_mental_model": "State A's power over B as how badly B needs what A controls and how hard it is to get elsewhere: BATNA logic applied inside the office.",
+          "likely_misconceptions": [
+            "Power is a personality trait such as confidence",
+            "A person has power in general rather than over particular people on particular matters"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Brokers and Gatekeepers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "network tie",
+            "broker",
+            "gatekeeper"
+          ],
+          "target_mental_model": "From a log of who asks whom for help, sketch the ties and identify who can delay, filter, or reframe what passes between groups.",
+          "likely_misconceptions": [
+            "Information flows along reporting lines",
+            "The person with the most contacts is always the most powerful"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Killed Without a Single No",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "veto player",
+            "agenda control",
+            "default"
+          ],
+          "target_mental_model": "Find who can stop a proposal by delaying it, leaving it off the agenda, or letting the current arrangement stand.",
+          "likely_misconceptions": [
+            "If nobody openly opposes a plan, it has support",
+            "Only the final decision maker matters"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Draw the Real Map",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "power map",
+            "evidence grade for each link"
+          ],
+          "target_mental_model": "Unaided, turn emails and meeting notes into a map of formal lines, dependencies, brokers, and vetoes, marking how strong the evidence for each link is.",
+          "likely_misconceptions": [
+            "Informal power makes formal authority irrelevant",
+            "A power map stays true once drawn"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Coalitions and the Failed Reorganization",
+      "summary": "A change succeeds only if enough of the right people back it and carry it out, and those who lose by it have options.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Reorg That Moved Every Box and Changed Nothing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "winners and losers of a change",
+            "dependence on implementers"
+          ],
+          "target_mental_model": "List who gains and loses budget, status, or workload from a redesign, and predict where those needed to carry it out will let it fail.",
+          "likely_misconceptions": [
+            "Redrawing reporting lines changes how work gets done",
+            "Resistance to change is mostly fear or poor communication"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Leave, Speak Up, or Drag Your Feet",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "exit",
+            "voice",
+            "quiet noncompliance"
+          ],
+          "target_mental_model": "Predict each group's response from its outside options, its stake, and how visible non-cooperation would be.",
+          "likely_misconceptions": [
+            "Silence means acceptance",
+            "Open complaint is the most damaging response to a change"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Counting to Enough",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "coalition",
+            "winning coalition",
+            "blocking coalition"
+          ],
+          "target_mental_model": "Given who holds votes and required sign-offs, list which combinations can pass a proposal and which can stop it.",
+          "likely_misconceptions": [
+            "The largest party controls the outcome",
+            "Everyone who shares a goal will join the coalition for it"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Member Both Sides Court",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "pivotal member",
+            "rival-coalition offer"
+          ],
+          "target_mental_model": "Gauge a member's leverage by whether a coalition can win without them and what rivals could offer, then predict who defects when offers change.",
+          "likely_misconceptions": [
+            "Shares of the gain simply follow size or contribution",
+            "A coalition, once formed, stays together"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stakeholder terrain where distance shows closeness of interests; loops enclose possible winning coalitions, and one member sits in their overlap, courted from both sides.",
+            "why_not_mermaid": "Proximity and overlapping enclosures carry who is courtable and who is pivotal; Mermaid cannot place nodes by distance or overlap regions."
+          }
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Whom to Call First",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "sequencing",
+            "bandwagon effect",
+            "side payment"
+          ],
+          "target_mental_model": "Plan an order of conversations that makes joining more attractive to later parties, offer non-cash side payments, and anticipate the counter-coalition.",
+          "likely_misconceptions": [
+            "Presenting to everyone at once is always the fairest and most effective route",
+            "Side payments have to be money"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Post-Mortem Before the Fact",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it05",
+            "ch07.it02",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "failure-point forecast",
+            "coalition repair plan"
+          ],
+          "target_mental_model": "Unaided, read an unseen reorganization plan and announcement, forecast where and how it will fail, and propose a repair naming who must be brought in and at what price.",
+          "likely_misconceptions": [
+            "Better communication alone can fix a change that creates losers",
+            "A well-designed plan can make every stakeholder a winner"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it05",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Crisis Communication and the Full Diagnosis",
+      "summary": "A crisis packs every lens into a few public sentences, then tests whether your diagnosis predicted what happened next.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Three Statements That Made It Worse",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "crisis audiences",
+            "responsibility attribution"
+          ],
+          "target_mental_model": "Predict how harmed customers, employees, regulators, and investors will each assign blame from what a first statement says, softens, and leaves out.",
+          "likely_misconceptions": [
+            "Saying as little as possible is always safest",
+            "The facts will speak for themselves"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A spokesperson at one microphone while an affected parent, a frontline employee, a regulator, and an investor react differently to the same sentence.",
+            "why_not_mermaid": "Divergent reactions to one utterance form a human scene; a fan-out diagram flattens the audiences into identical recipients."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Deny, Diminish, or Repair",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it03",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "denial",
+            "diminishing responsibility",
+            "repair through apology and corrective action"
+          ],
+          "target_mental_model": "Choose a response from how responsible the organization plausibly is and what is likely to surface later, weigh the chance that a denial collapses, and draft the first statement.",
+          "likely_misconceptions": [
+            "A firm denial safely buys time",
+            "The legally safest wording is also the safest for trust"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Inside the War Room",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch07.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "statement as internal compromise",
+            "legal-reputation conflict"
+          ],
+          "target_mental_model": "Work backward from a statement's odd wording to the internal actors whose incentives and veto power plausibly produced it.",
+          "likely_misconceptions": [
+            "A bad statement means the communications team is incompetent",
+            "An organization speaks with one voice"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch06.it04",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "One Method, Mixed Case",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch05.it05",
+            "ch07.it06",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "diagnostic sequence",
+            "decisive lens"
+          ],
+          "target_mental_model": "Work through parties, alternatives, incentives, power, frames, and coalitions on a mixed case, then say which lens changes the prediction and which add little.",
+          "likely_misconceptions": [
+            "Every framework matters equally in every case",
+            "Filling in every heading is the same as explaining the outcome"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it05",
+            "ch04.it02",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone: The Merger, the Memo, and the Recall",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "falsifiable forecast",
+            "second-order effect"
+          ],
+          "target_mental_model": "Unaided, diagnose an unseen case combining a multi-party deal, a leaked memo, a reorganization fight, and a product recall; forecast the next moves, name signals that would prove the forecast wrong, and recommend an intervention with its knock-on effects.",
+          "likely_misconceptions": [
+            "A move that satisfies one party leaves the others unaffected",
+            "A story that explains the past has thereby predicted the future"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it05",
+            "ch05.it05",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

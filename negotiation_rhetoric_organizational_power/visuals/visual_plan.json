@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-negotiation_rhetoric_organizational_power",
+  "topic_slug": "negotiation_rhetoric_organizational_power",
+  "topic_label": "Negotiation, Rhetoric & Organizational Power",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch01": "base",
+        "ch02": "paired_contrast",
+        "ch03": "schematic",
+        "ch04": "paired_contrast",
+        "ch05": "spotlight_stage",
+        "ch06": "paired_contrast",
+        "ch07": "schematic",
+        "ch08": "base"
+      },
+      "rationale": "The course teaches novices to see hidden structure in social situations: alternatives, approval gates, coalitions, framing and stakes. One shared flat editorial language keeps decoding effort low, so attention goes to the relationship being taught and not to a new style each chapter.\n\nThree narrow overrides change only what the learning task requires:\n1. Paired contrast (ch02, ch04, ch06) holds everything constant except the variable being taught.\n2. Schematic (ch03, ch07) removes scenic detail so width, path and overlap carry the meaning.\n3. Spotlight stage (ch05) turns light and shadow into the content, because the lesson is about what a sentence reveals and what it hides.\n\nColor keeps one meaning across the course. Teal marks a way through, such as an open door, route or option. Amber marks the thing being negotiated or examined. Brick red marks a barrier. Each meaning is also carried by shape or line style, so no lesson depends on color alone."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Editorial Schematic",
+        "extends": null,
+        "medium": "Flat vector editorial illustration with simplified human figures and schematic staging",
+        "palette": [
+          "`#F7F4EE`",
+          "`#1F2A37`",
+          "`#9AA3AD`",
+          "`#D9D5CC`",
+          "`#0F7C8C`",
+          "`#E0A030`",
+          "`#A94A38`",
+          "`#8D5A3B`",
+          "`#C68E63`",
+          "`#E8B996`"
+        ],
+        "lighting_mood": "Even, calm, neutral daylight. No dramatic shading. Contrast is reserved for the element that carries the lesson.",
+        "composition": "One dominant relationship per image, read at a glance. Eye-level or side view, generous negative space and a plain background. Place labels directly on or beside what they name, with no legends. Give opposing parties equal visual weight unless a difference is the point. Keep key elements legible at phone width.",
+        "linework_texture": "Consistent medium-weight navy outlines, solid flat fills, at most one soft shadow tone, no grain or texture",
+        "typography_policy": "Short labels only (<=3 words, English), used only for names or roles needed to decode the image. No sentences, titles, captions or speech text. Represent documents and charts with blank lines and shapes, never pseudo-text or invented numbers.",
+        "recurring_elements": [
+          "Teal (`#0F7C8C`) for open routes, options and ways through",
+          "Amber (`#E0A030`) for the deal, resource or evidence at issue",
+          "Brick red (`#A94A38`) for barriers, always with a solid physical shape",
+          "The cafe owner keeps the same face, hair and apron in every appearance",
+          "A varied cast of adults across skin tones, genders and ages, with no role tied to a demographic"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Decorative backgrounds, ornamental icons or filler props",
+          "Hero and villain coding of either party",
+          "Caricature or exaggerated facial expressions",
+          "Handshake, chess piece, puzzle or lightbulb clichés",
+          "Photorealism, 3D gloss or gradients",
+          "Meaning carried by color alone",
+          "Gibberish lettering, watermarks or logos"
+        ],
+        "rationale": "Flat shapes and a small semantic palette lower extraneous load and support dual coding. Where the subject asks for a size or status contrast, as with the small cafe owner and large landlord in ch01, the real source of leverage must still dominate. Both doorways should be equal in size and high in contrast, so the open second cafe and the brick wall are read before the figures' stature or clothing."
+      },
+      {
+        "id": "paired_contrast",
+        "name": "Controlled Comparison",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "When the subject calls for two panels, use equal-sized panels with identical camera, scale, horizon line and figure placement, separated by a plain gutter. Change only the variable being taught.\n\nWhen the subject is one continuous scene (ch04.it03), do not split it. Use two equal window frames over an unbroken ground line.\n\nItem cues:\n- ch02.it02: blank statement cards form the walls, and only the side door and the other person's position change.\n- ch02.it05: hands and knife stay identical while the loaf grows unmistakably.\n- ch04.it02: the two charts match exactly.\n- ch04.it03: both worker groups are drawn with equal dignity, size and color.\n- ch06.it01: the formal chart is rigid and vertical and the real queue is horizontal. Dana's request sheet sits visibly beneath others.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Unintended differences between panels in color, lighting, scale or detail",
+          "Tinting one panel or group as good and the other as bad",
+          "Arrows or captions that state the conclusion for the learner",
+          "Showing a winner in a contested cut or a disputed reading"
+        ],
+        "rationale": "Contrasting cases teach only when learners can isolate the difference. Matched framing makes the critical feature stand out and limits split attention."
+      },
+      {
+        "id": "schematic",
+        "name": "Spatial Structure Diagram",
+        "extends": "base",
+        "medium": "Flat vector diagram with minimal figures or markers, drawn as a floor plan or top-down terrain",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Slightly elevated or top-down view, centered on the structural relationship with wide margins.\n\nIn ch03, the difference between the narrow staff doorway and the wide finance doorway must be obvious. One parcel has two dashed teal paths, and the narrow opening visibly constrains the parcel.\n\nIn ch07, draw one loop solid and the other dashed. IT sits fully inside a clearly shaded overlap, with Sales and Operations each inside only one loop.",
+        "linework_texture": "Uniform crisp lines and flat fills, no shadows or texture",
+        "typography_policy": "Short labels only (<=3 words, English), placed directly on rooms or markers. No legends, numbers or explanatory text.",
+        "recurring_elements": null,
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Isometric scenery, furniture clutter or office decor",
+          "Extra arrows, nodes or connections not named in the subject",
+          "Perspective distortion that alters apparent doorway widths or loop sizes"
+        ],
+        "rationale": "These lessons are about topology: two gates in ch03 and an overlap in ch07. Stripping away scenic detail lets spatial relations carry the explanation directly."
+      },
+      {
+        "id": "spotlight_stage",
+        "name": "Selective Spotlight",
+        "extends": "base",
+        "medium": null,
+        "palette": [
+          "`#141B24`",
+          "`#2E3947`",
+          "`#6F7A88`",
+          "`#F7F4EE`",
+          "`#E0A030`",
+          "`#0F7C8C`",
+          "`#C68E63`"
+        ],
+        "lighting_mood": "Dark stage with one hard-edged warm spotlight on the lever and gripping hand. A faint cool rim light keeps the actor's silhouette, the cable and the chairs perceptible.",
+        "composition": "The lever is the brightest point. The body falls just outside the sharp edge of the light. One continuous cable leads the eye from the lever to the chairs at the stage edge, where the tipping chair is clearly readable.",
+        "linework_texture": null,
+        "typography_policy": "No text",
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Shadow so deep that the person, cable or chairs disappear",
+          "Multiple spotlights or theatrical ornament such as ornate curtains",
+          "A menacing or villainous silhouette",
+          "Injured people or other depictions of harm"
+        ],
+        "rationale": "Here lighting is the analogy itself: grammar can spotlight an action and leave its agent dim. The agent must be faint but findable so learners can recover who acted."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_walking_away_where_leverage_lives/02_batna_the_best_you_can_do_without_them.md",
+      "attachment_rel_base": "chapters/01_walking_away_where_leverage_lives/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that leverage comes from the quality of what each negotiator can do without the deal, not from how imposing they look.",
+        "subject": "Side view of a cafe owner and a landlord facing each other across a small table with an unsigned lease. The cafe owner is small and wears an apron; the landlord is large and wears a smart suit. Behind each person is an open doorway. The doorway behind the cafe owner leads into a bright second cafe space, fitted and ready to open. The doorway behind the landlord is filled by a bare brick wall.",
+        "composition_notes": "Symmetrical layout with the table in the center and one doorway behind each chair. Both doorways are the same size and clearly visible, so the contrast is in what lies beyond them. Short direct leader lines from each label. No other text.",
+        "labels": [
+          "Mara, café owner",
+          "Mr. Dizon, landlord",
+          "Ready second café site",
+          "Bare brick wall",
+          "Unsigned lease"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Look past the suit: what can each person do if the lease stays unsigned?",
+        "alt": "A small cafe owner and a large suited landlord sit across a table. Behind the owner an open door leads to a ready cafe space. Behind the landlord an open door reveals a brick wall.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_a_bigger_pie_still_has_to_be_cut/02_final_offer_and_other_corners.md",
+      "attachment_rel_base": "chapters/02_a_bigger_pie_still_has_to_be_cut/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a public pledge blocks retreat and that an added side door allows movement without surrender.",
+        "subject": "Two side-by-side panels of the same person standing in a room corner. Left: walls behind made of the person's own public statements, another person blocking the front, no way out. Right: the same corner with an open side door, the other person holding it and standing aside.",
+        "composition_notes": "Matched left and right panels, simple flat schematic, direct leader lines to the walls, the blocked front, the side door, and two items beside the door.",
+        "labels": [
+          "Own public words",
+          "Cornered: stall",
+          "Side door",
+          "New fact",
+          "Win to announce"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A face-saving exit adds a way out that does not run through public surrender.",
+        "alt": "Left panel shows a person trapped in a corner formed by their own public words. Right panel shows the same corner with a side door opened by the other party.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it05.v1",
+      "unit_id": "ch02.it05",
+      "chapter_index": 2,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_a_bigger_pie_still_has_to_be_cut/05_winwin_and_then_the_fight.md",
+      "attachment_rel_base": "chapters/02_a_bigger_pie_still_has_to_be_cut/Attachments/ch02_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a trade can enlarge the total gain while both people still contest where it is cut.",
+        "subject": "Two side-by-side panels with the same two adults, a cafe owner named Mara and a baker named Teo. Left panel: they contest a small loaf of bread. Right panel: they contest a visibly much larger loaf. In both panels each person has one hand on the same bread knife, pulling the cut toward opposite ends.",
+        "composition_notes": "Identical poses, viewpoint and knife in both panels so that only loaf size changes. Put Mara on the left and Teo on the right in each panel. Leave the cut not yet made. Use short leader lines for the labels and no numbers.",
+        "labels": [
+          "Before the trade",
+          "After the trade",
+          "Mara",
+          "Teo",
+          "Cut still undecided"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The trade makes a bigger loaf; both hands are still on the knife.",
+        "alt": "Two panels show Mara and Teo both gripping one bread knife, first over a small loaf and then over a much larger loaf, with the cut still undecided in each.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_behind_the_table_hidden_incentives_and_deadlock/03_the_table_behind_the_table.md",
+      "attachment_rel_base": "chapters/03_behind_the_table_hidden_incentives_and_deadlock/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a proposed deal must pass through two separate approval doorways, and that a narrow one limits which deals can take effect.",
+        "subject": "Cutaway floor plan seen from slightly above: a central bargaining room with two negotiators at a table, and one back room on each side containing a small group of approvers. The left doorway, to the staff members, is much narrower than the right doorway, to the finance committee. A single parcel representing the proposed deal sits on the table, with a dashed path from it through each doorway.",
+        "composition_notes": "Left to right: staff back room, bargaining room, finance back room. Make the difference in doorway width obvious. Direct leader lines from each label to its part. Plain flat style, no decoration, no numbers.",
+        "labels": [
+          "Staff members' vote",
+          "Finance committee",
+          "Bargaining table",
+          "Proposed deal",
+          "Narrow doorway",
+          "Wide doorway"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A deal agreed at the table still has to get through both doors.",
+        "alt": "A central bargaining room between two back rooms of approvers. A proposed deal on the table must pass through a narrow doorway to the staff members and a wide doorway to the finance committee.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_why_the_better_argument_lost/02_when_the_conclusion_is_about_me.md",
+      "attachment_rel_base": "chapters/04_why_the_better_argument_lost/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that identical evidence can receive very different scrutiny depending on whether accepting it would fault the reader's own team.",
+        "subject": "Two office colleagues each looking at an identical printed chart. The left colleague, uninvolved, leans in with an open, curious posture and takes in the whole chart. The right colleague, whose team built the criticized system, sits back with arms folded and narrows attention onto one single circled data point, ignoring the rest of the line.",
+        "composition_notes": "Two equal side-by-side panels with the same chart at the same size and angle. The chart is a simple rising line with no numbers or axis values. In the right panel only, one point is circled and the colleague's gaze leads directly to it. Short direct labels with leader lines. No decorative office detail.",
+        "labels": [
+          "Same chart",
+          "Priya: no part in it",
+          "Reads the whole trend",
+          "Marco: his team built it",
+          "Arms folded",
+          "Hunts one weak point"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same evidence, different cost of believing it: Marco examines the chart for a way out.",
+        "alt": "Two colleagues view identical rising charts. Priya leans in and reads the whole line. Marco, whose team built the system, folds his arms and fixes on one circled data point.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_why_the_better_argument_lost/03_same_facts_different_question.md",
+      "attachment_rel_base": "chapters/04_why_the_better_argument_lost/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two views of one event can both be accurate while each hides what the other shows.",
+        "subject": "One continuous factory yard. On the left side, workers in work clothes walk in through the plant door to jobs they keep. On the right side, other workers walk out through the gate carrying cardboard boxes of belongings. Two separate window frames sit over the scene, one around each group.",
+        "composition_notes": "Wide single scene viewed straight on. Left window frames only the arriving workers; right window frames only the departing workers. The yard outside both frames stays visible but muted, so the viewer can tell it is one yard at one moment. Direct leader lines from labels to each window and to the muted yard. Figure counts are illustrative, not to scale.",
+        "labels": [
+          "Window A: jobs kept",
+          "Window B: jobs ending",
+          "One yard, same day"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each window shows something real and leaves something real outside its edges.",
+        "alt": "A single factory yard with two window frames over it. One frames workers arriving for work, the other frames workers leaving with boxes. The shared yard around both frames is dimmed but visible.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_reading_the_executive_memo/02_reductions_will_be_implemented.md",
+      "attachment_rel_base": "chapters/05_reading_the_executive_memo/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how a sentence can light up an action while leaving the person who performs it in shadow.",
+        "subject": "A dark theatre stage with one hard-edged spotlight on a large lever in mid-pull. A hand grips the lever, while the rest of the person stands just outside the circle of light, visible only as a faint silhouette. A cable runs from the lever to a row of office chairs at the stage edge, one of which is tipping over.",
+        "composition_notes": "Lever centred and brightest. Puller to the left, barely readable in shadow. Cable leads the eye right to the chairs. Three labels with direct leader lines, no other text.",
+        "labels": [
+          "Lit: the action",
+          "Unlit: who acts",
+          "Who it lands on"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The sentence aims the light at the action; your rewrite asks whose hand is on the lever.",
+        "alt": "A spotlight shows a lever being pulled and a tipping office chair connected to it, while the person pulling the lever stands almost invisible in shadow.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it01.v1",
+      "unit_id": "ch06.it01",
+      "chapter_index": 6,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_the_org_chart_is_not_the_power_map/01_the_vp_who_could_not_get_a_server.md",
+      "attachment_rel_base": "chapters/06_the_org_chart_is_not_the_power_map/Attachments/ch06_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast the official ranking of people with the path a request actually has to travel through the office.",
+        "subject": "Two-panel scene. Left panel: a framed company org chart on a wall, with the box for a VP named Dana near the top and a box for infrastructure lead Marco clearly lower, in a different branch. Right panel: the same company's office in the afternoon, with several colleagues queuing with folders at Marco's ordinary desk, and a single request sheet marked as Dana's waiting in his in-tray beneath others. Dana is not in the queue.",
+        "composition_notes": "Equal-width side-by-side panels with a clear divider. Left panel flat, tidy and formal. Right panel shows depth, bodies, a visible line leading to the desk, and the stacked tray in the foreground. Short leader lines from each label to its object. No other readable text.",
+        "labels": [
+          "Official org chart",
+          "VP Dana",
+          "Infrastructure lead Marco",
+          "Same company, that afternoon",
+          "Queue at Marco's desk",
+          "Dana's request waits"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The chart ranks Dana above Marco. Her request still waits its turn at his desk.",
+        "alt": "Left: a framed org chart with VP Dana near the top and Marco lower down. Right: colleagues queue at Marco's desk while Dana's request sits in his in-tray.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_coalitions_and_the_failed_reorganization/04_the_member_both_sides_court.md",
+      "attachment_rel_base": "chapters/07_coalitions_and_the_failed_reorganization/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that IT sits where two workable winning coalitions overlap, so both rival departments need it.",
+        "subject": "A simple top-down stakeholder terrain with three department markers. Sales is far to the left, Operations is far to the right, and IT is between them. One oval loop encloses Sales and IT, a second oval loop encloses Operations and IT, and IT sits inside the overlap.",
+        "composition_notes": "Keep Sales and Operations widely separated to show distant interests. Draw exactly two overlapping loops in two distinct colors, with the loop names on their outer edges. Draw one inward arrow from Sales toward IT and one from Operations toward IT to show both courting it. No loop joins Sales directly to Operations. No other text.",
+        "labels": [
+          "Sales: 45 votes",
+          "Operations: 40 votes",
+          "IT: 15 votes",
+          "Sales + IT: 60",
+          "Operations + IT: 55"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "IT sits in the overlap of the two coalitions that interests currently allow.",
+        "alt": "Sales on the left and Operations on the right are far apart. Two overlapping loops, Sales plus IT with 60 votes and Operations plus IT with 55 votes, share IT in the middle, and both sides point toward it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_crisis_communication_and_the_full_diagnosis/01_three_statements_that_made_it_worse.md",
+      "attachment_rel_base": "chapters/08_crisis_communication_and_the_full_diagnosis/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one identical sentence produces four different judgments of blame because each listener has something different at stake.",
+        "subject": "A catering company spokesperson speaking at a single microphone after a school lunch illness, facing four listeners: a worried parent holding a child's lunchbox, a tense kitchen worker in an apron, a health inspector writing on a clipboard, and an investor frowning at a phone.",
+        "composition_notes": "Spokesperson and one microphone on the left. Four listeners in a spaced arc on the right, each with a distinct posture, gaze and expression. One short leader line per label. No charts, no paragraphs of text.",
+        "labels": [
+          "One identical sentence",
+          "Parent: harm sounds shrunk",
+          "Worker: am I blamed?",
+          "Inspector: who owns this?",
+          "Investor: how big?"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One sentence, four listeners, four different blame questions.",
+        "alt": "A spokesperson speaks into one microphone while a parent, a kitchen worker, a health inspector and an investor each react differently to the same words.",
+        "style_ref": null
+      }
+    }
+  ]
+}
