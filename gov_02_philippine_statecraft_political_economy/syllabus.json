@@ -1,0 +1,264 @@
+{
+  "topic": "gov_02_philippine_statecraft_political_economy",
+  "label": "Gov 02 - Philippine Statecraft & Political Economy",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Civic and Numeric Groundwork",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Islands and Tiers: Where Government Happens"
+        },
+        {
+          "item_index": 2,
+          "item_title": "State, Nation, and Sovereignty"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rules With Ranks"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Offices: Who Does What"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Following Public Money"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Shares, Ratios, and Per-Person Figures"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Output, Sectors, and Income"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Beyond Blame: Reading a Problem as a System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Flooded Barangay: Why 'Corrupt Officials' Is Only a Start"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Who Decides, Who Pays, Who Can Check"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Four Lenses: Constitutional, Dynastic, Regional, Economic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "First Unaided Diagnosis: A Fix That Only Swaps People"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The 1987 Constitutional Skeleton",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Budget Case: The Power of the Purse Has Edges"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Checks Between Branches"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mandates That Wait for a Law"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Local Autonomy Is Not Sovereignty"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Constitutional Gates for Capital and Alliances"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Dynasties, Parties, and Patronage",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Surname, Many Offices"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Term Limits and the Family Relay"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Parties Without Glue"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Patronage and the Discretionary Peso"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stress-Test an Anti-Dynasty Bill"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Follow the Peso: Decentralization and the NTA",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Closed Rural Health Unit: What 1991 Moved Down"
+        },
+        {
+          "item_index": 2,
+          "item_title": "From IRA to NTA: The Mandanas Shift"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Slicing the Pool: Who Gets What"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Own-Source Revenue and Dependency"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why More Money Is Not Automatically Better Service"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnose a National-Local Fiscal Dispute"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Many Philippines: Region, Language, and Economy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Manila Is Not the Country"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Language Maps and Government Maps"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Regional Economies I: Southern Tagalog, Cebu, Iloilo and Negros"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Regional Economies II: Ilocos, Bicol, Lanao"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why Activity Clusters"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Test a Regional Development Claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Bangsamoro: Autonomy as Peace Design",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why a Separate Arrangement?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Constitutional Door and the Organic Law"
+        },
+        {
+          "item_index": 3,
+          "item_title": "A Parliament Inside a Presidential Republic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Money and Powers: Block Grant and Shared Taxes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Clans, Transition, and Delivery"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Land, Factories, and Remittances",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Redistributed Farm That Stays Poor"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Who Shapes the Reform Rules"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Industrialization That Thinned Out"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What a Factory Faces: Power, Ownership, and Policy Tools"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Diagnose an Agrarian or Industrial Bill"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Upper-Middle Income, Unevenly"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Statecraft Abroad: Sea, ASEAN, and Balance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "An Incident at a Shoal: Which Rights Apply?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The 2016 Award: Winning Is Not Enforcing"
+        },
+        {
+          "item_index": 3,
+          "item_title": "ASEAN and the Unfinished Code of Conduct"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Balancing Ally, Trading Partner, and Autonomy"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Citizens Abroad and the Fuel Lifeline"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Write a Foreign-Service Options Memo"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Four Unseen Cases, No Template"
+        }
+      ]
+    }
+  ]
+}

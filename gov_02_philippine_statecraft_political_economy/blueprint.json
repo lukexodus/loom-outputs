@@ -1,0 +1,1439 @@
+{
+  "schema_version": 2,
+  "topic": "Gov 02 - Philippine Statecraft & Political Economy",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen Philippine policy bill, local-national fiscal dispute, regional development claim, or foreign-service dilemma, diagnose the constitutional, dynastic, regional, and economic constraints unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Political Science | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Reading short English news items and plain-language legal excerpts",
+    "Basic arithmetic with whole numbers and decimals",
+    "Rearranging a single equation with one unknown"
+  ],
+  "pretraining_gaps": [
+    "Island groups and tiers of Philippine government",
+    "State, government, nation, and sovereignty",
+    "Ranking of legal rules and judicial review",
+    "Branches of government and which offices do what",
+    "Public money: taxes, borrowing, appropriations, transfers, and local revenue",
+    "Shares, percentages, ratios, and per-person measures",
+    "Output, economic sectors, national income, and remittances"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Civic and Numeric Groundwork",
+      "summary": "Install the map, legal hierarchy, offices, public-money vocabulary, and arithmetic that every later diagnosis relies on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Islands and Tiers: Where Government Happens",
+          "knowledge_type": "factual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "Island groups (Luzon, Visayas, Mindanao)",
+            "Local government tiers (province, city, municipality, barangay)",
+            "Administrative region versus elected government"
+          ],
+          "target_mental_model": "Given any address, name each government level above it and say which levels elect their own officials.",
+          "likely_misconceptions": [
+            "Every administrative region has an elected regional government (only the Bangsamoro region does)",
+            "Every city is supervised by the surrounding province (highly urbanized and independent component cities are not)"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "State, Nation, and Sovereignty",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "State (people, territory, government, sovereignty)",
+            "Government versus state",
+            "Nation or ethnolinguistic community versus state"
+          ],
+          "target_mental_model": "Separate the Republic from a current administration, and a people sharing language or history from a legal state.",
+          "likely_misconceptions": [
+            "Opposing an administration is the same as opposing the Republic",
+            "One state implies one culture and one set of interests"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Rules With Ranks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Constitution as supreme law",
+            "Republic Act (law passed by Congress)",
+            "Executive order and local ordinance",
+            "Judicial review"
+          ],
+          "target_mental_model": "Given two conflicting rules, predict which one prevails and which institution can say so.",
+          "likely_misconceptions": [
+            "A popular or well-meant law cannot be unconstitutional",
+            "An executive order can override a Republic Act"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Offices: Who Does What",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Executive, legislative, and judicial branches",
+            "Senate (elected nationwide) and House (district and party-list members)",
+            "Local chief executive versus sanggunian (local council)"
+          ],
+          "target_mental_model": "Given an action such as signing a bill, passing an ordinance, or voiding a law, name the office that performs it.",
+          "likely_misconceptions": [
+            "Each senator represents a province or region",
+            "Mayors make local laws on their own"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Following Public Money",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Tax revenue versus borrowing",
+            "Appropriation (legal authority to spend)",
+            "National transfer versus local own-source revenue"
+          ],
+          "target_mental_model": "Trace one peso from a taxpayer to a barangay health service, naming who authorized each step.",
+          "likely_misconceptions": [
+            "An appropriated peso is already spent or certain to be released",
+            "Most local governments run mainly on taxes they collect themselves"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Shares, Ratios, and Per-Person Figures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers and decimals",
+            "Rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "Percentage share (part ÷ whole × 100)",
+            "Per-capita value (total ÷ population)",
+            "Solving the share equation for the part"
+          ],
+          "target_mental_model": "Build each measure by hand from a small table, then pick the one that actually answers the question asked.",
+          "likely_misconceptions": [
+            "The place with the larger total is better off",
+            "If a share rose, the amount must have risen"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Output, Sectors, and Income",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Gross domestic and regional product (value produced in a place)",
+            "Agriculture, industry, and services",
+            "Gross national income (income received by residents)",
+            "Remittances"
+          ],
+          "target_mental_model": "From a short economic profile, say what people mostly produce, where income comes from, and why production and income can differ.",
+          "likely_misconceptions": [
+            "GDP per person is what a typical person earns",
+            "Money sent home by overseas workers counts as Philippine production"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Beyond Blame: Reading a Problem as a System",
+      "summary": "Start from a concrete public failure, test 'bad people' as an explanation, and assemble the four-lens diagnosis used throughout the course.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Flooded Barangay: Why 'Corrupt Officials' Is Only a Start",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Individual-blame explanation",
+            "Structural explanation (rules, incentives, capacity)",
+            "Replacement test (would an honest successor change the outcome?)"
+          ],
+          "target_mental_model": "Using the 2025 flood-control spending scandal, predict which failures would survive replacing the officials involved, and name what else would have to change.",
+          "likely_misconceptions": [
+            "National problems persist mainly because Filipinos or their leaders lack good values",
+            "A structural explanation excuses individual wrongdoing"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A flooded barangay street beside a half-built flood wall whose project board declares it complete; no real names, faces, or logos",
+            "why_not_mermaid": "The puzzle is the physical gap between the board's claim and the standing water, which only a concrete scene makes visible."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Who Decides, Who Pays, Who Can Check",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Actor map (who holds which authority)",
+            "Interest (what each actor gains or risks)",
+            "Check or veto point"
+          ],
+          "target_mental_model": "Produce an actor map for an unfamiliar local project dispute and mark where it can be blocked or captured.",
+          "likely_misconceptions": [
+            "Whoever announces a project controls it from start to finish",
+            "Elections are the only check on officials"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Four Lenses: Constitutional, Dynastic, Regional, Economic",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Constitutional constraint (what law permits)",
+            "Dynastic constraint (who controls offices)",
+            "Regional constraint (which places and peoples differ)",
+            "Economic constraint (what money and production allow)"
+          ],
+          "target_mental_model": "For one case, write a question under each lens whose answer could change the recommendation.",
+          "likely_misconceptions": [
+            "A good diagnosis finds the single real cause",
+            "If an action is legal, it is therefore feasible"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "First Unaided Diagnosis: A Fix That Only Swaps People",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Binding constraint (the one that stops the plan first)",
+            "Disconfirming evidence (what would change the diagnosis)"
+          ],
+          "target_mental_model": "Critique a proposal such as values training for officials by naming the ignored lens, the likely binding constraint, and a test that could prove the critique wrong.",
+          "likely_misconceptions": [
+            "Harsher penalties alone will fix a failure that the rules keep reproducing"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The 1987 Constitutional Skeleton",
+      "summary": "Learn who can act, who can stop whom, and which limits ordinary politics cannot remove, starting from live disputes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "A Budget Case: The Power of the Purse Has Edges",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Congressional power of the purse",
+            "Bar on raising the President's recommended appropriations (Art. VI, Sec. 25(1))",
+            "Presidential item veto"
+          ],
+          "target_mental_model": "Using the October 2026 Supreme Court ruling on unprogrammed appropriations, predict whether a new congressional increase is allowed and who could challenge it.",
+          "likely_misconceptions": [
+            "Because Congress passes the budget, it may add any amount it likes",
+            "Unprogrammed appropriations are unconstitutional by nature"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Checks Between Branches",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Veto and two-thirds override",
+            "Oversight and impeachment",
+            "Judicial review for grave abuse of discretion"
+          ],
+          "target_mental_model": "Walk a disputed measure through every point where one branch can stop or undo another's act.",
+          "likely_misconceptions": [
+            "Separation of powers means branches never constrain each other",
+            "The Supreme Court can write the law that Congress failed to pass"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Mandates That Wait for a Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Self-executing versus non-self-executing provisions",
+            "Enabling law",
+            "Legislative inaction as a constraint"
+          ],
+          "target_mental_model": "Explain why the 1987 dynasty prohibition went unenforced for decades and what the 2026 Supreme Court ruling did and did not change.",
+          "likely_misconceptions": [
+            "The constitutional word 'prohibit' disqualifies candidates immediately",
+            "The 2026 ruling itself banned political dynasties"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Local Autonomy Is Not Sovereignty",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Unitary state",
+            "Local autonomy (Art. X)",
+            "General supervision versus control"
+          ],
+          "target_mental_model": "Given a national order aimed at a governor's decision, judge whether it is permitted supervision or impermissible control.",
+          "likely_misconceptions": [
+            "The President may overrule any local decision he dislikes",
+            "Shifting to federalism would by itself even out development"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A referee who stops rule-breaking but never calls plays, set beside a coach who directs every move",
+            "why_not_mermaid": "The distinction concerns how one actor acts on another's choice; an embodied analogy carries it better than two similar arrows."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Constitutional Gates for Capital and Alliances",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Nationality limits on land and certain enterprises (Art. XII)",
+            "Two-thirds Senate concurrence in treaties",
+            "Rules on foreign troops and bases (Art. XVIII, Sec. 25)"
+          ],
+          "target_mental_model": "Screen a new investment bill or defense agreement for the constitutional gates it must pass.",
+          "likely_misconceptions": [
+            "Every agreement with a foreign government needs Senate concurrence",
+            "Every foreign-investment restriction is written in the Constitution"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Dynasties, Parties, and Patronage",
+      "summary": "See how family control, weak parties, and discretionary money shape which policies pass and which get carried out.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "One Surname, Many Offices",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Political dynasty (relatives holding or rotating offices)",
+            "Simultaneous ('fat') versus successive ('thin') dynasty",
+            "Degrees of blood and marriage relationship (consanguinity and affinity)"
+          ],
+          "target_mental_model": "From a fictional family tree with offices, count degrees of relationship and classify the dynasty.",
+          "likely_misconceptions": [
+            "A dynasty exists only when a relative inherits the same seat",
+            "Because voters chose them, family control cannot limit competition"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Term Limits and the Family Relay",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Term limits (three consecutive terms for representatives and local officials)",
+            "Substitution by kin to keep control",
+            "Incumbency advantage"
+          ],
+          "target_mental_model": "Predict how a term-limited family keeps an office across several elections, and which rule change would or would not stop it.",
+          "likely_misconceptions": [
+            "Term limits guarantee real turnover of power"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A relay team of relatives who swap lanes each lap while the baton never leaves the family",
+            "why_not_mermaid": "The idea is continuity of possession despite visible rotation of runners, which a motion analogy shows at a glance."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Parties Without Glue",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Program-based versus personality-based parties",
+            "Party switching toward the sitting President",
+            "Party-list system and its capture"
+          ],
+          "target_mental_model": "After an election, predict how legislators are likely to realign and what that does to checks on the executive.",
+          "likely_misconceptions": [
+            "A party label reliably tells you a candidate's program",
+            "Party switching is only a matter of individual character"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Patronage and the Discretionary Peso",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Patronage exchange (aid for loyalty)",
+            "Discretionary funds and budget insertions",
+            "Voter choice under economic insecurity"
+          ],
+          "target_mental_model": "Explain why a family needing hospital aid may reasonably back a patron, what the 2013 pork barrel (PDAF) ruling changed, and where discretion can reappear.",
+          "likely_misconceptions": [
+            "Voters who accept political aid are simply ignorant or morally weak",
+            "Striking down one pork fund ended discretionary spending"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Stress-Test an Anti-Dynasty Bill",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Design levers (degree, simultaneity, succession, territorial scope)",
+            "Adaptation simulation (how a family would rearrange candidacies)",
+            "Lawmakers' stake in the rule they write"
+          ],
+          "target_mental_model": "Compare the 2026 House bill (still not law as of December 2026) with a stricter draft by simulating a family's best response under each, then judge both routes: congressional passage and people's initiative.",
+          "likely_misconceptions": [
+            "Any law titled 'anti-dynasty' substantially reduces dynastic control",
+            "Only Congress can ever enact a national law"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it01",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Follow the Peso: Decentralization and the NTA",
+      "summary": "Trace devolution and the allotment formula to see why national and local governments clash, and why more money does not guarantee better services.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "A Closed Rural Health Unit: What 1991 Moved Down",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Devolution under the 1991 Local Government Code",
+            "Devolved services (health, agriculture, social welfare)",
+            "Expenditure assignment (which level must deliver)"
+          ],
+          "target_mental_model": "For a failing rural health unit or district hospital, identify which level is responsible and where national agencies still share the job.",
+          "likely_misconceptions": [
+            "Every health-service failure is the Department of Health's fault",
+            "Devolution moved each service completely to local governments"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "From IRA to NTA: The Mandanas Shift",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "National Tax Allotment (formerly Internal Revenue Allotment)",
+            "Mandanas-Garcia ruling (share of all national taxes, applied from 2022)",
+            "Computation base from the third preceding year"
+          ],
+          "target_mental_model": "Derive the local pool as 40% of base-year national taxes and show why the ruling enlarged the base rather than the percentage.",
+          "likely_misconceptions": [
+            "The Mandanas ruling raised the local share above 40%",
+            "This year's allotment is computed from this year's collections"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Slicing the Pool: Who Gets What",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Split across levels (provinces 23%, cities 23%, municipalities 34%, barangays 20%)",
+            "Formula within provinces, cities, and municipalities (population 50%, land area 25%, equal share 25%)",
+            "City conversion and its effect on other shares"
+          ],
+          "target_mental_model": "Compute two fictional municipalities' shares step by step and predict who gains or loses when population, area, or the number of cities changes.",
+          "likely_misconceptions": [
+            "The allotment is divided case by case according to political favor",
+            "Equal totals mean equal resources per resident"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Own-Source Revenue and Dependency",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Local taxing powers (real property and business taxes)",
+            "Dependency ratio (NTA ÷ total local income)",
+            "Fiscal autonomy versus transfer dependence"
+          ],
+          "target_mental_model": "Derive the dependency ratio from a simple local income statement and predict which local governments suffer most if national collections fall.",
+          "likely_misconceptions": [
+            "All local governments depend on the allotment to a similar degree",
+            "A bigger allotment automatically means more fiscal autonomy"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Why More Money Is Not Automatically Better Service",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Administrative capacity",
+            "Local spending priorities and political payoffs",
+            "Blurred accountability when two levels deliver"
+          ],
+          "target_mental_model": "Given two local governments with similar per-person transfers but different clinic results, propose competing explanations (capacity, priorities, capture) and the evidence that would separate them.",
+          "likely_misconceptions": [
+            "Decentralization automatically improves governance because officials are closer to the people",
+            "Poor local results prove services must be recentralized"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two municipal health units with similar funding per resident: one staffed and stocked, one shuttered and bare; no real places or faces",
+            "why_not_mermaid": "Paired scenes make a similar input producing visibly different service perceptible, which a flowchart flattens."
+          }
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Diagnose a National-Local Fiscal Dispute",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Automatic release of the local share (Art. X, Sec. 6)",
+            "Unfunded or disputed mandate",
+            "Resolution venues (budget bargaining, legislation, courts)"
+          ],
+          "target_mental_model": "For an unseen dispute over a withheld share or a program's cost, produce the legal basis, the arithmetic, each side's incentives, and a realistic resolution path.",
+          "likely_misconceptions": [
+            "Winning in court always restores past amounts (the Mandanas ruling applied only going forward)",
+            "Every fiscal dispute is settled by the Supreme Court"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Many Philippines: Region, Language, and Economy",
+      "summary": "Replace Manila-as-the-nation with distinct language communities and regional economies, and test development claims place by place.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Manila Is Not the Country",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Metropolitan concentration (primacy)",
+            "Regional product per person",
+            "National average versus regional spread"
+          ],
+          "target_mental_model": "From a regional table, compute per-person figures and identify which national headline is false for which regions.",
+          "likely_misconceptions": [
+            "What is true of Metro Manila is true of the Philippines",
+            "A rising national average means every region is rising"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Language Maps and Government Maps",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Ethnolinguistic communities (Tagalog, Cebuano, Hiligaynon, Ilocano, Bikolano, Maranao, and others)",
+            "Administrative region boundary",
+            "Boundary mismatch (Negros Island Region joins Hiligaynon- and Cebuano-speaking areas)"
+          ],
+          "target_mental_model": "Predict where a generalization about 'a region' breaks because language, history, and boundaries do not line up.",
+          "likely_misconceptions": [
+            "Each region has one language and one political interest",
+            "Tagalog is every Filipino's first language"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "spatial_schematic",
+            "focus": "Language areas and administrative regions as two translucent layers over one verified base map, with mismatches such as Negros highlighted",
+            "why_not_mermaid": "The insight is spatial non-overlap between two boundary systems, which nodes and arrows cannot represent."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Regional Economies I: Southern Tagalog, Cebu, Iloilo and Negros",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "CALABARZON export-manufacturing corridor",
+            "Cebu as a second hub (trade, services, tourism, exports)",
+            "Iloilo and Negros economy (sugar, rice, services)"
+          ],
+          "target_mental_model": "Given a shock such as higher power prices, a port upgrade, or more sugar imports, predict which of these economies is most exposed and why.",
+          "likely_misconceptions": [
+            "Regional income gaps mainly reflect cultural traits such as thrift or diligence",
+            "Cebuano speakers live mainly on Cebu island (the language is also widespread elsewhere, including Mindanao)"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Regional Economies II: Ilocos, Bicol, Lanao",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Ilocos (farming, tobacco excise shares, long-distance migration)",
+            "Bicol (typhoon exposure and farm livelihoods)",
+            "Lanao (Maranao trade networks and Marawi recovery after 2017)"
+          ],
+          "target_mental_model": "Predict how one national policy lands differently in each place, naming an institutional or geographic reason rather than a trait of its people.",
+          "likely_misconceptions": [
+            "Poorer regions are poor mainly because their people work less",
+            "Recovery is finished once the fighting or the storm ends"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Why Activity Clusters",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Agglomeration (firms and workers locate near each other)",
+            "Inter-island connectivity cost",
+            "Migration as a household strategy"
+          ],
+          "target_mental_model": "Predict whether a new economic zone in a remote province will attract firms, and name the missing complements.",
+          "likely_misconceptions": [
+            "Declaring an economic zone is enough to create jobs there",
+            "Moving to Manila shows people do not value their home province"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "spatial_schematic",
+            "focus": "A cutaway of one crate's trip from farm to market across two islands, annotated with each handling, waiting, and fuel cost",
+            "why_not_mermaid": "Cost arises from distance, water crossings, and physical handling; a spatial cutaway shows why, while a flowchart lists only steps."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Test a Regional Development Claim",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it05",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Claim breakdown (who, where, measured how)",
+            "Level versus growth rate",
+            "Distribution of gains within a region"
+          ],
+          "target_mental_model": "Take a claim such as 'this province is booming' and produce the checks: level and derived growth rate, per-person value, sector, who gains, and who claims credit.",
+          "likely_misconceptions": [
+            "Fast growth means a region is already well off",
+            "A new expressway or mall proves broad development"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it01",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Bangsamoro: Autonomy as Peace Design",
+      "summary": "Diagnose asymmetric autonomy by linking history, constitutional basis, fiscal design, clan politics, and the first elected Bangsamoro Parliament.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why a Separate Arrangement?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Bangsamoro identity spanning several peoples",
+            "Armed conflict and peace talks (with the MNLF and MILF)",
+            "Non-Moro Indigenous and settler communities inside the area"
+          ],
+          "target_mental_model": "Explain why ordinary local powers did not settle the conflict, and whose interests inside the region may differ.",
+          "likely_misconceptions": [
+            "Bangsamoro is a single ethnic group with one language",
+            "The conflict reduces to religion alone"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The Constitutional Door and the Organic Law",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Autonomous region authorized by Art. X",
+            "Organic law ratified by plebiscite (Bangsamoro Organic Law, RA 11054)",
+            "Asymmetric autonomy"
+          ],
+          "target_mental_model": "Predict which places join after a plebiscite, explain why Sulu is outside the region, and contrast this with the Cordillera's unratified autonomy.",
+          "likely_misconceptions": [
+            "Autonomy is the same as independence or a federal system",
+            "Every province joins once the proposed region as a whole votes yes"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "spatial_schematic",
+            "focus": "The Republic containing the Bangsamoro region with its provinces, cities, and Special Geographic Area, and Sulu shown outside the regional boundary",
+            "why_not_mermaid": "Membership, exclusion, and non-contiguity are containment relations in space, which arrows misstate."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "A Parliament Inside a Presidential Republic",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Chief Minister chosen by Parliament",
+            "Party, district, and sectoral seats",
+            "Coalition building without a single-party majority"
+          ],
+          "target_mental_model": "Using the September 2026 election, where no party won a majority, predict how a Chief Minister is chosen and what bargaining follows.",
+          "likely_misconceptions": [
+            "Voters elect the Chief Minister directly",
+            "The party with the most votes automatically forms the government"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Money and Powers: Block Grant and Shared Taxes",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it02",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Automatically appropriated block grant",
+            "Regional share of national taxes collected in the region",
+            "Reserved, concurrent, and exclusive powers"
+          ],
+          "target_mental_model": "Compare what an allotment-dependent province and the regional government may decide on their own, and predict which disputes each design invites.",
+          "likely_misconceptions": [
+            "Congress can skip the block grant in any year it chooses",
+            "Autonomy gives the region its own defense and foreign policy"
+          ],
+          "spiral_links": [
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Clans, Transition, and Delivery",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Clan politics and rido (clan feud)",
+            "Shift from appointed transition authority to elected government",
+            "Peace dividend versus elite capture"
+          ],
+          "target_mental_model": "Predict how kinship power can persist inside new institutions, and which checks or service results would show the settlement is working.",
+          "likely_misconceptions": [
+            "A new autonomous parliament automatically ends patronage",
+            "Clan politics is peculiar to Moro culture"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Land, Factories, and Remittances",
+      "summary": "Follow agrarian reform and industrial policy to see how power, law, and market position shape which jobs the economy creates.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "A Redistributed Farm That Stays Poor",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Agrarian reform as land redistribution (CARP, 1988)",
+            "Complements (irrigation, credit, roads, technical help)",
+            "Fragmentation and informal re-concentration (pawned or leased land)"
+          ],
+          "target_mental_model": "Predict a beneficiary's yearly income with title alone versus title plus support, and why control of the land may drift to a lender.",
+          "likely_misconceptions": [
+            "Land reform succeeds once titles are handed out",
+            "Low farm output shows that farmers manage land badly"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same small rice plot twice: one with irrigation, farm road, and storage; one rain-fed and cut off, with its harvest going to a lender",
+            "why_not_mermaid": "The contrast is about physical complements on identical land, best perceived side by side."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Who Shapes the Reform Rules",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch03.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Elite influence on lawmaking and implementation",
+            "Loopholes and delay (the stock distribution option at Hacienda Luisita)",
+            "Debt relief under the 2023 New Agrarian Emancipation Act"
+          ],
+          "target_mental_model": "Trace how an owner could comply on paper without ceding control, and predict who gains from a proposed amendment.",
+          "likely_misconceptions": [
+            "Once a reform law passes, implementation follows",
+            "Condoning amortization debt by itself raises farm productivity"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Industrialization That Thinned Out",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch05.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Protection of home industry versus export-oriented liberalization",
+            "Early shrinking of manufacturing (premature deindustrialization)",
+            "Growth led by services and remittances"
+          ],
+          "target_mental_model": "Compute sector shares from a table and explain how output can grow while factory jobs stay scarce.",
+          "likely_misconceptions": [
+            "Economic growth automatically brings factory jobs",
+            "Booming call centers and remittances mean the industry problem is solved"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ladder from farm work to high-productivity work with a narrow, cracked factory rung, so many climbers crowd onto service rungs",
+            "why_not_mermaid": "The weak-rung image makes a skipped stage of development intuitive before the sector-share table formalizes it."
+          }
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "What a Factory Faces: Power, Ownership, and Policy Tools",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Input costs (electricity and logistics)",
+            "Foreign-ownership rules for investors",
+            "Industrial policy tools (incentives, zones, procurement, skills)"
+          ],
+          "target_mental_model": "For a proposed strategic industry such as nickel processing or semiconductors, name the binding constraint and the tool that targets it.",
+          "likely_misconceptions": [
+            "Tax holidays alone attract lasting industry",
+            "Any protection for local producers counts as sound industrial policy"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Diagnose an Agrarian or Industrial Bill",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Winner-loser map (consumers, producers, regions)",
+            "Support with performance conditions and an end date",
+            "Capture and implementation risk"
+          ],
+          "target_mental_model": "For an unseen bill such as a rice tariff change or an incentive package, produce winners, losers, constitutional gates, capture risk, and a measurable success test.",
+          "likely_misconceptions": [
+            "A bill's stated goal predicts its effect",
+            "Cheaper imported rice for buyers costs no one"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Upper-Middle Income, Unevenly",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Income classification by national income per person",
+            "Remittances inside national income",
+            "Average versus typical (middle) household"
+          ],
+          "target_mental_model": "Unpack the July 2026 World Bank upper-middle-income reclassification: explain what the per-person figure measures and list claims it can and cannot support.",
+          "likely_misconceptions": [
+            "Upper-middle-income status means the typical family is middle class",
+            "The classification shows every region reached that level"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Statecraft Abroad: Sea, ASEAN, and Balance",
+      "summary": "Diagnose dilemmas where law, alliance, trade, regional consensus, and citizens abroad pull in different directions, then integrate all four lenses unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "An Incident at a Shoal: Which Rights Apply?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Territorial sea (12 nautical miles, sovereignty)",
+            "Exclusive economic zone (up to 200 nautical miles, resource rights)",
+            "West Philippine Sea"
+          ],
+          "target_mental_model": "For a resupply or fishing incident at Second Thomas (Ayungin) Shoal or Scarborough Shoal, state which rights and claims are at stake.",
+          "likely_misconceptions": [
+            "The exclusive economic zone is sovereign territory just like land",
+            "'West Philippine Sea' means Manila claims the whole South China Sea"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "spatial_schematic",
+            "focus": "A stylized cross-section from shoreline outward showing baseline, territorial sea, exclusive economic zone, seabed, and a reef exposed only at low tide",
+            "why_not_mermaid": "Rights change with distance and physical features, a spatial relation that boxes and arrows cannot encode."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "The 2016 Award: Winning Is Not Enforcing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Arbitration under the law of the sea",
+            "Rejection of China's nine-dash-line historic-rights claim",
+            "Binding versus enforceable"
+          ],
+          "target_mental_model": "State what the award decided and left undecided, and why China's rejection shifts the contest to diplomacy, presence, and reputation.",
+          "likely_misconceptions": [
+            "The award decided who owns the islands and rocks",
+            "A binding ruling enforces itself"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "ASEAN and the Unfinished Code of Conduct",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "ASEAN consensus and non-interference",
+            "Diverging member interests toward China",
+            "Code of Conduct negotiation"
+          ],
+          "target_mental_model": "Predict what a chair can and cannot deliver, using the 2026 Philippine chairmanship: reported progress, no final code, and handover to Singapore.",
+          "likely_misconceptions": [
+            "The ASEAN chair can impose an agreement on members",
+            "ASEAN is a military alliance that will defend a member"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Balancing Ally, Trading Partner, and Autonomy",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it03",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Treaty alliance and access arrangements (Mutual Defense Treaty, EDCA)",
+            "Economic exposure to a rival claimant",
+            "Balancing, hedging, and accommodation"
+          ],
+          "target_mental_model": "Compare the 2016-2022 and post-2022 approaches as different weightings of the same constraints, and predict the costs and benefits of each.",
+          "likely_misconceptions": [
+            "Foreign policy is just the personality of the sitting President",
+            "Closer security ties with one power require ending trade with the other"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Citizens Abroad and the Fuel Lifeline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Duty to assist overseas nationals",
+            "Dependence on imported fuel",
+            "Crisis options (public stance, quiet diplomacy, repatriation)"
+          ],
+          "target_mental_model": "Using the March 2026 energy emergency during the Middle East war, rank options against worker safety, remittances, fuel supply, and alliance ties.",
+          "likely_misconceptions": [
+            "Foreign policy is only about defense and territory",
+            "The loudest public stance best protects citizens abroad"
+          ],
+          "spiral_links": [
+            "ch07.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Write a Foreign-Service Options Memo",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it05",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Legal red lines versus negotiable choices",
+            "Knock-on effects for domestic, regional, and great-power audiences",
+            "Reversal trigger (when to change course)"
+          ],
+          "target_mental_model": "For an unseen incident, produce options, constraints, trade-offs, a recommendation, and the signal that would call for revising it.",
+          "likely_misconceptions": [
+            "One option can fully satisfy security, trade, and public opinion",
+            "Diplomacy requires avoiding any stated legal position"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Four Unseen Cases, No Template",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it06",
+            "ch04.it06",
+            "ch05.it06",
+            "ch06.it05",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Unprompted selection of the lenses that bind",
+            "Interaction between constraints"
+          ],
+          "target_mental_model": "Unaided, diagnose a mixed set of one policy bill, one fiscal dispute, one regional claim, and one diplomatic dilemma, naming binding constraints, evidence needed, and a feasible action.",
+          "likely_misconceptions": [
+            "Every case weighs the four lenses equally",
+            "A confident recommendation needs no stated uncertainty"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it05",
+            "ch04.it06",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
