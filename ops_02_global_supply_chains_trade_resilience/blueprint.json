@@ -1,0 +1,1345 @@
+{
+  "schema_version": 2,
+  "topic": "Ops 02 - Global Supply Chains & Trade Resilience",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen global sourcing plan, freight disruption, or reshoring proposal, evaluate total cost of ownership, modal trade-offs, concentration chokepoints, and shock resilience unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic (add, subtract, multiply, divide)",
+    "Rearranging a single equation for one unknown",
+    "Reading a simple table, map, or chart",
+    "Everyday experience of buying, selling, and receiving deliveries"
+  ],
+  "pretraining_gaps": [
+    "Supply-chain actors, flows, and supplier tiers",
+    "Cargo measures, carriers and forwarders, customs clearance, import duty, and bills of lading",
+    "Percentages of a base, day-prorated annual rates, and the cost of tied-up money",
+    "Fixed, variable, and sunk costs",
+    "Chance as long-run frequency and expected cost"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Chains, Cargo, Money, and Chance",
+      "summary": "Build the vocabulary and the reasoning about rates, costs, and chance that every later judgment rests on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "From Sand to Showroom: Firms, Flows, and Tiers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday experience of buying, selling, and receiving deliveries"
+          ],
+          "concepts_introduced": [
+            "Supply chain as linked transformations and handoffs",
+            "Goods, money, and information flows",
+            "Supplier tiers"
+          ],
+          "target_mental_model": "Traces a phone back through successive suppliers, saying which way goods, money, and orders travel and who is tier 1, tier 2, or further upstream.",
+          "likely_misconceptions": [
+            "A supply chain is just the ships and trucks that move things",
+            "A company buys directly from everyone its product depends on"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Boxes and Movers",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Cargo measures: kilograms, cubic meters, and containers (TEU/FEU)",
+            "Carrier versus freight forwarder"
+          ],
+          "target_mental_model": "Describes a shipment by weight, volume, and container count, and says who physically moves it versus who arranges the movement.",
+          "likely_misconceptions": [
+            "A freight forwarder owns the ships and planes it books",
+            "Weight alone tells you how much room cargo needs"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Crossing the Border",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Export and import customs clearance",
+            "Import duty and who pays it",
+            "Bill of lading"
+          ],
+          "target_mental_model": "Narrates what must happen for a container to leave one country and enter another, who is billed the duty, and what the bill of lading records and controls.",
+          "likely_misconceptions": [
+            "The exporting country pays the importing country's duty",
+            "A bill of lading is only a delivery receipt"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Percentages, Time, and Tied-Up Money",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Percentage of a stated base",
+            "Annual rate scaled to a number of days",
+            "Opportunity cost of money tied up in goods"
+          ],
+          "target_mental_model": "Builds from scratch the cost of locking a sum in goods for any number of days and names the base behind every percentage.",
+          "likely_misconceptions": [
+            "A given percentage is the same amount whatever it is taken of",
+            "Goods already paid for cost nothing more while they wait"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Fixed, Variable, and Sunk Costs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)"
+          ],
+          "concepts_introduced": [
+            "Fixed cost",
+            "Variable cost per unit",
+            "Sunk cost"
+          ],
+          "target_mental_model": "Predicts how total and per-unit cost change with volume and drops already-spent money from any forward-looking choice.",
+          "likely_misconceptions": [
+            "Cost per unit is a constant property of a product",
+            "Money already spent should steer the next decision"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Chance as Counting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic (add, subtract, multiply, divide)",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Chance as frequency over many years",
+            "Expected cost (frequency times loss)",
+            "Rare but severe events"
+          ],
+          "target_mental_model": "Turns 'a 1-in-20 chance each year' into a count over many years, builds the average yearly loss from that count, and explains why the average never describes the bad year itself.",
+          "likely_misconceptions": [
+            "A 1-in-20-year event cannot strike again for another 19 years",
+            "Expected cost is what the firm will actually pay in a given year"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "When the Chain Breaks: Canals, Chip Plants, and Idle Lines",
+      "summary": "Follow real maritime and semiconductor shocks from trigger to stalled production, earning the ideas of lead time, buffer, and propagation before any framework.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Six Days in the Suez",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Lead time",
+            "Chokepoint",
+            "Delayed, propagating disruption"
+          ],
+          "target_mental_model": "Predicts when and where a blocked waterway will be felt, including bunched port arrivals and late parts weeks after the canal reopens.",
+          "likely_misconceptions": [
+            "The disruption ends when the ship is refloated",
+            "Only cargo aboard the stuck ship is affected"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An unbranded giant container ship wedged diagonally across a canal far narrower than the ship is long, with loaded vessels queued into the distance on both sides",
+            "why_not_mermaid": "The physical mismatch of hull and channel and the two-way queue let the learner see what a chokepoint is; boxes and arrows cannot show a passage being physically filled"
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Long Way Round: Detours Eat Capacity",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "Reading a simple table, map, or chart"
+          ],
+          "concepts_introduced": [
+            "Rerouting",
+            "Round-trip time sets ships needed per weekly service",
+            "Freight-rate spillover"
+          ],
+          "target_mental_model": "Using the Red Sea diversions around the Cape of Good Hope, counts why a longer round trip needs more ships for the same weekly sailings and predicts pressure on space and rates on other lanes.",
+          "likely_misconceptions": [
+            "A detour costs only extra fuel and days for the diverted boxes",
+            "Shipping lanes are independent of one another"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "A Ten-Minute Fire: Nokia and Ericsson",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Single sourcing",
+            "Buffer measured in days of cover",
+            "Detection and response lag"
+          ],
+          "target_mental_model": "Explains why a quickly extinguished chip-plant fire halted output far longer than it burned, and predicts which buyer stalls from how fast each notices, how long its stock lasts (stock ÷ daily use), and what alternatives it secures.",
+          "likely_misconceptions": [
+            "A small fire means a short disruption",
+            "Firms hit by the same shock must suffer the same loss"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "The Missing Chip That Stopped the Car",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Lead times stacked across tiers",
+            "Capacity reallocation after cancelled orders",
+            "Limited sub-tier visibility"
+          ],
+          "target_mental_model": "Reconstructs why the 2020–2022 auto-chip shortage persisted after carmakers reordered, then applies the same trigger, delay, buffer, recovery chain to an unfamiliar shortage.",
+          "likely_misconceptions": [
+            "Restarting orders restarts supply within weeks",
+            "A cheap part cannot halt an expensive product"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Who Eats the Loss? Incoterms Risk Disputes",
+      "summary": "Settle cargo disputes by separating cost, risk, and ownership, then choose terms that leave risk with whoever can control and insure it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Three Handoffs, Not One",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Incoterms rule with a named place",
+            "Cost-transfer point",
+            "Risk-transfer point",
+            "Title as a separate contract question"
+          ],
+          "target_mental_model": "For a damaged-shipment dispute, marks separately where costs shift and where risk shifts along the route, and explains why the Incoterm does not say who owns the goods.",
+          "likely_misconceptions": [
+            "Whoever owns the goods automatically bears the risk",
+            "Incoterms transfer ownership and set payment terms"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One physical route (seller dock, truck, terminal yard, ship deck, arrival port, buyer door) for an example sale, with cost, risk, and title flags planted at different spots and the title flag marked as set by the sales contract",
+            "why_not_mermaid": "Disputes turn on exact physical locations such as terminal yard versus on board; a node chain flattens that geography and invites treating the three handoffs as one"
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Container Trap: FOB vs. FCA",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "FOB: risk passes when goods are on board",
+            "FCA: risk passes on handover to the buyer's carrier",
+            "Sea-only versus any-mode rules"
+          ],
+          "target_mental_model": "Decides who bears the loss when a container is crushed in the terminal yard before loading and explains why the same accident falls differently under FOB and FCA.",
+          "likely_misconceptions": [
+            "FOB is the natural default for any export, containers included",
+            "Risk always passes when goods leave the seller's gate"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Paid Freight, Not Paid Risk: The C-Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "CFR, CIF, CPT, CIP: seller pays carriage to destination",
+            "Two critical points: risk at origin, cost to destination",
+            "Insurance the seller must buy under CIF and CIP"
+          ],
+          "target_mental_model": "For cargo lost mid-ocean under a C-rule, predicts that the buyer holds the loss despite seller-paid freight and checks what the required policy actually covers.",
+          "likely_misconceptions": [
+            "If the seller pays freight to my port, the seller carries the risk until arrival",
+            "CIF insurance covers every kind of loss"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Insurance, Carrier Caps, and General Average",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Carrier liability limits",
+            "Cargo insurance and insurable interest",
+            "General average"
+          ],
+          "target_mental_model": "After a shipboard casualty, works out what the carrier, insurer, and cargo owner are each likely to bear, including a contribution demanded for undamaged boxes.",
+          "likely_misconceptions": [
+            "The shipping line reimburses the full value of lost cargo",
+            "Owners of undamaged cargo owe nothing after a casualty"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Arrival Rules, Extremes, and Choosing a Term",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Arrival rules DAP, DPU, and DDP",
+            "EXW and who handles clearance",
+            "Choosing a term by control and insurability"
+          ],
+          "target_mental_model": "Unaided, selects and justifies a term and named place for a new deal and predicts the dispute a poor choice would invite.",
+          "likely_misconceptions": [
+            "EXW is best for the buyer because its quoted price is lowest",
+            "DDP removes every supply risk for the buyer"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Beyond Unit Price: Total Cost of Ownership",
+      "summary": "Build a cost ledger line by line so that quotes on different terms become comparable and the cheapest price loses when it should.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Making Quotes Comparable: Landed Cost",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Landed cost per unit",
+            "Cost lines each term leaves to the buyer",
+            "Customs value basis for duty"
+          ],
+          "target_mental_model": "Converts EXW, FOB, and DDP quotes into one delivered cost per unit, adding only what each term leaves out and applying duty to the importing country's valuation base.",
+          "likely_misconceptions": [
+            "Quotes on different terms can be ranked by price alone",
+            "Duty is charged on whatever total appears on the invoice"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Money on the Water",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Carrying cost rate",
+            "In-transit (pipeline) stock",
+            "Extra buffer that long lead times demand"
+          ],
+          "target_mental_model": "Derives value × annual rate × days ÷ 365 for goods in transit and in buffer (buffer quantities given, not optimized) and predicts what extra sailing days cost.",
+          "likely_misconceptions": [
+            "Goods cost nothing to finance until they reach the warehouse",
+            "Carrying cost is only storage rent"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A long see-through pipe from a factory across an ocean to a buyer, kept full of goods with banknotes trapped inside them, beside a short air pipe holding far less",
+            "why_not_mermaid": "The insight is that a longer pipe holds more trapped cash at every moment, which is a volume analogy rather than a sequence of steps"
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Hidden Lines: Defects, Delay Fees, and Setup",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Cost of poor quality",
+            "Demurrage and detention",
+            "One-time onboarding cost spread over volume"
+          ],
+          "target_mental_model": "Turns a defect rate, a likely port delay, and tooling or audit costs into per-unit figures and shows how low volume inflates the one-time share.",
+          "likely_misconceptions": [
+            "A defective unit costs only its purchase price",
+            "One-time costs are negligible in a per-unit comparison"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Currency and Cash Timing",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Exchange-rate exposure",
+            "Payment terms as hidden financing",
+            "Price-adjustment clause"
+          ],
+          "target_mental_model": "Predicts how a currency swing, or a switch from paying after shipment to paying a deposit with the order, changes true cost while the quoted price stays put.",
+          "likely_misconceptions": [
+            "Invoicing in my own currency removes all currency risk",
+            "Payment terms are an accounting detail, not a cost"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The Showdown: Cheapest Price, Costliest Supplier",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it04",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Total cost of ownership (TCO) ledger",
+            "Dominant cost driver",
+            "Break-even input that flips the ranking"
+          ],
+          "target_mental_model": "From a blank page, builds TCO ledgers for competing suppliers, ranks them, and solves for the defect rate, transit time, or duty at which the winner changes.",
+          "likely_misconceptions": [
+            "Lowest unit price means lowest total cost of ownership",
+            "A TCO figure is a hard fact rather than the result of stated assumptions"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two icebergs side by side: the supplier with the smaller visible price tip carries a far larger submerged mass of freight, duty, capital, defect, and delay costs",
+            "why_not_mermaid": "The tension between visible price and total cost is perceptual; exact ledger figures stay in an adjacent table or SVG chart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Sea, Air, Rail, Road: Buying Time by the Kilogram",
+      "summary": "Choose and combine transport modes by weighing the freight bill against the cost of time and unreliability.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Modes, Door to Door",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Cost, speed, capacity, and emissions profile of each mode",
+            "Full versus shared container (FCL and LCL)",
+            "Intermodal handoffs and door-to-door time"
+          ],
+          "target_mental_model": "Sketches a door-to-door journey using ocean, air, rail, or road legs and locates where time, cost, and damage risk pile up at handoffs.",
+          "likely_misconceptions": [
+            "Transit time is just the sailing or flying time",
+            "Air freight is never the economical choice"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Feathers and Bricks: Chargeable Weight",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "Basic arithmetic (add, subtract, multiply, divide)"
+          ],
+          "concepts_introduced": [
+            "Volumetric weight",
+            "Chargeable weight as the greater of actual and volumetric",
+            "Density threshold"
+          ],
+          "target_mental_model": "Derives from a carrier's volume divisor what a carton will be billed as and predicts how repacking changes the freight bill.",
+          "likely_misconceptions": [
+            "Freight is billed on scale weight alone",
+            "Packaging dimensions do not affect transport cost"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two same-size crates in an aircraft hold, one stuffed with pillows and one with steel bolts, taking identical space at very different weights",
+            "why_not_mermaid": "Density is a spatial and physical property; equal volume with unequal heft must be seen as objects, not as labeled boxes"
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Air vs. Sea: The Break-Even Value per Kilogram",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch04.it02",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Value density (value per kilogram)",
+            "Carrying cost saved by faster transit",
+            "Break-even value density"
+          ],
+          "target_mental_model": "Derives the value per kilogram above which air's saved days repay its higher rate and predicts how the threshold shifts with rates, days saved, and cost of money.",
+          "likely_misconceptions": [
+            "The lowest freight rate is always the lowest-cost mode",
+            "Total shipment value, not value per kilogram, decides the mode"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Reliability Beats Average Speed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Transit-time variability",
+            "Planning for the late case, not the average",
+            "Schedule reliability"
+          ],
+          "target_mental_model": "Compares two lanes with equal average transit but different late tails and predicts which forces more buffer and emergency freight, without safety-stock formulas.",
+          "likely_misconceptions": [
+            "Average transit time is enough to plan supply",
+            "The mode that is faster on average is always the safer one"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Shock Response: Wait, Reroute, or Air-Bridge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it02",
+            "ch01.it03",
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Daily cost of a stoppage (lost margin)",
+            "Split shipment: air bridge plus sea",
+            "Expedite-versus-wait comparison"
+          ],
+          "target_mental_model": "Given a blocked lane, finds the supply gap in days, then sizes and costs the smallest expedited quantity that closes it and compares that with waiting or rerouting.",
+          "likely_misconceptions": [
+            "In a crisis everything should move by air",
+            "Waiting is the free option"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Make, Buy, or Partner",
+      "summary": "Learn from sourcing failures that moving a company's boundary moves cost, control, capability, and risk together.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Dreamliner: Delegating Too Much, Too Far",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Make-or-buy boundary of the firm",
+            "Interface and integration risk",
+            "Supplier capability gap",
+            "Lost visibility into delegated sub-tiers"
+          ],
+          "target_mental_model": "Predicts where delay and rework will surface when partners design and build whole sections and subcontract further down, out of the buyer's view.",
+          "likely_misconceptions": [
+            "Outsourcing transfers the risk to the supplier",
+            "A detailed contract replaces technical oversight"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A generic unbranded wide-body airliner pulled apart into major sections from different partners, each joint flagged as a point of integration risk and further subcontractors fading from view behind each section",
+            "why_not_mermaid": "Showing that risk lives at physical interfaces needs the parts-and-joints geometry of one object; an org chart would make the work packages look independent"
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "The Cost Case: Relevant Cost and Break-Even Volume",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it05",
+            "ch05.it01",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Relevant (avoidable) cost",
+            "Break-even volume"
+          ],
+          "target_mental_model": "Derives the volume at which making beats buying, leaving out sunk and unavoidable overhead, and states which failure risks that number does not capture.",
+          "likely_misconceptions": [
+            "Past investment in a plant is a reason to keep making in-house",
+            "All overhead charged to a part vanishes if it is outsourced"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Locked In: Specific Assets, Switching, and Holdup",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03",
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Relationship-specific asset",
+            "Switching and requalification cost",
+            "Holdup"
+          ],
+          "target_mental_model": "Given custom tooling and slow requalification, predicts who gains bargaining power after signing and which contract or ownership safeguards would limit it.",
+          "likely_misconceptions": [
+            "If a supplier raises its price we can simply switch",
+            "A long-term contract removes dependence"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Make, Buy, or Ally",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Core capability",
+            "Value and capability migrating to suppliers",
+            "Hybrid forms: joint venture, partial in-house, long-term agreement"
+          ],
+          "target_mental_model": "Starting from the IBM PC, where value migrated to the processor and operating-system suppliers, recommends make, buy, or a hybrid for a new component and states what would reverse the call.",
+          "likely_misconceptions": [
+            "Make-or-buy is settled by the cost calculation alone",
+            "A capability given up can be rebuilt quickly when needed"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "See the Network: Concentration and Chokepoints",
+      "summary": "Generalize the cases into a network map that measures concentration and exposes the shared dependencies a supplier list hides.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Mapping Past Tier 1",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Bill of materials traced upstream",
+            "Supply network of nodes and links",
+            "Single point of failure"
+          ],
+          "target_mental_model": "From a parts list and supplier disclosures, draws the network unaided and finds every node or link whose loss cuts off the product.",
+          "likely_misconceptions": [
+            "The approved-supplier list is the supply chain",
+            "Tier-1 suppliers know and disclose all their own dependencies"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Measuring Concentration",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Supply share",
+            "Herfindahl–Hirschman Index (HHI)",
+            "Effective number of sources"
+          ],
+          "target_mental_model": "Builds HHI by counting, in a grid of unit pairs, how often two random units share a source, and predicts how an uneven split shrinks the effective number of suppliers.",
+          "likely_misconceptions": [
+            "Two suppliers halve concentration whatever the split",
+            "Counting suppliers measures diversification"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "The Diamond: Two Suppliers That Are Really One",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Shared sub-tier supplier (diamond structure)",
+            "Independent versus common-cause failure",
+            "Concentration recomputed at tier 2 and beyond"
+          ],
+          "target_mental_model": "Using shared chip inputs such as substrate film or laser neon, counts how often two suppliers fail together with and without a shared upstream source, then recomputes effective sources at that tier.",
+          "likely_misconceptions": [
+            "Dual sourcing eliminates correlated tier-2 chokepoints",
+            "Separate tier-1 companies fail independently"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A diamond-shaped supply network: two apparently separate tier-1 suppliers, both fed through one narrow shared tier-2 neck, with both streams running dry when the neck is pinched",
+            "why_not_mermaid": "A node-link graph gives every supplier equal weight; a physical neck with flowing material makes the shared capacity limit and simultaneous failure visible"
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Floods, Straits, and Export Controls",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Geographic clustering",
+            "Route and port chokepoints",
+            "Policy chokepoints such as export controls"
+          ],
+          "target_mental_model": "Overlays hazard zones, sea lanes, and government restrictions on a network map and predicts which apparently diverse sources would stop together.",
+          "likely_misconceptions": [
+            "Suppliers owned by different firms face different risks",
+            "A chokepoint is always a physical place"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two rival suppliers' factories at opposite ends of one industrial estate, both standing in the same floodwater",
+            "why_not_mermaid": "Shared geography is a literal spatial overlap; a graph draws the firms as separate nodes and hides the very dependency being taught"
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Criticality Is Not Spend",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch06.it01",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Substitutability",
+            "Time to qualify an alternative",
+            "Node criticality"
+          ],
+          "target_mental_model": "Ranks nodes by what stops, and for how long, if each is lost, predicting that a low-cost specialty input can outrank the largest purchase.",
+          "likely_misconceptions": [
+            "The highest-spend suppliers are the most critical",
+            "An alternative that exists on the market is available at once"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Survive the Shock: Recovery Time and the Price of Protection",
+      "summary": "Measure how long a firm can outlast a lost node, then buy the protection that is worth its cost or needed to survive.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Time-to-Survive vs. Time-to-Recover",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch04.it05",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Time-to-survive",
+            "Time-to-recover",
+            "Exposure gap"
+          ],
+          "target_mental_model": "For a failed node, compares how long supply can be sustained with how long restoration takes and derives lost margin as gap days × daily margin lost.",
+          "likely_misconceptions": [
+            "The supplier's repair time equals our downtime",
+            "Holding some inventory means we are protected"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A water tank draining to a factory tap while a crew repairs the broken inlet pipe: the water left is time-to-survive, the repair clock is time-to-recover, and the dry spell between them is the exposure gap",
+            "why_not_mermaid": "The race between a falling water level and a repair crew conveys running out in a way a flowchart of the same parts cannot"
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Stress Tests Without a Crystal Ball",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Node-removal stress test",
+            "Expected loss versus worst-case loss",
+            "Survival threshold"
+          ],
+          "target_mental_model": "Removes nodes one at a time to find unsurvivable gaps and flags them for action even when no trustworthy probability exists.",
+          "likely_misconceptions": [
+            "A rare event with a small average loss can be ignored",
+            "Planning must wait for an accurate probability"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Resilience Toolkit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Buffer stock that buys time",
+            "Backup or reserved capacity",
+            "Design flexibility that admits substitutes",
+            "Early-warning visibility"
+          ],
+          "target_mental_model": "Matches each lever to a failure, predicting whether it lengthens survival, shortens recovery, or, like a second source sharing a tier-2 plant, leaves the gap unchanged.",
+          "likely_misconceptions": [
+            "Adding a second supplier fixes any concentration risk",
+            "Resilience just means holding more inventory"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Pricing the Protection",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Annual resilience premium",
+            "Avoided loss",
+            "Break-even disruption frequency"
+          ],
+          "target_mental_model": "Derives how often a disruption must occur for a mitigation to pay for itself and weighs that against the survival threshold.",
+          "likely_misconceptions": [
+            "Protection is wasted money in a year with no disruption",
+            "The cheapest mitigation is the best one"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "The First 72 Hours",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Escalation triggers",
+            "Exposure triage",
+            "Allocation of scarce supply"
+          ],
+          "target_mental_model": "On an early, incomplete alert, decides what to check, which products and nodes to protect first, and which capacity to secure before rivals do.",
+          "likely_misconceptions": [
+            "Wait for full confirmation before acting",
+            "Scarce supply should be shared equally across products"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Reshore, Nearshore, or Stay: Judging Unseen Plans",
+      "summary": "Combine terms, total cost, modes, control, concentration, and recovery time to judge unfamiliar proposals without scaffolding.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Location TCO and the Break-Even Tariff",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it03",
+            "ch05.it02",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Reshoring, nearshoring, and friendshoring",
+            "Ramp-up and transition cost",
+            "Break-even tariff rate"
+          ],
+          "target_mental_model": "Builds offshore, nearby, and domestic TCO on one basis and derives the tariff that equalizes them, showing how ramp-up cost and volume move it.",
+          "likely_misconceptions": [
+            "A tariff automatically makes domestic production cheaper",
+            "Relocation is mainly a wage comparison"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Where Is It From? Rules of Origin",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch06.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Country of origin",
+            "Substantial transformation",
+            "Regional value content"
+          ],
+          "target_mental_model": "From where parts are made and assembled, judges which tariff treatment is plausible and flags relocation plans that assume an origin change they may not earn.",
+          "likely_misconceptions": [
+            "Moving final assembly automatically changes the country of origin",
+            "Shipping through a third country changes where goods come from"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Reshoring Is Not a Risk Eraser",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it04",
+            "ch07.it01",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Domestic concentration",
+            "Inherited upstream dependencies",
+            "Ramp-up fragility of skills, yield, and supplier base"
+          ],
+          "target_mental_model": "With the 2022 US infant-formula shortage as a home-grown failure, lists which risks a move removes, keeps, and creates, and spots when one domestic plant is more exposed than a spread offshore base.",
+          "likely_misconceptions": [
+            "Reshoring automatically lowers risk",
+            "Domestic supply chains have no chokepoints"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A spread offshore supply base with several routes in, beside one gleaming domestic plant that alone feeds a row of shelves and still draws its key input through one narrow imported channel",
+            "why_not_mermaid": "The learner needs to feel the pull of 'near means safe' and then see it broken; paired scenes deliver that contrast at a glance"
+          }
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Capstone: Audit a Global Sourcing Plan",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it05",
+            "ch03.it05",
+            "ch04.it03",
+            "ch05.it04",
+            "ch06.it05",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Integrated evaluation memo",
+            "Assumption register",
+            "Recommendation flip conditions"
+          ],
+          "target_mental_model": "Unaided, audits an unseen plan for term risk, TCO, mode fit, chokepoints, and recovery gaps, then recommends with stated assumptions and the facts that would change the answer.",
+          "likely_misconceptions": [
+            "One composite score can settle the choice",
+            "A risk with missing data can be left out"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it05",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Capstone: Command a Freight Disruption",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it05",
+            "ch07.it05",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Staged decisions with revisit triggers",
+            "Log of known, unknown, and assumed facts"
+          ],
+          "target_mental_model": "Unaided, handles an unfolding disruption: places the loss under the trade term, sizes the supply gap, chooses modal responses, and revises them as facts arrive.",
+          "likely_misconceptions": [
+            "A good response is one decision made once",
+            "The carrier or insurer will make the business whole"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it03",
+            "ch04.it05",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Judge a Reshoring Proposal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Ledger of risks removed, retained, and added",
+            "Phased or partial relocation"
+          ],
+          "target_mental_model": "Unaided, accepts, rejects, or restructures a board proposal by testing its cost claim, origin assumption, upstream map, and ramp-up exposure.",
+          "likely_misconceptions": [
+            "A proposal is sound once the cost gap closes",
+            "The only choices are full reshoring or staying put"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch06.it03",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

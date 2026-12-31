@@ -1,0 +1,240 @@
+{
+  "topic": "ops_02_global_supply_chains_trade_resilience",
+  "label": "Ops 02 - Global Supply Chains & Trade Resilience",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Foundations: Chains, Cargo, Money, and Chance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Sand to Showroom: Firms, Flows, and Tiers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Boxes and Movers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Crossing the Border"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Percentages, Time, and Tied-Up Money"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fixed, Variable, and Sunk Costs"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Chance as Counting"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "When the Chain Breaks: Canals, Chip Plants, and Idle Lines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Six Days in the Suez"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Long Way Round: Detours Eat Capacity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "A Ten-Minute Fire: Nokia and Ericsson"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Missing Chip That Stopped the Car"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Who Eats the Loss? Incoterms Risk Disputes",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Three Handoffs, Not One"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Container Trap: FOB vs. FCA"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Paid Freight, Not Paid Risk: The C-Rules"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Insurance, Carrier Caps, and General Average"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Arrival Rules, Extremes, and Choosing a Term"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Beyond Unit Price: Total Cost of Ownership",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Making Quotes Comparable: Landed Cost"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Money on the Water"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hidden Lines: Defects, Delay Fees, and Setup"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Currency and Cash Timing"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Showdown: Cheapest Price, Costliest Supplier"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Sea, Air, Rail, Road: Buying Time by the Kilogram",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Modes, Door to Door"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Feathers and Bricks: Chargeable Weight"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Air vs. Sea: The Break-Even Value per Kilogram"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Reliability Beats Average Speed"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Shock Response: Wait, Reroute, or Air-Bridge"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Make, Buy, or Partner",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Dreamliner: Delegating Too Much, Too Far"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Cost Case: Relevant Cost and Break-Even Volume"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Locked In: Specific Assets, Switching, and Holdup"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Make, Buy, or Ally"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "See the Network: Concentration and Chokepoints",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Mapping Past Tier 1"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Measuring Concentration"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Diamond: Two Suppliers That Are Really One"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Floods, Straits, and Export Controls"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Criticality Is Not Spend"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Survive the Shock: Recovery Time and the Price of Protection",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Time-to-Survive vs. Time-to-Recover"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Stress Tests Without a Crystal Ball"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Resilience Toolkit"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Pricing the Protection"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The First 72 Hours"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Reshore, Nearshore, or Stay: Judging Unseen Plans",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Location TCO and the Break-Even Tariff"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Where Is It From? Rules of Origin"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reshoring Is Not a Risk Eraser"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Capstone: Audit a Global Sourcing Plan"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Capstone: Command a Freight Disruption"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Judge a Reshoring Proposal"
+        }
+      ]
+    }
+  ]
+}
