@@ -1,0 +1,284 @@
+{
+  "topic": "fin_03_credit_markets_interest_rates_risk",
+  "label": "Fin 03 - Credit Markets, Interest Rates & Risk",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Pretraining: The Money Toolkit",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Percentages, Percentage Points and Basis Points"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Write Your Own Rules: Formulas and Row-by-Row Tables"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Powers, Brackets and the Small-Change Shortcut"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Compounding and Present Value"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Debt Contracts: Who Owes Whom, and When"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Balance Sheets and the Equity Cushion"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Counting Risk: Frequencies and Weighted Averages"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Three Wrecks Before Any Jargon",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Bank That Bought Safe Bonds"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Boom That Turned: A Credit Cycle Inverts"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Hedge That Ran Out of Cash"
+        },
+        {
+          "item_index": 4,
+          "item_title": "One Skeleton, Three Wrecks"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Bond Prices, Yields and the Curve",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Bond Is a Bundle of Dated Promises"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Yield: The One Rate Hidden in a Price"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Bump and Reprice: Why Some Bonds Swing Harder"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Yield Curve: A Rate for Every Date"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Duration, Convexity and Portfolio Exposure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Deriving the Shortcut for a Single Payment"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Duration as a Balance Point"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Dollar Exposure: DV01 and Portfolios"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Convexity: Where the Straight Line Bends"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Moving Cash Flows: Prepayment and Extension"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Twists and Buckets: Beyond Parallel Shifts"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Leverage and Funding Fragility",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Leverage: Why Small Losses Become Ruin"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Duration Gap: How Rate Shocks Reach Equity"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Hidden Losses: Book Value vs Market Value"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Sticky Money vs Flighty Money"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Repo and Haircuts: Borrowing Against Assets"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Deleveraging Spiral"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Stress-Testing an Unseen Balance Sheet"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Credit Spreads, Ratings and Tail Risk",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Default Arithmetic"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What a Spread Pays For"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Spread Blowouts Without a Single Default"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Ratings: What the Letters Measure"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Credit Cycle: Why Calm Can Be Dangerous"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Independent vs Common-Cause Defaults"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Pooling and Tranching: Manufacturing AAA"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Why AAA Can Hide a Cliff"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Hedging: Moving Risk, Not Deleting It",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Map the Exposure Before the Hedge"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Forwards and Futures: Locking a Price"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Swaps and DV01 Matching"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Options: Paying for a Floor or a Ceiling"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Credit Default Swaps: Insurance Against Default"
+        },
+        {
+          "item_index": 6,
+          "item_title": "What Every Hedge Leaves Behind"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Hedge or Hidden Bet?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Runs: When Illiquidity Becomes Insolvency",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why a Healthy Bank Can Be Run"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Fire-Sale Threshold"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Triggers: Why This Run, Why Now"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Runs Without Tellers: Repo and Money Funds"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Circuit Breakers and Their Limits"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnose a Run Unaided"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Contagion Paths and Unaided Diagnosis",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Direct Dominoes: Counterparty Chains"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Shared Assets: Contagion Without a Contract"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Funding and Information Contagion"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The Collateral Channel: AIG 2008"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Draw the Contagion Map"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone A: Unseen Portfolio and Hedge"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone B: Unseen Panic"
+        }
+      ]
+    }
+  ]
+}

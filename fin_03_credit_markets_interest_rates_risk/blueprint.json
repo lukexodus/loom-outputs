@@ -1,0 +1,1617 @@
+{
+  "schema_version": 2,
+  "topic": "Fin 03 - Credit Markets, Interest Rates & Risk",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen bond portfolio, credit-spread blowout, corporate hedge, or banking liquidity run, evaluate duration exposure, leverage fragility, and systemic contagion paths unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Arithmetic with whole numbers, decimals and fractions",
+    "Rearranging a single equation to isolate one unknown"
+  ],
+  "pretraining_gaps": [
+    "Percentages, percentage points and basis points",
+    "Writing formulas, substituting them and running them row by row",
+    "Exponents, expanding brackets and small-change approximation",
+    "Compounding and present value",
+    "Debt contracts: principal, coupon, maturity, default and collateral",
+    "Balance sheets: assets, liabilities and equity",
+    "Frequency-based probability, expected value and weighted averages"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Pretraining: The Money Toolkit",
+      "summary": "Builds from arithmetic every tool the later derivations use: rate units, self-written formulas, discounting, debt, balance sheets and counting risk.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Percentages, Percentage Points and Basis Points",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with whole numbers, decimals and fractions"
+          ],
+          "concepts_introduced": [
+            "percentage of an amount",
+            "percentage change vs percentage points",
+            "basis point"
+          ],
+          "target_mental_model": "Converts any rate move into money on a stated sum and says whether a change is relative or absolute.",
+          "likely_misconceptions": [
+            "A 50% loss followed by a 50% gain restores the starting amount.",
+            "A rate going from 2% to 3% has risen by 1%."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Write Your Own Rules: Formulas and Row-by-Row Tables",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "variable",
+            "row rule (self-written formula)",
+            "substitution",
+            "round-by-round simulation"
+          ],
+          "target_mental_model": "Turns a sentence about money moving into a formula the learner writes (on paper or as a spreadsheet cell), substitutes one rule into another and runs it row by row.",
+          "likely_misconceptions": [
+            "A formula is something to look up, not a sentence you can build yourself."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Powers, Brackets and the Small-Change Shortcut",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "exponents",
+            "expanding and factoring brackets",
+            "small-change approximation"
+          ],
+          "target_mental_model": "Multiplies out (1+x)^n and 1/(1+x) for tiny x, shows which terms are negligible and predicts when the shortcut breaks.",
+          "likely_misconceptions": [
+            "(1+x) squared equals 1 plus x squared.",
+            "A shortcut that works for a tiny change works just as well for a big one."
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Compounding and Present Value",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "compound growth",
+            "present value",
+            "discount factor"
+          ],
+          "target_mental_model": "Derives future value = amount × (1+r)^n from a row rule, reverses it to discount, and predicts that higher rates or later dates shrink today's value of a promise.",
+          "likely_misconceptions": [
+            "A dollar promised in ten years is worth a dollar today."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Debt Contracts: Who Owes Whom, and When",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "principal and coupon",
+            "maturity",
+            "default",
+            "collateral"
+          ],
+          "target_mental_model": "Reads any loan, bond or deposit as dated promises from a borrower to a lender and states what the lender loses or can seize if a promise breaks.",
+          "likely_misconceptions": [
+            "A bank deposit is your money kept in a box, not a loan to the bank.",
+            "Buying a bond makes you a part-owner of the issuer."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Balance Sheets and the Equity Cushion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "assets",
+            "liabilities",
+            "equity as the residual",
+            "balance-sheet identity"
+          ],
+          "target_mental_model": "Builds a bank's balance sheet from a list of events and predicts which line absorbs a fall in asset value.",
+          "likely_misconceptions": [
+            "Equity is a pile of cash set aside for emergencies.",
+            "Customer deposits are the bank's own money."
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Counting Risk: Frequencies and Weighted Averages",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "probability as a frequency",
+            "expected value",
+            "weighted average"
+          ],
+          "target_mental_model": "Imagines 1,000 identical cases, counts each outcome and computes both the average result and a size-weighted average.",
+          "likely_misconceptions": [
+            "The expected value is the outcome you will most likely see.",
+            "A 1-in-100-year event cannot strike two years running."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Three Wrecks Before Any Jargon",
+      "summary": "A rate-shocked bank, a credit boom that turned and a hedge that ran out of cash share one skeleton: exposure, leverage, cash timing and spillover.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Bank That Bought Safe Bonds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "interest-rate shock",
+            "market value vs repayment value",
+            "forced sale",
+            "bank run"
+          ],
+          "target_mental_model": "Replays a stylized 2023 Silicon Valley Bank: rates jump, old low-coupon bonds are worth less today, outflows force a loss-making sale, and news of it sparks a run the bank cannot survive.",
+          "likely_misconceptions": [
+            "Bonds that will not default cannot cause a loss.",
+            "Paper losses are harmless because the bonds repay in full eventually."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stylized bank in cutaway: old low-rate bonds in the vault wear marked-down price tags beside a new higher-rate bond, depositors queue at the door, and a thin equity floor under everything is cracking.",
+            "why_not_mermaid": "The learner must see repricing, the queue and the thinning cushion coexist in one physical place; an arrow chain would flatten this into a story sequence."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "The Boom That Turned: A Credit Cycle Inverts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "refinancing",
+            "short-term vs long-term rates",
+            "rate inversion",
+            "lending-standard swing"
+          ],
+          "target_mental_model": "Narrates a stylized 2004–2009 housing-credit arc: loans that only work if refinanced, short rates climbing above long rates, lenders pulling back and stranded borrowers defaulting.",
+          "likely_misconceptions": [
+            "Tighter lending is only a response to defaults, never a cause of them.",
+            "An inversion is a timer that fixes the date of the crash."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The Hedge That Ran Out of Cash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "offsetting position (hedge)",
+            "margin call",
+            "gain–loss timing mismatch"
+          ],
+          "target_mental_model": "Traces a Metallgesellschaft-style firm that promised years of fixed-price fuel, covered it with short-dated contracts, and was drained by cash calls when prices fell while the offsetting gains lay years ahead.",
+          "likely_misconceptions": [
+            "If gains and losses offset on paper, the firm cannot run out of cash."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One firm with two tanks: an open drain pulls cash out today (margin calls) while a sealed tank fills with offsetting gains that can only be tapped years later.",
+            "why_not_mermaid": "The lesson is similar size but unequal access over time, which a draining-versus-locked physical contrast conveys and two arrows do not."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "One Skeleton, Three Wrecks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "exposure",
+            "leverage",
+            "liquidity need",
+            "contagion"
+          ],
+          "target_mental_model": "Unaided, asks four questions of a fresh one-paragraph case: what moves value, what magnifies it, what demands cash now, and who else gets hit.",
+          "likely_misconceptions": [
+            "Every financial disaster is a one-off with nothing that transfers to the next."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Bond Prices, Yields and the Curve",
+      "summary": "A bond is a list of dated promises, its price is their present value, and every rate move reprices that list.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "A Bond Is a Bundle of Dated Promises",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "cash-flow schedule",
+            "price as summed present values",
+            "zero-coupon bond"
+          ],
+          "target_mental_model": "Writes the discounting row rule, builds the pricing table unaided and sees a coupon bond as several single-payment bonds held together.",
+          "likely_misconceptions": [
+            "A bond is always worth its face value.",
+            "A bond is worth all its future payments simply added up."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Dated envelopes along a timeline, each showing its promised amount as an outline and its smaller value today as the filled part, with the unfilled share growing for later dates.",
+            "why_not_mermaid": "Distance in time and shrinking value are spatial, and these envelopes later become the weights on the duration beam."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Yield: The One Rate Hidden in a Price",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "yield to maturity",
+            "par, premium and discount",
+            "inverse price–yield link"
+          ],
+          "target_mental_model": "Finds a yield by trial and error, predicts above or below par from coupon versus yield, and shows from the price formula why price must fall as yield rises.",
+          "likely_misconceptions": [
+            "The coupon rate is what a buyer earns today.",
+            "Rising rates are good news for holders of existing fixed-rate bonds."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Bump and Reprice: Why Some Bonds Swing Harder",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "rate sensitivity",
+            "maturity effect",
+            "coupon effect"
+          ],
+          "target_mental_model": "Ranks a 2-year, a high-coupon 10-year and a zero-coupon 10-year by price fall under +100 bp before calculating, then checks by repricing.",
+          "likely_misconceptions": [
+            "Default-free government bonds all carry the same risk.",
+            "A higher coupon makes a price more sensitive to rates."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "The Yield Curve: A Rate for Every Date",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "yield curve",
+            "maturity-specific discount rate",
+            "upward-sloping vs inverted shape"
+          ],
+          "target_mental_model": "Reads a curve, discounts each payment at the rate for its date and explains what inversion does to a lender that borrows short and lends long.",
+          "likely_misconceptions": [
+            "There is a single interest rate at any moment, whatever the loan's term."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Duration, Convexity and Portfolio Exposure",
+      "summary": "Duration is the balance point of discounted promises and turns a rate shock into a loss, with curvature, moving cash flows and curve twists as corrections.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Deriving the Shortcut for a Single Payment",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "first-order price-change rule",
+            "modified duration of a zero-coupon bond"
+          ],
+          "target_mental_model": "Derives percentage price change ≈ −[T/(1+y)] × Δy from P = F/(1+y)^T by factoring and the small-change shortcut, then tests it against exact repricing.",
+          "likely_misconceptions": [
+            "The shortcut returns the exact new price."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Duration as a Balance Point",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "present-value weights",
+            "Macaulay duration",
+            "modified duration"
+          ],
+          "target_mental_model": "Treats a coupon bond as a bundle of zeros, derives its sensitivity as their value-weighted average and pictures duration as where the discounted payments balance in time.",
+          "likely_misconceptions": [
+            "Duration is just time to maturity.",
+            "A bond's duration stays the same whatever its yield is."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A beam marked in years with coin stacks sized by present value at each payment date and a fulcrum at the duration, beside a zero-coupon beam whose fulcrum sits directly under its single stack.",
+            "why_not_mermaid": "A center of mass is a positional, physical relationship that nodes and arrows cannot express."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Dollar Exposure: DV01 and Portfolios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "dollar duration",
+            "DV01",
+            "value-weighted portfolio duration"
+          ],
+          "target_mental_model": "From an unseen holdings list, derives and totals each position's DV01, states the loss under a parallel shock and names the largest contributor.",
+          "likely_misconceptions": [
+            "Portfolio duration is the simple average of the bonds' durations.",
+            "The longest-duration bond is always the largest dollar risk."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Convexity: Where the Straight Line Bends",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "price–yield curvature",
+            "convexity correction",
+            "large-shock error"
+          ],
+          "target_mental_model": "Expands two- and three-period zeros to find the squared term, then predicts that duration alone overstates a plain bond's loss and understates its gain.",
+          "likely_misconceptions": [
+            "Duration alone is accurate for any size of rate move.",
+            "Convexity is an extra source of loss on plain bonds."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Moving Cash Flows: Prepayment and Extension",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "prepayment and call rights",
+            "extension risk",
+            "negative convexity"
+          ],
+          "target_mental_model": "Predicts that mortgage payments stretch out when rates rise and arrive early when they fall, so losses deepen while gains are capped.",
+          "likely_misconceptions": [
+            "A bond's payment dates are always fixed in advance.",
+            "Falling rates help a mortgage bond as much as a plain bond."
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two beams after a rate rise: the plain bond's coins stay on their dates, while the mortgage bond's coins slide to later dates and drag its balance point outward.",
+            "why_not_mermaid": "The difference is weights physically moving along time, best judged side by side."
+          }
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Twists and Buckets: Beyond Parallel Shifts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "parallel shift",
+            "steepening and flattening",
+            "maturity-bucket DV01"
+          ],
+          "target_mental_model": "Splits DV01 by maturity bucket and constructs a portfolio that survives a parallel move yet loses when the curve twists.",
+          "likely_misconceptions": [
+            "All rates move together by the same amount.",
+            "Matching total duration removes all rate risk."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Leverage and Funding Fragility",
+      "summary": "Borrowed money magnifies every price move, and the terms of that borrowing decide whether there is time to wait for value to return.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Leverage: Why Small Losses Become Ruin",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "leverage ratio",
+            "loss magnification",
+            "insolvency"
+          ],
+          "target_mental_model": "Derives that an asset loss of fraction f cuts equity by leverage × f, and states the exact loss that wipes out any unseen balance sheet.",
+          "likely_misconceptions": [
+            "A 3% fall in asset values is a minor event for any firm.",
+            "High-quality assets make high leverage safe."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two equal asset blocks resting on equity cushions of very different thickness; an identical slice of value is lost from each, denting one cushion and destroying the other.",
+            "why_not_mermaid": "Magnification is a matter of relative thickness, a proportion the eye reads spatially."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Duration Gap: How Rate Shocks Reach Equity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "asset vs liability duration",
+            "duration gap",
+            "economic value of equity"
+          ],
+          "target_mental_model": "Derives ΔE ≈ −(D_A × A − D_L × L) × Δy, using modified durations, by subtracting two estimates, and predicts which shock direction hurts.",
+          "likely_misconceptions": [
+            "A bank with a positive interest margin today cannot be harmed by a rate rise."
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Hidden Losses: Book Value vs Market Value",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "amortized-cost (held-to-maturity) accounting",
+            "mark-to-market",
+            "unrealized loss"
+          ],
+          "target_mental_model": "Restates a reported balance sheet at market prices and finds when reported equity is positive while economic equity is not.",
+          "likely_misconceptions": [
+            "A loss that does not show in the accounts has not happened."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Sticky Money vs Flighty Money",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "deposit insurance limit",
+            "uninsured depositor concentration",
+            "behavioral maturity"
+          ],
+          "target_mental_model": "Sorts a bank's funding by how fast and why it would leave, and shows how wrongly assuming deposits stay understates the duration gap.",
+          "likely_misconceptions": [
+            "Deposits are stable funding because most customers rarely withdraw.",
+            "All deposits are equally likely to leave."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Repo and Haircuts: Borrowing Against Assets",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "repo",
+            "haircut",
+            "haircut-implied maximum leverage",
+            "rollover risk"
+          ],
+          "target_mental_model": "Derives maximum leverage = 1/haircut and shows why a haircut rising from 2% to 5% forces the sale of 60% of holdings if no new equity arrives.",
+          "likely_misconceptions": [
+            "Borrowing secured by good collateral cannot suddenly dry up."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "The Deleveraging Spiral",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it01",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "forced deleveraging",
+            "price impact",
+            "loss spiral"
+          ],
+          "target_mental_model": "Derives the forced sale (L−1) × f × A needed to restore leverage L, then writes row rules for sales, price impact and new losses until the spiral stops or equity is gone.",
+          "likely_misconceptions": [
+            "Selling assets always makes a leveraged firm safer.",
+            "One price drop produces one round of losses."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Stress-Testing an Unseen Balance Sheet",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "stress scenario",
+            "liquid buffer vs runnable funding"
+          ],
+          "target_mental_model": "Unaided, turns a shock into post-shock equity, leverage and cash shortfall for a new bank or leveraged fund (such as an Orange County 1994-style pool), with assumptions stated.",
+          "likely_misconceptions": [
+            "Surviving a rate test means the firm is also safe against withdrawals."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it02",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Credit Spreads, Ratings and Tail Risk",
+      "summary": "A spread pays for losses that rarely arrive one at a time, so how losses cluster, not just their average, decides what 'safe' means.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Default Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "probability of default",
+            "recovery and loss given default",
+            "exposure and expected loss"
+          ],
+          "target_mental_model": "Counts outcomes across 1,000 loans to derive expected loss = exposure × PD × LGD and compares two borrowers.",
+          "likely_misconceptions": [
+            "Default means the lender loses everything.",
+            "A low default probability means little can be lost on a given loan."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "What a Spread Pays For",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "credit spread",
+            "breakeven spread",
+            "risk and liquidity premiums"
+          ],
+          "target_mental_model": "Derives breakeven spread ≈ PD × LGD from a two-outcome equation and reads the excess as pay for bad-times losses and hard-to-sell bonds.",
+          "likely_misconceptions": [
+            "The spread equals the market's probability of default.",
+            "Extra yield is free income while no default has occurred."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Spread Blowouts Without a Single Default",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "spread widening",
+            "spread duration",
+            "rate vs spread loss decomposition"
+          ],
+          "target_mental_model": "Applies rate and spread shocks to an unseen credit portfolio, separates the two losses and shows a large loss with zero defaults.",
+          "likely_misconceptions": [
+            "Credit investors lose money only when a borrower defaults."
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Ratings: What the Letters Measure",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "rating scale",
+            "investment grade vs high yield",
+            "downgrade-forced selling"
+          ],
+          "target_mental_model": "States what a rating estimates (relative default or loss likelihood), what it leaves out (price, liquidity, clustering) and who must sell after a downgrade.",
+          "likely_misconceptions": [
+            "A rating tells you how far a bond's price can fall."
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "The Credit Cycle: Why Calm Can Be Dangerous",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch04.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "spread compression",
+            "covenant erosion",
+            "refinancing wall",
+            "credit crunch"
+          ],
+          "target_mental_model": "Places a market in the cycle from spreads, leverage, lending terms and maturing debt, and predicts what a turn would break first.",
+          "likely_misconceptions": [
+            "Tight spreads prove that risk is low.",
+            "Good times make lenders steadily more careful."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it04",
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Independent vs Common-Cause Defaults",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "default correlation",
+            "common (systematic) shock",
+            "tail outcome"
+          ],
+          "target_mental_model": "Counts two worlds with the same average default rate, one independent and one sharing a shock, and predicts how often each suffers a disastrous year.",
+          "likely_misconceptions": [
+            "Holding many loans always rules out a large loss.",
+            "Portfolios with equal expected loss are equally risky."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two towns with the same long-run fire damage: one loses a few scattered houses every year; the other loses nothing for years, then a wildfire takes a whole district.",
+            "why_not_mermaid": "Scattered versus clustered loss is a spatial pattern the learner must grasp at a glance."
+          }
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Pooling and Tranching: Manufacturing AAA",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "securitized loan pool",
+            "loss waterfall",
+            "attachment and detachment points"
+          ],
+          "target_mental_model": "Derives each tranche's loss for any pool loss and builds a rarely-losing senior slice out of risky loans.",
+          "likely_misconceptions": [
+            "Pooling and slicing make the underlying losses disappear."
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A tower whose floors are tranches, flooding from the basement as pool losses rise: the first-loss floor drowns first, then the middle floors, while the senior floors stay dry until water reaches their sill.",
+            "why_not_mermaid": "Water level against floor height maps directly onto pool loss against attachment point."
+          }
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Why AAA Can Hide a Cliff",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it04",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "cliff loss",
+            "correlation-assumption risk",
+            "crisis-state loss concentration"
+          ],
+          "target_mental_model": "Changes only the correlation assumption and shows a senior tranche going from nearly untouchable to badly hit, with losses arriving just when everything else is failing.",
+          "likely_misconceptions": [
+            "AAA means low tail risk.",
+            "Equally rated securities behave alike in a crisis."
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Hedging: Moving Risk, Not Deleting It",
+      "summary": "Every hedge trades one exposure for others, so judge it by what remains and when cash falls due.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Map the Exposure Before the Hedge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "natural exposure",
+            "exposure profile",
+            "net position"
+          ],
+          "target_mental_model": "For an unseen firm, writes how profit changes with a price or rate, before and after any offsetting contract.",
+          "likely_misconceptions": [
+            "A firm that trades no derivatives is making no market bet."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Forwards and Futures: Locking a Price",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "forward contract",
+            "linear payoff",
+            "futures daily margining"
+          ],
+          "target_mental_model": "Derives the buyer's gain as (market price − agreed price) × quantity, adds it to the exposure to show the locked result, and tracks cash along a price path.",
+          "likely_misconceptions": [
+            "A hedge that loses money has failed.",
+            "Futures and forwards demand cash at the same times."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Swaps and DV01 Matching",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it03",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "fixed vs floating rate",
+            "interest-rate swap",
+            "DV01 hedge ratio"
+          ],
+          "target_mental_model": "Turns floating debt into fixed (or back), sizes a swap so its DV01 offsets a portfolio's, then tests the hedge under a curve twist.",
+          "likely_misconceptions": [
+            "Paying fixed removes every form of interest-rate risk.",
+            "The swap notional should always equal the size of the hedged asset."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it03",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Options: Paying for a Floor or a Ceiling",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "right without obligation",
+            "payoff at expiry",
+            "premium",
+            "caps, floors and collars"
+          ],
+          "target_mental_model": "Builds payoff tables for calls, puts, caps and collars and picks the shape that fits a stated fear, without pricing them.",
+          "likely_misconceptions": [
+            "An option that expires unused was wasted money."
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Credit Default Swaps: Insurance Against Default",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it04",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "protection buyer and seller",
+            "credit-event payout",
+            "collateral posting triggers"
+          ],
+          "target_mental_model": "Computes what each side pays on default and what the seller must post when the protected debt's value or the seller's own rating falls.",
+          "likely_misconceptions": [
+            "Selling protection is safe income because payouts are rare."
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "What Every Hedge Leaves Behind",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "basis risk",
+            "counterparty risk",
+            "collateral-cash risk",
+            "tenor mismatch"
+          ],
+          "target_mental_model": "For any hedge, names the residual risks and builds a scenario in which each causes a loss or cash crisis despite the firm being 'hedged'.",
+          "likely_misconceptions": [
+            "Hedging eliminates all risk."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A hand squeezing a balloon marked price risk: the pressed spot shrinks while smaller new bulges appear marked basis, counterparty, cash calls and tenor mismatch.",
+            "why_not_mermaid": "Risk shrinking in one place while reappearing elsewhere is a physical intuition; a flowchart suggests risk is processed and gone."
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Hedge or Hidden Bet?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "scenario test of hedge effectiveness",
+            "over-hedging",
+            "leveraged hedging"
+          ],
+          "target_mental_model": "Judges an unseen hedge program (such as the 2022 UK pension hedges) by tabulating net value and cash need across scenarios.",
+          "likely_misconceptions": [
+            "Anything labeled a hedge reduces risk.",
+            "If a hedge works at maturity, the path there does not matter."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Runs: When Illiquidity Becomes Insolvency",
+      "summary": "In a panic the price you must sell at depends on who else is leaving, so a cash problem and a value problem become one.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Why a Healthy Bank Can Be Run",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "maturity transformation",
+            "illiquidity",
+            "first-come, first-served payout",
+            "self-fulfilling run"
+          ],
+          "target_mental_model": "Works through one depositor's choice (stay if others stay, leave first if others leave) and predicts two outcomes from one balance sheet.",
+          "likely_misconceptions": [
+            "Runs strike only banks that were already insolvent.",
+            "Joining a run is always irrational."
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two identical bank branches: in one, calm depositors wait while loans repay on schedule; in the other, a queue empties the till, loans are carried out to be sold cheaply and the last in line gets nothing.",
+            "why_not_mermaid": "Same building, different crowd, different ending: the contrast between two physical scenes is the insight."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Fire-Sale Threshold",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "fire-sale discount",
+            "critical withdrawal level",
+            "liquidity–solvency feedback"
+          ],
+          "target_mental_model": "Derives the breaking withdrawal W* = cash + equity × (1−d)/d, then lets the discount d grow with the amount sold and watches the threshold fall.",
+          "likely_misconceptions": [
+            "Illiquidity and insolvency can be diagnosed separately during a panic.",
+            "A bank solvent at normal prices stays solvent whatever it is forced to sell."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch04.it01",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Triggers: Why This Run, Why Now",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "run trigger signal",
+            "uncertainty about asset quality",
+            "run speed"
+          ],
+          "target_mental_model": "Predicts what announcement could start a run on an unseen bank from its hidden losses, funding mix and depositor network.",
+          "likely_misconceptions": [
+            "Runs build slowly enough to respond after they start."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Runs Without Tellers: Repo and Money Funds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "wholesale funding run",
+            "haircut run",
+            "money market fund redemptions"
+          ],
+          "target_mental_model": "Maps the same run logic onto repo lenders and money-fund investors in 2008, where nobody queues at a counter.",
+          "likely_misconceptions": [
+            "Only deposit-taking banks can suffer runs."
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Circuit Breakers and Their Limits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "emergency lending against collateral",
+            "redemption gates",
+            "moral hazard"
+          ],
+          "target_mental_model": "Matches insurance, emergency lending, gates or new equity to a diagnosed run and says which cannot fill a true value shortfall.",
+          "likely_misconceptions": [
+            "Emergency loans cure insolvency.",
+            "A redemption gate can only calm investors, never hasten their exit."
+          ],
+          "spiral_links": [
+            "ch04.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Diagnose a Run Unaided",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "liquidity survival horizon",
+            "solvency-under-stress verdict"
+          ],
+          "target_mental_model": "For an unseen institution mid-run, produces the survival horizon, stressed equity and the least costly intervention that would work.",
+          "likely_misconceptions": [
+            "First label the firm illiquid or insolvent, then analyze only that problem."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it07",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Contagion Paths and Unaided Diagnosis",
+      "summary": "Losses travel along nameable channels, and tracing them turns an unseen shock into a defensible verdict.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Direct Dominoes: Counterparty Chains",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "exposure network",
+            "default cascade",
+            "buffer absorption"
+          ],
+          "target_mental_model": "Writes round-by-round rules for a small lending network and predicts how far a failure travels and where it stops.",
+          "likely_misconceptions": [
+            "Spreading exposure across many partners always makes a system safer."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch04.it01",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Shared Assets: Contagion Without a Contract",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "common asset exposure",
+            "price-mediated contagion",
+            "crowded trade"
+          ],
+          "target_mental_model": "Predicts that one forced seller damages every holder of the same assets, including firms that never dealt with it.",
+          "likely_misconceptions": [
+            "A firm with no claim on a failing institution is safe from it."
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Separate firms with no bridges between them standing on one frozen lake of shared assets; when one hacks out ice to sell in a hurry, cracks spread under all the others.",
+            "why_not_mermaid": "The point is damage traveling where no link exists, which a node-link diagram cannot show without inventing an arrow."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Funding and Information Contagion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "guilt by similarity",
+            "funding freeze",
+            "flight to safety"
+          ],
+          "target_mental_model": "Given one failure, ranks which institutions will lose funding because they look alike, as with US regional banks in 2023.",
+          "likely_misconceptions": [
+            "Markets withdraw only from firms that actually share the failed firm's losses."
+          ],
+          "spiral_links": [
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "The Collateral Channel: AIG 2008",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it08",
+            "ch06.it05",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "concentrated protection selling",
+            "wrong-way risk",
+            "collateral-call transmission"
+          ],
+          "target_mental_model": "Traces how senior-tranche markdowns and a downgrade turned sold protection into immediate cash demands that endangered the protection buyers too.",
+          "likely_misconceptions": [
+            "Buying protection from a large, highly rated firm removes the default risk."
+          ],
+          "spiral_links": [
+            "ch05.it08",
+            "ch06.it05",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Draw the Contagion Map",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "channel-labeled path map",
+            "amplifiers vs circuit breakers",
+            "transmission order"
+          ],
+          "target_mental_model": "From a raw description of an unseen system, draws who hits whom, through which channel and in what order, and where to cut the path.",
+          "likely_misconceptions": [
+            "A crisis spreads through one channel at a time."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone A: Unseen Portfolio and Hedge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it05",
+            "ch03.it06",
+            "ch04.it07",
+            "ch05.it03",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "integrated rate-and-spread stress report",
+            "reverse stress test"
+          ],
+          "target_mental_model": "Unaided, evaluates a new leveraged bond portfolio with a hedge: duration and spread exposure, residual risks and the shock that would wipe out equity.",
+          "likely_misconceptions": [
+            "One 'most likely' scenario is enough to judge risk."
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it01",
+            "ch05.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone B: Unseen Panic",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it06",
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "diagnosis with missing data",
+            "stated assumptions and confidence"
+          ],
+          "target_mental_model": "Unaided, takes a brief combining a spread blowout, a run and linked firms, and delivers exposure, fragility and contagion verdicts plus the evidence that would change them.",
+          "likely_misconceptions": [
+            "A firm that holds AAA paper and is hedged can be left off the contagion map.",
+            "No verdict is possible until every number is known."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it08",
+            "ch06.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
