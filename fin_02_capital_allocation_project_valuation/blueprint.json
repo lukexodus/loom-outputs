@@ -1,0 +1,1734 @@
+{
+  "schema_version": 2,
+  "topic": "Fin 02 - Capital Allocation & Project Valuation",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen corporate valuation, capex business case, or infrastructure PPP deal, diagnose hidden DCF/multiple assumptions, ROIC economics, and non-recourse risk-allocation traps unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Arithmetic with decimals, fractions and negative numbers",
+    "Rearranging a single equation to isolate one unknown",
+    "Reading values from a simple table",
+    "Everyday familiarity with buying, selling, borrowing and repaying money"
+  ],
+  "pretraining_gaps": [
+    "Percent changes as multipliers, including reversing them",
+    "Compounding, powers and annualized growth rates",
+    "Writing spreadsheet formulas from a blank grid",
+    "A lender's fixed claim versus an owner's residual claim",
+    "Reading revenue, cost, operating profit and tax lines (no statement construction)",
+    "Why accounting profit and cash differ",
+    "Weighted averages and scenario-weighted outcomes without probability notation"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Money Arithmetic and Business Basics",
+      "summary": "The few number, spreadsheet and business-claim ideas that every later diagnosis stands on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Percent Changes Are Multipliers",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with decimals, fractions and negative numbers",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Percentage as a fraction of a base",
+            "Growth multiplier (1 + rate)",
+            "Reversing a change by dividing by its multiplier"
+          ],
+          "target_mental_model": "Turns any rise or fall into a multiplier, chains several, and recovers a starting value from an ending value unaided.",
+          "likely_misconceptions": [
+            "A 50% fall followed by a 50% rise returns you to the start"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Compounding and Annualized Growth",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Repeated multiplication as a power",
+            "Compound growth over several periods",
+            "Annualized growth rate"
+          ],
+          "target_mental_model": "Predicts where a quantity lands after n periods and backs out the yearly rate implied by any start and end forecast.",
+          "likely_misconceptions": [
+            "Ten years at 10% equals a 100% total rise",
+            "The simple average of yearly percentages is the compound rate"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Spreadsheet Formulas From a Blank Grid",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "Reading values from a simple table"
+          ],
+          "concepts_introduced": [
+            "Cell references and formulas",
+            "Relative versus absolute references",
+            "SUM, MIN, MAX and IF functions",
+            "Inputs kept apart from calculations"
+          ],
+          "target_mental_model": "Writes from an empty grid a multi-year schedule that recomputes correctly when one input cell changes, with no typed numbers hidden in formulas.",
+          "likely_misconceptions": [
+            "A number typed into a formula behaves the same as a linked input"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Lenders and Owners: Two Kinds of Claim",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Everyday familiarity with buying, selling, borrowing and repaying money"
+          ],
+          "concepts_introduced": [
+            "Debt as a fixed promised claim",
+            "Equity as the residual claim",
+            "Order of payment (seniority)"
+          ],
+          "target_mental_model": "Given the cash from a good or bad year, splits it between lender and owner and says who absorbs the shortfall.",
+          "likely_misconceptions": [
+            "Owners are owed a set payment the way lenders are"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Reading the Operating Lines of a Business",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01",
+            "Reading values from a simple table"
+          ],
+          "concepts_introduced": [
+            "Revenue and operating costs",
+            "Operating profit and margin",
+            "Tax on operating profit"
+          ],
+          "target_mental_model": "Reads a short operating summary and computes margin and after-tax operating profit without building any statement.",
+          "likely_misconceptions": [
+            "Higher revenue always means higher profit"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Why Profit Is Not Cash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Timing gap between a sale and its cash",
+            "Spending on long-lived assets",
+            "Depreciation as a non-cash charge"
+          ],
+          "target_mental_model": "Predicts how a profitable business can run out of cash and traces each gap to timing or asset spending.",
+          "likely_misconceptions": [
+            "Depreciation is money paid out each year",
+            "A profitable firm cannot run short of cash"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Weighted Averages and Scenarios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Weighted average",
+            "Scenario weights summing to 100%",
+            "Scenario-weighted outcome"
+          ],
+          "target_mental_model": "Computes a scenario-weighted result and explains why it can differ sharply from the single most likely case.",
+          "likely_misconceptions": [
+            "The most likely outcome is the same as the average outcome"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Three Wrecks: When Precise Numbers Destroy Money",
+      "summary": "Autopsies of a broken valuation, a bad acquisition and a failed concession show that a value is only as sound as the assumptions carrying it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "A Dollar Later Is Worth Less",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Opportunity cost as the required return",
+            "Discounting as compounding run backwards",
+            "Present value"
+          ],
+          "target_mental_model": "Derives present value = cash ÷ (1 + r)^t from a choice between money now and later, and predicts which way value moves when r or t changes.",
+          "likely_misconceptions": [
+            "Discounting exists only because of inflation"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Valuing a Stream of Cash",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Cash-flow timeline",
+            "Year-by-year discount factor",
+            "Value minus price (net present value)"
+          ],
+          "target_mental_model": "Writes a formula chain from a blank sheet that discounts each year's cash and compares the total with the asking price.",
+          "likely_misconceptions": [
+            "Adding up undiscounted future cash shows what it is worth today"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Wreck 1: The Model Precise to the Cent",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Assumption versus computed output",
+            "False precision",
+            "One-input sensitivity swing"
+          ],
+          "target_mental_model": "Nudges one input in a broken DCF, predicts the direction and rough size of the swing, and rejects decimal places as evidence of accuracy.",
+          "likely_misconceptions": [
+            "A detailed DCF quoted to two decimals is therefore accurate",
+            "More forecast rows reduce the error in the assumptions"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two archery targets, one with arrows packed tightly far from the centre and one with arrows loosely scattered around it, tied to a model that repeats the same decimals while resting on a wrong assumption",
+            "why_not_mermaid": "Precision versus accuracy is a spatial difference between spread and offset, which nodes and arrows cannot show."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Wreck 2: The Good Company Bought Badly",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Standalone value versus price paid",
+            "Acquisition premium",
+            "Promised synergies"
+          ],
+          "target_mental_model": "Separates what the target was worth alone from what was paid, and states what had to come true for the buyer to break even.",
+          "likely_misconceptions": [
+            "Buying a great business is automatically a great investment"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Wreck 3: The Toll Road That Came Back",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Concession contract",
+            "Traffic demand forecast risk",
+            "Public rescue of a private project"
+          ],
+          "target_mental_model": "Traces a failed toll concession from an optimistic traffic forecast to unpaid lenders and a government that has to step back in.",
+          "likely_misconceptions": [
+            "Once a private operator signs, taxpayers carry none of the project's risk"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A new toll road carrying a thin trickle of cars past a large toll plaza built for the forecast crowds, an asset that cannot be moved when demand fails",
+            "why_not_mermaid": "The learner needs to picture a sunk physical asset and its missing users before any diagram of the parties makes sense."
+          }
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "The Diagnostic Question: What Must Be True?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Load-bearing assumption",
+            "Reverse-solving for the implied assumption",
+            "Assumption ledger"
+          ],
+          "target_mental_model": "Starting from a quoted price, works backward by formula or trial values to the growth or demand it requires, and logs that for challenge.",
+          "likely_misconceptions": [
+            "A valuation is checked by re-adding its arithmetic"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Cash That Actually Changes: Building a Capex Case",
+      "summary": "A project is worth only the after-tax cash that differs between the world with it and the world without it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "With or Without: The Automation Case That Counted Wrong",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "With-versus-without comparison",
+            "Incremental cash flow",
+            "Do-nothing baseline"
+          ],
+          "target_mental_model": "Repairs a flawed warehouse-automation case by stating both futures and keeping only the cash that differs between them.",
+          "likely_misconceptions": [
+            "The right comparison is after the project versus before it"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same warehouse in two futures side by side, automated versus left alone with its own gradual decline, with only the differences tagged as project cash",
+            "why_not_mermaid": "Two parallel physical worlds make the counterfactual visible, while a single flow invites a before-and-after reading."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Sunk, Opportunity and Spillover Cash",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Sunk cost",
+            "Opportunity cost of owned resources",
+            "Cannibalization and spillovers"
+          ],
+          "target_mental_model": "Sorts each line of a business case into include or exclude and defends the choice with the with-or-without test.",
+          "likely_misconceptions": [
+            "Money already spent on a study must be recovered by the project",
+            "A building the firm already owns is free to use"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "From Operating Profit to Free Cash Flow",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it06",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "After-tax operating profit (NOPAT)",
+            "Adding back depreciation",
+            "Subtracting capital expenditure"
+          ],
+          "target_mental_model": "Writes the free-cash-flow formulas from a blank grid and deliberately leaves interest and loan repayments out.",
+          "likely_misconceptions": [
+            "Interest must be deducted here even though the discount rate already charges for financing",
+            "Depreciation is a source of cash because it gets added back"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Working Capital: Cash Parked in Operations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Receivables, inventory and payables",
+            "Change in working capital as a cash flow",
+            "Release of working capital at project end"
+          ],
+          "target_mental_model": "Computes how growth traps cash in stock and unpaid invoices, and when that cash comes back.",
+          "likely_misconceptions": [
+            "Working capital is a one-off cost that never returns",
+            "Growth in sales shows up immediately as cash"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A wholesaler's counter and stockroom with cash visibly held as boxes on shelves and customer IOUs, partly offset by unpaid supplier bills",
+            "why_not_mermaid": "Seeing money physically parked as stock and IOUs explains why a steady level moves no cash and only its change does."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Tax Effects and the End of the Asset's Life",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Depreciation tax saving",
+            "Salvage (disposal) value",
+            "Tax on gain or loss at disposal"
+          ],
+          "target_mental_model": "Derives the tax saved by depreciation and the after-tax cash from selling the asset in the final year.",
+          "likely_misconceptions": [
+            "Because depreciation is non-cash, it has no effect on cash at all"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Nominal Versus Real: Match the Cash to the Rate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Nominal versus real cash flow",
+            "Linking real rate, inflation and nominal rate",
+            "Consistency of cash flows and discount rate"
+          ],
+          "target_mental_model": "Spots a model that mixes inflation or currency bases between cash flows and rate, and states which way the value is biased.",
+          "likely_misconceptions": [
+            "Discounting real cash flows at a nominal rate is just being conservative"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Decision Rules, Uncertainty and Optimism",
+      "summary": "Every shortcut rule hides an assumption, and every base case can hide a hope.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Payback and What It Cannot See",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Payback period",
+            "Discounted payback",
+            "Cash ignored after the cutoff"
+          ],
+          "target_mental_model": "Computes payback and constructs a case where the faster-payback project creates less value.",
+          "likely_misconceptions": [
+            "The project that repays fastest is the safest and best"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "IRR: Hunting for the Break-Even Rate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Internal rate of return",
+            "Table of value against discount rate",
+            "Trial-and-error search"
+          ],
+          "target_mental_model": "Writes a rate-sweep table, brackets the rate where net present value crosses zero, and reads it as a break-even hurdle rather than a promised yield.",
+          "likely_misconceptions": [
+            "A 30% IRR means the whole budget will compound at 30% for the life of the project"
+          ],
+          "spiral_links": [
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "When IRR Picks the Wrong Project",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Scale, timing and asset-life reversals",
+            "Sign changes and multiple IRRs",
+            "Mutually exclusive choice by value added"
+          ],
+          "target_mental_model": "Predicts when a higher-IRR project adds less value or has no single IRR, and chooses on value added instead.",
+          "likely_misconceptions": [
+            "The highest IRR is always the best choice",
+            "A 3-year and a 7-year machine can be compared on one purchase of each"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Rationing a Fixed Capital Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Capital constraint",
+            "Profitability index",
+            "Combinations of indivisible projects"
+          ],
+          "target_mental_model": "Selects the set of projects with the most total net present value within a budget and shows where ranking by ratio fails.",
+          "likely_misconceptions": [
+            "Fund projects in IRR order until the money runs out"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Sensitivity, Break-Even and Scenarios",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Sensitivity table",
+            "Break-even input value",
+            "Coherent scenarios with weighted value"
+          ],
+          "target_mental_model": "Builds the tables that expose which inputs decide the verdict and replaces a lone base case with weighted scenarios.",
+          "likely_misconceptions": [
+            "The base case is the expected case",
+            "Varying inputs one at a time captures how they move together"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Optimism Bias and the Outside View",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Inside view versus outside view",
+            "Reference class of past projects",
+            "Optimism adjustment"
+          ],
+          "target_mental_model": "Tests a forecast, including a late hockey-stick surge, against outcomes of similar past projects before accepting its internal logic.",
+          "likely_misconceptions": [
+            "A detailed estimate from the project team is therefore unbiased"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One planner studying a single blueprint through a magnifying glass beside another surveying many similar past building sites, most running late or over budget",
+            "why_not_mermaid": "Inside versus outside view is a difference of vantage point, carried by spatial contrast rather than process steps."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Real Flexibility Versus Strategic Hand-Waving",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Staged investment",
+            "Option to expand or abandon",
+            "Valuing a decision tree by scenarios"
+          ],
+          "target_mental_model": "Values a real later choice explicitly and rejects strategic claims that name no trigger, cost or decision.",
+          "likely_misconceptions": [
+            "A negative-value project is justified if it is called strategic"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it08",
+          "item_index": 8,
+          "title": "Unaided Diagnosis: An Unseen Capex Case",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04",
+            "ch02.it05",
+            "ch02.it06",
+            "ch03.it01",
+            "ch03.it04",
+            "ch03.it06",
+            "ch03.it07"
+          ],
+          "concepts_introduced": [
+            "Error triage by value impact",
+            "Corrected rebuild of the case",
+            "Written approve, reject or revise verdict"
+          ],
+          "target_mental_model": "Finds planted errors in an unfamiliar business case, rebuilds its formulas, quantifies each error's effect on value and writes a verdict with no checklist supplied.",
+          "likely_misconceptions": [
+            "Listing every flaw is a diagnosis even without saying which ones change the decision"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Returns, Growth and the Terminal Value",
+      "summary": "Growth creates value only when new capital earns more than it costs, and every terminal value quietly assumes an answer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Chain That Grew Itself Poorer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Invested capital",
+            "Return on invested capital (ROIC)",
+            "Spread between ROIC and required return"
+          ],
+          "target_mental_model": "Explains how a fast-growing retailer destroys value with every new store when each one earns less than its money costs.",
+          "likely_misconceptions": [
+            "Growth in revenue and profit always creates value"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Measuring Returns: Average Versus Incremental",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Operating assets minus operating liabilities",
+            "Average ROIC",
+            "Incremental return on new capital"
+          ],
+          "target_mental_model": "Computes both returns from a short data table and flags when a strong legacy business is hiding poor new investments.",
+          "likely_misconceptions": [
+            "A high company-wide ROIC shows the next investment will earn the same",
+            "High returns on old, heavily depreciated assets prove superior economics"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Growth Must Be Bought",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Reinvestment rate",
+            "Growth = reinvestment rate × return on new capital",
+            "Free cash flow = NOPAT × (1 − reinvestment rate)"
+          ],
+          "target_mental_model": "Derives the growth identity from a two-year walkthrough and catches forecasts whose growth has no investment paying for it.",
+          "likely_misconceptions": [
+            "A forecast can raise long-run growth while holding or cutting investment"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A harvest split between food carried home and seed set aside, sown into rich versus poor soil, mapping to free cash flow, reinvestment and return on new capital",
+            "why_not_mermaid": "The eat-or-sow trade-off and the role of soil quality form an analogy that labelled arrows cannot make felt."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Deriving the Growing Perpetuity",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it02",
+            "Rearranging a single equation to isolate one unknown"
+          ],
+          "concepts_introduced": [
+            "Level and growing perpetuity",
+            "Multiply-and-subtract derivation",
+            "Growth must stay below the discount rate"
+          ],
+          "target_mental_model": "Reconstructs value = next year's cash ÷ (r − g) step by step and predicts how it balloons as g approaches r.",
+          "likely_misconceptions": [
+            "A long-run growth rate near the discount rate just signals an excellent company",
+            "A firm can outgrow the whole economy forever"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Terminal Value: The Big Number at the End",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it04",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Explicit forecast period",
+            "Terminal value discounted back to today",
+            "Terminal share of total value"
+          ],
+          "target_mental_model": "Splits a DCF into forecast and terminal parts and judges whether the terminal year and growth are believable for a mature business.",
+          "likely_misconceptions": [
+            "The explicit forecast years carry most of the value",
+            "Whatever the final forecast year shows can safely be repeated forever"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "The Value Driver Formula and Competitive Fade",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Value driver formula",
+            "Growth adds nothing when new returns equal the required return",
+            "Fade of excess returns under competition"
+          ],
+          "target_mental_model": "Combines reinvestment and perpetuity into one formula and uses it to test a terminal year for free growth and never-fading returns.",
+          "likely_misconceptions": [
+            "Raising terminal growth always raises value"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Price of Money: Cost of Capital and Structure",
+      "summary": "The discount rate is what funders require for the risk they bear, and swapping equity for debt does not make that risk disappear.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Borrowing Into Fragility",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Financial leverage",
+            "Fixed debt service against variable cash",
+            "Financial distress"
+          ],
+          "target_mental_model": "Walks one business through a good and a bad year at two debt levels and predicts which version survives.",
+          "likely_misconceptions": [
+            "Debt is always cheaper than equity, so more of it always helps"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two identical bakeries hit by the same slow month, one with a small loan and one weighed down by repayments, showing an equal till and very different fates",
+            "why_not_mermaid": "Identical operations with different fixed burdens isolate leverage as the only difference at a glance."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Leverage Moves Risk Onto Owners",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Return on equity across scenarios",
+            "Amplified swing of the residual claim",
+            "Owners' required return rising with debt"
+          ],
+          "target_mental_model": "Computes owner returns in several scenarios at different debt levels and shows that the higher average arrives with a wider spread.",
+          "likely_misconceptions": [
+            "Leverage raises the return on equity for free"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Which Risks Earn a Higher Return",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Diversifiable (firm-specific) risk",
+            "Market-wide risk",
+            "Beta as sensitivity to market swings"
+          ],
+          "target_mental_model": "Sorts risks into those a diversified investor can largely wash out and those that move with the whole market.",
+          "likely_misconceptions": [
+            "Every risk in a project should raise its discount rate"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Estimating What Equity and Debt Require",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Risk-free rate and market risk premium",
+            "Cost of equity (CAPM) built term by term",
+            "Cost of debt as today's borrowing rate"
+          ],
+          "target_mental_model": "Assembles both costs from given inputs and says which inputs are estimates that deserve a range.",
+          "likely_misconceptions": [
+            "Equity costs only the dividend actually paid",
+            "The rate on an old loan is today's cost of debt"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Building WACC From Its Pieces",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch00.it07",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Market-value weights",
+            "After-tax cost of debt (interest tax saving)",
+            "Weighted average cost of capital"
+          ],
+          "target_mental_model": "Derives WACC as the weighted average of what funders require and matches it to free cash flow without counting financing twice.",
+          "likely_misconceptions": [
+            "Book values from the accounts are the right weights",
+            "Cash flow belonging to all funders can be discounted at the owners' rate alone"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Why Cheap Debt Does Not Keep Lowering WACC",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Same pie, different slices (no-tax case)",
+            "Tax shield",
+            "Distress costs and the trade-off"
+          ],
+          "target_mental_model": "Predicts what happens to firm value and WACC as debt rises, and explains why the best debt level is a judged range rather than a computed point.",
+          "likely_misconceptions": [
+            "Swapping 12% equity for 6% debt mechanically cuts WACC",
+            "There is one precisely computable optimal debt ratio"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One pie of operating value sliced among lenders, owners and the tax collector, where more borrowing shrinks the tax slice while distress bites into the whole pie",
+            "why_not_mermaid": "Conservation of one area under re-slicing, and its erosion by distress, is inherently spatial."
+          }
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Project Risk, Not Company Risk",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it05",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Comparable single-business companies",
+            "Unlevering and relevering beta",
+            "Project-specific risks belong in cash flows"
+          ],
+          "target_mental_model": "Chooses a discount rate for a project unlike its parent and moves project-specific hazards into scenarios instead of padding the rate.",
+          "likely_misconceptions": [
+            "The company's WACC applies to every project it undertakes",
+            "Adding a few points to the rate properly covers any worry"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "What the Price Already Assumes: Multiples and Acquisitions",
+      "summary": "A multiple is a DCF with its assumptions folded out of sight, and an acquisition creates value only if what you get exceeds what you pay.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Enterprise Value Versus Equity Value",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Enterprise value",
+            "Equity value",
+            "Bridge through net debt and other prior claims"
+          ],
+          "target_mental_model": "Walks from the value of operations to value per share and catches omitted debt-like claims or double-counted cash.",
+          "likely_misconceptions": [
+            "Share price times share count is the price of the whole business"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cutaway house with a mortgage and a cash box, showing whole-house value, the bank's claim, the spare cash and the owner's stake",
+            "why_not_mermaid": "Layered claims on one physical object show what sits inside what better than an arithmetic flow."
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Multiples Are Compressed DCFs",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch04.it06",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Valuation multiple",
+            "Matching numerator with denominator",
+            "Growth, return and risk implied by a multiple"
+          ],
+          "target_mental_model": "Derives a value-to-profit multiple from the value driver formula and reads backward what a quoted multiple requires.",
+          "likely_misconceptions": [
+            "A low multiple means a company is cheap"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Comparables Traps",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Peer selection by economics",
+            "Normalizing one-offs and cycle peaks",
+            "EBITDA's blindness to capital intensity"
+          ],
+          "target_mental_model": "Audits a peer table and explains how each choice of peers, year and profit measure pushes the answer.",
+          "likely_misconceptions": [
+            "Firms in the same industry deserve the same multiple"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Premiums and Synergies: Who Gets the Value",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch06.it02",
+            "ch05.it07",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Buyer's gain = standalone value + synergies − integration costs − price",
+            "Present value of delayed and uncertain synergies",
+            "Premium as value handed to the seller"
+          ],
+          "target_mental_model": "Computes the synergies a premium requires, discounts them for delay and failure, checks they are not already in the standalone forecast and uses the target's risk for the target's cash.",
+          "likely_misconceptions": [
+            "Any premium is fine if the synergies look large on paper",
+            "The buyer's cost of capital is the right rate for any target"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "The Earnings-Accretion Illusion",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Earnings per share",
+            "Accretion and dilution",
+            "Financing mix mechanically moving earnings per share"
+          ],
+          "target_mental_model": "Builds a deal that raises earnings per share while destroying value and explains the mechanism to a board member.",
+          "likely_misconceptions": [
+            "An earnings-accretive acquisition creates shareholder value"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Winner's Curse and Goodwill Write-Downs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Winner's curse in contested bids",
+            "Goodwill and impairment (reading only)",
+            "Returns measured including the premium paid"
+          ],
+          "target_mental_model": "Predicts why the highest bidder tends to overpay and reads a later write-down as an admission about money already spent.",
+          "likely_misconceptions": [
+            "A write-down is non-cash, so nothing was lost"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Bidders around a sealed coin jar, each with a different guess, where the most inflated guess wins the jar and pays more than it holds",
+            "why_not_mermaid": "The curse comes from the scatter of guesses around one true value, a spatial picture rather than a sequence."
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Allocating the Next Dollar",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it06",
+            "ch05.it06",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Competing uses: reinvest, acquire, repay or return",
+            "Buyback value depends on price versus worth",
+            "Retain only what can earn its cost"
+          ],
+          "target_mental_model": "Ranks the uses of surplus cash for a given firm and states what evidence would change the ranking.",
+          "likely_misconceptions": [
+            "Share buybacks always create value",
+            "Returning cash is an admission of failure"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Unaided Diagnosis: An Unseen Corporate Valuation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch04.it06",
+            "ch05.it07",
+            "ch06.it03",
+            "ch06.it05",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Cross-check of DCF against multiple",
+            "Implied-assumption audit",
+            "Defended value range"
+          ],
+          "target_mental_model": "Dissects an unfamiliar valuation memo, exposes the hidden growth, return, rate and peer assumptions, and restates value as a defended range.",
+          "likely_misconceptions": [
+            "A DCF and a multiple that agree must both be right"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Non-Recourse Project Finance",
+      "summary": "When lenders can look mainly to one project's cash, contracts and coverage tests take the place of a sponsor's balance sheet.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "A Wall Around One Project",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Special purpose vehicle",
+            "Non-recourse and limited-recourse debt",
+            "Sponsor's equity at risk"
+          ],
+          "target_mental_model": "Says what a lender can and cannot seize when the project fails, and why sponsors choose this structure.",
+          "likely_misconceptions": [
+            "The parent company must repay the project's loans if the project fails"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A walled compound holding one power plant and its own cash box, with sponsors and lenders outside and the lenders' claim stopping at the wall",
+            "why_not_mermaid": "Containment is the concept, and a physical boundary shows what recourse cannot cross."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Contract Web That Carries the Risk",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Revenue contract (concession or offtake)",
+            "Fixed-price, date-certain construction contract",
+            "Operating contract",
+            "Risk left inside the project company"
+          ],
+          "target_mental_model": "Follows a delay or cost overrun through the contracts to whoever finally pays, and spots the gap nobody covers.",
+          "likely_misconceptions": [
+            "A signed contract removes a risk even if the other party cannot pay"
+          ],
+          "spiral_links": [
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Cash Waterfall",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Priority of payments",
+            "Debt service reserve account",
+            "Distribution lock-up"
+          ],
+          "target_mental_model": "Writes the waterfall formulas from a blank sheet and predicts who receives nothing in a weak year.",
+          "likely_misconceptions": [
+            "Equity is paid whenever the project reports a profit"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Stacked basins filled from the top (operating costs, senior debt, reserve, owners), where a lower basin stays dry until those above are full",
+            "why_not_mermaid": "Shortfall depends on capacity and order together, which flowchart arrows cannot convey."
+          }
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Coverage Ratios and Covenants",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Cash flow available for debt service",
+            "Debt service coverage ratio",
+            "Loan life coverage ratio",
+            "Covenant trigger levels"
+          ],
+          "target_mental_model": "Computes both ratios and locates the first year a stressed case breaches a trigger.",
+          "likely_misconceptions": [
+            "A healthy average coverage ratio means every year can pay its debt"
+          ],
+          "spiral_links": [
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Sizing and Sculpting the Debt",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Debt sized from a target coverage ratio",
+            "Sculpted repayment",
+            "Loan tenor and concession tail"
+          ],
+          "target_mental_model": "Derives the largest loan the cash flows support and shows how a rosier forecast silently enlarges it.",
+          "likely_misconceptions": [
+            "Debt size is simply a fixed share of construction cost"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "High Leverage, Sponsor Returns and Refinancing",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch05.it02",
+            "ch03.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Project IRR versus equity IRR",
+            "Why contracted cash can support high debt",
+            "Refinancing risk and gain",
+            "Sponsor profit earned outside its equity stake"
+          ],
+          "target_mental_model": "Explains how a sponsor can gain from leverage, timing or construction fees even when the project itself is weak.",
+          "likely_misconceptions": [
+            "Heavy project debt proves debt is the cheap way to fund anything",
+            "A sponsor investing equity must believe the forecast"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch05.it01",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Autopsy: A Concession in Covenant Breach",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it06",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Ramp-up shortfall",
+            "Lender step-in and restructuring",
+            "Loss allocation between owners and lenders"
+          ],
+          "target_mental_model": "Replays the opening toll-road failure with the full machinery, saying which number broke first and who lost what.",
+          "likely_misconceptions": [
+            "Senior lenders cannot lose money"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "PPPs: Where the Risk Really Lands",
+      "summary": "A public-private partnership moves some risks for a price, while the public can keep those that matter most when things go wrong.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Two Roads, Two Revenue Models",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Public-private partnership",
+            "Availability payment",
+            "User-pays demand risk"
+          ],
+          "target_mental_model": "Identifies who loses when usage disappoints under each revenue model.",
+          "likely_misconceptions": [
+            "A PPP means private money pays for infrastructure at no public cost"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Allocating Risk to Whoever Can Manage It",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch05.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Risk register",
+            "Best-manager allocation principle",
+            "Price charged for transferred risk"
+          ],
+          "target_mental_model": "Assigns construction, demand, political and currency risks and argues when keeping a risk public is cheaper.",
+          "likely_misconceptions": [
+            "The more risk pushed to the private partner, the better the deal"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "How Risk Comes Home",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Revenue and debt guarantees",
+            "Termination compensation",
+            "Renegotiation and essential-service rescue"
+          ],
+          "target_mental_model": "Reads contract terms and traces the paths by which a supposedly transferred loss returns to taxpayers, including low bids priced on later renegotiation.",
+          "likely_misconceptions": [
+            "PPPs move all project risk off the public balance sheet",
+            "If the concession company defaults, the government owes nothing"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A tidy government ledger on a desk with taut cords running out of the window to a toll road and a hospital, ready to pull obligations back in",
+            "why_not_mermaid": "The idea is a hidden tether behind a clean surface, an image of concealed connection rather than a process."
+          }
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Pricing the Public Commitment",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Present value of committed payments",
+            "Scenario-weighted cost of a guarantee",
+            "Contingent liability"
+          ],
+          "target_mental_model": "Computes what a stream of availability payments and a revenue guarantee cost in today's money, including the bad-case exposure.",
+          "likely_misconceptions": [
+            "A guarantee costs nothing until it is called"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Value for Money Versus Balance-Sheet Optics",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch03.it06",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Public sector comparator",
+            "Value for money",
+            "Discount-rate tilt in the comparison",
+            "Accounting classification versus economic exposure"
+          ],
+          "target_mental_model": "Tests whether a PPP beats public delivery on equal terms and gives off-balance-sheet status no weight as evidence.",
+          "likely_misconceptions": [
+            "Off-balance-sheet treatment shows a project is affordable and good value"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch08.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Unaided Diagnosis: An Unseen PPP Deal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it05",
+            "ch07.it07",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Risk-bearer trace",
+            "Forecast and coverage stress test",
+            "Public exposure statement"
+          ],
+          "target_mental_model": "From an unfamiliar term sheet and forecast, names who bears each risk, finds the trap and states the public downside unaided.",
+          "likely_misconceptions": [
+            "A strong base-case coverage ratio shows the risk allocation is sound"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch03.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Unlabeled Deals, Mixed Traps",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it08",
+            "ch06.it08",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Deal-type triage",
+            "Choosing the diagnostics a case calls for",
+            "Investment committee memo"
+          ],
+          "target_mental_model": "Given interleaved unseen corporate, capex and PPP cases, picks the right diagnostics without being told the topic and defends each decision in writing.",
+          "likely_misconceptions": [
+            "One fixed checklist fits every deal"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-fin_02_capital_allocation_project_valuation",
+  "topic_slug": "fin_02_capital_allocation_project_valuation",
+  "topic_label": "Fin 02 - Capital Allocation & Project Valuation",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "global",
+      "default_profile": "base",
+      "chapter_profiles": {},
+      "rationale": "A single visual language suits novices: once they learn what a colour, outline or layout means, they can reuse it in later chapters and spend their attention on the finance idea. The metaphors already change setting (targets, houses, farms, water basins), so separate chapter styles would add novelty without teaching value and would weaken links between ideas such as owners, lenders, cash and shortfall. Contrasting cases are drawn as matched pairs or triples, so that only the causal difference changes visibly. Mechanisms are drawn as flat schematics and cutaways, with labels placed beside the parts they name."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Ledger Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector-style editorial illustration with a schematic, textbook-diagram clarity. Simplified geometric objects and cutaways, solid fills, and only as much scene detail as the concept needs.",
+        "palette": [
+          "`#FAF8F3` warm off-white (background)",
+          "`#2B2F36` charcoal (outlines and labels)",
+          "`#C9CDD2` light grey (neutral context and structure)",
+          "`#2A9D8F` teal (owners, sponsor, equity)",
+          "`#2F4B7C` navy (lenders, bank, debt)",
+          "`#8A6A9E` muted plum (tax)",
+          "`#E9A93A` amber (cash, coins, harvest value)",
+          "`#7FB6D9` pale blue (water in flow metaphors)",
+          "`#7A5C45` earth brown (soil, wood)",
+          "`#5E8C4A` leaf green (crops and landscape)",
+          "`#C8502D` vermilion (shortfall, loss or damage only)"
+        ],
+        "lighting_mood": "Even, neutral, shadowless daylight with a calm, factual tone. Lighting stays identical across compared panels, so a bad outcome is shown by the objects themselves and not by gloom or drama.",
+        "composition": "One idea per image, read left to right or top to bottom. Comparisons use equal-sized panels with the same viewpoint, scale, baseline and object placement. Shared elements are exact duplicates, and only the causal variable differs. Stated counts, order and relative sizes are drawn exactly. The key difference has the strongest contrast, while context stays pale grey. Generous negative space separates parts. Labels sit next to their referents, with no separate legend.",
+        "linework_texture": "Crisp, uniform charcoal outlines with flat fills and no grain or painterly texture. Cutaways use a solid cut edge. Dashed empty outlines are reserved for value that is missing or lost. Simple arrowheads appear only where the direction of flow or a claim would otherwise be unclear.",
+        "typography_policy": "Short labels only (<=5 words, English), in one clean sans-serif, sentence case and high contrast. Label only the parts needed to understand the idea, ideally no more than six per image. No titles, sentences, formulas or invented numbers. Signs, slips and invoices inside scenes carry no readable text, except a plain 'Rent' on the identical warehouse signs.",
+        "recurring_elements": [
+          "Teal always marks the owner or sponsor stake",
+          "Navy always marks lenders and debt",
+          "Plum always marks the tax share",
+          "Amber coins and notes stand for cash, using a generic currency-free design",
+          "Vermilion marks only gaps, losses, cracks or shortfalls, always paired with a shape cue",
+          "Simple, consistently proportioned human figures with minimal facial detail",
+          "Matched side-by-side panels for contrasting cases"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Photorealism, 3D rendering or glossy effects",
+          "Gradients, heavy shadows or textured backgrounds",
+          "Decorative props, ornamental borders or filler icons",
+          "Extra people, arrows or objects that compete with the key contrast or break stated counts",
+          "Differences in scale, viewpoint or style between compared panels",
+          "Colour as the only carrier of meaning",
+          "Real places, brands, logos, flags or banknote designs",
+          "Garbled pseudo-text, long captions or detached legends",
+          "Caricatured or stereotyped depictions of bankers, officials, traders or farmers"
+        ],
+        "rationale": "Dual coding and coherence: flat shapes and spatially adjacent labels make structural relationships easy to see and limit extraneous load. A stable colour code helps learners transfer ideas between chapters, and position, shape and outline repeat the meaning for readers with colour-vision deficiency. Before release, check the geometry that carries the lesson: seven arrows per target with the stated spread and centre, equal-sized pie circles with correct slice changes, the four basin levels in order, and identical shared elements in every comparison."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/03_wreck_1_the_model_precise_to_the_cent.md",
+      "attachment_rel_base": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that precision is the spread of results while accuracy is their offset from the truth.",
+        "subject": "Two identical archery targets side by side. On the left target, seven arrows are packed very tightly together in the outer ring, far to the upper right of the bullseye. On the right target, seven arrows are loosely scattered on all sides of the bullseye, with their average position at the centre.",
+        "composition_notes": "Front view, equal size targets, plain background. Short leader lines from each label to the arrow group or bullseye. No numbers, formulas or extra objects.",
+        "labels": [
+          "Precise but inaccurate",
+          "Loose but centred",
+          "True value",
+          "Tight cluster"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A tight cluster shows repeatability. Closeness to the bullseye shows accuracy.",
+        "alt": "Two archery targets. The left has a tight cluster of arrows far from the centre. The right has widely spread arrows balanced around the centre.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it05.v1",
+      "unit_id": "ch01.it05",
+      "chapter_index": 1,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/05_wreck_3_the_toll_road_that_came_back.md",
+      "attachment_rel_base": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/Attachments/ch01_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show a large fixed road asset built for heavy demand that did not arrive, so the learner grasps why the shortfall cannot be escaped by moving the asset.",
+        "subject": "A generic new multi-lane toll road with a very wide toll plaza of many booths, only a few cars passing through, and a busier free highway running alongside in the same landscape. No real place, brand or signage text.",
+        "composition_notes": "Elevated three-quarter view. Toll plaza in the foreground with most booths empty, sparse cars on the toll road, visibly heavier traffic on the parallel free road. Direct leader lines from each label to its part.",
+        "labels": [
+          "Plaza sized for forecast",
+          "Thin actual traffic",
+          "Free road alongside",
+          "Road cannot be moved"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Built for a forecast crowd, stuck where it stands when the crowd does not come.",
+        "alt": "A wide, mostly empty toll plaza on a new road with a few cars, next to a busier free highway.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it06.v1",
+      "unit_id": "ch01.it06",
+      "chapter_index": 1,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/06_the_diagnostic_question_what_must_be_true.md",
+      "attachment_rel_base": "chapters/01_three_wrecks_when_precise_numbers_destroy_money/Attachments/ch01_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that removing a load-bearing support collapses the decision, while changing a minor partition does not.",
+        "subject": "Side-by-side cutaway of the same simple house with a roof. Left: a thin interior partition is removed and the roof stays level. Right: a central supporting wall is removed and the roof sags and cracks.",
+        "composition_notes": "Two equal panels with identical viewpoint. Leader lines point directly to the removed partition, the removed supporting wall, and the roof, which represents the decision.",
+        "labels": [
+          "Minor input",
+          "Load-bearing input",
+          "Decision holds",
+          "Decision fails"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The roof is the decision; a load-bearing assumption is a support it cannot lose.",
+        "alt": "Two house cutaways: removing a partition leaves the roof intact, while removing a supporting wall makes the roof sag.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_cash_that_actually_changes_building_a_capex_case/01_with_or_without_the_automation_case_that_counted_wrong.md",
+      "attachment_rel_base": "chapters/02_cash_that_actually_changes_building_a_capex_case/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a project is judged by the differences between two parallel futures of one warehouse, not by change from today.",
+        "subject": "One manual distribution warehouse branching into two futures shown side by side. Left future: the same building with picking robots, few workers, and trucks leaving fully loaded. Right future: the same building without robots, an ageing patched conveyor, crowded manual picking, and a delivery truck leaving half empty. The building and its rent sign are identical in both.",
+        "composition_notes": "Small 'today' warehouse at top centre with a fork into two equal-sized panels in the same camera angle. Direct leader lines. Highlight only the features that differ between panels; show the identical rent sign in muted grey in both. No numbers, charts or formulas. No arrow running from today to the automated panel alone.",
+        "labels": [
+          "Warehouse today",
+          "Future A: automated",
+          "Future B: left alone",
+          "Differences count",
+          "Same rent: cancels"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Compare Future A with Future B. Future B is not a snapshot of today.",
+        "alt": "A warehouse today forks into two side-by-side futures, one with robots and one left to age. Differences between them are highlighted, while the identical rent is greyed out.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_cash_that_actually_changes_building_a_capex_case/04_working_capital_cash_parked_in_operations.md",
+      "attachment_rel_base": "chapters/02_cash_that_actually_changes_building_a_capex_case/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that cash is physically tied up as unsold goods and customer IOUs, partly offset by supplier bills not yet paid.",
+        "subject": "A small wholesaler's counter and stockroom at closing time: shelves full of sealed boxes, a clipboard stack of customer IOU slips on the counter, a spike of unpaid supplier invoices beside it, and a nearly empty cash drawer",
+        "composition_notes": "Single cutaway scene, stockroom on the left, counter on the right, direct leader lines to four objects. Boxes and IOU slips share one highlight colour (cash tied up); supplier invoices use a contrasting colour (cash not yet paid out). No numbers or formulas.",
+        "labels": [
+          "Inventory on shelves",
+          "Customer IOUs",
+          "Unpaid supplier bills",
+          "Cash drawer"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Boxes and IOUs hold cash; unpaid supplier bills let the business hold on to some of it.",
+        "alt": "A wholesaler's stockroom and counter with full shelves, a stack of customer IOUs, a spike of unpaid supplier invoices and a nearly empty cash drawer.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it06.v1",
+      "unit_id": "ch03.it06",
+      "chapter_index": 3,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_decision_rules_uncertainty_and_optimism/06_optimism_bias_and_the_outside_view.md",
+      "attachment_rel_base": "chapters/03_decision_rules_uncertainty_and_optimism/Attachments/ch03_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the inside view and outside view differ in vantage point: one project examined closely versus many similar finished projects compared.",
+        "subject": "Split scene. Left: a planner bends over a single building blueprint with a magnifying glass. Right: a second planner stands on a rise looking across many similar past building sites, most visibly delayed (idle cranes, unfinished frames) or over budget (piled extra materials), with a few completed neatly.",
+        "composition_notes": "Two equal halves with a clear divider. Matching planner figures so only the vantage point differs. Leader lines to labels. No numbers or charts.",
+        "labels": [
+          "Inside view",
+          "This one blueprint",
+          "Outside view",
+          "Similar past sites",
+          "Mostly late or over"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Inside view studies this project; outside view studies how projects like it turned out.",
+        "alt": "One planner examines a single blueprint with a magnifying glass, while another surveys many similar building sites, most of them delayed or over budget.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_returns_growth_and_the_terminal_value/03_growth_must_be_bought.md",
+      "attachment_rel_base": "chapters/04_returns_growth_and_the_terminal_value/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that food taken home is what remains after seed is set aside, and that the extra future harvest depends on both the amount sown and the soil it lands in.",
+        "subject": "A farm scene. One gathered harvest is split into a basket carried toward a house and a sack of seed set aside. The same sack size is shown sown into two new plots: dark fertile soil with a dense crop, and dry stony soil with a sparse crop.",
+        "composition_notes": "Read left to right: whole harvest, then the split, then two parallel new plots stacked top and bottom for direct comparison. Both plots receive visibly equal amounts of seed. Short leader lines connect labels to objects. No numbers, formulas or money symbols.",
+        "labels": [
+          "Whole harvest: profit",
+          "Food home: free cash",
+          "Seed aside: reinvestment",
+          "Rich plot: high return",
+          "Poor plot: low return"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "What you sow you cannot eat; what you gain next season depends on how much you sow and where.",
+        "alt": "A harvest divided into food carried home and seed set aside. Equal seed sown into rich soil grows a thick crop, and into poor soil a thin one.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it01.v1",
+      "unit_id": "ch05.it01",
+      "chapter_index": 5,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_price_of_money_cost_of_capital_and_structure/01_borrowing_into_fragility.md",
+      "attachment_rel_base": "chapters/05_the_price_of_money_cost_of_capital_and_structure/Attachments/ch05_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that identical operations with equal takings reach different outcomes only because the fixed loan payment differs.",
+        "subject": "Two identical small bakeries side by side in the same bad year. Each has an open till holding the same amount of money. The left bakery hands a small stack of money to a lender and keeps some. The right bakery faces a much larger payment stack that its till money cannot fill, leaving a visible gap.",
+        "composition_notes": "Mirrored two-panel layout with identical storefronts, counters and tills. Only the payment stacks and the leftover or gap differ. Direct leader lines to the labeled parts. No numbers, charts or decorative scenery.",
+        "labels": [
+          "Same till takings",
+          "Small loan payment",
+          "Large loan payment",
+          "Cash left over",
+          "Payment falls short"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same bad year, same till. The size of the fixed payment decides whether cash is left over or falls short.",
+        "alt": "Two identical bakeries with equal money in their tills. The one with a small loan payment pays it and has cash left over. The one with a large loan payment cannot cover it and shows a gap.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it06.v1",
+      "unit_id": "ch05.it06",
+      "chapter_index": 5,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_price_of_money_cost_of_capital_and_structure/06_why_cheap_debt_does_not_keep_lowering_wacc.md",
+      "attachment_rel_base": "chapters/05_the_price_of_money_cost_of_capital_and_structure/Attachments/ch05_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that borrowing re-slices one pie of operating value, shrinking the tax slice, while heavy borrowing also removes part of the pie.",
+        "subject": "Three equal-sized circles side by side representing the same business under no debt, moderate debt and heavy debt. No debt: a large owners slice and a tax collector slice. Moderate debt: owners, lenders and a visibly smaller tax collector slice, with a tiny missing sliver. Heavy debt: a large lenders slice, a thin owners slice, a small tax collector slice and a clearly missing wedge shown as a dashed empty outline within the original circle.",
+        "composition_notes": "Left-to-right progression with identical outer circle size so conservation of area is obvious. Same colour for each claimant across all three. Short direct leader lines. The missing wedge is detached slightly and left unfilled. No numbers, percentages or decoration.",
+        "labels": [
+          "No debt",
+          "Moderate debt",
+          "Heavy debt",
+          "Owners",
+          "Lenders",
+          "Tax collector",
+          "Lost to distress"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Borrowing moves the cuts; tax and distress change how much investors can share.",
+        "alt": "Three equal circles. With no debt the circle is split between owners and the tax collector. With moderate debt lenders appear, the tax slice shrinks and a sliver is missing. With heavy debt the owners slice is thin, the tax slice smaller, and a large wedge is missing and labelled lost to distress.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it01.v1",
+      "unit_id": "ch06.it01",
+      "chapter_index": 6,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_what_the_price_already_assumes_multiples_and_acquisitions/01_enterprise_value_versus_equity_value.md",
+      "attachment_rel_base": "chapters/06_what_the_price_already_assumes_multiples_and_acquisitions/Attachments/ch06_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the owner's stake is what remains of the whole house after the bank's claim, with spare cash counted separately and added.",
+        "subject": "A cutaway house whose interior is divided into two clearly shaded horizontal zones, a larger lower zone claimed by a bank and a smaller upper zone belonging to the owner, with a small open cash box standing outside the house next to the owner's zone.",
+        "composition_notes": "One bracket spans the full height of the house for whole-house value. The lower zone, about three fifths of the height, is marked by a mortgage document with a leader line. The upper zone is the owner's stake. The cash box sits outside the walls with an arrow pointing toward the owner's zone. Plain background, no numbers, no other objects.",
+        "labels": [
+          "Whole house: operations",
+          "Bank's mortgage: debt",
+          "Owner's stake: equity",
+          "Spare cash box"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The bank's claim sits inside the value of the house; spare cash sits outside it and adds to what the owner has.",
+        "alt": "Cutaway house split into a lower zone claimed by the bank and an upper zone owned by the owner, with a separate cash box beside it feeding into the owner's share.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it06.v1",
+      "unit_id": "ch06.it06",
+      "chapter_index": 6,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_what_the_price_already_assumes_multiples_and_acquisitions/06_winners_curse_and_goodwill_writedowns.md",
+      "attachment_rel_base": "chapters/06_what_the_price_already_assumes_multiples_and_acquisitions/Attachments/ch06_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that guesses scatter around one true value and the most inflated guess wins, so the winner pays more than the jar holds.",
+        "subject": "A single sealed, opaque jar of coins on a table with several bidders around it. Each bidder has a thought bubble showing an imagined pile of coins of a different size. The bidder imagining the largest pile raises a winning paddle and hands over a stack of money visibly larger than the small cutaway view of the coins actually inside the jar.",
+        "composition_notes": "Jar in the center with a cutaway inset showing its real contents. Bidders arranged left to right from smallest to largest imagined pile. Winner on the far right. Place the money paid next to the real contents so the size gap is obvious. Direct leader lines to labels. No numbers.",
+        "labels": [
+          "One jar, one value",
+          "Low guess",
+          "Middle guess",
+          "Highest guess wins",
+          "What it holds",
+          "What winner pays"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One true value, many guesses: the auction picks the biggest guess.",
+        "alt": "Bidders surround a sealed coin jar, each imagining a different amount. The one imagining the most wins and pays more than the jar contains.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_nonrecourse_project_finance/01_a_wall_around_one_project.md",
+      "attachment_rel_base": "chapters/07_nonrecourse_project_finance/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that lenders can reach the plant and cash inside the project company but cannot pass beyond its boundary to the sponsor's other assets.",
+        "subject": "A cutaway view of a walled compound containing one power plant, one cash box and a marked bundle of money supplied by the sponsor. Lenders stand outside on the left. The sponsor stands outside on the right beside separate buildings that represent its other assets.",
+        "composition_notes": "Compound in the center. A solid claim arrow runs from the lenders on the left through a gate to the plant and cash box, and visibly ends at the right-hand wall without reaching the sponsor's buildings. A thin arrow shows the sponsor's money going into the compound. Direct leader lines connect each label to its part.",
+        "labels": [
+          "Project company wall",
+          "Power plant",
+          "Project cash box",
+          "Lenders",
+          "Sponsor's money inside",
+          "Parent's other assets"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The lenders' claim reaches what is inside the project company and stops at its boundary.",
+        "alt": "A walled compound holds a power plant, a cash box and the sponsor's invested money. An arrow from lenders reaches into the compound and stops at the far wall, leaving the parent company's other buildings outside its reach.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it03.v1",
+      "unit_id": "ch07.it03",
+      "chapter_index": 7,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_nonrecourse_project_finance/03_the_cash_waterfall.md",
+      "attachment_rel_base": "chapters/07_nonrecourse_project_finance/Attachments/ch07_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that basin order and capacity together decide who goes short in a weak year, and that stored reserve water can cover the debt basin.",
+        "subject": "Side view of four water basins stepped downward in a cascade, fed by one weak stream of water from a tap above the top basin. Top basin (costs and tax) is full. Second basin (senior debt) is filled to its brim with help from a small pipe running up from the third basin. Third basin (reserve account) holds stored water clearly below a marked full line. Fourth and lowest basin (owners) is completely dry, with a closed sluice gate on the channel leading into it.",
+        "composition_notes": "Basins arranged from upper left to lower right, clear spill channels between them, one distinct arrow on the return pipe showing water moving from the reserve basin to the debt basin. Direct leader lines to each labeled part. Plain background, no people, no money symbols, no numbers.",
+        "labels": [
+          "Costs and tax",
+          "Senior debt",
+          "Reserve account",
+          "Reserve covers shortfall",
+          "Lock-up gate",
+          "Owners: dry"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "A weak year: higher basins are served first, the reserve tops up the debt basin, and the owners' basin stays dry.",
+        "alt": "Four stepped water basins. The costs and tax basin is full, the senior debt basin is filled with help from the reserve basin below it, the reserve basin is partly drained, and the owners' basin is empty behind a closed gate.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it03.v1",
+      "unit_id": "ch08.it03",
+      "chapter_index": 8,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_ppps_where_the_risk_really_lands/03_how_risk_comes_home.md",
+      "attachment_rel_base": "chapters/08_ppps_where_the_risk_really_lands/Attachments/ch08_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a government record can look clean while contract and service ties can still pull project losses back to it.",
+        "subject": "A tidy open government ledger on a wooden desk. Three taut cords are tied to the ledger's edge and run out through an open window. Outside, one cord reaches a toll road with a toll booth, one reaches a hospital building, and one loops around both.",
+        "composition_notes": "Desk and ledger fill the left foreground; window in the middle; toll road and hospital on the right. Ledger pages show only neat blank ruled lines. Three clearly separate cords, each with a direct leader line to its label. No money, people, logos or numbers.",
+        "labels": [
+          "Clean ledger",
+          "Guarantee cord",
+          "Termination cord",
+          "Rescue cord",
+          "Toll road",
+          "Hospital"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A clean page does not mean no ties: losses can be pulled back along guarantee, termination and rescue routes.",
+        "alt": "A neat ledger on a desk with three tight cords running out of a window to a toll road and a hospital, labeled as guarantee, termination and rescue.",
+        "style_ref": null
+      }
+    }
+  ]
+}

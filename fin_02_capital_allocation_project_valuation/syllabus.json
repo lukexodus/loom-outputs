@@ -1,0 +1,308 @@
+{
+  "topic": "fin_02_capital_allocation_project_valuation",
+  "label": "Fin 02 - Capital Allocation & Project Valuation",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Money Arithmetic and Business Basics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Percent Changes Are Multipliers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Compounding and Annualized Growth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Spreadsheet Formulas From a Blank Grid"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Lenders and Owners: Two Kinds of Claim"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reading the Operating Lines of a Business"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Profit Is Not Cash"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Weighted Averages and Scenarios"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Three Wrecks: When Precise Numbers Destroy Money",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Dollar Later Is Worth Less"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Valuing a Stream of Cash"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Wreck 1: The Model Precise to the Cent"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Wreck 2: The Good Company Bought Badly"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Wreck 3: The Toll Road That Came Back"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Diagnostic Question: What Must Be True?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Cash That Actually Changes: Building a Capex Case",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "With or Without: The Automation Case That Counted Wrong"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Sunk, Opportunity and Spillover Cash"
+        },
+        {
+          "item_index": 3,
+          "item_title": "From Operating Profit to Free Cash Flow"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Working Capital: Cash Parked in Operations"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Tax Effects and the End of the Asset's Life"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Nominal Versus Real: Match the Cash to the Rate"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Decision Rules, Uncertainty and Optimism",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Payback and What It Cannot See"
+        },
+        {
+          "item_index": 2,
+          "item_title": "IRR: Hunting for the Break-Even Rate"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When IRR Picks the Wrong Project"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Rationing a Fixed Capital Budget"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sensitivity, Break-Even and Scenarios"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Optimism Bias and the Outside View"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Real Flexibility Versus Strategic Hand-Waving"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Diagnosis: An Unseen Capex Case"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Returns, Growth and the Terminal Value",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Chain That Grew Itself Poorer"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Measuring Returns: Average Versus Incremental"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Growth Must Be Bought"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Deriving the Growing Perpetuity"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Terminal Value: The Big Number at the End"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Value Driver Formula and Competitive Fade"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The Price of Money: Cost of Capital and Structure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Borrowing Into Fragility"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Leverage Moves Risk Onto Owners"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Which Risks Earn a Higher Return"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Estimating What Equity and Debt Require"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Building WACC From Its Pieces"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Why Cheap Debt Does Not Keep Lowering WACC"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Project Risk, Not Company Risk"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "What the Price Already Assumes: Multiples and Acquisitions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Enterprise Value Versus Equity Value"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Multiples Are Compressed DCFs"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Comparables Traps"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Premiums and Synergies: Who Gets the Value"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Earnings-Accretion Illusion"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Winner's Curse and Goodwill Write-Downs"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Allocating the Next Dollar"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Diagnosis: An Unseen Corporate Valuation"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Non-Recourse Project Finance",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Wall Around One Project"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Contract Web That Carries the Risk"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Cash Waterfall"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Coverage Ratios and Covenants"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sizing and Sculpting the Debt"
+        },
+        {
+          "item_index": 6,
+          "item_title": "High Leverage, Sponsor Returns and Refinancing"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Autopsy: A Concession in Covenant Breach"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "PPPs: Where the Risk Really Lands",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Roads, Two Revenue Models"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Allocating Risk to Whoever Can Manage It"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How Risk Comes Home"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Pricing the Public Commitment"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Value for Money Versus Balance-Sheet Optics"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Diagnosis: An Unseen PPP Deal"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Unlabeled Deals, Mixed Traps"
+        }
+      ]
+    }
+  ]
+}
