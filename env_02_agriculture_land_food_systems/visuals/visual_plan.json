@@ -1,0 +1,1130 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-env_02_agriculture_land_food_systems",
+  "topic_slug": "env_02_agriculture_land_food_systems",
+  "topic_label": "Env 02 - Agriculture, Land & Food Systems",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch01": "matched_pair",
+        "ch02": "cutaway",
+        "ch03": "cutaway",
+        "ch04": "cutaway",
+        "ch05": "matched_pair",
+        "ch07": "matched_pair"
+      },
+      "rationale": "The course asks novices to track a few physical ideas across many settings: stores and flows, limits, area versus yield, and what differs between two cases. One shared visual grammar lets them learn the conventions once. Three needs justify child profiles: reading hidden processes underground, comparing two cases fairly, and mapping an analogy onto a system. The 1943 market scene also needs its own handling for historical and human sensitivity. ch00, ch06 and ch08 use the base profile by default. Apply these item-level style_ref overrides, which take priority over chapter mapping. analogy: ch00.it06, ch01.it07, ch03.it01, ch05.it06, ch06.it02, ch08.it04. cutaway: ch00.it05, ch07.it01, ch07.it07. matched_pair: ch00.it03, ch00.it04, ch06.it05. human_scene: ch08.it01. Use 4:3 for the single-subject items ch02.it01, ch02.it03, ch02.it05, ch03.it02 and ch03.it06. One deliberate change to the outline: in ch01.it07, draw the barrel liquid amber (harvest) instead of water, matching ch03.it01. This keeps water as one limiting requirement from being confused with the harvest itself."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Field Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector educational illustration with simplified, recognisable shapes and solid fills",
+        "palette": [
+          "`#FAF8F2` off-white background",
+          "`#222222` ink for outlines, labels and neutral arrows",
+          "`#0072B2` deep blue for liquid water",
+          "`#A9D6F0` pale blue for vapour and rain",
+          "`#E69F00` amber for grain and harvest",
+          "`#2E8B57` green for living plants",
+          "`#5A3B28` dark brown for rich soil",
+          "`#C9A57B` tan for pale or sandy soil",
+          "`#D55E00` vermillion for stress, loss or blockage",
+          "`#7B5EA7` violet for nitrogen and fertiliser",
+          "`#8A8F98` grey for structures and other gases"
+        ],
+        "lighting_mood": "Even, neutral, shadowless light; calm and factual",
+        "composition": "One teaching idea per image. The main contrast or causal path reads left to right or top to bottom. Labels sit directly beside their referents, with short leader lines only when needed and no separate legend. Generous empty space. Readable on a phone screen.",
+        "linework_texture": "Uniform medium-weight dark outlines; flat fills; sparse dots or hatching only to show soil type, compaction or salt",
+        "typography_policy": "short labels only (<=5 words, English)",
+        "recurring_elements": [
+          "Liquid water is always solid deep blue; vapour is a pale blue dashed arrow",
+          "Solid arrows show movement of material; arrow thickness varies only when relative amount is the lesson",
+          "A dashed outline means a former, missing or hypothetical state",
+          "Every colour-coded meaning is also carried by shape, pattern, position or label",
+          "Crops, sacks, wells and farmers are drawn the same way in every chapter"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative borders, ornamental scenery and background clutter",
+          "Photorealism, 3D gloss, gradients and drop shadows",
+          "Cartoon faces on plants, animals or objects",
+          "Titles or explanatory sentences inside the image",
+          "Invented numbers, units or data values",
+          "Red-versus-green as the only distinction"
+        ],
+        "rationale": "Flat shapes and consistent colour and arrow meanings reduce extraneous load, so attention goes to relationships. Adjacent labels support spatial contiguity. Redundant cues keep images readable in greyscale and for colour-blind learners."
+      },
+      {
+        "id": "cutaway",
+        "name": "Ground Cutaway",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Straight-on vertical section with a level, clearly drawn ground line and no perspective. Above-ground causes sit on top and below-ground effects beneath, linked by continuous arrows. Multi-panel versions use identical frames, ground height, slope, scale and plant position. Magnified insets connect to their source with two thin leader lines.",
+        "linework_texture": "Crisp section edges; distinct grain patterns for sand, loam and clay; roots as clean tapered lines; water table as a clearly marked line",
+        "typography_policy": null,
+        "recurring_elements": [
+          "The same soil colours and textures for the same soil types",
+          "Water table drawn as a deep blue line with a small inverted triangle marker",
+          "Salt shown as a white crust with a dark outline"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Isometric block views unless slope or surface flow requires them",
+          "Realistic soil photo textures that hide pores, roots or arrows",
+          "Extra organisms or objects that play no part in the process"
+        ],
+        "rationale": "A repeated section view makes invisible stores and movements comparable. Learners can carry one reading habit from soil water to nutrients, erosion, salinity and aquifers."
+      },
+      {
+        "id": "matched_pair",
+        "name": "Controlled Comparison",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Equal-sized panels with identical viewpoint, scale, horizon and object placement, so only the variable being taught changes. Corresponding parts align across panels. Use a thin divider or clear gap, with a short heading on each panel. Use true top-down plan views when area matters, with exact proportions. Stacked routes, such as ch05.it03, share one start and end alignment.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "Shared elements are drawn identically in every panel",
+          "Quantities stated as equal look exactly equal",
+          "Ratios stated in the subject are geometrically exact and countable"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Differences in colour, detail, weather or size that are not part of the lesson",
+          "Perspective that distorts area, depth or count",
+          "Ticks, crosses or winner and loser styling that imply one option is always better"
+        ],
+        "rationale": "Contrasting cases teach well when learners can spot the meaningful difference at once. Holding everything else constant prevents false inferences, especially about area, volume, yield and trade-offs."
+      },
+      {
+        "id": "analogy",
+        "name": "Working Model",
+        "extends": "base",
+        "medium": "Flat vector drawing of a simple physical model, clearly distinct from a real farm scene",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "One large, centred mechanism on a plain background. The limiting or leaking part is the focal point, marked with one vermillion accent. Each part that stands for something real carries its label directly on or beside it.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "Barrel designs in ch01 and ch03 share shape, viewpoint and amber harvest liquid",
+          "Pipe, hose and tank flows run in a consistent left-to-right direction where possible",
+          "Constrictions and leaks are shown with the same vermillion accent"
+        ],
+        "aspect_ratio": null,
+        "avoid": [
+          "Farm backdrops or scenery around the model",
+          "Parts with no counterpart in the concept",
+          "Physically impossible liquid levels, such as fill above the shortest stave"
+        ],
+        "rationale": "An analogy helps only if learners can map each part to its target. A bare, physically believable model keeps that mapping visible and limits irrelevant detail."
+      },
+      {
+        "id": "human_scene",
+        "name": "Historical Market Scene",
+        "extends": "base",
+        "medium": "Restrained flat editorial illustration with natural human proportions and period-appropriate detail",
+        "palette": [
+          "`#FAF8F2` off-white background",
+          "`#222222` ink",
+          "`#E69F00` amber for rice",
+          "`#C9A57B` tan for ground, baskets and sacking",
+          "`#5A3B28` dark brown for timber",
+          "`#8A8F98` muted grey-blue for clothing and background"
+        ],
+        "lighting_mood": "Soft, even daylight; sober and respectful",
+        "composition": "Eye-level view. The well-stocked stall is plainly visible, while the hand scale sits at the focal centre with the small heap and dashed larger outline clearly readable. The family and labourer stand close to the scale, with the coins visible. Background detail stays minimal.",
+        "linework_texture": null,
+        "typography_policy": "short labels only (<=5 words, English)",
+        "recurring_elements": null,
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Graphic suffering, emaciation or corpses",
+          "Caricature or stereotyped facial features and dress",
+          "Poses that portray the family as passive spectacle",
+          "Sepia or faux-vintage photo effects",
+          "Empty shelves or any sign that rice was absent"
+        ],
+        "rationale": "The point is the gap between visible food and the ability to obtain it. A dignified, uncluttered scene makes that relationship clear without sensationalising a famine."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it03.v1",
+      "unit_id": "ch00.it03",
+      "chapter_index": 0,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_tools_for_reading_a_food_system/03_rain_on_a_field_hectares_millimetres_and_cubic_metres.md",
+      "attachment_rel_base": "chapters/00_tools_for_reading_a_food_system/Attachments/ch00_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that equal water depth over unequal areas gives unequal volumes.",
+        "subject": "Two flat, level farm fields with low raised edges, each covered by a shallow water layer of identical depth. The second field has exactly four times the area of the first. Below the small field is one full water tank; below the large field are four identical full tanks.",
+        "composition_notes": "Side-by-side view from a slight angle. Place an identical depth marker post in each field with water reaching the same line. Use direct leader lines to labels. Depth may be visually exaggerated. No numbers or formulas.",
+        "labels": [
+          "Small field",
+          "Field four times larger",
+          "Same depth",
+          "One tank",
+          "Four tanks"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same depth of water, four times the area, four times the water.",
+        "alt": "A small field and a field four times larger hold water of equal depth. The water from the small field fills one tank, while the water from the large field fills four identical tanks.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it04.v1",
+      "unit_id": "ch00.it04",
+      "chapter_index": 0,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_tools_for_reading_a_food_system/04_what_is_in_a_harvest_tonnes_food_energy_and_protein.md",
+      "attachment_rel_base": "chapters/00_tools_for_reading_a_food_system/Attachments/ch00_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that two loads of equal weight differ greatly in how much of that weight is water.",
+        "subject": "Two identical platform scales side by side, one loaded with sacks of wheat grain and one with crates of fresh tomatoes, both needles at the same position. Beside each load is a simple container showing its water share: a small amount for wheat, nearly full for tomatoes.",
+        "composition_notes": "Symmetrical side-by-side layout with identical scales and direct leader lines to each label. No numbers other than those in the labels.",
+        "labels": [
+          "1 tonne wheat grain",
+          "1 tonne fresh tomatoes",
+          "Same weight",
+          "Little water",
+          "Mostly water"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The scales agree, but the food inside does not.",
+        "alt": "Two scales show equal weights of wheat grain and tomatoes; the wheat contains little water and the tomatoes are mostly water.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it05.v1",
+      "unit_id": "ch00.it05",
+      "chapter_index": 0,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_tools_for_reading_a_food_system/05_the_field_as_a_bank_account_stocks_and_flows.md",
+      "attachment_rel_base": "chapters/00_tools_for_reading_a_food_system/Attachments/ch00_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a pond's stored water changes only through water entering or leaving it.",
+        "subject": "Side cutaway of a small farm pond beside a crop field, with rain falling in, a stream flowing in, a pump drawing water to the field, vapour rising from the surface and water soaking through the pond bed.",
+        "composition_notes": "Pond in the centre. Inflows enter from the left and top with arrows pointing into the water. Outflows leave to the right, top and bottom with arrows pointing away. Direct leader lines to each label. No numbers.",
+        "labels": [
+          "Pond water: stock",
+          "Rain: inflow",
+          "Stream: inflow",
+          "Irrigation: outflow",
+          "Evaporation: outflow",
+          "Seepage: outflow"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One store of water, with two ways in and three ways out.",
+        "alt": "Cutaway of a farm pond. Rain and a stream carry water in. Irrigation, evaporation and seepage carry water out.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it06.v1",
+      "unit_id": "ch00.it06",
+      "chapter_index": 0,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_tools_for_reading_a_food_system/06_loops_delays_and_bottlenecks.md",
+      "attachment_rel_base": "chapters/00_tools_for_reading_a_food_system/Attachments/ch00_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the narrowest section limits flow, causing buildup before it and spare room after it.",
+        "subject": "A transparent horizontal pipe with three joined sections carrying rice grains left to right: a wide first section, a very narrow second section, and a medium-width third section.",
+        "composition_notes": "Side view, flow arrow left to right. Grains crowd densely before the narrow section and travel sparsely through the third section. Direct leader lines to each labelled part. No numbers.",
+        "labels": [
+          "Harvest crews",
+          "Dryers: narrowest",
+          "Mill",
+          "Grain piles up",
+          "Spare capacity"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The narrowest section sets the flow: widening the mill alone changes nothing.",
+        "alt": "Pipe with wide, narrow and medium sections; rice grains crowd before the narrow section and flow thinly after it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_land_and_yield_every_harvest_takes_up_ground/02_same_extra_harvest_more_field_or_more_from_each_field.md",
+      "attachment_rel_base": "chapters/01_land_and_yield_every_harvest_takes_up_ground/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same total harvest can occupy different amounts of ground, depending on yield.",
+        "subject": "Two matched aerial views of the same countryside, each with identical overall size and identical piles of harvested maize sacks. Left: dense, full maize fields covering four of six equal-width vertical strips, with forest on the remaining two. Right: visibly thinner maize fields covering five of the six strips, with forest on only one; the fifth field strip shows a few tree stumps at its edge.",
+        "composition_notes": "Side-by-side panels with the same viewpoint, scale and strip boundaries, so the one extra field strip on the right is obvious. Equal harvest piles at the bottom of both panels. Direct leader lines from each label to its part. No numbers, arrows or good/bad colour coding.",
+        "labels": [
+          "Compact high-yield fields",
+          "Standing forest",
+          "Sprawling low-yield fields",
+          "Cleared forest ground",
+          "Same total harvest"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Equal harvests, unequal ground: higher yield fits the same grain onto fewer hectares.",
+        "alt": "Two same-sized landscapes with equal piles of harvested maize. On the left, dense fields fill two thirds of the land and forest fills one third. On the right, thinner fields fill five sixths of the land, leaving a narrow band of forest.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it04.v1",
+      "unit_id": "ch01.it04",
+      "chapter_index": 1,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_land_and_yield_every_harvest_takes_up_ground/04_the_leak_in_the_middle_crops_fed_to_animals.md",
+      "attachment_rel_base": "chapters/01_land_and_yield_every_harvest_takes_up_ground/Attachments/ch01_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a flat field can feed people directly, while a steep rocky slope yields human food only through a grazing animal.",
+        "subject": "Two land types side by side. Left: a flat ploughed field of grain with an arrow from the grain directly to a small group of people. Right: a steep, stony hillside with sparse grass, goats grazing it, an arrow from grass to goats and another from goats to people.",
+        "composition_notes": "Equal halves with a clear dividing line. Direct leader lines from each label to its part. No numbers and no extra scenery.",
+        "labels": [
+          "Cropland",
+          "Grain",
+          "Grazing-only slope",
+          "Grass",
+          "Goats",
+          "People"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Cropland can feed people directly. The rocky slope feeds people only through an animal.",
+        "alt": "On the left, grain from a flat field goes straight to people. On the right, goats eat grass on a steep stony slope and then provide food to people.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it05.v1",
+      "unit_id": "ch01.it05",
+      "chapter_index": 1,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_land_and_yield_every_harvest_takes_up_ground/05_what_was_there_before_the_field.md",
+      "attachment_rel_base": "chapters/01_land_and_yield_every_harvest_takes_up_ground/Attachments/ch01_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show what a hectare holds above and below ground before and after forest is cleared for a field.",
+        "subject": "Side-by-side cutaway of the same piece of land: on the left a forest with deep roots, dark soil and animals; on the right a crop field with shallow roots, paler soil and a plume rising into the air.",
+        "composition_notes": "Two equal panels sharing one ground line, with direct leader lines from each label to its part. Left panel is before clearing, right panel is after.",
+        "labels": [
+          "Trees and roots",
+          "Carbon in soil",
+          "Living space for species",
+          "New crop field",
+          "Carbon released to air"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Converting land trades what it held for what it now grows.",
+        "alt": "Cutaway comparing a forest that stores carbon in trees, roots and soil and shelters animals with a crop field on the same land that holds less carbon, while carbon rises into the air.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it07.v1",
+      "unit_id": "ch01.it07",
+      "chapter_index": 1,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_land_and_yield_every_harvest_takes_up_ground/07_why_real_fields_fall_short_the_yield_gap.md",
+      "attachment_rel_base": "chapters/01_land_and_yield_every_harvest_takes_up_ground/Attachments/ch01_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that the scarcest requirement limits the harvest even when other requirements are plentiful.",
+        "subject": "A wooden barrel whose vertical staves have unequal heights. Water fills it only up to the top of the shortest stave and spills out there. A dashed outline shows the full height the barrel would reach if every stave were complete.",
+        "composition_notes": "Front view with one clearly shortest stave, labeled as nitrogen. Leader lines to the water, nitrogen and soil condition staves. A label on the water surface marks actual yield and a label on the dashed full-height rim marks potential yield. A bracket between them marks the yield gap. No numbers.",
+        "labels": [
+          "Potential yield",
+          "Actual yield",
+          "Yield gap",
+          "Nitrogen: shortest stave",
+          "Water",
+          "Soil condition"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "The shortest stave sets the level. Raising a taller stave does not raise the water.",
+        "alt": "Barrel with uneven staves. Liquid reaches only the shortest stave, labeled nitrogen, leaving a gap below the full-height rim.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_water_the_field_as_a_leaky_bucket/01_same_rain_one_crop_wilts_first.md",
+      "attachment_rel_base": "chapters/02_water_the_field_as_a_leaky_bucket/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show the root zone as a store whose water drains above one level and is unavailable to roots below another.",
+        "subject": "Cutaway of soil with a crop plant and its roots, beside a single tall transparent storage column representing all the water in that root zone, divided into three horizontal bands.",
+        "composition_notes": "Left half: plant and root cutaway, with a bracket marking the depth the roots reach. Right half: storage column. Top band has downward arrows leaving the store below the roots. Middle band connects to the roots. Bottom band stays shaded and closed. Two clear horizontal boundary lines separate the bands, each with a direct leader line.",
+        "labels": [
+          "Root zone",
+          "Drains away",
+          "Field capacity",
+          "Roots can take",
+          "Wilting point",
+          "Held too tightly"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Only the middle band, between field capacity and wilting point, is usable water. The bands are a way of counting, not real layers in the ground.",
+        "alt": "A plant's roots in cutaway soil beside a water column with three bands: water that drains away at the top, water roots can take in the middle, and water held too tightly at the bottom. Field capacity and wilting point mark the two boundaries.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_water_the_field_as_a_leaky_bucket/02_sand_loam_and_clay_what_sets_the_size_of_the_bucket.md",
+      "attachment_rel_base": "chapters/02_water_the_field_as_a_leaky_bucket/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that particle size mix sets the width of the gaps that hold water.",
+        "subject": "Three magnified soil cross-sections side by side: sand with large round grains and wide open gaps; loam with a mix of large, medium and tiny particles and gaps of mixed width; clay with densely packed tiny flat particles and very narrow gaps. Water shown in blue: thin films and drained open space in sand, many filled medium gaps in loam, fine filled slits in clay.",
+        "composition_notes": "Three equal panels, left to right: sand, loam, clay. Same magnification frame; leader lines point to grains and gaps. Particle sizes schematic, not to scale.",
+        "labels": [
+          "Sand: large grains",
+          "Wide pores",
+          "Loam: mixed sizes",
+          "Medium pores",
+          "Clay: tiny particles",
+          "Very fine pores"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Smaller particles leave narrower gaps (schematic, not to scale).",
+        "alt": "Magnified cross-sections of sand, loam and clay showing wide gaps in sand, mixed gaps in loam and very narrow gaps in clay.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it03.v1",
+      "unit_id": "ch02.it03",
+      "chapter_index": 2,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_water_the_field_as_a_leaky_bucket/03_growth_costs_water_leaves_and_bare_soil.md",
+      "attachment_rel_base": "chapters/02_water_the_field_as_a_leaky_bucket/Attachments/ch02_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one open leaf pore is a shared path for carbon dioxide entering and water vapour leaving.",
+        "subject": "Simplified cross-section of a leaf with a waxy outer skin, one open pore on the underside, an internal air space and moist cells around it. One arrow goes in through the pore and a visibly thicker arrow comes out through the same pore.",
+        "composition_notes": "Large single pore at lower centre. Direct leader lines to each labelled part. Incoming and outgoing arrows side by side in the pore opening, outgoing arrow thicker. No numbers or formulas.",
+        "labels": [
+          "Waxy skin",
+          "Open pore",
+          "Wet cell surfaces",
+          "Carbon dioxide in",
+          "Water vapour out"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One opening, two flows: opening the pore for carbon dioxide also lets water vapour out.",
+        "alt": "Leaf cross-section showing carbon dioxide entering an open pore while water vapour leaves through the same pore from moist internal cells.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it05.v1",
+      "unit_id": "ch02.it05",
+      "chapter_index": 2,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_water_the_field_as_a_leaky_bucket/05_when_the_bucket_runs_low_timing_and_lost_yield.md",
+      "attachment_rel_base": "chapters/02_water_the_field_as_a_leaky_bucket/Attachments/ch02_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a dry spell at flowering leaves kernels permanently missing, unlike an earlier dry spell.",
+        "subject": "Two husked maize ears side by side. The left ear has nearly complete rows of kernels. The right ear has large bare patches where kernels never formed, especially toward the tip.",
+        "composition_notes": "Equal scale and viewpoint. Direct leader lines to the kernels on the left ear and the bare patches on the right ear. Plain background.",
+        "labels": [
+          "Early dry spell",
+          "Flowering dry spell",
+          "Filled kernels",
+          "Missing kernels"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Illustrative contrast: rain after flowering cannot create kernels that were never set.",
+        "alt": "Two maize ears. The one from a season with an early dry spell has full rows; the one stressed at flowering has bare gaps.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it06.v1",
+      "unit_id": "ch02.it06",
+      "chapter_index": 2,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_water_the_field_as_a_leaky_bucket/06_flood_or_drip_where_does_each_litre_end_up.md",
+      "attachment_rel_base": "chapters/02_water_the_field_as_a_leaky_bucket/Attachments/ch02_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that flood and drip send water to the same kinds of destinations in different shares, and that some of the water leaving a field can return to a river.",
+        "subject": "Two matched side-by-side field cross-sections with the same crop, same soil and same river at the outer edge. Left field is flood irrigated: a shallow sheet of water covers the soil, with strong evaporation from the wet surface, some water running off the low end, and considerable seepage below the roots drifting toward the river. Right field is drip irrigated: a pipe with small outlets wets compact patches around the roots, with strong movement up through leaves, little evaporation, and very little seepage below the roots.",
+        "composition_notes": "Identical framing and scale in both panels, titled Flood and Drip. Use direct leader lines. Arrow thickness shows relative size only, with no numbers. Show underground seepage as arrows moving toward the river, without drawing any underground water-level line. Drip must still show small evaporation and seepage, not zero.",
+        "labels": [
+          "Up through crop leaves",
+          "Evaporates without helping crop",
+          "Runs off surface",
+          "Seeps below roots",
+          "Back to river"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same field, two methods: drip shrinks evaporation and also shrinks the water that finds its way back.",
+        "alt": "Side-by-side cross-sections of flood and drip irrigated fields. Arrows show water rising through crop leaves, evaporating from soil, running off, and seeping below roots toward a river. Flood has larger evaporation, runoff and seepage arrows than drip.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_nitrogen_the_shortest_stave/01_pale_leaves_after_good_rain_finding_the_limit.md",
+      "attachment_rel_base": "chapters/03_nitrogen_the_shortest_stave/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the shortest stave alone sets how high the barrel can fill, and that the next-shortest stave would set it after a repair.",
+        "subject": "A wooden barrel with four prominent front staves of clearly unequal height, filled with an amber liquid that stands for harvest and spills over the shortest stave. From shortest to tallest the staves are Nitrogen, Phosphorus, Water, Potassium.",
+        "composition_notes": "Front view, slightly from above so the liquid surface is visible. The amber liquid is level with the top of the Nitrogen stave and visibly pours over it. The Phosphorus stave is the next shortest, then Water, then Potassium. Direct leader lines to each of the four staves and one to the liquid surface. Plain background, no numbers, no other objects.",
+        "labels": [
+          "Nitrogen",
+          "Phosphorus",
+          "Water",
+          "Potassium",
+          "Harvest level"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "The shortest stave sets the harvest level. Raise it, and the next-shortest takes over.",
+        "alt": "A barrel with four staves of different heights. Amber liquid, representing harvest, spills over the shortest stave, Nitrogen. Phosphorus is next shortest, then Water, then Potassium.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_nitrogen_the_shortest_stave/02_where_a_crops_nitrogen_comes_from.md",
+      "attachment_rel_base": "chapters/03_nitrogen_the_shortest_stave/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that bacteria inside legume root nodules, not the leaves, convert nitrogen gas in soil air into a form the plant can use.",
+        "subject": "Cutaway of a bean plant in soil, showing roots with small rounded nodules, and one magnified inset of a nodule containing bacteria",
+        "composition_notes": "Soil cross-section with the plant above ground. Leader lines to air pockets in the soil, one nodule, bacteria in the inset, a downward arrow along the stem for sugar, and an arrow from nodule into root for usable nitrogen.",
+        "labels": [
+          "Nitrogen gas in soil air",
+          "Root nodule",
+          "Bacteria inside nodule",
+          "Sugar from leaves",
+          "Usable nitrogen to plant"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "A trade inside the root: the plant pays sugar, the bacteria supply usable nitrogen.",
+        "alt": "A bean plant with its roots in soil. A magnified root nodule shows bacteria taking nitrogen gas from soil air, receiving sugar from the leaves and passing usable nitrogen to the plant.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it06.v1",
+      "unit_id": "ch03.it06",
+      "chapter_index": 3,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_nitrogen_the_shortest_stave/06_four_exits_how_nitrogen_escapes_a_field.md",
+      "attachment_rel_base": "chapters/03_nitrogen_the_shortest_stave/Attachments/ch03_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each nitrogen exit has its own direction and place in one field after heavy rain.",
+        "subject": "Cross-section of a farm field after heavy rain: freshly fertilised soil surface, crop roots, a flat sandy section above a water table tapped by a household well, a low flooded patch, and a sloping edge leading down to a stream.",
+        "composition_notes": "Side view cutaway. Downward arrow through the sandy section to the water table and well. Upward arrow from the drier fertilised surface into the air. Bubbles rising from the flooded low patch. Surface arrow running down the slope into the stream. One direct leader line per label, no other text.",
+        "labels": [
+          "Leaching toward well",
+          "Ammonia to air",
+          "Gases from waterlogged patch",
+          "Runoff into stream",
+          "Water table"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Down, up, out of the soggy patch, and off the slope: four exits with different victims.",
+        "alt": "Field cross-section showing nitrogen moving down to groundwater and a well, up into the air as ammonia, out of a flooded patch as gases, and down a slope into a stream.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it07.v1",
+      "unit_id": "ch03.it07",
+      "chapter_index": 3,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_nitrogen_the_shortest_stave/07_cutting_losses_without_cutting_harvest.md",
+      "attachment_rel_base": "chapters/03_nitrogen_the_shortest_stave/Attachments/ch03_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how the position of fertilizer in the soil changes its exposure to air loss and rain runoff.",
+        "subject": "Two side-by-side soil cross-sections of a young maize row: on the left, fertilizer granules scattered on the surface with gas rising and rainwater carrying granules sideways; on the right, granules in a narrow buried strip beside and slightly below the seed, covered by soil.",
+        "composition_notes": "Equal-sized left and right panels with the same soil surface line and seedling. Direct leader lines to labeled parts. The buried strip sits a short distance from the seed, not touching it.",
+        "labels": [
+          "Broadcast on surface",
+          "Ammonia gas escapes",
+          "Rain carries it off",
+          "Banded below surface",
+          "Seed row",
+          "Soil surface"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same fertilizer, different exposure: on the surface versus banded beneath it.",
+        "alt": "Side-by-side soil cross-sections. Surface-scattered fertilizer loses gas to air and washes away in rain. Banded fertilizer sits covered beside the seed row.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_soil_the_slow_stock_under_every_harvest/01_the_dust_bowl_ledger_losing_soil_faster_than_it_forms.md",
+      "attachment_rel_base": "chapters/04_soil_the_slow_stock_under_every_harvest/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how ground cover stops raindrops and slows runoff on the same slope.",
+        "subject": "Two side-by-side cross-sections of identical sloping ground in the same rain: left is bare soil, right is covered with grass and stubble with roots.",
+        "composition_notes": "Identical slope angle and rainfall in both panels. Left: drops splash grains upward, brown muddy water runs fast downhill through a small channel. Right: drops break on leaves, clearer water moves slowly and some soaks in. Direct leader lines to labels.",
+        "labels": [
+          "Bare soil",
+          "Raindrop splash",
+          "Muddy runoff",
+          "Ground cover",
+          "Water soaking in"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same rain and slope: cover takes the hit and slows the water.",
+        "alt": "Bare slope with splashing grains and muddy channelled runoff, beside a covered slope where leaves catch drops and water soaks in.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_soil_the_slow_stock_under_every_harvest/02_organic_matter_the_soils_sponge_and_pantry.md",
+      "attachment_rel_base": "chapters/04_soil_the_slow_stock_under_every_harvest/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how crumbs and channels let rain enter, while broken-down grains seal the surface and cause runoff.",
+        "subject": "Two side-by-side vertical cutaways of sloping soil in identical rain. Left: rounded crumbs with gaps between them, a worm burrow and an old root channel carrying water downward. Right: fine loose grains packed under a thin sealed surface layer, with muddy water flowing downslope.",
+        "composition_notes": "Equal-sized panels with the same slope and rainfall. Direct leader lines to labeled parts. No numbers inside the image.",
+        "labels": [
+          "Crumb",
+          "Channel",
+          "Water soaking in",
+          "Surface crust",
+          "Runoff carrying soil"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same rain, same slope: surface structure decides how much water gets in.",
+        "alt": "Left soil has crumbs and channels, and rain soaks downward. Right soil has a sealed surface crust, and muddy water runs off downhill.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_soil_the_slow_stock_under_every_harvest/03_to_plough_or_not_tillage_and_what_it_trades.md",
+      "attachment_rel_base": "chapters/04_soil_the_slow_stock_under_every_harvest/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how residue cover changes what a storm does to sloping soil compared with a bare ploughed surface.",
+        "subject": "Two side-by-side cutaway blocks of the same gentle hillside during heavy rain. Left block is freshly ploughed and bare, with raindrops shattering soil crumbs and muddy water flowing downhill. Right block is unploughed, covered in flat crop stalks, with mostly clear water soaking down through narrow vertical channels.",
+        "composition_notes": "Same slope angle and same rain on both halves. Direct leader lines from each label to its part.",
+        "labels": [
+          "Bare ploughed surface",
+          "Broken soil crumbs",
+          "Runoff carrying soil",
+          "Residue cover",
+          "Intact channels"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same slope, same storm: the cover changes where the water and soil go.",
+        "alt": "Side-by-side hillside cutaways. The bare ploughed side loses muddy runoff downhill. The residue-covered side lets more water soak in through soil channels.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_soil_the_slow_stock_under_every_harvest/04_salt_left_behind_the_irrigation_trap.md",
+      "attachment_rel_base": "chapters/04_soil_the_slow_stock_under_every_harvest/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how a water table rising under irrigation brings water and salt up to the roots and surface over time.",
+        "subject": "Three side-by-side cross-sections of the same irrigated crop field at successive times. Panel 1: healthy crop, water table far below the roots, irrigation water soaking downward. Panel 2: water table higher, just below the roots, thin arrows showing water moving up through soil. Panel 3: water table in the root zone, weak sparse plants, vapour rising from the surface and a white salt crust on top.",
+        "composition_notes": "Left-to-right time sequence with identical ground level and depth in all panels so the water table visibly climbs. Blue arrows for liquid water, pale upward arrows for vapour, white specks for salt. Direct leader lines to labelled parts. No numbers.",
+        "labels": [
+          "Irrigation water",
+          "Root zone",
+          "Rising water table",
+          "Wicking upward",
+          "Vapour leaves, salt stays",
+          "Salt crust"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Over the years the water table climbs, water wicks up, and evaporation leaves salt behind.",
+        "alt": "Three soil cross-sections over time. The water table rises from deep below a healthy crop into the root zone, water moves upward and evaporates, and a white salt crust forms above weakened plants.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it05.v1",
+      "unit_id": "ch04.it05",
+      "chapter_index": 4,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_soil_the_slow_stock_under_every_harvest/05_quiet_damage_compaction_and_acidity.md",
+      "attachment_rel_base": "chapters/04_soil_the_slow_stock_under_every_harvest/Attachments/ch04_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how compaction and acidity each limit the soil that crop roots can use.",
+        "subject": "Three side-by-side soil cross-sections under identical crop plants: open soil with deep branching roots; soil with a dense squeezed layer below the surface where roots bend sideways; acid soil where roots are short, thick and stubby.",
+        "composition_notes": "Three equal panels with the same ground line and depth. Direct leader lines to the labeled root features. No numbers.",
+        "labels": [
+          "Deep roots",
+          "Dense layer",
+          "Roots turn sideways",
+          "Acid soil",
+          "Stubby root tips"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same rain, same fertilizer, different reach.",
+        "alt": "Three soil profiles. In the first, roots grow deep. In the second, roots bend sideways above a dense layer. In the third, roots in acid soil are short and stubby.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it03.v1",
+      "unit_id": "ch05.it03",
+      "chapter_index": 5,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_farming_claims_count_the_whole_system/03_the_local_tomato_when_food_miles_matter_and_when_they_do_not.md",
+      "attachment_rel_base": "chapters/05_farming_claims_count_the_whole_system/Attachments/ch05_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that energy is spent both in growing and in moving food, so distance alone cannot rank two supplies.",
+        "subject": "Two routes delivering identical crates of tomatoes to one town market. Top route: a glass greenhouse near town on a cold, snowy winter day, with a fuel-burning boiler heating it, then a very short truck trip. Bottom route: a distant sunny open-air tomato field in a warm climate, then a long chilled truck journey across a wide landscape.",
+        "composition_notes": "Two horizontal lanes stacked, both ending at the same market crate on the right. The top road is visibly very short and the bottom road very long. Show energy use plainly: flame and exhaust at the boiler, small exhaust on each truck, sun over the field. Direct leader lines to labels. No numbers, formulas or charts.",
+        "labels": [
+          "Heated greenhouse near town",
+          "Fuel burned for heat",
+          "Short truck trip",
+          "Distant open field",
+          "Free warmth from sun",
+          "Long chilled truck haul"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same tomato, two routes: count the energy at every step, not only the length of the road.",
+        "alt": "Upper route: a winter greenhouse warmed by a fuel boiler, followed by a short truck trip to market. Lower route: a sunny open field far away, followed by a long chilled truck journey to the same market.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_farming_claims_count_the_whole_system/05_sparing_or_sharing_two_ways_to_arrange_a_landscape.md",
+      "attachment_rel_base": "chapters/05_farming_claims_count_the_whole_system/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same harvest from the same region can come from two different spatial arrangements of farmland and habitat.",
+        "subject": "Two aerial plan views of one identical rural region with the same outline and river. Left: half the area is uniform, densely planted rectangular crop blocks and the other half is one large unbroken forest reserve. Right: the whole area is a patchwork of smaller crop fields interleaved with hedgerows, scattered trees and small ponds, with no large forest block.",
+        "composition_notes": "Side-by-side top-down panels at identical scale. Split the left panel into equal halves with a clear boundary. Leader lines point to the intensive fields, the intact reserve and the wildlife-friendly fields. A shared heading spans both panels. No numbers, no animals drawn large, no decorative sky or horizon.",
+        "labels": [
+          "Land sparing",
+          "Land sharing",
+          "Intensive fields",
+          "Intact reserve",
+          "Wildlife-friendly fields",
+          "Same total harvest"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One region, one harvest, two arrangements: concentrate the farming or spread it out.",
+        "alt": "Two top-down views of the same region. In the sparing view, intensive crop blocks fill half and an intact forest reserve fills the other half. In the sharing view, small fields mixed with hedges, trees and ponds cover the whole region.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it06.v1",
+      "unit_id": "ch05.it06",
+      "chapter_index": 5,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_farming_claims_count_the_whole_system/06_can_soil_store_it_all_testing_carbonfarming_promises.md",
+      "attachment_rel_base": "chapters/05_farming_claims_count_the_whole_system/Attachments/ch05_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a larger inflow raises the level only until the growing leak matches it.",
+        "subject": "Two side-by-side cutaway water tanks with identical holes near the bottom. Left tank has a thin tap stream, a low steady water level and a weak leak jet. Right tank has a thicker tap stream, a higher steady water level and a stronger leak jet.",
+        "composition_notes": "Same tank size on both sides, direct leader lines to parts, and both water levels well below the rim.",
+        "labels": [
+          "Carbon in",
+          "Stored carbon",
+          "Decomposer loss",
+          "Old level",
+          "New level"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "More inflow gives a higher resting level, not a tank that fills forever.",
+        "alt": "Two leaking tanks: the one with the stronger tap settles at a higher level and leaks faster.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_commodity_markets_why_food_prices_jump/02_why_a_small_shortfall_makes_a_big_price_jump.md",
+      "attachment_rel_base": "chapters/06_commodity_markets_why_food_prices_jump/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that losing one seat is harmless when spares exist but sets off a scramble among all players when there are none.",
+        "subject": "Two side-by-side games of musical chairs in which every chair is a plump sack of grain. Left game: one sack has been removed, but several spare sacks are stacked nearby and players stroll calmly. Right game: one sack has been removed, no spares exist, and all players rush and jostle for the remaining sacks.",
+        "composition_notes": "Two equal panels with the same number of players and the same single missing sack, marked by an empty dashed outline. Only the spare stack and the players' behaviour differ. Short leader lines to labels.",
+        "labels": [
+          "Spare sacks: calm",
+          "No spares: scramble",
+          "One sack missing",
+          "Players: buyers' needs"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The same missing sack causes calm or a scramble, depending on whether spares exist.",
+        "alt": "Two games of musical chairs using grain sacks as seats. Both have lost one sack. The game with spare sacks is calm; the game without spares has every player scrambling.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it05.v1",
+      "unit_id": "ch06.it05",
+      "chapter_index": 6,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_commodity_markets_why_food_prices_jump/05_2010_and_2022_drought_war_and_costly_fertilizer.md",
+      "attachment_rel_base": "chapters/06_commodity_markets_why_food_prices_jump/Attachments/ch06_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast grain that was never grown with grain that was grown but cannot reach buyers.",
+        "subject": "Two side-by-side scenes. Left: a drought-scorched wheat field with cracked soil, sparse short stalks and a nearly empty grain cart. Right: a port with full grain silos and loaded cargo ships tied up behind a closed harbour entrance.",
+        "composition_notes": "Equal halves separated by a clear vertical divider, same viewpoint and lighting. Direct leader lines from each label to the field, the full silos and the closed harbour entrance. No national flags, no combat imagery, no numbers.",
+        "labels": [
+          "Never grown",
+          "Grown but stuck",
+          "Failed crop",
+          "Full silos",
+          "Route closed"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Both scenes leave buyers short. Only the right-hand one has grain waiting to move.",
+        "alt": "Split picture: on the left a parched, thin wheat field; on the right full silos and loaded ships unable to leave a closed harbour.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it06.v1",
+      "unit_id": "ch06.it06",
+      "chapter_index": 6,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_commodity_markets_why_food_prices_jump/06_food_feed_or_fuel_energy_policy_bids_for_grain.md",
+      "attachment_rel_base": "chapters/06_commodity_markets_why_food_prices_jump/Attachments/ch06_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that maize entering an ethanol plant returns only part of its weight to animal feed.",
+        "subject": "A sack of maize grain entering an ethanol plant with three outputs: a fuel tank, a plume of gas, and a pile of animal feed with an arrow leading to a cattle trough.",
+        "composition_notes": "Left-to-right flow with three outgoing arrows of similar width. A return arrow curves from the feed pile to the trough. Direct leader lines to each label.",
+        "labels": [
+          "1 tonne maize",
+          "Fuel ethanol",
+          "Carbon dioxide gas",
+          "Feed: about 0.3 tonne",
+          "Back to livestock"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Only the feed portion, roughly 0.3 tonne per tonne of maize, returns to the food system.",
+        "alt": "Maize enters an ethanol plant and splits into fuel, carbon dioxide and a smaller pile of animal feed that goes back to cattle.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_subsidies_follow_the_incentive_to_the_field/01_free_pumping_power_in_punjab_a_sinking_water_table.md",
+      "attachment_rel_base": "chapters/07_subsidies_follow_the_incentive_to_the_field/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that pumping at the surface can draw down a shared underground water table and strand shallower wells.",
+        "subject": "A cutaway view of flat farmland. Above ground, electric pumps pour water into flooded green rice paddies. Below ground, water-soaked sandy soil with a dashed line marking an earlier, higher water table and a solid water surface much lower. A neighbouring older shallow well ends above the present water level and is dry. A newer, deeper bore reaches the water. Small downward arrows under the paddy show part of the water seeping back.",
+        "composition_notes": "Side-on cross-section, surface in the upper third, underground in the lower two thirds. Old shallow well on the right, deeper working bore on the left. Direct leader lines from each label to its part. Vertical scale is illustrative, no numbers.",
+        "labels": [
+          "Free-power pump",
+          "Flooded rice paddy",
+          "Some water seeps back",
+          "Old water table",
+          "Water table now",
+          "Old dry well",
+          "Deeper new bore"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Water pumped up is only partly returned; when the balance stays negative, the table sinks past older wells. Not to scale.",
+        "alt": "Cross-section of rice paddies fed by pumps, with the water table lowered from an earlier level, leaving a shallow well dry while a deeper bore still reaches water.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_subsidies_follow_the_incentive_to_the_field/02_cheap_fertilizer_in_malawi_and_on_the_north_china_plain.md",
+      "attachment_rel_base": "chapters/07_subsidies_follow_the_incentive_to_the_field/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same added sack of nitrogen fertilizer has different physical outcomes depending on how much nitrogen the field already has.",
+        "subject": "Two matched maize fields, each receiving one identical fertilizer sack. Left: a pale, yellowish, thin crop that is turning greener and fuller. Right: an already dark green, dense crop that looks no different after the sack, with excess nitrogen carried by water into a neighbouring stream and down into the soil.",
+        "composition_notes": "Side-by-side panels with the same camera angle, field size and sack size. Left panel arrow goes from soil up into plants. Right panel arrows go from soil down and sideways to a stream. Show dissolved nitrogen only as arrows, not as coloured or foaming water. Direct leader lines to labels.",
+        "labels": [
+          "Nitrogen-starved field",
+          "Nitrogen-saturated field",
+          "Same extra sack",
+          "Crop greens up",
+          "Excess leaves field",
+          "Stream"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same sack, different starting point. Runoff to the stream is only one of the four exits.",
+        "alt": "Two maize fields receive identical fertilizer sacks. The pale field turns greener as plants take up nitrogen. The already green field barely changes while excess nitrogen moves into the soil and a stream.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_subsidies_follow_the_incentive_to_the_field/04_guarding_the_border_quotas_tariffs_and_rice.md",
+      "attachment_rel_base": "chapters/07_subsidies_follow_the_incentive_to_the_field/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a tariff charges each sack but sets no limit, while a quota stops entry at a fixed count.",
+        "subject": "Two port gates receiving rice trucks. Left gate is an open toll booth collecting a fee per sack while trucks keep passing. Right gate has permit checks and a barrier lowered after a fixed number of trucks, with more trucks waiting outside.",
+        "composition_notes": "Two equal panels side by side with short leader lines from each label to its part. No numbers in the image.",
+        "labels": [
+          "Tariff gate",
+          "Fee per sack",
+          "Quota gate",
+          "Permit needed",
+          "Barrier at cap",
+          "Waiting rice"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A tariff sets the charge; a quota sets the quantity.",
+        "alt": "A toll gate lets every paying rice truck through, beside a permit gate whose barrier has closed while more trucks wait.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it07.v1",
+      "unit_id": "ch07.it07",
+      "chapter_index": 7,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_subsidies_follow_the_incentive_to_the_field/07_subsidy_audit_an_unfamiliar_programme.md",
+      "attachment_rel_base": "chapters/07_subsidies_follow_the_incentive_to_the_field/Attachments/ch07_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same pumped water spread over more drip-irrigated land sends less back to the aquifer, so net drawdown rises.",
+        "subject": "Two side-by-side underground cross-sections of one farm. Left: a small flooded field, a well pumping from an aquifer, a thick arrow of water seeping back down. Right: the same well and same-sized pumping arrow feeding a clearly larger field with drip lines, with a thin arrow seeping back down and thicker upward arrows leaving the crop.",
+        "composition_notes": "Equal pipe thickness for pumping in both panels. Field on the right visibly wider than on the left. Direct leader lines from labels. No numbers.",
+        "labels": [
+          "Same water pumped",
+          "Flooded small field",
+          "Larger drip field",
+          "Large return flow",
+          "Small return flow",
+          "Aquifer"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same pumping, more crop, less water finding its way back down.",
+        "alt": "Before and after farm cross-sections. With drip, equal pumping waters a larger field and much less water seeps back to the aquifer.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_food_security_from_food_existing_to_food_eaten/01_food_in_the_stalls_hunger_in_the_villages_bengal_1943.md",
+      "attachment_rel_base": "chapters/08_food_security_from_food_existing_to_food_eaten/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that rice can be plainly present while a labourer's day's pay commands only a small part of what it once did.",
+        "subject": "A rural Bengal market in 1943: a grain stall well stocked with sacks and baskets of rice, and in front of it a landless labourer with a partner and two children. The labourer holds a few coins. On the stall's hand scale sits a small heap of rice, with a faint dashed outline around it showing the much larger heap the same work once bought. The family is drawn with dignity, with no graphic suffering.",
+        "composition_notes": "Side view. Full stall fills the right half, family stands on the left, scale and small heap at the centre as the focal point. Short leader lines from each label to its object. No numbers, prices or signboard text in the image.",
+        "labels": [
+          "Rice still on sale",
+          "One day's pay",
+          "What it buys now",
+          "What it bought before",
+          "Landless labouring family"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The rice is there. The family's claim on it has shrunk. (An illustrative reconstruction, not a historical photograph.)",
+        "alt": "A family with a few coins stands before a well-stocked rice stall; the small heap on the scale sits inside a dashed outline of a much larger heap.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it04.v1",
+      "unit_id": "ch08.it04",
+      "chapter_index": 8,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_food_security_from_food_existing_to_food_eaten/04_field_to_mouth_losses_and_lastmile_chokepoints.md",
+      "attachment_rel_base": "chapters/08_food_security_from_food_existing_to_food_eaten/Attachments/ch08_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that leaks remove food along the way while a narrow point limits how much can pass.",
+        "subject": "A single garden hose running left to right from a tap to a bucket, with two leaking holes in the first half and one tight pinch close to the bucket.",
+        "composition_notes": "Side view, one continuous hose, water visibly spraying from both holes, flow clearly thinner after the pinch, direct leader lines to each labeled part, plain background.",
+        "labels": [
+          "Tap: harvest",
+          "Leak: storage loss",
+          "Leak: transport loss",
+          "Pinch: last-mile chokepoint",
+          "Bucket: eaters"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Leaks lose food; a pinch holds it back.",
+        "alt": "A hose from a tap to a bucket, with two leaks and a pinch near the bucket.",
+        "style_ref": null
+      }
+    }
+  ]
+}

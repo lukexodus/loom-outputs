@@ -1,0 +1,324 @@
+{
+  "topic": "env_02_agriculture_land_food_systems",
+  "label": "Env 02 - Agriculture, Land & Food Systems",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Tools for Reading a Food System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Amounts per something: units and rates"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Compared with what? Percentages and fair comparisons"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rain on a field: hectares, millimetres and cubic metres"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What is in a harvest: tonnes, food energy and protein"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The field as a bank account: stocks and flows"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Loops, delays and bottlenecks"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Who can reach what: supply networks"
+        },
+        {
+          "item_index": 8,
+          "item_title": "First script: name a quantity and compute with it"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Stepping a stock through time in code"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Reading curves: when more input gives less extra"
+        },
+        {
+          "item_index": 11,
+          "item_title": "Price, cost and margin: just enough market vocabulary"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Land and Yield: Every Harvest Takes Up Ground",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A 2008 puzzle: a record rice harvest, a tripled price"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Same extra harvest: more field, or more from each field"
+        },
+        {
+          "item_index": 3,
+          "item_title": "How much land feeds a town?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The leak in the middle: crops fed to animals"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What was there before the field"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Two scoreboards: per hectare or per tonne"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Why real fields fall short: the yield gap"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Water: The Field as a Leaky Bucket",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same rain, one crop wilts first"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Sand, loam and clay: what sets the size of the bucket"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Growth costs water: leaves and bare soil"
+        },
+        {
+          "item_index": 4,
+          "item_title": "The daily water ledger"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When the bucket runs low: timing and lost yield"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Flood or drip: where does each litre end up?"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Pumping faster than rain refills"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Nitrogen: The Shortest Stave",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Pale leaves after good rain: finding the limit"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Where a crop's nitrogen comes from"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Bread from air: fertilizer and its energy bill"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Each extra sack adds less"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The field's nitrogen ledger"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Four exits: how nitrogen escapes a field"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Cutting losses without cutting harvest"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Soil: The Slow Stock Under Every Harvest",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Dust Bowl ledger: losing soil faster than it forms"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Organic matter: the soil's sponge and pantry"
+        },
+        {
+          "item_index": 3,
+          "item_title": "To plough or not: tillage and what it trades"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Salt left behind: the irrigation trap"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Quiet damage: compaction and acidity"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Mining or building: who has a reason to care for soil"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Farming Claims: Count the Whole System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of a green claim"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Drawing the box: from fertilizer plant to fork"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The local tomato: when food miles matter and when they do not"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Switching off synthetic fertilizer: Sri Lanka, 2021"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Sparing or sharing: two ways to arrange a landscape"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Can soil store it all? Testing carbon-farming promises"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Claim audit: a verdict on an unseen farming claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Commodity Markets: Why Food Prices Jump",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One harvest must last a year: grain stocks"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why a small shortfall makes a big price jump"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Plant now, sell months later"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Back to 2008: how a rice panic builds"
+        },
+        {
+          "item_index": 5,
+          "item_title": "2010 and 2022: drought, war and costly fertilizer"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Food, feed or fuel: energy policy bids for grain"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Futures and the speculation argument"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Subsidies: Follow the Incentive to the Field",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Free pumping power in Punjab, a sinking water table"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cheap fertilizer in Malawi and on the North China Plain"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Price floors and butter mountains"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Guarding the border: quotas, tariffs and rice"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Paying without steering? Payments, insurance and green strings"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Who actually keeps the money?"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Subsidy audit: an unfamiliar programme"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Food Security: From Food Existing to Food Eaten",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Food in the stalls, hunger in the villages: Bengal, 1943"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Four tests of food security"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When prices spike, who goes hungry?"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Field to mouth: losses and last-mile chokepoints"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Responding: grain, cash or open borders"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnosing a crisis you have not seen"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: one dossier, three judgments"
+        }
+      ]
+    }
+  ]
+}

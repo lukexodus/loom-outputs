@@ -1,0 +1,1821 @@
+{
+  "schema_version": 2,
+  "topic": "Env 02 - Agriculture, Land & Food Systems",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen food-security crisis, agricultural subsidy, or sustainable-farming claim, evaluate soil/water/nitrogen physics, yield trade-offs, and commodity-market incentives unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Arithmetic with whole numbers, decimals and fractions",
+    "Rearranging a single equation with one unknown",
+    "Basic computer use (typing, saving and opening a file)",
+    "Everyday familiarity with food, farming and buying things"
+  ],
+  "pretraining_gaps": [
+    "Units, rates and unit cancellation",
+    "Percentage change, baselines and fair comparison",
+    "Area, water depth and volume",
+    "Food mass, food energy and protein",
+    "Stocks, flows and mass balance",
+    "Feedback, delay and bottlenecks",
+    "Supply networks and chokepoints",
+    "Writing variables, expressions and loops in code",
+    "Reading response curves and diminishing returns",
+    "Price, cost and margin"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Tools for Reading a Food System",
+      "summary": "Before judging any farming claim, the learner must count amounts, track what flows in and out, write a small script and compare fairly.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Amounts per something: units and rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Arithmetic with whole numbers, decimals and fractions"
+          ],
+          "concepts_introduced": [
+            "Unit",
+            "Rate (amount per something)",
+            "Unit-cancellation check"
+          ],
+          "target_mental_model": "Combines quantities such as tonnes per hectare and hectares, and rejects a wrong formula because its units do not cancel.",
+          "likely_misconceptions": [
+            "A number means something without its unit",
+            "Multiplying and dividing are interchangeable if the answer looks plausible"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Compared with what? Percentages and fair comparisons",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Percentage change",
+            "Baseline",
+            "Other things changing at the same time"
+          ],
+          "target_mental_model": "States a change against a named baseline and lists what else changed before crediting a single cause.",
+          "likely_misconceptions": [
+            "A 50% fall followed by a 50% rise returns to the start",
+            "If one thing followed another, the first caused it"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Rain on a field: hectares, millimetres and cubic metres",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Hectare",
+            "Water depth in millimetres",
+            "Volume as depth times area"
+          ],
+          "target_mental_model": "Derives that 1 mm over 1 hectare is 10 cubic metres and turns any rainfall or irrigation depth into a volume.",
+          "likely_misconceptions": [
+            "A rainfall figure in millimetres is a total volume regardless of field size"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "What is in a harvest: tonnes, food energy and protein",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Tonne",
+            "Kilocalorie as food energy",
+            "Protein"
+          ],
+          "target_mental_model": "Turns a harvest in tonnes into roughly how many person-days of food energy it holds.",
+          "likely_misconceptions": [
+            "Equal weights of different foods feed people equally"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "The field as a bank account: stocks and flows",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Stock",
+            "Flow",
+            "Mass balance (change = in − out)"
+          ],
+          "target_mental_model": "Predicts whether a store of water, grain or nutrient rises or falls from its inflows and outflows.",
+          "likely_misconceptions": [
+            "If the inflow is shrinking, the stock must be shrinking",
+            "A large stock can be drawn on indefinitely"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Loops, delays and bottlenecks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Feedback loop",
+            "Delay",
+            "Bottleneck"
+          ],
+          "target_mental_model": "Traces how an action circles back on itself, why a delayed response overshoots, and which single step limits a chain.",
+          "likely_misconceptions": [
+            "Improving any step of a chain improves the output"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Who can reach what: supply networks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Nodes and links",
+            "Chokepoint",
+            "Redundant route"
+          ],
+          "target_mental_model": "Given a sketch of farms, stores, ports and towns, predicts who is cut off when one link fails.",
+          "likely_misconceptions": [
+            "If enough exists somewhere in a network, it reaches everyone"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "First script: name a quantity and compute with it",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Basic computer use (typing, saving and opening a file)"
+          ],
+          "concepts_introduced": [
+            "Variable",
+            "Arithmetic expression",
+            "Running a script and printing output"
+          ],
+          "target_mental_model": "Writes from a blank file a short Python script that computes a harvest from yield and area.",
+          "likely_misconceptions": [
+            "'=' claims two things are equal rather than storing a value"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Stepping a stock through time in code",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Loop",
+            "Update rule",
+            "List of inputs per time step"
+          ],
+          "target_mental_model": "Writes a loop that carries a stock forward day by day and explains each line using the bank-account picture.",
+          "likely_misconceptions": [
+            "Each pass of the loop recomputes from the starting value"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Reading curves: when more input gives less extra",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Axes and data points",
+            "Extra output per extra input",
+            "Diminishing returns"
+          ],
+          "target_mental_model": "From a table or plot, subtracts neighbouring points to find what each added step of input gives and where gains fade.",
+          "likely_misconceptions": [
+            "A rising curve means every step adds as much as the last"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it11",
+          "item_index": 11,
+          "title": "Price, cost and margin: just enough market vocabulary",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday familiarity with food, farming and buying things"
+          ],
+          "concepts_introduced": [
+            "Price per unit",
+            "Revenue and cost",
+            "Margin"
+          ],
+          "target_mental_model": "Works out whether a farmer gains from a choice, given quantity, price and cost.",
+          "likely_misconceptions": [
+            "A bigger harvest always means a bigger profit"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Land and Yield: Every Harvest Takes Up Ground",
+      "summary": "Food demand is met by yield times area, so how hard we farm also decides how much land we farm.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "A 2008 puzzle: a record rice harvest, a tripled price",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it11"
+          ],
+          "concepts_introduced": [
+            "Price spike",
+            "Food grown versus food reaching buyers",
+            "Competing explanations"
+          ],
+          "target_mental_model": "States the puzzle and lists rival explanations with the evidence each would need, holding off on a verdict.",
+          "likely_misconceptions": [
+            "Food gets expensive only when harvests fail"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Same extra harvest: more field, or more from each field",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Yield",
+            "Production = yield × area",
+            "Expansion versus intensification"
+          ],
+          "target_mental_model": "Derives the production identity from what yield means and shows two routes to the same extra tonnes, naming what each uses up.",
+          "likely_misconceptions": [
+            "Growing more food always means farming more land"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two landscapes with the same total harvest: compact high-yield fields beside standing forest, and sprawling low-yield fields where the forest used to be",
+            "why_not_mermaid": "The trade-off is physical area occupied; matched landscapes show the land taken, which arrows cannot."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "How much land feeds a town?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it09",
+            "ch01.it02",
+            "Rearranging a single equation with one unknown"
+          ],
+          "concepts_introduced": [
+            "Food demand from population",
+            "Land requirement (demand ÷ yield)",
+            "Sensitivity to yield"
+          ],
+          "target_mental_model": "Rearranges the production identity into land needed, then writes a script showing how it moves when yield or population changes.",
+          "likely_misconceptions": [
+            "Halving yield raises land need only a little"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "The leak in the middle: crops fed to animals",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Feed conversion loss",
+            "Food, feed and fuel uses of a crop",
+            "Cropland versus grazing-only land"
+          ],
+          "target_mental_model": "Follows calories from field through animal to plate and compares the land behind two diets, treating pasture that cannot grow crops separately.",
+          "likely_misconceptions": [
+            "A calorie of meat costs the same land as a calorie of grain",
+            "All livestock take food away from people"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "What was there before the field",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Land-use change",
+            "Habitat and stored carbon given up",
+            "Displaced production (leakage)"
+          ],
+          "target_mental_model": "Predicts where the missing tonnes get grown when one region produces less, and what that new land gives up.",
+          "likely_misconceptions": [
+            "Producing less here cuts total impact by the same amount",
+            "Unfarmed land costs nothing to convert"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Two scoreboards: per hectare or per tonne",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Impact per hectare",
+            "Impact per tonne",
+            "Total footprint for a fixed demand"
+          ],
+          "target_mental_model": "Derives impact per tonne as impact per hectare ÷ yield, then builds one case where a gentler field gives a larger total footprint and one where it does not.",
+          "likely_misconceptions": [
+            "Lower-input farming automatically lowers the total ecological footprint",
+            "Higher yield always means a smaller footprint"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Why real fields fall short: the yield gap",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Potential yield",
+            "Actual yield",
+            "Yield gap"
+          ],
+          "target_mental_model": "Reads a gap as a sign that something is limiting and names water, nutrients or soil as suspects to test.",
+          "likely_misconceptions": [
+            "Any farm can reach record yields by adding more inputs"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Water: The Field as a Leaky Bucket",
+      "summary": "A crop grows only while its root-zone store can meet what the air pulls out, so yield follows the soil-water ledger.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Same rain, one crop wilts first",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Field capacity",
+            "Wilting point",
+            "Plant-available water"
+          ],
+          "target_mental_model": "Pictures the root zone as a store that drains above one level and is locked away below another, and computes the usable depth between.",
+          "likely_misconceptions": [
+            "All the water in moist soil is available to roots",
+            "Rain on an already full soil is saved for later"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Cutaway of a root zone as a layered store: water that drains away, water roots can take, and water held too tightly to use",
+            "why_not_mermaid": "The idea is levels inside a physical volume around roots, which a node-and-arrow graph cannot represent."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Sand, loam and clay: what sets the size of the bucket",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Soil texture",
+            "Pore size",
+            "Water-holding capacity"
+          ],
+          "target_mental_model": "Predicts from pore size which soil runs dry first and which drains slowest.",
+          "likely_misconceptions": [
+            "Clay holds the most water, so it always gives crops the most"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Growth costs water: leaves and bare soil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Transpiration through leaf pores",
+            "Soil evaporation",
+            "Crop water use (the two combined)"
+          ],
+          "target_mental_model": "Explains why a leaf loses water while taking in carbon dioxide, and which losses a farmer can and cannot cut.",
+          "likely_misconceptions": [
+            "Plants keep most of the water they take up"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "The daily water ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Root-zone water balance",
+            "Runoff",
+            "Deep drainage"
+          ],
+          "target_mental_model": "Derives storage change = rain + irrigation − crop water use − runoff − drainage and writes a daily loop that flags dry days.",
+          "likely_misconceptions": [
+            "All rain that lands on a field is used by the crop"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "When the bucket runs low: timing and lost yield",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it07",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Water stress",
+            "Sensitive growth stage",
+            "Harvest per unit of water"
+          ],
+          "target_mental_model": "Given two seasons with equal total rain, predicts which loses more yield and why.",
+          "likely_misconceptions": [
+            "Only a season's total rainfall matters"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Flood or drip: where does each litre end up?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Water withdrawn versus water consumed",
+            "Irrigation efficiency",
+            "Return flow"
+          ],
+          "target_mental_model": "Follows each withdrawn unit to crop, air, or back to rivers and underground water, and tests whether a water-saving upgrade saves water for downstream users.",
+          "likely_misconceptions": [
+            "More efficient irrigation always leaves more water for everyone else"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Flood-irrigated and drip-irrigated field cross-sections showing where water goes: into the crop, into the air, or seeping back for downstream users",
+            "why_not_mermaid": "Where water physically lands and seeps is the whole point, and matched cross-sections show it directly."
+          }
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Pumping faster than rain refills",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it11",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Aquifer and water table",
+            "Recharge versus pumping",
+            "Pumping cost rising with depth"
+          ],
+          "target_mental_model": "Predicts the water table's path and the farmer's costs when pumping exceeds recharge.",
+          "likely_misconceptions": [
+            "Groundwater refills every rainy season"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Nitrogen: The Shortest Stave",
+      "summary": "Yield is capped by the scarcest requirement, and nitrogen is often it: costly to make and easy to lose.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Pale leaves after good rain: finding the limit",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Limiting factor",
+            "Nutrient deficiency (nitrogen, phosphorus, potassium)",
+            "Shifting bottleneck"
+          ],
+          "target_mental_model": "Predicts whether more water or more of a nutrient will raise yield by asking which is scarcest now and which comes next.",
+          "likely_misconceptions": [
+            "Adding more of any input raises yield"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A barrel with staves of unequal height labelled water, nitrogen, phosphorus and potassium, holding water only up to the shortest stave",
+            "why_not_mermaid": "The analogy works through a physical water line capped by one stave, which boxes and arrows cannot enact."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Where a crop's nitrogen comes from",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Nitrogen as a building block of protein",
+            "Release from decaying organic matter (mineralisation)",
+            "Fixation by bacteria on legume roots"
+          ],
+          "target_mental_model": "Names each supply route into a field and what limits how fast it delivers.",
+          "likely_misconceptions": [
+            "Crops take nitrogen gas straight from the air"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Bread from air: fertilizer and its energy bill",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Synthetic ammonia (Haber-Bosch)",
+            "Fossil fuel as feedstock and heat",
+            "Energy-to-fertilizer price link"
+          ],
+          "target_mental_model": "Predicts what a jump in gas prices does to fertilizer cost and farm margins.",
+          "likely_misconceptions": [
+            "Nitrogen fertilizer is mined from the ground"
+          ],
+          "spiral_links": [
+            "ch00.it11"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Each extra sack adds less",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch00.it11",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Yield response curve",
+            "Value of extra harvest versus cost of extra input",
+            "Most profitable rate"
+          ],
+          "target_mental_model": "Builds a step table, derives the rate where one more sack stops paying for itself, and shows how it shifts with prices.",
+          "likely_misconceptions": [
+            "The best fertilizer rate is the one giving the highest yield"
+          ],
+          "spiral_links": [
+            "ch00.it10"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The field's nitrogen ledger",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Nitrogen budget",
+            "Nitrogen use efficiency (out ÷ in)",
+            "Surplus versus soil mining"
+          ],
+          "target_mental_model": "Derives surplus and efficiency from inputs and harvest removal, then writes a multi-season script that exposes a soil being mined.",
+          "likely_misconceptions": [
+            "The highest nitrogen use efficiency marks the healthiest field",
+            "Unused nitrogen simply waits in the soil for next season"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Four exits: how nitrogen escapes a field",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Leaching to groundwater",
+            "Ammonia loss to air",
+            "Gas loss from waterlogged soil, including nitrous oxide (denitrification)",
+            "Runoff into streams"
+          ],
+          "target_mental_model": "Given soil, weather and timing, predicts which exit dominates and who bears the harm.",
+          "likely_misconceptions": [
+            "Manure and other organic nitrogen cannot pollute"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Field cross-section after heavy rain showing nitrogen leaving down toward a well, up into the air, out of a waterlogged patch, and off a slope into a stream",
+            "why_not_mermaid": "Each loss depends on place and direction (depth, slope, wet patches) that one cross-section holds together."
+          }
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Cutting losses without cutting harvest",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Matching supply timing to crop demand",
+            "Placement and split doses",
+            "Rotation and cover crops"
+          ],
+          "target_mental_model": "Redesigns a leaky fertilizer plan and says which losses and yields should change, and why.",
+          "likely_misconceptions": [
+            "Less nitrogen pollution always means less food"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Soil: The Slow Stock Under Every Harvest",
+      "summary": "Soil builds over centuries and can be spent in seasons, so every practice either draws it down or maintains it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "The Dust Bowl ledger: losing soil faster than it forms",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Soil formation rate",
+            "Erosion by water and wind",
+            "Ground cover and slope"
+          ],
+          "target_mental_model": "Balances soil formation against loss and predicts which field loses most in a storm or a dry wind.",
+          "likely_misconceptions": [
+            "Lost topsoil grows back within a few seasons"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Organic matter: the soil's sponge and pantry",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Soil organic matter",
+            "Crumb structure and channels",
+            "Decomposers in soil"
+          ],
+          "target_mental_model": "Predicts how gaining or losing organic matter changes water holding, nitrogen supply and erosion.",
+          "likely_misconceptions": [
+            "Soil is inert grit that only holds roots up"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "To plough or not: tillage and what it trades",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Tillage",
+            "No-till with crop residue left on top",
+            "Trade-off among weeds, erosion and yield"
+          ],
+          "target_mental_model": "Weighs what a practice trades on a particular field instead of ranking it as good everywhere.",
+          "likely_misconceptions": [
+            "No-till always raises yields"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Salt left behind: the irrigation trap",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it06",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Salinisation",
+            "Waterlogging from a rising water table",
+            "Drainage and salt flushing"
+          ],
+          "target_mental_model": "Extends the water-ledger script to track salt and shows that evaporation removes water but leaves salt behind.",
+          "likely_misconceptions": [
+            "Irrigating with fresh water cannot make land salty"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Soil cross-section across seasons: water table creeping up to the roots, water evaporating, salt crust left at the surface",
+            "why_not_mermaid": "The mechanism is vertical movement through soil; depth and a visible crust carry the meaning."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Quiet damage: compaction and acidity",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Compaction",
+            "Soil acidity (pH)",
+            "Liming"
+          ],
+          "target_mental_model": "Links heavy machinery or long nitrogen fertilizer use to a slow yield fall and names the test that would confirm it.",
+          "likely_misconceptions": [
+            "A falling yield on a fertilized field means it needs more fertilizer"
+          ],
+          "spiral_links": [
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Mining or building: who has a reason to care for soil",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch04.it01",
+            "ch04.it02",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Soil as a capital stock",
+            "Delayed payback on soil care",
+            "Farmer's time horizon and tenure security"
+          ],
+          "target_mental_model": "Predicts whether a farmer will build or run down soil from when costs fall and who collects the later benefit.",
+          "likely_misconceptions": [
+            "A good harvest this year shows the soil is healthy",
+            "Farmers who degrade soil simply do not understand it"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Farming Claims: Count the Whole System",
+      "summary": "A sustainability claim holds only if it survives its denominator, its boundary and the question of where lost production goes.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Anatomy of a green claim",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Metric",
+            "Denominator (per hectare, per tonne, per meal)",
+            "Comparison baseline (what happens otherwise)"
+          ],
+          "target_mental_model": "Rewrites a vague claim as 'this much less of what, per what, compared with what'.",
+          "likely_misconceptions": [
+            "A label such as 'natural' or 'sustainable' tells you the impact"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Drawing the box: from fertilizer plant to fork",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch03.it03",
+            "ch03.it06",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "System boundary",
+            "Life-cycle stages",
+            "CO2-equivalent as a bookkeeping unit"
+          ],
+          "target_mental_model": "Writes a script totalling a food's emissions stage by stage and shows how the verdict changes when the box is redrawn.",
+          "likely_misconceptions": [
+            "Packaging and transport are usually the largest part of a food's impact"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "The local tomato: when food miles matter and when they do not",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Emissions per tonne-kilometre by transport mode",
+            "Production-stage differences between places",
+            "Air-freight and heated-greenhouse cases"
+          ],
+          "target_mental_model": "Compares a nearby and a distant supply of the same food stage by stage and says which is lower and why.",
+          "likely_misconceptions": [
+            "Local food always reduces emissions",
+            "Transport never matters"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A fuel-heated greenhouse near town and a distant open-air field supplying the same tomatoes, with the energy spent at each step visible",
+            "why_not_mermaid": "Burning fuel under glass versus open sun and a ship's hold are physical settings that make hidden production energy intuitive."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Switching off synthetic fertilizer: Sri Lanka, 2021",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it06",
+            "ch03.it05",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Organic and low-input systems",
+            "Nitrogen supply limit",
+            "Transition shock versus long-run yield gap"
+          ],
+          "target_mental_model": "Predicts harvest, land need and footprint when inputs are cut, separating the ban's effect from other shocks of the same period.",
+          "likely_misconceptions": [
+            "Lower-input farming automatically lowers the total ecological footprint",
+            "Low-input methods are therefore never worthwhile"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it02",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Sparing or sharing: two ways to arrange a landscape",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch01.it06"
+          ],
+          "concepts_introduced": [
+            "Land sparing",
+            "Land sharing",
+            "Rebound: higher yields inviting expansion"
+          ],
+          "target_mental_model": "Predicts which arrangement keeps more wildlife for the same harvest and what must hold for spared land to stay spared.",
+          "likely_misconceptions": [
+            "Higher yields automatically save wild land"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Aerial view of one region twice with equal harvest: intensive blocks beside a large intact reserve, versus wildlife-friendly fields spread over the whole area",
+            "why_not_mermaid": "Spatial arrangement is the concept itself; only a plan view shows it."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Can soil store it all? Testing carbon-farming promises",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Soil carbon storage",
+            "Saturation",
+            "Reversibility"
+          ],
+          "target_mental_model": "Tests a promise against how fast the soil stock can grow, when it stops growing, and what undoes it.",
+          "likely_misconceptions": [
+            "Soil can keep absorbing farm emissions indefinitely"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "Claim audit: a verdict on an unseen farming claim",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04",
+            "ch05.it05",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Audit sequence (metric, boundary, yield, displacement)",
+            "Missing evidence",
+            "Graded verdict"
+          ],
+          "target_mental_model": "Writes an unaided audit ending in supported, unsupported or undetermined, with its own calculation and the number that would change the verdict.",
+          "likely_misconceptions": [
+            "A claim is either wholly true or wholly false"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it06",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Commodity Markets: Why Food Prices Jump",
+      "summary": "Eating cannot wait and harvests cannot be rushed, so thin stocks turn modest shocks into spikes that policy can amplify.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "One harvest must last a year: grain stocks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Carryover stock",
+            "Stocks-to-use ratio",
+            "Buffer against shocks"
+          ],
+          "target_mental_model": "Derives how many weeks of use a stock covers and tracks it through good and bad years.",
+          "likely_misconceptions": [
+            "Each year's food comes only from that year's harvest"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Why a small shortfall makes a big price jump",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it11",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Buyers who cannot cut back much",
+            "Supply fixed until the next harvest",
+            "Price as rationing"
+          ],
+          "target_mental_model": "Predicts that the same shortfall moves price far more when stocks are thin than when they are full.",
+          "likely_misconceptions": [
+            "A 5% smaller harvest raises prices by about 5%"
+          ],
+          "spiral_links": [
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Musical chairs played for sacks of grain: with spare chairs the walk stays calm, with one too few it turns into a scramble",
+            "why_not_mermaid": "The intuition is the scramble when there is slightly too little; an arrow from shortfall to price hides why the jump is outsized."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Plant now, sell months later",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it06",
+            "ch00.it09",
+            "ch03.it04",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Planting decision under expected price",
+            "Production lag",
+            "Boom-and-bust swing"
+          ],
+          "target_mental_model": "Writes a season-by-season script in which the last price drives planting, and shows how the delay produces swings.",
+          "likely_misconceptions": [
+            "Farmers can raise output as soon as prices rise"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Back to 2008: how a rice panic builds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Export restriction",
+            "Panic buying and hoarding",
+            "Import dependence on a thin world market"
+          ],
+          "target_mental_model": "Reconstructs the loop in which one country's ban prompts others to ban or stockpile, and gives a verdict on the opening puzzle.",
+          "likely_misconceptions": [
+            "A price spike proves world production collapsed"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "2010 and 2022: drought, war and costly fertilizer",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it03",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Harvest failure in a major exporter",
+            "Blocked shipping route",
+            "Input-price transmission to the next harvest"
+          ],
+          "target_mental_model": "Separates harvest, transport, policy and input channels in two spikes and ranks them by evidence.",
+          "likely_misconceptions": [
+            "All food price spikes have the same cause"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch03.it03",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A drought-scorched wheat field beside a port where loaded grain ships cannot leave: food never grown versus food that cannot move",
+            "why_not_mermaid": "Failed crop and stranded cargo side by side fix the production-versus-distribution distinction concretely."
+          }
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Food, feed or fuel: energy policy bids for grain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Biofuel blending mandate",
+            "Demand that barely responds to price",
+            "Food-energy price link"
+          ],
+          "target_mental_model": "Predicts the effect of a mandate on grain price and land use, counting any by-product that returns as animal feed.",
+          "likely_misconceptions": [
+            "Biofuel crops use only spare land and surplus grain"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Futures and the speculation argument",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Futures contract",
+            "Hedging",
+            "Speculation"
+          ],
+          "target_mental_model": "Shows how a contract moves price risk from farmer to trader and states what evidence would show that speculation moved real prices.",
+          "likely_misconceptions": [
+            "Speculators alone cause food price spikes"
+          ],
+          "spiral_links": [
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Subsidies: Follow the Incentive to the Field",
+      "summary": "A subsidy changes a price or a risk someone faces, so follow that change to soil, water, nitrogen and whoever finally gains.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Free pumping power in Punjab, a sinking water table",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it11",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Input subsidy",
+            "Cost of one more unit to the user",
+            "Incentive-to-physics chain"
+          ],
+          "target_mental_model": "Traces free pumping power through pumping hours and crop choice to the level of the water table.",
+          "likely_misconceptions": [
+            "A subsidy's effect ends at the farmer's income"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Pumps running over flooded rice paddies, with a cutaway showing the water table sinking below older, now-dry wells",
+            "why_not_mermaid": "The consequence is underground and spatial; a grounded scene ties a policy line to a visible draw-down."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Cheap fertilizer in Malawi and on the North China Plain",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch03.it06",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Fertilizer subsidy",
+            "Starting point on the response curve",
+            "Over-application"
+          ],
+          "target_mental_model": "Predicts yield gain and nitrogen loss from a similar subsidy on nitrogen-starved and nitrogen-saturated fields.",
+          "likely_misconceptions": [
+            "A fertilizer subsidy is good or bad everywhere alike"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two maize fields given the same extra sack: a pale, starved crop that greens up, and a lush one whose excess washes into a stream",
+            "why_not_mermaid": "The same input with opposite physical outcomes lands best as two matched field pictures."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Price floors and butter mountains",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it01",
+            "ch06.it02",
+            "ch06.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Guaranteed minimum price",
+            "Government purchase and storage",
+            "Surplus disposal"
+          ],
+          "target_mental_model": "Follows a price floor to larger plantings, public stockpiles and the effect of dumped surplus on farmers elsewhere.",
+          "likely_misconceptions": [
+            "Price support costs only the government budget"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Guarding the border: quotas, tariffs and rice",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it04",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Import tariff",
+            "Import quota",
+            "Producer gain versus consumer cost"
+          ],
+          "target_mental_model": "Compares a quota with a tariff using the 2019 Philippine rice tariffication, and lists who gains and who pays.",
+          "likely_misconceptions": [
+            "Protecting farmers also makes food cheaper for poor households"
+          ],
+          "spiral_links": [
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Paying without steering? Payments, insurance and green strings",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it06",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Payment not tied to output (decoupled)",
+            "Subsidized crop insurance",
+            "Conditional environmental payment"
+          ],
+          "target_mental_model": "Predicts how each design changes what gets planted, where, and with how much care for soil.",
+          "likely_misconceptions": [
+            "Payments not tied to output cannot change farm decisions"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Who actually keeps the money?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Incidence (who really gains)",
+            "Absorption into land rents",
+            "Capture by input suppliers"
+          ],
+          "target_mental_model": "Predicts who ends up better off among tenant, landowner, supplier and consumer, whoever receives the payment.",
+          "likely_misconceptions": [
+            "Whoever receives a subsidy is the one who benefits"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Subsidy audit: an unfamiliar programme",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "Stated aim versus changed incentive",
+            "Physical footprint trace",
+            "Redesign and its trade-off"
+          ],
+          "target_mental_model": "Writes an unaided audit from aim to incentive to soil, water and nitrogen to winners and losers, with its own cost estimate and one redesign.",
+          "likely_misconceptions": [
+            "A well-intended subsidy delivers its intended outcome"
+          ],
+          "spiral_links": [
+            "ch05.it07",
+            "ch07.it01",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Food Security: From Food Existing to Food Eaten",
+      "summary": "Hunger turns on whether people can reliably get and use food, so check access, logistics and stability before blaming the harvest.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Food in the stalls, hunger in the villages: Bengal, 1943",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Availability versus access",
+            "Entitlement: what a household can command",
+            "Wage-price squeeze"
+          ],
+          "target_mental_model": "Explains how people starve while food exists, and weighs harvest evidence against access evidence where historians disagree.",
+          "likely_misconceptions": [
+            "Food shortages are primarily failures of production",
+            "Production never matters in a famine"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stocked grain stall and a labourer's family whose day's wage now buys only a sliver of what it used to",
+            "why_not_mermaid": "The lesson is that food is visibly present yet out of reach, and one scene holds both facts at once."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Four tests of food security",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Food security as four tests",
+            "Utilisation (diet quality and health)",
+            "Stability over time"
+          ],
+          "target_mental_model": "Sorts evidence from a report into availability, access, utilisation and stability, and names the failing test.",
+          "likely_misconceptions": [
+            "Enough calories per person nationally means everyone is food secure"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch08.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "When prices spike, who goes hungry?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it09",
+            "ch06.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Food share of household spending",
+            "Net food buyer or seller",
+            "Coping strategies"
+          ],
+          "target_mental_model": "Writes a script showing what one price rise does to households with different incomes, food shares and farm sales.",
+          "likely_misconceptions": [
+            "High food prices help all farm households"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Field to mouth: losses and last-mile chokepoints",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Post-harvest loss",
+            "Storage and cold chain",
+            "Last-mile chokepoint"
+          ],
+          "target_mental_model": "Locates where food is lost or stuck along a supply network and compares fixing that point with growing more.",
+          "likely_misconceptions": [
+            "Food loss is mainly household waste everywhere"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Responding: grain, cash or open borders",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it04",
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "In-kind food aid",
+            "Cash transfer",
+            "Public reserves and open trade"
+          ],
+          "target_mental_model": "Chooses a response from what is actually failing and predicts side effects on local farmers and prices.",
+          "likely_misconceptions": [
+            "The right answer to any hunger crisis is to ship in food"
+          ],
+          "spiral_links": [
+            "ch06.it01",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Diagnosing a crisis you have not seen",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Diagnosis across production, price, access and logistics",
+            "Early warning signals",
+            "Disconfirming evidence"
+          ],
+          "target_mental_model": "From a raw dossier of harvest, price, trade and household data, produces an unaided diagnosis and states what would overturn it.",
+          "likely_misconceptions": [
+            "The first visible shock is the root cause"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: one dossier, three judgments",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it07",
+            "ch07.it07",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Integrated verdict across physics, land and markets",
+            "Cross-effects between interventions",
+            "Stated uncertainty"
+          ],
+          "target_mental_model": "For an unseen case mixing a crisis, a subsidy and a farming claim, builds its own water, nitrogen or stock model and writes one defended evaluation unaided.",
+          "likely_misconceptions": [
+            "Each intervention can be judged in isolation"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
