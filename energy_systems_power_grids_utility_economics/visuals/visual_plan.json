@@ -1,0 +1,747 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-energy_systems_power_grids_utility_economics",
+  "topic_slug": "energy_systems_power_grids_utility_economics",
+  "topic_label": "Energy Systems, Power Grids & Utility Economics",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch00": "analogy",
+        "ch03": "analogy"
+      },
+      "rationale": "One technical visual language lets novices learn the hardware and colour codes once and reuse them in every chapter. Overrides apply only where the reading task changes. Analogies get a distinct paper ground and simpler forms, so learners do not mistake a bicycle or water tank for real grid equipment. Contrasting cases get locked, matched panels, so the only visible differences are the ones being taught. ch00 and ch03 are entirely analogies and are mapped at chapter level. Set these other overrides through each item's style_ref: 'analogy' for ch04.it01, ch05.it05 and ch05.it06; 'contrast' for ch05.it04, ch06.it05, ch07.it01, ch07.it06 and ch08.it02; 'true_scale' for ch02.it02; 'system_map' for ch04.it07. All other items use 'base'."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Grid Technical Editorial",
+        "extends": null,
+        "medium": "Flat vector technical illustration with restrained 2.5D depth, readable as a textbook schematic while keeping objects recognisable to a novice",
+        "palette": [
+          "`#1F2A37` ink navy: outlines and labels",
+          "`#F7F8FA` off-white: background",
+          "`#8A94A3` slate grey: structures and inactive hardware",
+          "`#C9D1DA` light grey: secondary context",
+          "`#E8A317` amber: electricity, power flow, lit windows",
+          "`#D1495B` vermilion: heat, losses, faults, overload",
+          "`#2D7DD2` blue: water and cooling",
+          "`#2A9D8F` teal: mechanical motion and rotation",
+          "`#8FAE7E` muted sage: land and vegetation"
+        ],
+        "lighting_mood": "Even, neutral daylight with minimal shadow. Dusk, night or hot-afternoon tints appear only when time of day carries meaning, and must not reduce contrast.",
+        "composition": "One focal idea per image. Cause-and-effect and energy paths read left to right. Side or three-quarter view with generous negative space. Labels sit directly beside their objects with short leader lines, with no separate legend. Cutaways expose only the parts the learner needs.",
+        "linework_texture": "Consistent medium-weight ink outlines, thinner lines for background context, flat fills, no surface noise",
+        "typography_policy": "Short labels only (<=3 words, English), at most 6 per image, horizontal sans-serif, large enough to read on a phone. No titles, sentences or formulas. Numbers only where the specification supplies them.",
+        "recurring_elements": [
+          "Electricity: solid amber arrows",
+          "Heat and losses: wavy vermilion lines",
+          "Rotation: curved teal arrows",
+          "Water flow: blue streamlines",
+          "Fault or break: vermilion jagged burst, so the meaning does not rely on colour alone",
+          "The same house, pole, lattice tower, substation and transformer designs in every chapter"
+        ],
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Decorative icons, borders or background scenery with no teaching role",
+          "Photorealism, glossy 3D rendering or cinematic effects",
+          "Lightning-bolt symbols used as ornament",
+          "Gradients or glows that could be read as energy flow",
+          "Arrows without a defined physical meaning",
+          "Invented numbers, gauges, logos or brand names",
+          "Cartoon faces on equipment"
+        ],
+        "rationale": "Dual coding depends on stable mappings: each colour is paired with a line shape and keeps one meaning across the course. Sparse, adjacent labels reduce split attention and spare working memory."
+      },
+      {
+        "id": "analogy",
+        "name": "Analogy Workbench",
+        "extends": "base",
+        "medium": "Simplified flat vector illustration with rounded, chunky forms and only the moving or limiting parts detailed",
+        "palette": [
+          "`#1F2A37` ink navy: outlines and labels",
+          "`#FBF4E6` warm paper: background that signals an analogy",
+          "`#8A94A3` slate grey: structures",
+          "`#E8A317` amber: electrical counterpart only",
+          "`#D1495B` vermilion: friction, braking, losses",
+          "`#2D7DD2` blue: water",
+          "`#2A9D8F` teal: motion"
+        ],
+        "lighting_mood": null,
+        "composition": "Plain ground line and no environment beyond what the mechanism needs. The causal part (brake, lifted feet, spout, pipe width, leak) is the largest or highest-contrast element. Paired cases share identical geometry except for the variable being taught. Where an electrical counterpart is specified, place it directly beside its analogue.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": [
+          "Warm paper background",
+          "The same water tank, pipe and wheel designs across chapters",
+          "Neutral, simple human figures"
+        ],
+        "aspect_ratio": null,
+        "avoid": [
+          "Electrical hardware mixed into the analogy unless the specification pairs them",
+          "Extra mechanical parts that do not map to an idea",
+          "Speed or effect lines that compete with the causal part"
+        ],
+        "rationale": "A consistent change of ground marks the shift from the real system to a mental model. Removing incidental detail makes the structural correspondence easier to map."
+      },
+      {
+        "id": "contrast",
+        "name": "Matched Contrasting Cases",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Two equal panels split by a thin neutral divider, with identical viewpoint, scale, horizon, lighting and object placement. Keep shared elements pixel-consistent in appearance and change only what differs between the cases. Put labels in matching positions. Where time of day is itself the contrast, as in ch06.it05, lighting differs while framing and price tags stay identical.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "A larger, brighter or more detailed panel that implies a preferred answer",
+          "Green-versus-red good and bad coding, or tick and cross marks"
+        ],
+        "rationale": "Aligned structure lets learners compare feature by feature and notice the critical difference without searching."
+      },
+      {
+        "id": "true_scale",
+        "name": "True-Scale Lineup",
+        "extends": "contrast",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Replace the two-panel split with one continuous ground line. Order the five stores from smallest to largest, all at one linear scale, with the 1.7 m person near the middle. The 1 cm pellet is too small to see beside a 29 m cube, so mark its position with a dot and enlarge it in a clearly linked magnifier circle. Visually group fuels as heat energy, and batteries and water as electrical energy. Label the water block with its assumed height of about 100 m.",
+        "linework_texture": null,
+        "typography_policy": "Short labels only (<=4 words, English): one name per store, plus 'heat', 'electricity', '100 m height' and 'magnified'.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Perspective foreshortening",
+          "Resizing any store for visibility outside the magnifier",
+          "Broken or compressed scales"
+        ],
+        "rationale": "Physical bulk is the lesson, so scale must be honest. The heat and electricity grouping and the stated height keep 'roughly equal energy' from misleading: fuel heat is not all recoverable as electricity, and stored water's energy depends on height."
+      },
+      {
+        "id": "system_map",
+        "name": "Island Balance Map",
+        "extends": "base",
+        "medium": "Top-down flat schematic map with simple station and building symbols",
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Three well-separated islands, each inside its own dashed boundary, with broken lines shown between them. Each island has the same internal layout and a paired bar chart in the same position. All bars share one baseline height and scale. Generation is a solid amber bar and demand is a hatched navy bar.",
+        "linework_texture": null,
+        "typography_policy": "Short labels only (<=3 words, English): 'Island A', 'Island B', 'Island C', 'generation', 'demand', 'frequency rising'.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Real geography or recognisable borders",
+          "Terrain detail or dense line networks"
+        ],
+        "rationale": "A repeated layout turns the three islands into a direct comparison, so the outcome of each can be traced to its own balance of generation and demand."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it02.v1",
+      "unit_id": "ch00.it02",
+      "chapter_index": 0,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_tools_for_reading_a_power_system/02_power_and_energy_the_rate_and_the_amount.md",
+      "attachment_rel_base": "chapters/00_tools_for_reading_a_power_system/Attachments/ch00_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Map a car's speed and trip distance onto electrical power and energy to separate a rate from an accumulated amount.",
+        "subject": "A simple car dashboard with a large speedometer dial and a separate trip-distance counter, each paired with its electrical counterpart: a glowing appliance for power and an electricity meter for energy.",
+        "composition_notes": "Two side-by-side halves. Left half: speedometer linked by a leader line to a switched-on appliance. Right half: trip counter linked by a leader line to an electricity meter. No numbers or formulas.",
+        "labels": [
+          "Speedometer: how fast",
+          "Trip counter: how much",
+          "Power: how fast",
+          "Energy: how much"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Speed is to distance as power is to energy.",
+        "alt": "Side-by-side diagram pairing a speedometer with electrical power as a rate, and a trip distance counter with electrical energy as an amount.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_three_documents_from_a_working_grid/01_from_power_plant_to_wall_socket.md",
+      "attachment_rel_base": "chapters/01_three_documents_from_a_working_grid/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how distance, scale and hardware change along the physical path from generation through transmission and distribution to load.",
+        "subject": "A single continuous landscape, left to right: a power plant, a large step-up transformer in the plant yard, tall lattice transmission towers with long insulators crossing open countryside, a fenced substation at the edge of town, shorter wooden or concrete street poles with a small pole-mounted transformer, and one house with lit windows connected by a thin service wire.",
+        "composition_notes": "Side view with one unbroken wire path the eye can follow. Towers clearly much taller than street poles. Long open distance between plant and town, short distances within town. Direct leader lines from each label to its object. No numbers, formulas or decorative elements.",
+        "labels": [
+          "Power plant: makes power",
+          "Step-up transformer: raises voltage",
+          "Transmission towers: long haul",
+          "Substation: lowers voltage",
+          "Street poles: final step-down",
+          "House: the load"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One path, different hardware: very high voltage for distance, lower voltage near people.",
+        "alt": "A left-to-right landscape showing a power plant, step-up transformer, tall transmission towers, substation, street poles with a small transformer, and a house, joined by one continuous line.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_three_documents_from_a_working_grid/02_a_blackout_timeline_14_august_2003.md",
+      "attachment_rel_base": "chapters/01_three_documents_from_a_working_grid/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how a tree contact makes protective equipment open one line, shifting its power onto neighbouring lines.",
+        "subject": "Side view of a high-voltage transmission line sagging between two towers into a tall tree, a substation with a sensor and an open switch at one end, and two parallel lines behind still carrying power.",
+        "composition_notes": "Read left to right. Sagging wire touches the treetop with a small spark at the contact point. Substation at right shows the switch visibly open. Parallel lines in the background have bolder flow arrows. Direct leader lines to each label.",
+        "labels": [
+          "Heated line sags lower",
+          "Tree grown too close",
+          "Fault: current escapes",
+          "Relay senses fault",
+          "Breaker opens line",
+          "Other lines carry more"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The line protects itself by disconnecting, and its neighbours inherit the flow. Schematic, not to scale.",
+        "alt": "A sagging power line touches a tree, a substation switch opens that line, and two neighbouring lines carry increased power.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_sources_density_and_conversion_losses/01_turning_something_into_electricity.md",
+      "attachment_rel_base": "chapters/02_sources_density_and_conversion_losses/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast electricity made by mechanical rotation with electricity made directly from light with no rotation.",
+        "subject": "Side-by-side technical cutaway. Left: a horizontal shaft turning a magnet inside stationary copper wire coils, with a curved arrow showing rotation and output wires. Right: sunlight striking a flat solar panel, wired to a box-shaped inverter with output wires, with no moving parts.",
+        "composition_notes": "Two equal halves separated by a thin divider, plain background, direct leader lines to each labeled part, rotation arrow only on the left half.",
+        "labels": [
+          "Shaft from turbine",
+          "Spinning magnet",
+          "Wire coils",
+          "Sunlight",
+          "Solar panel",
+          "Inverter"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Two routes to electricity: rotate a magnet near coils, or let light move charges in a panel.",
+        "alt": "Left, a shaft spins a magnet inside wire coils. Right, sunlight hits a motionless solar panel connected to an inverter.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_sources_density_and_conversion_losses/02_energy_density_a_fuel_pellet_against_a_tonne_of_coal.md",
+      "attachment_rel_base": "chapters/02_sources_density_and_conversion_losses/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Make felt how much physical bulk different stores need to hold roughly the same energy.",
+        "subject": "Five stores of roughly equal energy (about 6,700 kWh) drawn to one common size scale: one uranium fuel pellet about 1 cm long; a coal heap of about 1.2 cubic metres; about three and a third 200-litre fuel oil drums; a stack of battery modules totalling about 27 cubic metres (like a 3 m cube); and a block of water of about 25,000 cubic metres (like a 29 m cube). A 1.7 m person stands nearby for scale.",
+        "composition_notes": "All items on one ground line, ordered left to right from smallest to largest bulk, at true relative size. The pellet is nearly invisible at this scale, so show it in a clearly marked magnified inset with a leader line to a tiny dot. The water block dominates the frame. A small separate hill icon beside the water indicates it must be held 100 m uphill; the icon is not to scale. No numbers or formulas in the image.",
+        "labels": [
+          "Uranium fuel pellet",
+          "One tonne of coal",
+          "Fuel oil drums",
+          "Battery modules",
+          "Water raised 100 m",
+          "Person for scale"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Roughly equal energy, very unequal bulk (fuels counted as heat released, before conversion to electricity; pellet magnified).",
+        "alt": "Side-by-side size comparison: a tiny fuel pellet shown magnified, a small coal heap, a few oil drums, a room-sized stack of battery modules, and a water block as tall as a multi-storey building, with a person for scale.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_sources_density_and_conversion_losses/04_land_footprint_watts_per_square_meter.md",
+      "attachment_rel_base": "chapters/02_sources_density_and_conversion_losses/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a wind farm's built-on land is a small part of the area enclosed by its outer boundary.",
+        "subject": "Elevated oblique view of a rural wind farm: widely spaced turbines on small cleared pads, thin gravel access roads linking them, crops and grazing animals filling the land between, and a dashed line enclosing the whole project.",
+        "composition_notes": "Wide landscape view. Pads and roads highlighted in one strong tone; dashed outer boundary clearly visible around everything; direct leader lines from each label to its part.",
+        "labels": [
+          "Turbine pad",
+          "Access road",
+          "Farmland in between",
+          "Outer boundary"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Footprint is the pads and roads; spacing area is everything inside the outer boundary.",
+        "alt": "Wind turbines on small pads joined by narrow roads, with farmland between them, all enclosed by a dashed boundary much larger than the built area.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it05.v1",
+      "unit_id": "ch02.it05",
+      "chapter_index": 2,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_sources_density_and_conversion_losses/05_follow_the_cooling_tower_where_fuel_heat_goes.md",
+      "attachment_rel_base": "chapters/02_sources_density_and_conversion_losses/Attachments/ch02_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Attach the fuel heat input, electricity output and rejected heat to the physical hardware of a thermal power plant.",
+        "subject": "Cutaway of a coal-fired steam power plant showing a boiler with flame and water tubes, a chimney, a turbine on a shared shaft with a generator, a condenser beneath the turbine, and a hyperboloid wet cooling tower with a white water-droplet plume, connected to the condenser by a cooling-water loop.",
+        "composition_notes": "Left to right: boiler and chimney, turbine and generator, condenser below the turbine, cooling tower at right. A broad arrow of fuel heat enters the boiler. A medium-wide arrow of electricity leaves the generator. A visibly wider arrow of heat passes from the condenser to the cooling tower and out to the air. A narrow arrow leaves the chimney. Arrow widths roughly 10 for fuel, 4 for electricity, 5 for cooling, 1 for chimney. Keep steam loop and cooling-water loop visibly separate. Direct leader lines to each labeled part.",
+        "labels": [
+          "Fuel heat in",
+          "Boiler",
+          "Turbine and generator",
+          "Electricity out",
+          "Condenser",
+          "Cooling tower",
+          "Chimney"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "More heat leaves through the condenser and cooling tower than leaves as electricity. Arrow widths are illustrative.",
+        "alt": "Cutaway coal power plant. Fuel heat enters the boiler, a little escapes up the chimney, the turbine and generator send out electricity, and the largest outgoing stream passes through the condenser to the cooling tower and into the air.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_balance_every_second_frequency_and_reserves/01_no_warehouse_supply_meets_demand_instantly.md",
+      "attachment_rel_base": "chapters/03_balance_every_second_frequency_and_reserves/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that a sudden extra drag is first paid for by the motion of a heavy spinning wheel, before the rider pushes harder.",
+        "subject": "A person pedaling a stationary exercise bike with a large heavy flywheel, while a second person's hand suddenly presses a brake pad against the wheel.",
+        "composition_notes": "Side view, one scene. Direct leader lines from labels to the rider's legs, the flywheel and the brake pad. A small curved arrow on the wheel shows it slowing.",
+        "labels": [
+          "Legs: turbine push",
+          "Wheel: spinning generator",
+          "Brake: new demand",
+          "Wheel slows first"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The extra drag is felt by the spinning wheel before the legs respond.",
+        "alt": "A cyclist on a stationary bike; a brake pad is pressed onto the heavy wheel, which begins to slow before the rider pushes harder.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it02.v1",
+      "unit_id": "ch03.it02",
+      "chapter_index": 3,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_balance_every_second_frequency_and_reserves/02_frequency_the_grids_shared_speedometer.md",
+      "attachment_rel_base": "chapters/03_balance_every_second_frequency_and_reserves/Attachments/ch03_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that physically coupled contributors share one speed, so losing one contributor's push slows all of them.",
+        "subject": "A long five-seat bicycle climbing a steady uphill road, with all five sets of pedals joined by one clearly visible continuous shared chain. Four riders pedal hard. One middle rider has lifted both feet well clear of the pedals. A single large speedometer with no numbers sits on the front handlebar, its needle swinging downward.",
+        "composition_notes": "Clean side view with the slope clearly rising from left to right. Keep the whole shared chain unbroken and easy to trace past every rider. Short direct leader lines from each label to the chain, speedometer, slope, a pedaling rider and the rider with lifted feet. No extra scenery.",
+        "labels": [
+          "Shared chain: locked machines",
+          "Chain speed: frequency",
+          "Uphill slope: demand",
+          "Pedaling rider: generator",
+          "Feet lifted: supply lost"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One chain, one speed: when one rider stops pushing, the whole bicycle slows.",
+        "alt": "A five-seat bicycle climbs a hill with all pedals on one shared chain. Four riders pedal, one has lifted their feet, and the speedometer needle is dropping.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_wires_voltage_and_cascading_failure/01_why_transmission_uses_high_voltage.md",
+      "attachment_rel_base": "chapters/04_wires_voltage_and_cascading_failure/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that equal power can be delivered with high pressure and small flow, or low pressure and large flow, with more friction loss in the large-flow case.",
+        "subject": "Two side-by-side water pipes of identical width and length, each driving an identical water wheel. The upper pipe has a tall supply tank and a gentle stream. The lower pipe has a low supply tank and a fast, heavy stream with visibly more friction heating along the pipe.",
+        "composition_notes": "Stack the two systems with aligned pipes and wheels. Use direct leader lines to tank height, flow arrows, friction region and wheels. No numbers or formulas.",
+        "labels": [
+          "High pressure, small flow",
+          "Low pressure, large flow",
+          "Less friction loss",
+          "More friction loss",
+          "Similar useful power"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Pressure stands for voltage, and flow stands for current.",
+        "alt": "Two water pipes drive similar wheels, one from a tall tank with little flow and one from a low tank with heavy flow and more friction.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it06.v1",
+      "unit_id": "ch04.it06",
+      "chapter_index": 4,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_wires_voltage_and_cascading_failure/06_cascades_one_trip_becomes_a_regional_blackout.md",
+      "attachment_rel_base": "chapters/04_wires_voltage_and_cascading_failure/Attachments/ch04_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how one sagging line shorting into an overgrown tree shifts its burden onto neighboring lines that serve the same destination.",
+        "subject": "A hot, still summer afternoon over wooded countryside. Three high-voltage transmission lines on steel lattice towers run through separate cleared strips toward a distant city. On the nearest line, a conductor sags at mid-span and a bright electric arc jumps to the crown of one tall overgrown tree inside the cleared strip. The other two lines are intact, their conductors drooping slightly.",
+        "composition_notes": "Wide landscape seen from slightly above. The failing line is in the left foreground with the arc as focal point. The two healthy lines recede to the right toward the city skyline. Direct leader lines to each labeled part, plus one broad arrow from the failing line toward the two healthy lines. No people, no explosion, no large fire, no other text.",
+        "labels": [
+          "Overgrown tree",
+          "Sagging conductor",
+          "Arc to ground",
+          "Neighbors take extra load",
+          "City demand unchanged"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The arc comes first, then a breaker opens the damaged line and its flow shifts to the neighbors. Illustrative scene, not a map of Ohio: the 2003 lines followed separate routes.",
+        "alt": "Three transmission lines cross wooded land toward a city. The nearest sags and arcs into a tall tree, and an arrow shows its load moving to the other two lines.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it07.v1",
+      "unit_id": "ch04.it07",
+      "chapter_index": 4,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_wires_voltage_and_cascading_failure/07_split_survive_restart_islands_and_black_start.md",
+      "attachment_rel_base": "chapters/04_wires_voltage_and_cascading_failure/Attachments/ch04_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "concept_diagram",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that each fragment of a split grid lives or dies by the generation and demand located inside its own boundary.",
+        "subject": "A simplified map of one invented region whose transmission lines have broken in two places, leaving three separate electrical islands. Each island contains small power stations and clusters of buildings, plus a paired generation bar and demand bar. Island A has nearly equal bars and lit windows. Island B has a generation bar much shorter than its demand bar and dark windows. Island C has a generation bar moderately taller than its demand bar and lit windows with a small upward arrow indicating rising frequency.",
+        "composition_notes": "Top-down regional map, three clearly bounded areas with visible gaps in the lines between them. Place each pair of bars inside its island. Use short leader lines for labels. No numbers, no decorative scenery.",
+        "labels": [
+          "Broken lines",
+          "A: near balance, lit",
+          "B: short, dark",
+          "C: surplus, frequency rising",
+          "Generation",
+          "Demand"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "What sits inside each fragment when the lines break decides its fate. A surplus island stays lit only if it can reduce output in time.",
+        "alt": "Map of a region split into three islands. A has matched generation and demand and is lit, B has too little generation and is dark, and C has extra generation, is lit, and shows rising frequency.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_duck_curve_and_the_storage_question/04_you_cannot_tank_electricity_storage_is_conversion.md",
+      "attachment_rel_base": "chapters/05_the_duck_curve_and_the_storage_question/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that fuel simply waits in its stored form, while electricity must be converted on the way into storage and again on the way out, losing energy each time.",
+        "subject": "Two side-by-side scenes. Left: a single large fuel tank, filled and sitting still, with no machines running. Right: a pumped-hydro station with a low reservoir and a high reservoir on a hillside, an electric pump pushing water up one pipe, a turbine-generator receiving water coming down another, small heat wisps leaving both machines, and faint evaporation rising from the upper reservoir.",
+        "composition_notes": "Split the frame into two clearly separated panels. Keep the left panel still and simple. In the right panel, use one upward arrow through the pump and one downward arrow through the turbine, with direct leader lines to each label. No numbers, formulas or charts.",
+        "labels": [
+          "Fuel tank: just waiting",
+          "Upper reservoir",
+          "Lower reservoir",
+          "Pump: first loss",
+          "Turbine: second loss",
+          "Losses while waiting"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Fuel waits in the form it arrived in. Electricity has to become something else, then be turned back.",
+        "alt": "Left, a still fuel tank. Right, water pumped from a lower to an upper reservoir and later released through a turbine, with heat leaving both machines and evaporation leaving the upper reservoir.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it05.v1",
+      "unit_id": "ch05.it05",
+      "chapter_index": 5,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_duck_curve_and_the_storage_question/05_megawatts_versus_megawatthours_of_storage.md",
+      "attachment_rel_base": "chapters/05_the_duck_curve_and_the_storage_question/Attachments/ch05_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that how much a store holds and how fast it can release it are two independent properties.",
+        "subject": "Two water tanks side by side on level ground. The left tank is very large with a very thin spout releasing a fine trickle. The right tank is small with a very wide spout releasing a thick gush. Both tanks are filled with water, shown in cutaway.",
+        "composition_notes": "Equal ground line for fair size comparison. Exaggerate the contrast in tank volume and spout width. Direct leader lines from each label to its tank body or spout. Plain background, no other objects, no numbers.",
+        "labels": [
+          "Big tank: many MWh",
+          "Thin spout: few MW",
+          "Small tank: few MWh",
+          "Wide spout: many MW"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Tank size stands for energy (MWh); spout width stands for the fastest rate of delivery (MW).",
+        "alt": "A large water tank with a thin spout releasing a trickle, beside a small tank with a wide spout releasing a heavy gush.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it06.v1",
+      "unit_id": "ch05.it06",
+      "chapter_index": 5,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_the_duck_curve_and_the_storage_question/06_code_a_stateofcharge_bookkeeper.md",
+      "attachment_rel_base": "chapters/05_the_duck_curve_and_the_storage_question/Attachments/ch05_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that pipe width limits the rate of filling and draining, tank size limits the amount held, and losses happen on the way in.",
+        "subject": "A water tank with one narrow inlet pipe and one narrow outlet pipe of equal width, a small leak on the inlet pipe before the water reaches the tank, a visible water level inside, and an overflow channel that diverts excess water before it enters the inlet.",
+        "composition_notes": "Side view, left to right: supply, overflow diversion, leaking inlet pipe, tank with water level, outlet pipe. Direct leader lines from each label to its part.",
+        "labels": [
+          "Inlet width: power limit",
+          "Tank size: energy capacity",
+          "Water level: state of charge",
+          "Outlet width: power limit",
+          "Diverted water: spilled energy",
+          "Inlet leak: conversion loss"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Pipe width is MW, tank size is MWh, and water level is state of charge.",
+        "alt": "Water tank with narrow inlet and outlet pipes, a leaking inlet, a water level, and excess water diverted before the inlet.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it05.v1",
+      "unit_id": "ch06.it05",
+      "chapter_index": 6,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_what_electricity_costs_from_lcoe_to_system_value/05_same_lcoe_different_worth.md",
+      "attachment_rel_base": "chapters/06_what_electricity_costs_from_lcoe_to_system_value/Attachments/ch06_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that two plants with the same cost per MWh differ in usefulness because one delivers when supply is plentiful and the other when supply is tight.",
+        "subject": "Two side-by-side scenes. Left: a large solar field under a high midday sun, with other solar fields filling the landscape behind it and a quiet town using little power. Right: a cold, dark evening with many lit windows and a fuel-burning power plant running beside the town. An identical blank price tag hangs over each plant.",
+        "composition_notes": "Equal-sized panels with matching viewpoint and matching tags at the same height. Direct leader lines from labels to the tags, the neighbouring solar fields, the lit town and the running plant. No numbers, charts or decorative elements.",
+        "labels": [
+          "Same cost per MWh",
+          "Sunny midday",
+          "Supply already plentiful",
+          "Dark peak evening",
+          "Supply running tight",
+          "Dispatchable plant"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Identical cost tags, different usefulness: timing decides what a MWh is worth.",
+        "alt": "Left, a solar field at sunny midday surrounded by other solar fields. Right, a dispatchable power plant running on a dark winter evening beside a brightly lit town. Both carry identical cost tags.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_the_regulated_utility_rate_base_and_incentives/01_why_one_set_of_wires.md",
+      "attachment_rel_base": "chapters/07_the_regulated_utility_rate_base_and_incentives/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a rival wires company must repeat the poles and wires along the same street to serve the same houses.",
+        "subject": "Two views of one identical street with six houses. Left view has a single pole line connected to all six houses. Right view has two complete pole lines, one on each side of the street, each running past every house, with three houses connected to each.",
+        "composition_notes": "Two equal panels seen from the same angle, identical houses, direct leader lines from labels to the pole lines and houses. No numbers or formulas.",
+        "labels": [
+          "Same six houses",
+          "One pole line",
+          "Two pole lines",
+          "Paid once",
+          "Paid twice"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The houses and their electricity use are the same; only the amount of hardware changes.",
+        "alt": "Left: six houses served by one pole line. Right: the same six houses with two parallel pole lines, each passing every house and connected to three of them.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_the_regulated_utility_rate_base_and_incentives/02_inside_the_filing_what_enters_rate_base.md",
+      "attachment_rel_base": "chapters/07_the_regulated_utility_rate_base_and_incentives/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Attach the rate base and expense categories to physical things before any ledger appears.",
+        "subject": "A utility service yard with a small substation, a row of wooden distribution poles with wires, an electricity meter on a wall, a fuel truck unloading into a tank, and a line crew collecting pay envelopes.",
+        "composition_notes": "Left side groups long-lived equipment (substation, poles, meter); right side groups things used up (fuel delivery, crew pay). A clear dividing line separates the groups. A small downward arrow beside the equipment marks value written down. Direct leader lines to each label. No tables, formulas or numbers.",
+        "labels": [
+          "Substation: rate base",
+          "Poles: rate base",
+          "Meter: rate base",
+          "Value written down yearly",
+          "Fuel delivery: expense",
+          "Crew payroll: expense"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Lasting equipment in service can enter rate base; things used up are expenses.",
+        "alt": "Utility yard split in two: a substation, poles and a meter tagged as rate base with value written down yearly, and a fuel delivery and crew payroll tagged as expense.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it06.v1",
+      "unit_id": "ch07.it06",
+      "chapter_index": 7,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_the_regulated_utility_rate_base_and_incentives/06_capital_bias_when_building_beats_saving.md",
+      "attachment_rel_base": "chapters/07_the_regulated_utility_rate_base_and_incentives/Attachments/ch07_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that two fixes for the same neighborhood overload differ in whether they add to the utility's earning asset pile.",
+        "subject": "The same residential street at dusk shown twice, each facing the same overloaded local substation. Left: a new substation bay is being added, and beside it stands a tall stack of plain blocks representing investment that earns a return. Right: the substation is unchanged while households pre-cool homes and delay car charging, and the space for the stack of blocks is visibly empty.",
+        "composition_notes": "Two equal side-by-side panels with identical street layout, houses and viewpoint so only the fix differs. Direct leader lines from labels to parts. Block stack appears only on the left; an empty outlined footprint on the right. No numbers, currency symbols, charts or logos.",
+        "labels": [
+          "Same evening overload",
+          "New substation",
+          "Earning asset pile grows",
+          "Households shift evening use",
+          "Nothing added to pile"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One problem, two fixes: only building enlarges the pile that earns a return.",
+        "alt": "Side-by-side view of one overloaded neighborhood. On the left, a new substation is built next to a tall stack of blocks. On the right, households shift their evening electricity use and no stack appears.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it09.v1",
+      "unit_id": "ch07.it09",
+      "chapter_index": 7,
+      "item_index": 9,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_the_regulated_utility_rate_base_and_incentives/09_unaided_read_a_filing_for_its_incentives.md",
+      "attachment_rel_base": "chapters/07_the_regulated_utility_rate_base_and_incentives/Attachments/ch07_it09_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the blackout began upstream of the substation, so an added transformer inside it would also have lost supply.",
+        "subject": "Simple side-view schematic of a power system: a supply line feeding a fenced substation with two transformers and a dashed outline of a third, then homes. A separate neighboring line has a tree branch touching it. A break mark sits on the supply line, upstream of the substation.",
+        "composition_notes": "Left-to-right flow from lines to substation to homes, with direct leader lines to each label. The break on the supply line is clearly left of all three transformers.",
+        "labels": [
+          "Tree touches neighbor line",
+          "Supply line wrongly disconnected",
+          "Two existing transformers",
+          "Proposed third transformer",
+          "Homes lose power"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The failure is upstream. The proposed equipment sits downstream of it.",
+        "alt": "A tree touches a neighboring line, the substation's supply line is wrongly disconnected, and the substation with its existing and proposed transformers, plus the homes beyond it, lose power.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_tariffs_and_unaided_case_judgment/02_peaks_and_price_signals.md",
+      "attachment_rel_base": "chapters/08_tariffs_and_unaided_case_judgment/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same appliances strain shared street equipment when they run together at a busy hour, and not when they are spread out.",
+        "subject": "Two side-by-side dusk street scenes with identical houses and identical pole-mounted transformers, neighbouring lit houses in each. Left house has oven glowing, air conditioner running and electric car plugged in and charging, all at once; its transformer shows heat shimmer and a red warning tint. Right house at the same dusk moment has only small lights on, with oven off, air conditioner off and car parked unplugged; its transformer looks calm.",
+        "composition_notes": "Equal-sized left and right panels with matching viewpoint. Thick service wire on the left, thin on the right. Direct leader lines from labels to houses, neighbouring homes and transformers. No numbers, charts or formulas.",
+        "labels": [
+          "Same monthly energy",
+          "Home A: all together",
+          "Home B: spread out",
+          "Neighbors already drawing",
+          "Transformer over limit",
+          "Transformer within limit"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same monthly energy, different draw at dusk: only Home A pushes the busy transformer past its limit.",
+        "alt": "Two dusk scenes. In the first, a home runs oven, air conditioner and car charger together and the street transformer overheats. In the second, an identical home has only lights on and the transformer is calm.",
+        "style_ref": null
+      }
+    }
+  ]
+}

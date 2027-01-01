@@ -1,0 +1,2001 @@
+{
+  "schema_version": 2,
+  "topic": "Energy Systems, Power Grids & Utility Economics",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen power-generation proposal, blackout post-mortem, storage claim, or utility tariff case, evaluate energy density, conversion losses, grid stability, and rate-basing incentives unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Economics | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Addition, subtraction, multiplication and division with a calculator",
+    "Rearranging a single equation to solve for one unknown",
+    "Reading plain English and simple tables",
+    "Everyday experience of switching household appliances on and off"
+  ],
+  "pretraining_gaps": [
+    "Units and metric prefixes from kilo to tera, and converting between them",
+    "Power as a rate versus energy as an amount",
+    "Percentages, chained multiplication and weighted averages",
+    "Reading time-series graphs and finding energy from summed hourly rectangles, without calculus",
+    "Stocks, flows, feedback loops and delays",
+    "Nodes, links, shared signals and partial failure in networked systems",
+    "Fixed, variable, marginal and opportunity cost, and incentives",
+    "Interest, present value and level annual payments",
+    "Writing short programs with variables, lists, loops and conditions"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Tools for Reading a Power System",
+      "summary": "Build the quantity, graph, system, money and coding tools that every later case depends on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Reading Quantities: What '500 MW' and '900 kWh' Say",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Addition, subtraction, multiplication and division with a calculator",
+            "Reading plain English and simple tables"
+          ],
+          "concepts_introduced": [
+            "Unit attached to a quantity",
+            "Metric prefixes kilo to tera",
+            "Conversion by canceling units"
+          ],
+          "target_mental_model": "Converts any figure on a bill or plant brochure between prefixes and catches a thousandfold slip.",
+          "likely_misconceptions": [
+            "The number carries the meaning and the unit is decoration"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Power and Energy: The Rate and the Amount",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "Everyday experience of switching household appliances on and off"
+          ],
+          "concepts_introduced": [
+            "Energy as an amount (joule, watt-hour)",
+            "Power as energy per unit time",
+            "Energy equals power times time"
+          ],
+          "target_mental_model": "Predicts the energy an appliance or plant delivers from its power and running time, deriving the relation from the meaning of a rate.",
+          "likely_misconceptions": [
+            "kW and kWh are interchangeable",
+            "Consumption is measured in kilowatts per hour"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Percentages, Loss Chains and Weighted Averages",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Addition, subtraction, multiplication and division with a calculator",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Percentage as a ratio",
+            "Multiplying fractions along a chain",
+            "Weighted average"
+          ],
+          "target_mental_model": "Computes what survives several successive losses and combines two rates according to their shares.",
+          "likely_misconceptions": [
+            "Percentage losses along a chain simply add",
+            "Two rates can be averaged without regard to the size of each share"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Load Graphs: Energy Is the Area Under Power",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Power-versus-time graph",
+            "Energy as summed hourly rectangles",
+            "Peak versus average demand"
+          ],
+          "target_mental_model": "Reads a one-day demand curve and produces its peak, average and total energy without calculus.",
+          "likely_misconceptions": [
+            "The height of the curve shows the energy used",
+            "Average demand is enough to decide how much equipment is needed"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Stocks, Flows and Feedback: The Bathtub Model",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Addition, subtraction, multiplication and division with a calculator",
+            "Everyday experience of switching household appliances on and off"
+          ],
+          "concepts_introduced": [
+            "Stock and flow",
+            "Balancing and reinforcing feedback",
+            "Delay"
+          ],
+          "target_mental_model": "Predicts how a stored quantity moves given inflow and outflow, and whether a loop damps or amplifies a disturbance.",
+          "likely_misconceptions": [
+            "A stock stops rising as soon as its inflow stops growing",
+            "A correction takes effect the instant it is made"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Networks of Independent Parts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Reading plain English and simple tables",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Nodes and links",
+            "Shared signal versus central command",
+            "Partial failure and redundancy"
+          ],
+          "target_mental_model": "Traces what still works when one node or link fails and what each part needs to know in order to respond.",
+          "likely_misconceptions": [
+            "A system either works as a whole or fails as a whole",
+            "Parts can coordinate only if a central controller instructs each one"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Costs, Choices and Incentives",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Addition, subtraction, multiplication and division with a calculator",
+            "Reading plain English and simple tables"
+          ],
+          "concepts_introduced": [
+            "Fixed versus variable cost",
+            "Marginal cost",
+            "Opportunity cost",
+            "Incentive"
+          ],
+          "target_mental_model": "Predicts what a decision-maker will choose by asking what changes its payoff at the margin.",
+          "likely_misconceptions": [
+            "Average cost per unit is the cost of making one more",
+            "Organizations pursue their stated mission however they are paid"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Money Across Time: Interest and Level Payments",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it07",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Compound interest",
+            "Present value",
+            "Level annual payment that repays capital"
+          ],
+          "target_mental_model": "Builds a year-by-year balance table and derives from it the yearly charge that recovers an investment with interest.",
+          "likely_misconceptions": [
+            "A dollar in ten years is worth a dollar today",
+            "Spreading a cost over n years just means dividing it by n"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Write a Calculation as a Program",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Variable",
+            "Arithmetic expression",
+            "Printed result with its unit"
+          ],
+          "target_mental_model": "Writes from a blank file a few lines that turn plant power and running hours into energy and money.",
+          "likely_misconceptions": [
+            "A variable updates itself when the values it was computed from change later",
+            "The computer keeps track of physical units on its own"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it10",
+          "item_index": 10,
+          "title": "Step Through a Day: Lists, Loops and Conditions",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "List of hourly values",
+            "For loop",
+            "Running total",
+            "If condition"
+          ],
+          "target_mental_model": "Writes a loop over 24 hourly values that totals energy, finds the peak and applies a limit.",
+          "likely_misconceptions": [
+            "A loop handles the whole list in one step",
+            "A running total can be reset to zero inside the loop without harm"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Three Documents From a Working Grid",
+      "summary": "Meet the grid through a blackout timeline, a curtailment chart and a rate filing before any theory names what is going on.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "From Power Plant to Wall Socket",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Generation",
+            "Transmission and distribution",
+            "Load"
+          ],
+          "target_mental_model": "Sketches the physical path of electricity and says what each stage does and how it can fail.",
+          "likely_misconceptions": [
+            "Electricity from a particular plant travels to a particular home",
+            "The wires hold a reserve of electricity waiting to be used"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One landscape running from plant to step-up transformer, high-voltage towers, substation, street poles and house, each labeled with its job",
+            "why_not_mermaid": "Distance, physical scale and the change of hardware between stages are spatial; a chain of boxes hides why long-haul and street equipment differ."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "A Blackout Timeline: 14 August 2003",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Post-mortem timeline",
+            "Trigger versus contributing condition",
+            "Protective disconnection"
+          ],
+          "target_mental_model": "Reads a timed outage account and separates the first event, the conditions that let it spread and the equipment that disconnected itself.",
+          "likely_misconceptions": [
+            "The first thing that broke is the whole cause",
+            "Blackouts happen only when there is too little generation"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "A Duck-Curve Chart: Solar Switched Off at Noon",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Demand versus net load",
+            "Curtailment",
+            "Evening ramp"
+          ],
+          "target_mental_model": "Reads a California spring-day chart and explains the midday dip, the discarded solar energy and the steep climb at sunset.",
+          "likely_misconceptions": [
+            "Curtailed solar means the panels are faulty",
+            "Each added panel delivers as much useful energy as the last"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "A Rate-Case Filing: What the Utility Asks For",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Regulated utility and commission",
+            "Rate case",
+            "Requested revenue and bill impact"
+          ],
+          "target_mental_model": "Locates in a filing how much more money is requested, what it is said to be for and what a typical bill would become.",
+          "likely_misconceptions": [
+            "A regulated utility sets its own prices",
+            "The whole requested increase is extra profit"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Who Does What: Generator, Operator, Utility, Regulator",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "System operator",
+            "Vertically integrated versus restructured sector",
+            "Division of accountability"
+          ],
+          "target_mental_model": "Assigns each event in the three documents to the actor who could have acted and states who pays whom.",
+          "likely_misconceptions": [
+            "One company owns and runs the whole grid everywhere",
+            "The system operator owns the plants it directs"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Sources, Density and Conversion Losses",
+      "summary": "Every generation proposal is first a physical ledger: how concentrated the source is and how much survives each conversion.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Turning Something Into Electricity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Primary energy source",
+            "Energy conversion",
+            "Spinning generator versus solar panel"
+          ],
+          "target_mental_model": "Names the conversion chain for coal, gas, nuclear, hydro, wind and solar and says which involve a rotating machine.",
+          "likely_misconceptions": [
+            "Power plants create energy",
+            "Every source of grid power spins a turbine"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Energy Density: A Fuel Pellet Against a Tonne of Coal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Energy per kilogram",
+            "Energy per liter",
+            "Gravitational energy of raised water"
+          ],
+          "target_mental_model": "Derives raised-water energy from weight times height and ranks fuels, batteries and reservoirs by the mass needed for equal energy.",
+          "likely_misconceptions": [
+            "Batteries come close to liquid fuels in energy per kilogram",
+            "The densest source is automatically the cheapest"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Roughly equal energy shown side by side at relative bulk: one reactor fuel pellet, a tonne of coal, fuel drums, a stack of battery modules and a volume of raised water",
+            "why_not_mermaid": "The lesson is the orders-of-magnitude difference in physical bulk, which only drawn size makes felt."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Nameplate Megawatts and Capacity Factor",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Nameplate capacity",
+            "Capacity factor",
+            "Dispatchable versus variable output"
+          ],
+          "target_mental_model": "Derives yearly MWh from nameplate MW, 8,760 hours and capacity factor and compares two plants of equal size.",
+          "likely_misconceptions": [
+            "A 100 MW solar farm supplies the same yearly energy as a 100 MW nuclear unit",
+            "Capacity factor measures how efficiently fuel is converted"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Land Footprint: Watts per Square Meter",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Power per unit of land",
+            "Plant versus fuel-chain footprint"
+          ],
+          "target_mental_model": "Estimates the land a project needs from its average output and tests a claim that the site is tiny.",
+          "likely_misconceptions": [
+            "An energy-dense fuel guarantees a small total footprint",
+            "Nameplate power per hectare is what the land delivers on average"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Follow the Cooling Tower: Where Fuel Heat Goes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Heat and temperature in kelvin",
+            "Heat engine",
+            "Rejected heat"
+          ],
+          "target_mental_model": "Traces fuel heat through boiler, turbine and condenser and explains why a large share must leave unused.",
+          "likely_misconceptions": [
+            "Waste heat is sloppy engineering that could be removed entirely",
+            "The white plume from a cooling tower is smoke"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Cutaway thermal plant with fuel heat entering the boiler, a thin stream of work leaving the generator and a thick stream of heat leaving through condenser and cooling tower",
+            "why_not_mermaid": "Learners need to attach rejected heat to hardware they can see on a real site, which boxes do not resemble."
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Derive the Carnot Ceiling and Read a Heat Rate",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it05",
+            "Rearranging a single equation to solve for one unknown"
+          ],
+          "concepts_introduced": [
+            "Entropy ledger (heat divided by temperature)",
+            "Carnot efficiency limit",
+            "Heat rate"
+          ],
+          "target_mental_model": "Derives the maximum efficiency from the rule that total entropy cannot fall, and converts a quoted heat rate into efficiency.",
+          "likely_misconceptions": [
+            "Enough engineering can push a heat engine to 100% efficiency",
+            "A higher heat rate means a better plant"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "The Loss Chain: Fuel to Light Bulb",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it10",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "End-to-end efficiency",
+            "Grid delivery losses",
+            "Primary versus delivered energy"
+          ],
+          "target_mental_model": "Writes code that multiplies stage efficiencies and reports how much fuel heat one delivered kWh required.",
+          "likely_misconceptions": [
+            "A kWh of electricity and a kWh of fuel heat are equivalent",
+            "Improving any stage by one point saves the same amount of fuel"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it08",
+          "item_index": 8,
+          "title": "Unaided: Physical Audit of a Generation Proposal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it10",
+            "ch02.it04",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Annual energy and fuel ledger",
+            "Plausibility check against physical limits"
+          ],
+          "target_mental_model": "From an unseen brochure, produces yearly energy, fuel or land needs and efficiency, and flags any claim that breaks a physical limit.",
+          "likely_misconceptions": [
+            "The quoted megawatts settle how much electricity the project will deliver"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it03",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Balance Every Second: Frequency and Reserves",
+      "summary": "Supply must match demand instant by instant, and frequency is the shared gauge every generator reads.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "No Warehouse: Supply Meets Demand Instantly",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Instantaneous power balance",
+            "Imbalance drawn from spinning machines"
+          ],
+          "target_mental_model": "Predicts where the extra energy comes from in the first second after a large load switches on.",
+          "likely_misconceptions": [
+            "Electricity is produced ahead of time and stockpiled like fuel"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Frequency: The Grid's Shared Speedometer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Alternating-current frequency",
+            "Synchronous machines locked together",
+            "Frequency as imbalance signal"
+          ],
+          "target_mental_model": "States whether frequency rises or falls after any loss of supply or demand in a connected system.",
+          "likely_misconceptions": [
+            "Each power station sets its own frequency",
+            "A plant failure disturbs frequency only in its own neighborhood"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Many riders driving one long shared chain uphill: chain speed is frequency, the slope is demand and one rider stopping slows everyone",
+            "why_not_mermaid": "The analogy depends on bodies physically coupled to one speed, which arrows between boxes cannot convey."
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Inertia: Spinning Mass Buys Seconds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Energy stored in rotating mass",
+            "Rate of change of frequency",
+            "Inverter-connected sources"
+          ],
+          "target_mental_model": "Derives from stored rotating energy how fast frequency starts to fall after a trip, and what halving inertia does to that rate.",
+          "likely_misconceptions": [
+            "Inertia can cover a shortfall for as long as needed",
+            "Batteries and inverters cannot help hold frequency"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Droop: Cooperation Without a Conductor",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Primary frequency response",
+            "Droop rule",
+            "Decentralized control"
+          ],
+          "target_mental_model": "Predicts how generators share a lost block of power using only the frequency each one measures.",
+          "likely_misconceptions": [
+            "A control room must command each generator before it responds",
+            "Primary response returns frequency exactly to its normal value"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Reserves in Layers: Seconds, Minutes, Hours",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Automatic secondary control",
+            "Spinning and non-spinning reserve",
+            "Sizing to the largest single loss"
+          ],
+          "target_mental_model": "Chooses which reserve layer acts at each moment of a disturbance and sizes it against the biggest credible loss.",
+          "likely_misconceptions": [
+            "Reserve always means a spare plant sitting switched off",
+            "One kind of reserve can serve every timescale"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "The Last Defense: Load Shedding and Generator Trips",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Automatic and operator-ordered load shedding",
+            "Generator self-protection trip",
+            "Controlled versus uncontrolled outage"
+          ],
+          "target_mental_model": "Reads the Great Britain 2019 and Texas 2021 accounts and explains why cutting some customers on purpose can save the rest.",
+          "likely_misconceptions": [
+            "Deliberate rotating outages mean the grid has already collapsed",
+            "Generators stay connected however far frequency falls"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Code a Second-by-Second Frequency Model",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Time-step simulation",
+            "Frequency low point",
+            "One-parameter experiment"
+          ],
+          "target_mental_model": "Writes a loop that evolves frequency after a trip, predicts the effect of changing inertia or droop, then checks the prediction.",
+          "likely_misconceptions": [
+            "More inertia prevents the drop instead of only slowing it"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Wires, Voltage and Cascading Failure",
+      "summary": "The network fails in its own ways: flows follow physics, overloads move to neighbors and one trip can become thousands.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Why Transmission Uses High Voltage",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it01",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Voltage and current",
+            "Line loss as current squared times resistance",
+            "Step-up and step-down transformers"
+          ],
+          "target_mental_model": "Derives line loss for a given power and voltage and shows what doubling either one does.",
+          "likely_misconceptions": [
+            "Raising voltage wastes more energy in the line",
+            "Doubling the power sent merely doubles the line loss"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Power Takes Every Path",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Flow split across parallel paths",
+            "Thermal limit and line sag",
+            "Physical path versus contract path"
+          ],
+          "target_mental_model": "Predicts how flow redistributes over the remaining lines when one opens.",
+          "likely_misconceptions": [
+            "Power follows the contracted route from seller to buyer",
+            "A line goes out of service only if something cuts it"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Congestion: Cheap Power That Cannot Arrive",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Transmission constraint",
+            "Congestion",
+            "Local generation requirement"
+          ],
+          "target_mental_model": "Identifies when a full line forces a costlier local plant to run while a cheaper distant one is turned down.",
+          "likely_misconceptions": [
+            "Enough generation somewhere means enough everywhere"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Voltage: The Other Way a Grid Goes Unstable",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Voltage operating band",
+            "Reactive power as voltage support",
+            "Voltage collapse and overvoltage"
+          ],
+          "target_mental_model": "Uses the April 2025 Iberian blackout to tell an overvoltage cascade from a frequency shortfall and names what can pull voltage up or down.",
+          "likely_misconceptions": [
+            "Grid stability is only a matter of frequency and inertia",
+            "Only low voltage is dangerous"
+          ],
+          "spiral_links": [
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "N−1: Surviving the Loss of Any One Part",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Contingency",
+            "N−1 criterion",
+            "Security margin"
+          ],
+          "target_mental_model": "Tests a small network by removing each element in turn and checking whether the rest stays within limits.",
+          "likely_misconceptions": [
+            "Meeting N−1 means a blackout cannot happen",
+            "Unused capacity on a line is wasted money"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Cascades: One Trip Becomes a Regional Blackout",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it02",
+            "ch04.it04",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Overload redistribution cascade",
+            "Reinforcing failure loop",
+            "Loss of situational awareness"
+          ],
+          "target_mental_model": "Replays the 2003 chain step by step, predicts which element goes next and finds where it could have been stopped.",
+          "likely_misconceptions": [
+            "Protective relays always stop a cascade",
+            "A cascade is a run of unrelated bad luck"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Parallel transmission corridors through wooded country: one sagging line arcing into a tree while its neighbors take on the extra load",
+            "why_not_mermaid": "Heat, sag, vegetation and neighboring lines inheriting load are concrete and spatial; the ordered event sequence itself stays in Mermaid."
+          }
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Split, Survive, Restart: Islands and Black Start",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it06",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Interconnection as mutual aid and contagion",
+            "Islanding",
+            "Black-start restoration order"
+          ],
+          "target_mental_model": "Uses South Australia 2016 to predict which fragment of a split grid survives from its local balance, and orders the steps to relight it.",
+          "likely_misconceptions": [
+            "Power can be restored by switching everything on at once",
+            "More interconnection only ever makes a grid safer"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A regional map broken into electrical islands, each showing local generation against local demand, with balanced islands lit and short ones dark",
+            "why_not_mermaid": "Which island survives depends on where generation and demand sit geographically relative to the break."
+          }
+        },
+        {
+          "id": "ch04.it08",
+          "item_index": 8,
+          "title": "Unaided: Write a Blackout Post-Mortem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it07"
+          ],
+          "concepts_introduced": [
+            "Causal chain reconstruction",
+            "Defense-layer audit"
+          ],
+          "target_mental_model": "From an unseen timeline and traces, classifies the failure (supply, frequency, voltage or network), orders the causes and names the missing defense.",
+          "likely_misconceptions": [
+            "Whichever generator type lost the most output is automatically the root cause"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch03.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Duck Curve and the Storage Question",
+      "summary": "Variable supply moves the hard problem from how much energy to when, and storage shifts it only at a price.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Sun and Wind: Variable and Uncertain",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Predictable variability",
+            "Forecast error",
+            "Correlated output across sites"
+          ],
+          "target_mental_model": "Separates changes known in advance from surprises and says when adding sites smooths output and when it does not.",
+          "likely_misconceptions": [
+            "Variable and unpredictable mean the same thing",
+            "Spreading wind farms guarantees that enough are always producing"
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Code the Duck: Net Load and Ramps",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Ramp rate",
+            "Minimum stable plant output",
+            "Net load as solar capacity grows"
+          ],
+          "target_mental_model": "Writes code that subtracts solar and wind from demand and finds the midday floor and steepest climb as solar capacity rises.",
+          "likely_misconceptions": [
+            "Solar lowers the evening peak as much as it lowers midday load"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Curtailment: Why Zero-Fuel Energy Is Discarded",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Oversupply curtailment",
+            "Congestion curtailment",
+            "System flexibility"
+          ],
+          "target_mental_model": "Diagnoses from a chart and a map whether energy is discarded for lack of demand or lack of wires, and which remedy fits.",
+          "likely_misconceptions": [
+            "The right amount of curtailment is always zero"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "You Cannot Tank Electricity: Storage Is Conversion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Storage as conversion to another form",
+            "Round-trip efficiency",
+            "Standing losses"
+          ],
+          "target_mental_model": "Traces electricity into chemical or gravitational form and back and computes how much returns.",
+          "likely_misconceptions": [
+            "Electricity can be stored like fuel in a tank",
+            "A battery gives back everything put into it"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A fuel tank filled once and left waiting, beside pumped-hydro reservoirs where energy must pass through machines on the way up and again on the way down, leaking each time",
+            "why_not_mermaid": "The contrast between matter sitting still and energy being converted twice is physical and visible at a glance."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Megawatts Versus Megawatt-Hours of Storage",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Power rating",
+            "Energy capacity",
+            "Duration"
+          ],
+          "target_mental_model": "Given any two of power, energy and duration, finds the third and says what the system can and cannot cover.",
+          "likely_misconceptions": [
+            "A 100 MW battery can supply 100 MW indefinitely",
+            "A higher MW rating means longer backup"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A huge water tank with a thin spout beside a small tank with a wide spout, tank size standing for MWh and spout width for MW",
+            "why_not_mermaid": "Tank size and spout width map two independent quantities onto two visible dimensions."
+          }
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Code a State-of-Charge Bookkeeper",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it05",
+            "ch05.it02",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "State of charge",
+            "Power and energy limits",
+            "Charge-discharge rule"
+          ],
+          "target_mental_model": "Writes an hour-by-hour loop that charges on surplus, discharges on shortfall and reports unmet demand and spilled energy.",
+          "likely_misconceptions": [
+            "Every MWh charged at noon is available at night",
+            "A full store can be emptied at any rate"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it07",
+          "item_index": 7,
+          "title": "From Seconds to Seasons: Which Storage Fits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch02.it02",
+            "ch05.it06"
+          ],
+          "concepts_introduced": [
+            "Cycles per year",
+            "Capital cost per delivered MWh",
+            "Multi-day and seasonal shortfall"
+          ],
+          "target_mental_model": "Derives why a store cycled daily can recover its cost while one used once a year needs very cheap capacity.",
+          "likely_misconceptions": [
+            "A battery fleet sized for one evening can ride through a windless winter week"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it08",
+          "item_index": 8,
+          "title": "Unaided: Test a Storage Claim",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it07"
+          ],
+          "concepts_introduced": [
+            "Claim decomposition",
+            "Homes-powered check"
+          ],
+          "target_mental_model": "Turns an unseen announcement into MW, MWh, duration, losses and use pattern, then rules on what it really solves.",
+          "likely_misconceptions": [
+            "'Powers 100,000 homes' also tells you for how long"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "What Electricity Costs: From LCOE to System Value",
+      "summary": "LCOE prices a plant on its own, while a grid pays for when, where and how dependably energy arrives.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Anatomy of a Plant's Budget",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Capital cost per kW",
+            "Fixed yearly operating cost",
+            "Fuel and variable cost per MWh"
+          ],
+          "target_mental_model": "Sorts every line of a project budget into capital, fixed or per-MWh cost with the right unit.",
+          "likely_misconceptions": [
+            "A cost per kW and a cost per kWh can be compared directly"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Derive and Code LCOE",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch00.it10",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Annualized capital cost",
+            "Levelized cost of electricity",
+            "Sensitivity to capacity factor and interest rate"
+          ],
+          "target_mental_model": "Builds LCOE from yearly cost over yearly MWh and predicts which input moves it most for a given technology.",
+          "likely_misconceptions": [
+            "LCOE is a fixed property of a technology",
+            "The plant that is cheapest to build has the lowest LCOE"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Merit Order: Which Plant Runs First",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Marginal-cost dispatch stack",
+            "Price-setting marginal unit",
+            "Margin above running cost"
+          ],
+          "target_mental_model": "Stacks plants by running cost, finds the market price at a given demand and what each plant keeps toward its capital.",
+          "likely_misconceptions": [
+            "In a uniform-price market each plant is paid only its own cost",
+            "The average plant sets the price"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Prices by Hour and Place",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it03",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Hourly price variation",
+            "Negative price",
+            "Locational price difference"
+          ],
+          "target_mental_model": "Predicts whether price rises, falls or drops below zero from net load and line congestion.",
+          "likely_misconceptions": [
+            "A negative price shows the market is broken",
+            "Location never affects what electricity is worth"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Same LCOE, Different Worth",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Capture price",
+            "Capacity value in the tight hours",
+            "Value self-cannibalization"
+          ],
+          "target_mental_model": "Ranks two plants of equal LCOE by what their energy earns and how much demand they can dependably cover.",
+          "likely_misconceptions": [
+            "LCOE alone captures full system cost",
+            "Every MWh is worth the same"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch05.it02",
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two plants carrying the same cost tag per MWh: a solar field delivering into an already sunny midday beside a dispatchable plant delivering on a dark, cold peak evening",
+            "why_not_mermaid": "Time of day and weather are the variables under contrast, and two drawn scenes show identical price tags with different usefulness."
+          }
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "When Storage Pays: The Round-Trip Spread Test",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Arbitrage spread",
+            "Break-even selling price after losses",
+            "Stacked revenue sources"
+          ],
+          "target_mental_model": "Derives the minimum selling price that covers charging cost, losses and wear, and tests a revenue forecast against it.",
+          "likely_misconceptions": [
+            "Any gap between a low and a high price is profit"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch05.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "System Costs: Backup, Balancing, Wires and Spill",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch05.it07",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Adequacy and firming cost",
+            "Network and balancing cost",
+            "Dependence on the existing mix"
+          ],
+          "target_mental_model": "Lists what else the system must buy when a plant is added and says how those items change with its share.",
+          "likely_misconceptions": [
+            "Integration cost is one fixed surcharge per MWh for each technology",
+            "Only wind and solar impose costs on the rest of the system"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch04.it03",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Paying for Availability",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Resource adequacy target",
+            "Scarcity price",
+            "Capacity payment"
+          ],
+          "target_mental_model": "Explains how a rarely used plant recovers its fixed cost in an energy-only market and in one with capacity payments.",
+          "likely_misconceptions": [
+            "Selling energy at running cost is enough to keep backup plants open"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it09",
+          "item_index": 9,
+          "title": "Unaided: Value a Proposal as a System Would",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it08",
+            "ch06.it07",
+            "ch06.it08"
+          ],
+          "concepts_introduced": [
+            "System-value memo",
+            "Missing-cost checklist"
+          ],
+          "target_mental_model": "Computes an unseen proposal's LCOE, then argues what it omits about timing, place, reliability and wires.",
+          "likely_misconceptions": [
+            "The lowest-LCOE bid is automatically the least-cost choice"
+          ],
+          "spiral_links": [
+            "ch06.it02",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "The Regulated Utility: Rate Base and Incentives",
+      "summary": "A cost-of-service utility earns on what it invests, so follow the rate base to predict what it will want to build.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Why One Set of Wires",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Economies of scale",
+            "Natural monopoly",
+            "Regulatory compact"
+          ],
+          "target_mental_model": "Argues from duplicated fixed cost why wires are regulated while generation can be opened to competition.",
+          "likely_misconceptions": [
+            "Competition lowers cost in every part of the power sector, wires included"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Inside the Filing: What Enters Rate Base",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it08",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Rate base",
+            "Depreciation",
+            "Used-and-useful and prudence tests"
+          ],
+          "target_mental_model": "Sorts a utility's outlays into rate base or expense and rolls rate base forward a year from additions and depreciation.",
+          "likely_misconceptions": [
+            "Rate base is the utility's annual spending",
+            "Everything a utility pays for earns a return"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A utility yard where substations, poles and meters are tagged as earning a return with worn value written down, while fuel deliveries and payroll are tagged as pass-through expense",
+            "why_not_mermaid": "Attaching accounting categories to physical things makes the capital-versus-expense line concrete before any ledger appears."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "The Allowed Return",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it07",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Debt and equity",
+            "Allowed return on equity",
+            "Weighted average cost of capital"
+          ],
+          "target_mental_model": "Computes the allowed overall return from the funding mix and contrasts it with what investors actually require.",
+          "likely_misconceptions": [
+            "The allowed return is guaranteed profit",
+            "The allowed return is just the interest rate on the utility's loans"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Build the Revenue Requirement",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it10",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Revenue requirement identity",
+            "Pass-through expense",
+            "Test year"
+          ],
+          "target_mental_model": "Derives and codes expenses plus depreciation plus taxes plus return times rate base, and shows which term creates profit.",
+          "likely_misconceptions": [
+            "Utility profit is a markup on every dollar it spends"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "The Rate Case as a Contest",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Intervenors and consumer advocate",
+            "Disallowance",
+            "Settlement"
+          ],
+          "target_mental_model": "Predicts which lines of a filing each party will attack and what evidence could move the commission.",
+          "likely_misconceptions": [
+            "The commission must accept the utility's numbers as filed"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Capital Bias: When Building Beats Saving",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Averch–Johnson effect",
+            "Capital versus operating spending incentive",
+            "Non-wires alternative"
+          ],
+          "target_mental_model": "Predicts that when the allowed return exceeds the true cost of capital, the utility favors the option that adds rate base, even if customers pay more.",
+          "likely_misconceptions": [
+            "Rate-of-return regulation rewards capital efficiency",
+            "The cheapest fix for customers is also the most profitable for the utility"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One overloaded neighborhood solved two ways: a new substation that enlarges the earning asset pile, beside households paid to shift evening use, which adds nothing to it",
+            "why_not_mermaid": "Seeing the same street problem with a growing asset pile on only one side makes the incentive asymmetry tangible."
+          }
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Between Rate Cases: Lag and the Sales Incentive",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Regulatory lag",
+            "Throughput incentive",
+            "Revenue decoupling"
+          ],
+          "target_mental_model": "Predicts how profit moves when costs or sales change after prices are fixed, with and without decoupling.",
+          "likely_misconceptions": [
+            "Utility profit is fixed between rate cases however much is sold"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Changing What Gets Rewarded",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it06",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Revenue or price cap with productivity factor",
+            "Total-expenditure treatment",
+            "Performance incentive metric"
+          ],
+          "target_mental_model": "Chooses a reform for a given distortion and predicts the new behavior it could provoke.",
+          "likely_misconceptions": [
+            "Performance-based regulation removes perverse incentives altogether"
+          ],
+          "spiral_links": [
+            "ch07.it06",
+            "ch07.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it09",
+          "item_index": 9,
+          "title": "Unaided: Read a Filing for Its Incentives",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Incentive trace",
+            "Rate-base growth check"
+          ],
+          "target_mental_model": "From an unseen filing, rebuilds the revenue requirement, finds what grows rate base and states what evidence would show the spending is needed.",
+          "likely_misconceptions": [
+            "A stated reliability rationale settles whether spending is prudent"
+          ],
+          "spiral_links": [
+            "ch07.it02",
+            "ch07.it04",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Tariffs and Unaided Case Judgment",
+      "summary": "Turn a revenue requirement into bills, then judge unseen proposals, outages, storage claims and tariffs without scaffolds.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "From Revenue Requirement to a Bill",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Customer class allocation",
+            "Fixed and volumetric charges",
+            "Demand charge"
+          ],
+          "target_mental_model": "Allocates a revenue requirement across classes and computes bills under different charge structures that collect the same total.",
+          "likely_misconceptions": [
+            "A bill is essentially fuel cost times kWh"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Peaks and Price Signals",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it04",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Cost causation",
+            "Time-of-use and dynamic rates",
+            "Demand response"
+          ],
+          "target_mental_model": "Predicts who pays more and how usage shifts when price follows the hours that drive equipment needs.",
+          "likely_misconceptions": [
+            "Customers using equal monthly kWh impose equal cost on the grid"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch06.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two homes with identical monthly energy: one running oven, car charger and air conditioning together at dusk, one spreading them out, with the street transformer strained only by the first",
+            "why_not_mermaid": "Appliances loading shared hardware at the same moment is a physical picture that shows why a peak costs money."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Rooftop Solar, Net Metering and the Cost Shift",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch06.it05",
+            "ch07.it07",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Net metering",
+            "Cost shift between customers",
+            "Rising-rate feedback spiral"
+          ],
+          "target_mental_model": "Traces who gains and who pays under a solar crediting rule, counting both avoided system costs and unrecovered network costs.",
+          "likely_misconceptions": [
+            "A home with net-zero yearly kWh imposes no grid cost",
+            "Rooftop solar can never lower costs for other customers"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Unaided: An Unseen Generation Proposal",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it05",
+            "ch06.it09"
+          ],
+          "concepts_introduced": [
+            "Integrated proposal verdict",
+            "Statement of missing evidence"
+          ],
+          "target_mental_model": "Delivers a verdict covering density, losses, system value, stability services and who bears the cost, naming the data still needed.",
+          "likely_misconceptions": [
+            "A proposal can be judged on one headline number"
+          ],
+          "spiral_links": [
+            "ch02.it08",
+            "ch03.it03",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Unaided: An Unseen Blackout Post-Mortem",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it07",
+            "ch04.it08"
+          ],
+          "concepts_introduced": [
+            "Counterfactual defense test",
+            "Proportionate remedy"
+          ],
+          "target_mental_model": "Critiques an unseen official or press account, separates evidence from blame and tests each proposed fix against the causal chain.",
+          "likely_misconceptions": [
+            "One added technology would have prevented the whole event"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Unaided: An Unseen Storage Claim",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it08",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Physical-then-economic claim test",
+            "Conditions under which a claim holds"
+          ],
+          "target_mental_model": "Judges an unseen storage claim on capacity, duration, losses, cost and revenue, and states when it would be true.",
+          "likely_misconceptions": [
+            "A claim that is physically possible is therefore economic"
+          ],
+          "spiral_links": [
+            "ch05.it04",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Unaided: An Unseen Tariff Case",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it09",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Winners-and-losers analysis",
+            "Amount collected versus way of collecting it"
+          ],
+          "target_mental_model": "Separates what the utility may collect from how it collects it, then predicts utility and customer behavior and rate-base effects.",
+          "likely_misconceptions": [
+            "Redesigning a tariff changes how much revenue the utility is allowed"
+          ],
+          "spiral_links": [
+            "ch07.it06",
+            "ch08.it01",
+            "ch08.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it08",
+          "item_index": 8,
+          "title": "Unaided: A Mixed Dossier With No Labels",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it04",
+            "ch08.it05",
+            "ch08.it06",
+            "ch08.it07"
+          ],
+          "concepts_introduced": [
+            "Choosing which lenses apply",
+            "Cross-lens trade-off memo"
+          ],
+          "target_mental_model": "Reads a dossier blending outage, storage, generation and rate claims, decides which analyses apply and defends a trade-off.",
+          "likely_misconceptions": [
+            "Each case belongs to either engineering or economics, not both"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "topic": "energy_systems_power_grids_utility_economics",
+  "label": "Energy Systems, Power Grids & Utility Economics",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Tools for Reading a Power System",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading Quantities: What '500 MW' and '900 kWh' Say"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Power and Energy: The Rate and the Amount"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Percentages, Loss Chains and Weighted Averages"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Load Graphs: Energy Is the Area Under Power"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stocks, Flows and Feedback: The Bathtub Model"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Networks of Independent Parts"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Costs, Choices and Incentives"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Money Across Time: Interest and Level Payments"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Write a Calculation as a Program"
+        },
+        {
+          "item_index": 10,
+          "item_title": "Step Through a Day: Lists, Loops and Conditions"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Three Documents From a Working Grid",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Power Plant to Wall Socket"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A Blackout Timeline: 14 August 2003"
+        },
+        {
+          "item_index": 3,
+          "item_title": "A Duck-Curve Chart: Solar Switched Off at Noon"
+        },
+        {
+          "item_index": 4,
+          "item_title": "A Rate-Case Filing: What the Utility Asks For"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Who Does What: Generator, Operator, Utility, Regulator"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Sources, Density and Conversion Losses",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Turning Something Into Electricity"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Energy Density: A Fuel Pellet Against a Tonne of Coal"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Nameplate Megawatts and Capacity Factor"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Land Footprint: Watts per Square Meter"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Follow the Cooling Tower: Where Fuel Heat Goes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Derive the Carnot Ceiling and Read a Heat Rate"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Loss Chain: Fuel to Light Bulb"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Physical Audit of a Generation Proposal"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Balance Every Second: Frequency and Reserves",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "No Warehouse: Supply Meets Demand Instantly"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Frequency: The Grid's Shared Speedometer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Inertia: Spinning Mass Buys Seconds"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Droop: Cooperation Without a Conductor"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reserves in Layers: Seconds, Minutes, Hours"
+        },
+        {
+          "item_index": 6,
+          "item_title": "The Last Defense: Load Shedding and Generator Trips"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Code a Second-by-Second Frequency Model"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Wires, Voltage and Cascading Failure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why Transmission Uses High Voltage"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Power Takes Every Path"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Congestion: Cheap Power That Cannot Arrive"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Voltage: The Other Way a Grid Goes Unstable"
+        },
+        {
+          "item_index": 5,
+          "item_title": "N−1: Surviving the Loss of Any One Part"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cascades: One Trip Becomes a Regional Blackout"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Split, Survive, Restart: Islands and Black Start"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Write a Blackout Post-Mortem"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "The Duck Curve and the Storage Question",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Sun and Wind: Variable and Uncertain"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Code the Duck: Net Load and Ramps"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Curtailment: Why Zero-Fuel Energy Is Discarded"
+        },
+        {
+          "item_index": 4,
+          "item_title": "You Cannot Tank Electricity: Storage Is Conversion"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Megawatts Versus Megawatt-Hours of Storage"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Code a State-of-Charge Bookkeeper"
+        },
+        {
+          "item_index": 7,
+          "item_title": "From Seconds to Seasons: Which Storage Fits"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: Test a Storage Claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "What Electricity Costs: From LCOE to System Value",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Anatomy of a Plant's Budget"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Derive and Code LCOE"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Merit Order: Which Plant Runs First"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Prices by Hour and Place"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Same LCOE, Different Worth"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Storage Pays: The Round-Trip Spread Test"
+        },
+        {
+          "item_index": 7,
+          "item_title": "System Costs: Backup, Balancing, Wires and Spill"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Paying for Availability"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Value a Proposal as a System Would"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "The Regulated Utility: Rate Base and Incentives",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why One Set of Wires"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inside the Filing: What Enters Rate Base"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Allowed Return"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Build the Revenue Requirement"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Rate Case as a Contest"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capital Bias: When Building Beats Saving"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Between Rate Cases: Lag and the Sales Incentive"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Changing What Gets Rewarded"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Unaided: Read a Filing for Its Incentives"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Tariffs and Unaided Case Judgment",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From Revenue Requirement to a Bill"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Peaks and Price Signals"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rooftop Solar, Net Metering and the Cost Shift"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Unaided: An Unseen Generation Proposal"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided: An Unseen Blackout Post-Mortem"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: An Unseen Storage Claim"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: An Unseen Tariff Case"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided: A Mixed Dossier With No Labels"
+        }
+      ]
+    }
+  ]
+}
