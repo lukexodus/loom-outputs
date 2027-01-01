@@ -1,0 +1,288 @@
+{
+  "topic": "semiconductors_cyberphysical_automation",
+  "label": "Semiconductors & Cyber-Physical Automation",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Toolkit: Scale, Chance, Electricity, Waves and Cost",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "From millimeters to nanometers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Percentages that compound"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading curves without calculus"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Chances that multiply, averages that steady"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Charge, voltage, current and resistance"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Charge buckets, energy, power and heat"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Waves that add and cancel"
+        },
+        {
+          "item_index": 8,
+          "item_title": "One-time costs, per-unit costs and break-even"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Yield Wall: What a Working Chip Really Costs",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A wafer full of dead chips"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Square chips on a round wafer"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Building the yield curve from tiny squares"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What a sellable chip costs"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The yield ramp, and where the simple curve breaks"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: stress-test a yield claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "What Shrinking Buys: Switches, Power, Wires and Node Names",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A switch with no moving parts"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What one flip costs in time and energy"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The free lunch and why it ended"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Wires and memory don't keep up"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What '3 nm' actually names"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: audit a next-node claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Printing with Light: Where Lithography Binds",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Printing a chip layer by layer"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why fine lines blur"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Three ways to print smaller"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Sharper has a price: focus and randomness"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The scanner as a factory bottleneck"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: judge a lithography roadmap"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Splitting the Chip: Chiplets and Advanced Packaging",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One big die or four small ones?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Side by side or stacked"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The toll on every bit"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Heat and assembly losses"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When packaging sets supply and cost"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: choose a package for a product brief"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "What a Factory Can Know: Sensing Limits",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The heater that chased static"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Smoothing costs time"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Blind spots between samples"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Measuring what you cannot watch: fab metrology"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When a sensor lies"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: audit a '99% accurate' inspector"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Closing the Loop: Control Failures and Digital Twins",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Measure, compare, act"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The scalding shower: delay breeds oscillation"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Noise, memory and hard limits"
+        },
+        {
+          "item_index": 4,
+          "item_title": "When correcting makes things worse"
+        },
+        {
+          "item_index": 5,
+          "item_title": "A model is a simplified stand-in"
+        },
+        {
+          "item_index": 6,
+          "item_title": "A digital twin cannot invent missing physics"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided: cross-examine a smart-control pitch"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Automation on the Floor: Bottlenecks, Flexibility and People",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The factory that took robots out"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Bottlenecks, queues and waiting"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Chains that break: uptime and effectiveness"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Volume, variety and changeovers"
+        },
+        {
+          "item_index": 5,
+          "item_title": "People in the loop"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided: audit a lights-out factory pitch"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Capital Bets: ROI, Fab Theses and Unaided Verdicts",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Payback and what it hides"
+        },
+        {
+          "item_index": 2,
+          "item_title": "A dollar later is worth less"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Idle capital: the economics of a fab"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Find the assumption that flips the answer"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided capstone: a fab investment thesis"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Final transfer: unlabeled pitches, your method"
+        }
+      ]
+    }
+  ]
+}

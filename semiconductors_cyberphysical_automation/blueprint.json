@@ -1,0 +1,1624 @@
+{
+  "schema_version": 2,
+  "topic": "Semiconductors & Cyber-Physical Automation",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen chip-roadmap claim, fab investment thesis, or factory-automation pitch, evaluate lithography/packaging bottlenecks, sensing/control limits, and automation ROI trade-offs unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "Basic arithmetic with whole numbers, fractions and decimals",
+    "Rearranging a single equation for one unknown",
+    "Using a basic calculator",
+    "Everyday familiarity with phones, ovens, showers and thermostats"
+  ],
+  "pretraining_gaps": [
+    "Metric length units down to nanometers, powers of ten, and how area scales with side length",
+    "Ratios, percent change and repeated multiplication",
+    "Reading graphs: change per step without calculus, and logarithmic axes",
+    "Chance as a count out of many, multiplying independent chances, averages and spread",
+    "Charge, voltage, current and resistance",
+    "Capacitance, energy, power and heating",
+    "The sine of an angle as a triangle ratio, wavelength and wave interference",
+    "One-time versus per-unit cost and break-even volume"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Toolkit: Scale, Chance, Electricity, Waves and Cost",
+      "summary": "Eight small tools that later chapters reuse, each grounded in an everyday case before any symbol or formula appears.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "From millimeters to nanometers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers, fractions and decimals"
+          ],
+          "concepts_introduced": [
+            "Powers of ten and metric prefixes (mm, µm, nm)",
+            "Unit conversion",
+            "Area scales with the square of side length"
+          ],
+          "target_mental_model": "Converts between mm, µm and nm, and predicts that halving both sides of a square lets four times as many fit in the same space.",
+          "likely_misconceptions": [
+            "Halving a feature's width only doubles how many fit on a chip",
+            "A nanometer is only slightly smaller than a micrometer"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Percentages that compound",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic with whole numbers, fractions and decimals",
+            "Using a basic calculator"
+          ],
+          "concepts_introduced": [
+            "Ratio and percent change",
+            "Repeated multiplication",
+            "Exponent as a repeat count"
+          ],
+          "target_mental_model": "Multiplies factors to find the result of successive changes, and predicts that two 30% shrinks leave 49%, not 40%.",
+          "likely_misconceptions": [
+            "Successive percentage changes simply add",
+            "A 50% drop is undone by a 50% rise"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Reading curves without calculus",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Axes and trend",
+            "Slope as change per step",
+            "Logarithmic axis"
+          ],
+          "target_mental_model": "Reads how fast a quantity changes from a table or graph, and tells steady adding apart from steady multiplying.",
+          "likely_misconceptions": [
+            "A straight line on a log axis means growth by equal amounts",
+            "A curve changes fastest where it is highest"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Chances that multiply, averages that steady",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Chance as a count out of many",
+            "Independent chances multiply",
+            "Average and spread"
+          ],
+          "target_mental_model": "Uses counts out of 1,000 to predict how often a chain of many 99%-successful steps fails.",
+          "likely_misconceptions": [
+            "A chain of 99%-reliable steps is about 99% reliable",
+            "After several failures, a success is due"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Charge, voltage, current and resistance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "Current as charge per second",
+            "Voltage as push per unit of charge",
+            "Resistance (V = I × R)"
+          ],
+          "target_mental_model": "Predicts how current in a single loop responds to a change in voltage or resistance, rearranging V = I × R as needed.",
+          "likely_misconceptions": [
+            "Current is used up as it passes through a component",
+            "Voltage is something that flows along a wire"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Charge buckets, energy, power and heat",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Capacitance",
+            "Energy versus power",
+            "Resistive heating"
+          ],
+          "target_mental_model": "Derives from average voltage why a filled capacitor stores half of C × V² while the supply spends all of it, and turns energy per event into watts.",
+          "likely_misconceptions": [
+            "Energy and power are the same thing",
+            "Charging a capacitor costs only the energy that ends up stored"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Waves that add and cancel",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Sine of an angle as a triangle ratio",
+            "Wavelength and phase",
+            "Constructive and destructive interference"
+          ],
+          "target_mental_model": "Predicts whether two waves reinforce or cancel from the difference in distance they traveled, counted in wavelengths.",
+          "likely_misconceptions": [
+            "Light casts a perfectly sharp shadow through a gap of any size",
+            "Adding two waves always makes a bigger wave"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "One-time costs, per-unit costs and break-even",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "Rearranging a single equation for one unknown"
+          ],
+          "concepts_introduced": [
+            "One-time (fixed) cost",
+            "Per-unit (variable) cost",
+            "Break-even volume"
+          ],
+          "target_mental_model": "Derives a break-even equation and predicts which of two options is cheaper below and above that volume.",
+          "likely_misconceptions": [
+            "Total cost per unit stays the same at any volume",
+            "The option with the lowest per-unit cost is always cheapest"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Yield Wall: What a Working Chip Really Costs",
+      "summary": "Starting from a wafer dotted with dead chips, die size, defect density and time determine what each sellable chip costs.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "A wafer full of dead chips",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Wafer and die",
+            "Killer defect",
+            "Larger dies are bigger targets"
+          ],
+          "target_mental_model": "Given one scatter of defects, predicts why a product with large dies loses a bigger share of its chips than one with small dies.",
+          "likely_misconceptions": [
+            "A given defect level kills the same share of chips whatever their size",
+            "A chip with a damaged spot can usually be repaired afterwards"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two wafers with an identical defect scatter, one cut into small dies and one into large dies, with dead dies shaded so the difference in survivors is obvious",
+            "why_not_mermaid": "The lesson depends on where scattered dots physically land on grids of different size, which boxes and arrows cannot show"
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Square chips on a round wafer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Gross dies per wafer",
+            "Edge loss"
+          ],
+          "target_mental_model": "Derives a die count from wafer area minus a ring of partial dies, and predicts that doubling die area more than halves the count.",
+          "likely_misconceptions": [
+            "Dies per wafer is exactly wafer area divided by die area"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Building the yield curve from tiny squares",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Defect density (D)",
+            "Die yield",
+            "Exponential yield curve and the number e"
+          ],
+          "target_mental_model": "Multiplies the survival chances of ever-smaller patches to build yield = e^(−area × D), then predicts yield for a new die size.",
+          "likely_misconceptions": [
+            "Yield falls in a straight line as die area grows",
+            "A factory's yield is the same for every chip it makes"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "What a sellable chip costs",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Cost per good die",
+            "Redundancy (spare circuits)",
+            "Binning (selling partly working dies)"
+          ],
+          "target_mental_model": "Calculates cost per sellable chip from wafer price, die count and yield, then predicts how spare or switch-off blocks change it.",
+          "likely_misconceptions": [
+            "Chip cost is wafer price divided by all dies printed",
+            "Any die with a defect is scrap"
+          ],
+          "spiral_links": [
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "The yield ramp, and where the simple curve breaks",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Yield learning curve",
+            "Time to volume production",
+            "Clustered and design-related defects"
+          ],
+          "target_mental_model": "Predicts how falling defect density over months changes cost, and names when the independent-random-defect assumption makes the curve wrong.",
+          "likely_misconceptions": [
+            "A new process's launch yield is its permanent yield",
+            "The yield formula is an exact law of nature"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Unaided: stress-test a yield claim",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Claim anatomy (metric, baseline, conditions)",
+            "Missing-assumption audit"
+          ],
+          "target_mental_model": "Given a fresh 'our yield is 90%' claim, states which die size, date and definition are missing and recomputes cost under plausible values.",
+          "likely_misconceptions": [
+            "A single yield percentage is meaningful on its own"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "What Shrinking Buys: Switches, Power, Wires and Node Names",
+      "summary": "Shrinking once delivered speed, power and cost gains together, but that bargain broke, so a nanometer label no longer says which gains you get.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "A switch with no moving parts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Semiconductor and doping",
+            "Transistor (gate, source, drain)",
+            "Logic built from switches"
+          ],
+          "target_mental_model": "Simulates how a gate voltage opens or closes a channel, and how switches in series or parallel make a yes/no decision.",
+          "likely_misconceptions": [
+            "A semiconductor is just a poor conductor",
+            "Current from the gate flows into the channel to turn it on"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Cross-section of one transistor off and on: source, drain, gate, thin insulator, and the channel appearing beneath the gate",
+            "why_not_mermaid": "Gate control works through physical layering and closeness across an insulator, which a node-and-arrow graph cannot convey"
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "What one flip costs in time and energy",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Switching delay (≈ C × V ÷ I)",
+            "Switching power",
+            "Leakage power"
+          ],
+          "target_mental_model": "Derives delay and switching power from charge and capacitor energy, then predicts the effects of lower voltage or a faster clock.",
+          "likely_misconceptions": [
+            "A switched-off transistor draws no power",
+            "Lowering voltage saves power with no effect on speed"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The free lunch and why it ended",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Dennard scaling",
+            "Voltage floor set by leakage",
+            "Power density (the power wall)"
+          ],
+          "target_mental_model": "Fills a ratio table showing that power per area once stayed flat, then predicts what happens when voltage stops shrinking.",
+          "likely_misconceptions": [
+            "Every shrink still keeps power density in check",
+            "Clock speeds leveled off because designers stopped trying"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Wires and memory don't keep up",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Wire resistance from length and cross-section",
+            "Wire (RC) delay",
+            "Uneven scaling of logic, on-chip memory and analog circuits"
+          ],
+          "target_mental_model": "Predicts that a thinner wire of the same length gets slower as transistors get faster, so whole-chip gains lag transistor gains.",
+          "likely_misconceptions": [
+            "Everything on a chip shrinks by the same factor",
+            "A faster transistor means a proportionally faster chip"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "What '3 nm' actually names",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Node name as a product label",
+            "Gate pitch and metal pitch",
+            "Transistor density by circuit type"
+          ],
+          "target_mental_model": "Replaces a node name with measurable questions: which spacings, what density, on which kind of circuit, compared with what.",
+          "likely_misconceptions": [
+            "A '3 nm' chip has 3 nm transistors",
+            "Smaller nanometer labels linearly mean faster and cheaper chips"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A lumber '2×4' beside a tape measure showing it is not 2 by 4 inches, paired with a chip labeled '3 nm' whose real repeating features are many times wider",
+            "why_not_mermaid": "The insight is a felt mismatch between a name and a measured size, which needs pictured objects and rulers"
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Unaided: audit a next-node claim",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch01.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Same-power versus same-speed comparison",
+            "Cost per transistor",
+            "One-time design and mask cost"
+          ],
+          "target_mental_model": "Given 'faster, lower power and cheaper', predicts which gains can hold together and what sales volume repays the design cost.",
+          "likely_misconceptions": [
+            "Quoted speed and power gains can both be had in full at once",
+            "A newer node is cheaper per chip at any sales volume"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Printing with Light: Where Lithography Binds",
+      "summary": "Following one exposure from mask to wafer shows why fine patterns blur and what each escape route costs in tools, steps, defects and output.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Printing a chip layer by layer",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Mask, optics and light-sensitive resist",
+            "Pattern, etch and deposit cycle",
+            "Overlay (layer-to-layer alignment)"
+          ],
+          "target_mental_model": "Walks a wafer through one patterning cycle and predicts what fails when one layer lands shifted on the layer below.",
+          "likely_misconceptions": [
+            "A machine draws transistors one at a time",
+            "A whole chip is printed in a single exposure"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "The exposure path: light source, patterned mask, image-shrinking optics and coated wafer, with one field printed before stepping to the next",
+            "why_not_mermaid": "Physical arrangement, image shrinking and field-by-field stepping are spatial facts that a flowchart would flatten"
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Why fine lines blur",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Diffraction from a repeating pattern",
+            "Numerical aperture (NA)",
+            "Resolution limit (k1 × wavelength ÷ NA)"
+          ],
+          "target_mental_model": "Derives from which diffracted beams the lens can catch why lines vanish below a certain spacing, and predicts what shorter wavelength or wider optics changes.",
+          "likely_misconceptions": [
+            "A good enough lens can print any size",
+            "Nothing smaller than the light's wavelength can be printed"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Coarse and fine repeating masks side by side: diffracted beams fan wider for the fine pattern until they miss the lens opening and the image washes out",
+            "why_not_mermaid": "The limit is a matter of beam angles against a physical opening, which is inherently geometric"
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Three ways to print smaller",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Water-immersion deep ultraviolet (193 nm)",
+            "Extreme ultraviolet (13.5 nm, mirrors in vacuum)",
+            "Multiple patterning"
+          ],
+          "target_mental_model": "Maps each route onto the resolution formula and names its price in extra steps, tool cost or complexity.",
+          "likely_misconceptions": [
+            "Extreme ultraviolet removed the need for process tricks",
+            "Printing a layer in two passes costs about the same as one"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Sharper has a price: focus and randomness",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it07",
+            "ch01.it03",
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Depth of focus",
+            "Photon-count randomness (stochastic defects)",
+            "Exposure dose versus speed"
+          ],
+          "target_mental_model": "Derives from similar triangles why focus tolerance shrinks as aperture grows, and predicts why too few photons raises defect density.",
+          "likely_misconceptions": [
+            "Better resolution comes with no downside",
+            "Every exposure of the same mask prints identically"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The scanner as a factory bottleneck",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Wafer passes per hour",
+            "Uptime",
+            "Bottleneck step"
+          ],
+          "target_mental_model": "Computes the wafers per month a set of exposure tools can support, and predicts the drop when passes, dose or downtime rise.",
+          "likely_misconceptions": [
+            "A tool's brochure speed is its real output",
+            "Adding any machine to a fab raises its output"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Unaided: judge a lithography roadmap",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Binding constraint (which limit bites first)",
+            "Evidence ladder: lab demo, trial production, volume production"
+          ],
+          "target_mental_model": "For a new 'we will print X by year Y' claim, ranks resolution, alignment, randomness, output and cost limits, and names the evidence that would change the verdict.",
+          "likely_misconceptions": [
+            "A small feature shown in a lab means mass production is near",
+            "Buying the newest scanner guarantees the node"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Splitting the Chip: Chiplets and Advanced Packaging",
+      "summary": "Swapping one huge die for several small ones buys yield and size at the price of wiring, energy, heat, assembly risk and scarce capacity.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "One big die or four small ones?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Single-die versus chiplet design",
+            "Testing dies before assembly (known good die)",
+            "Maximum printable die size (reticle limit)"
+          ],
+          "target_mental_model": "Compares one large die with four tested small ones, counting extra silicon for links, and spots designs too big to print as one piece.",
+          "likely_misconceptions": [
+            "Four untested 80%-good chiplets make an 80%-good product",
+            "Splitting a chip always lowers its cost"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Side by side or stacked",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Package substrate",
+            "Silicon interposer (2.5D)",
+            "3D stacking with vertical connections"
+          ],
+          "target_mental_model": "Sketches each arrangement, including stacked memory, and predicts relative connection density, wire length, cost and heat escape.",
+          "likely_misconceptions": [
+            "Packaging is only a protective case",
+            "3D stacking always beats side-by-side placement"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Matched cross-sections of dies on an ordinary substrate, on a silicon interposer beside stacked memory, and stacked vertically, showing connection density and the heat path",
+            "why_not_mermaid": "Layer order, relative wire spacing and the route heat must take are physical geometry, not relationships between boxes"
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The toll on every bit",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it04",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Bandwidth versus latency",
+            "Energy per bit moved",
+            "Memory wall"
+          ],
+          "target_mental_model": "Multiplies energy per bit by bits per second to predict link power, and spots when moving data rather than computing limits performance.",
+          "likely_misconceptions": [
+            "Once chips are connected, distance between them no longer matters",
+            "A faster processor speeds up any task"
+          ],
+          "spiral_links": [
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Heat and assembly losses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05",
+            "ch00.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Thermal resistance (temperature rise = power × resistance)",
+            "Heat path through a stack",
+            "Assembly yield compounding"
+          ],
+          "target_mental_model": "Adds resistances along a heat path to predict a stacked die's temperature, and multiplies joining successes into package yield.",
+          "likely_misconceptions": [
+            "Stacking dies adds performance with no thermal penalty",
+            "Adding more chiplets can only improve yield"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "When packaging sets supply and cost",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it05",
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Total cost of a packaged part",
+            "Chiplet reuse across products",
+            "Supply capped by the scarcest input"
+          ],
+          "target_mental_model": "Totals silicon, memory, interposer, assembly and test cost, and predicts shipments from whichever input runs short first, as in the 2023–24 AI-accelerator shortage.",
+          "likely_misconceptions": [
+            "Chip supply is limited only by leading-edge wafer fabs",
+            "Chiplets are cheaper by definition"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Unaided: choose a package for a product brief",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Design brief as a set of constraints",
+            "Flip point (the input value that reverses a choice)"
+          ],
+          "target_mental_model": "From a fresh brief, defends a single-die, 2.5D or 3D choice with numbers and states what change in volume, yield or power would reverse it.",
+          "likely_misconceptions": [
+            "One packaging technology is best for every product"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "What a Factory Can Know: Sensing Limits",
+      "summary": "A controller fooled by jittery readings raises the question of what a machine can actually know, how late, and how often wrongly.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "The heater that chased static",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04",
+            "Everyday familiarity with phones, ovens, showers and thermostats"
+          ],
+          "concepts_introduced": [
+            "Noise (random scatter)",
+            "Bias (constant offset)",
+            "Drift (slow wandering)"
+          ],
+          "target_mental_model": "From the readings of a steady oven, separates noise, bias and drift and predicts how each would mislead an automatic heater.",
+          "likely_misconceptions": [
+            "More decimal places mean a more accurate sensor",
+            "Averaging enough readings removes every error"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Dartboards with tight but off-center, scattered but centered, and slowly migrating clusters, each paired with the matching thermometer behavior",
+            "why_not_mermaid": "Scatter and offset are positions in space that a learner judges by eye"
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Smoothing costs time",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Moving-average filter",
+            "Square-root rule for averaging noise",
+            "Filter lag"
+          ],
+          "target_mental_model": "Derives the square-root rule by listing up/down outcomes, then predicts how a longer average calms readings but delays news of a real change.",
+          "likely_misconceptions": [
+            "More filtering is always better",
+            "Four times as many samples cuts noise to a quarter"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Blind spots between samples",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Sampling rate",
+            "Aliasing (false slow patterns)",
+            "Sensor response time"
+          ],
+          "target_mental_model": "Marks sample points on a vibration wave to predict the false pattern seen, and totals how old a reading is before anything can act on it.",
+          "likely_misconceptions": [
+            "One sample per cycle is enough to see an oscillation",
+            "A sensor reports what is happening right now"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Measuring what you cannot watch: fab metrology",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Measurement between process steps",
+            "Sampled inspection",
+            "Inferred (virtual) measurement"
+          ],
+          "target_mental_model": "Predicts how many wafers can go bad before a sampled check notices, and when an inferred value should not be trusted.",
+          "likely_misconceptions": [
+            "Fabs measure every feature on every chip as it is made",
+            "A value inferred from machine signals is as good as a direct measurement"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "When a sensor lies",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Redundancy and voting",
+            "Trust-weighted combining of sensors",
+            "Common-cause failure"
+          ],
+          "target_mental_model": "Predicts what a two- or three-sensor setup does when one drifts, and when a shared cause fools all of them at once.",
+          "likely_misconceptions": [
+            "Two identical sensors protect against every failure",
+            "Combining sensors always recovers the truth"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Unaided: audit a '99% accurate' inspector",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch05.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "False alarm versus missed defect",
+            "Base rate",
+            "Alarm threshold trade-off"
+          ],
+          "target_mental_model": "Rebuilds the claim as counts out of 10,000 parts, shows why most alarms can be false when defects are rare, and prices both error types.",
+          "likely_misconceptions": [
+            "99% accurate means a flagged part is 99% likely to be bad",
+            "Moving the alarm threshold can cut both error types for free"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Closing the Loop: Control Failures and Digital Twins",
+      "summary": "Delay, noise and over-correction make automatic loops misbehave, and no model or digital twin can be trusted beyond the physics it captures and has been tested on.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Measure, compare, act",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Target value and error",
+            "Open loop versus closed (feedback) loop",
+            "Proportional action (gain)"
+          ],
+          "target_mental_model": "Steps through a table for a heating loop and predicts how gain changes response speed and the gap that remains.",
+          "likely_misconceptions": [
+            "A controller knows the right setting in advance",
+            "Turning up the gain always improves control"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "The scalding shower: delay breeds oscillation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it02",
+            "ch05.it03",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Dead time (loop delay)",
+            "Overshoot and oscillation",
+            "Instability"
+          ],
+          "target_mental_model": "Hand-simulates a delayed loop and predicts when a given gain settles, keeps swinging or runs away.",
+          "likely_misconceptions": [
+            "Reacting harder makes up for a slow response",
+            "Oscillation always means a faulty sensor"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bather turning a tap further while cooler water is still in a long pipe, with the overheated water visibly on its way",
+            "why_not_mermaid": "Water physically in transit makes dead time tangible in a way a loop block diagram does not"
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Noise, memory and hard limits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Integral action (accumulated error)",
+            "Derivative action amplifies noise",
+            "Actuator saturation and windup"
+          ],
+          "target_mental_model": "Predicts why a valve chatters when a controller reacts to reading-to-reading jumps, and why a maxed-out heater later overshoots.",
+          "likely_misconceptions": [
+            "Adding more control terms always improves performance",
+            "Equipment can deliver whatever correction is calculated"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "When correcting makes things worse",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it04",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Tampering (chasing random noise)",
+            "Feedforward",
+            "Batch-to-batch recipe adjustment"
+          ],
+          "target_mental_model": "Shows with a short run of numbers that fully correcting pure noise widens the spread, and chooses feedback, feedforward or leaving it alone.",
+          "likely_misconceptions": [
+            "Correcting every deviation always reduces variation",
+            "The newest measurement should drive action however old or noisy it is"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "A model is a simplified stand-in",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Physical model and its assumptions",
+            "Calibration (tuning to data)",
+            "Validation on unseen conditions"
+          ],
+          "target_mental_model": "Tunes a simple heating model in one operating range and predicts where it will fail once a neglected effect starts to matter.",
+          "likely_misconceptions": [
+            "A model that fits past data has been proven correct",
+            "Calibrating and validating a model are the same step"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "A digital twin cannot invent missing physics",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Digital twin (model updated by live data)",
+            "Extrapolation beyond the tested range",
+            "Missing-mechanism error"
+          ],
+          "target_mental_model": "Predicts how live re-tuning can hide a wrong model under familiar conditions yet fail at a new speed, load or temperature.",
+          "likely_misconceptions": [
+            "Digital twins fix bad underlying physical models if fed enough live data",
+            "A lifelike 3D rendering means accurate predictions"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "A machine arm and its on-screen twin matching at the tuning temperature, then visibly apart when the real arm warms and lengthens but the twin does not",
+            "why_not_mermaid": "The failure is a spatial gap between a real object and a convincing rendered double"
+          }
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "Unaided: cross-examine a smart-control pitch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it03",
+            "ch06.it04",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Loop delay budget",
+            "Validated operating range",
+            "Safe fallback behavior"
+          ],
+          "target_mental_model": "For a new 'self-optimizing twin' pitch, totals the delays, locates untested conditions and states what happens when a sensor or model is wrong.",
+          "likely_misconceptions": [
+            "A successful demo proves the system will stay stable in production"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch06.it02",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Automation on the Floor: Bottlenecks, Flexibility and People",
+      "summary": "Factories that pulled robots back out reveal where automation raises output, where it adds fragility, and what people still absorb better.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The factory that took robots out",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it08",
+            "ch05.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Task variability",
+            "Exception handling",
+            "Automation reversal"
+          ],
+          "target_mental_model": "From a documented reversal such as Tesla's 2018 Model 3 ramp, predicts which tasks defeat rigid automation and why a person absorbs them cheaply.",
+          "likely_misconceptions": [
+            "Full automation always beats human-in-the-loop flexibility",
+            "Automation fails only because robots are not yet advanced enough"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A stalled robot station fumbling a floppy insulation mat that has slumped out of place, while a worker nearby smooths and places one easily",
+            "why_not_mermaid": "Variability is a visible physical property of the part and the grip, which abstract boxes erase"
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Bottlenecks, queues and waiting",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it05",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Line throughput",
+            "Work in progress",
+            "Little's law (inventory = rate × time)"
+          ],
+          "target_mental_model": "Derives Little's law by counting a queue, then predicts output and waiting when the bottleneck or another station is sped up.",
+          "likely_misconceptions": [
+            "Speeding up any station speeds up the line",
+            "Keeping every machine busy maximizes output"
+          ],
+          "spiral_links": [
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Chains that break: uptime and effectiveness",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Uptime of stations in series",
+            "Buffers between stations",
+            "Overall equipment effectiveness (uptime × speed × quality)"
+          ],
+          "target_mental_model": "Multiplies station uptimes to predict line uptime, derives effectiveness from lost time, and predicts what buffers or manual bypasses recover.",
+          "likely_misconceptions": [
+            "Ten stations that are each up 99% of the time make a line that is up 99%",
+            "High effectiveness at one machine means high line output"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Volume, variety and changeovers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it08",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Changeover time",
+            "Product mix",
+            "Manual, flexible and dedicated automation fit"
+          ],
+          "target_mental_model": "Computes crossover volumes among manual, flexible and dedicated lines, and predicts how frequent design changes shift them.",
+          "likely_misconceptions": [
+            "Automation pays off equally at any volume and variety",
+            "A worker is just a slow robot"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "People in the loop",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Human-in-the-loop roles",
+            "Attention and skill decay when out of the loop",
+            "Graceful fallback to manual work"
+          ],
+          "target_mental_model": "Predicts when a supervisor will catch or miss an automation fault, and assigns who does what when the system falls back to manual.",
+          "likely_misconceptions": [
+            "Adding a human supervisor guarantees errors are caught",
+            "Automating a task removes the need for skilled people"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch06.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Unaided: audit a lights-out factory pitch",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Task-by-task automation fit",
+            "Hybrid work cell design",
+            "Failure-cost inventory"
+          ],
+          "target_mental_model": "From a fresh 'no workers needed' pitch, sorts tasks into automate, assist or keep manual, and names the bottleneck and exception costs it omits.",
+          "likely_misconceptions": [
+            "The goal is the highest possible percentage of automation"
+          ],
+          "spiral_links": [
+            "ch06.it07",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Capital Bets: ROI, Fab Theses and Unaided Verdicts",
+      "summary": "Technical limits become numbers in a bet over time, whose weakest assumption the learner must find and judge unaided.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Payback and what it hides",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it08",
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Up-front versus running cost",
+            "Yearly net cash flow",
+            "Payback period"
+          ],
+          "target_mental_model": "Derives payback from all yearly gains and costs, including integration, maintenance and downtime, and states what payback ignores.",
+          "likely_misconceptions": [
+            "Labor saved is the whole return on automation",
+            "The shortest payback is always the best investment"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "A dollar later is worth less",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Discounting",
+            "Net present value",
+            "Discount rate"
+          ],
+          "target_mental_model": "Derives discounting by running compounding backwards, and predicts when a slow ramp or higher rate turns a project's value negative.",
+          "likely_misconceptions": [
+            "Total future savings minus the price shows whether a project pays"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Idle capital: the economics of a fab",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it05",
+            "ch03.it05",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Depreciation (spreading capital over years)",
+            "Capacity utilization",
+            "Cost per wafer"
+          ],
+          "target_mental_model": "Builds cost per wafer from capital, running cost and wafers actually produced, and predicts the effect of a slow ramp or weak demand.",
+          "likely_misconceptions": [
+            "A fab's cost per wafer is fixed by its technology",
+            "Announced capacity equals wafers that will be sold"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A hired coach with one fixed fee, full and then nearly empty, beside a fab with busy and then idle tools, showing the share each rider or wafer carries",
+            "why_not_mermaid": "One fixed bill split among many or few occupants is grasped from pictured fullness, not from linked boxes"
+          }
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Find the assumption that flips the answer",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "One-input-at-a-time sensitivity",
+            "Linked-input scenarios",
+            "Thesis-killing assumption"
+          ],
+          "target_mental_model": "Varies yield, ramp date, utilization, price and uptime to rank what matters most and find where net present value crosses zero.",
+          "likely_misconceptions": [
+            "A detailed spreadsheet is an accurate forecast",
+            "Uncertain inputs go wrong one at a time and independently"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Unaided capstone: a fab investment thesis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it06",
+            "ch03.it06",
+            "ch04.it05",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Thesis dependency chain",
+            "Evidence request list",
+            "Invest, stage or decline verdict"
+          ],
+          "target_mental_model": "On an unseen thesis, traces the chain from roadmap claim through lithography, yield, packaging and demand to value, then rules with stated conditions.",
+          "likely_misconceptions": [
+            "A leading-edge label makes a fab a safe bet"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it06",
+            "ch03.it06",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Final transfer: unlabeled pitches, your method",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it07",
+            "ch07.it06",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Claim triage (which limits apply)",
+            "Verdict with stated confidence"
+          ],
+          "target_mental_model": "Facing mixed chip and factory pitches with no hints, selects the relevant tools unaided, finds the binding limit and says what would change the call.",
+          "likely_misconceptions": [
+            "One fixed checklist, applied in the same order, can judge every pitch"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch07.it06",
+            "ch08.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
