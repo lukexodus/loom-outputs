@@ -1,0 +1,264 @@
+{
+  "topic": "materials_manufacturing_industrial_safety",
+  "label": "Materials, Manufacturing & Industrial Safety",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Foundations: Loads, Curves, Energy, Atoms and Hazards",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why a Stiletto Dents the Floor: Load Shared over Area"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Double It, Square It, Root It"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reading a Curve Without Calculus"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Work and Stored Energy: What a Stretched Spring Holds"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Atoms on Springs: Bonds, Heat and States of Matter"
+        },
+        {
+          "item_index": 6,
+          "item_title": "What Is Stored and What Lets It Out"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Bend or Snap: What a Material Limit Is",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Broken Below the Limit: A Split Tanker, a Jetliner and a Paperclip"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Pulling a Bar: Stress, Strain and Stiffness"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Point of No Return: Yield, Strength and Ductility"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Strong Is Not Tough"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Why a Spoon Bends and a Mug Shatters"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Tuning a Metal: Alloying, Working and Heat Treatment"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Snapping Clips and Layered Fibers: Polymers and Composites"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Without Warning: Cracks and Brittle Fracture",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Reading the Break: Ductile Tear or Brittle Snap?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Cracks Start at Corners and Holes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Critical Crack: Energy Bookkeeping and Fracture Toughness"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cold Steel and Welded Hulls: The Wartime Ship Fractures"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Slow Killers: Fatigue, Creep and Corrosion",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Comet's Hidden Clock: Fatigue"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Counting Cycles: Fatigue Life and Inspection Intervals"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Slow Flow Under Load: Creep"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Metal Going Back to Ore: Corrosion"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Stress Plus Environment: Corrosion Cracking and Hydrogen"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Failure Detective: Diagnose an Unseen Break"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Carve, Pour or Stack: Process–Volume Economics",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Bracket, Three Routes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Pay Once or Pay Every Time: Unit Cost"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Crossover Volume: When a Mold Pays for Itself"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why 3D Printing Does Not Scale Like Injection Molding"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Costs the Quote Leaves Out"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "What Making Leaves Behind: Defects, Grain and Joints",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Freezing Metal: Why Castings Hide Voids"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Squeezed or Cut: Forging, Machining and Surface History"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Weak Between Layers: Printed Parts Under Load"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Welds and Joints: The Zone Beside the Seam"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Finding Flaws Before They Find You"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "No Two Parts Alike: Tolerances, Fits and Capability",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why the Lid Will Not Close: Variation and Tolerance"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Shaft Meets Hole: Fits and Thermal Growth"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Stack-Up: Small Errors Along a Chain"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Can the Process Hold It? Spread and Centering"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Price of Precision"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Process Verdicts: Screen, Cost, Then Stress-Test"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Holes in the Cheese: How Process Disasters Happen",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Bhopal: The Night the Safeguards Were Down"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Swiss Cheese: Active Errors and Latent Holes"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Piper Alpha: The Valve No One on Shift Knew Was Gone"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Flixborough: The Temporary Pipe"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Texas City: Good Injury Numbers, Deadly Process"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Judging Barriers: From Checklists to Real Protection",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Which Safeguard Is Stronger?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Independent or Illusory? Shared Causes and Dormant Failures"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Bow-Tie: Before and After Loss of Control"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Ticked Boxes Do Not Stop a Blast"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Challenger and the Cold Seal: Drifting into Danger"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Audit an Unseen Accident Report"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: One Case, Every Lens"
+        }
+      ]
+    }
+  ]
+}

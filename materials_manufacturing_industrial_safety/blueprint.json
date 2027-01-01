@@ -1,0 +1,1449 @@
+{
+  "schema_version": 2,
+  "topic": "Materials, Manufacturing & Industrial Safety",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen structural failure, fabrication process choice, tolerance spec, or industrial-accident report, judge the material limits, process-volume economics, and safety-barrier gaps unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "basic arithmetic with fractions and percentages",
+    "rearranging a single equation",
+    "evaluating squares and square roots with a calculator",
+    "everyday experience of bending, snapping and heating objects"
+  ],
+  "pretraining_gaps": [
+    "Force, load, cross-sectional area and MPa units",
+    "Proportional, squared and square-root scaling",
+    "Reading slope, area under a curve and powers-of-ten axes without calculus",
+    "Work, stored elastic energy and energy release",
+    "Atoms, electrons, bonds, temperature (°C and kelvin) and states of matter",
+    "Stored hazards: flammable vapor, runaway reaction, toxic exposure and pressure"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Foundations: Loads, Curves, Energy, Atoms and Hazards",
+      "summary": "The minimum physics, graph-reading and hazard vocabulary needed to reason about any failure, process or accident.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Why a Stiletto Dents the Floor: Load Shared over Area",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "basic arithmetic with fractions and percentages",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Force and the newton",
+            "Cross-sectional area",
+            "Load per area (N/mm² = MPa)"
+          ],
+          "target_mental_model": "Computes load ÷ area in MPa for two differently sized supports and predicts which one is worked harder.",
+          "likely_misconceptions": [
+            "A bigger force always means harsher loading, whatever area carries it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Double It, Square It, Root It",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "evaluating squares and square roots with a calculator"
+          ],
+          "concepts_introduced": [
+            "Proportional scaling",
+            "Square-law scaling",
+            "Square-root scaling"
+          ],
+          "target_mental_model": "Predicts that doubling a rod's diameter quadruples its area, and that a square-root quantity doubles only when its input quadruples.",
+          "likely_misconceptions": [
+            "Doubling a dimension doubles everything that depends on it"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Reading a Curve Without Calculus",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Slope as rise over run",
+            "Area under a curve by counting squares",
+            "Powers-of-ten axis"
+          ],
+          "target_mental_model": "Reads a rate from slope, an accumulated total from counted area, and values on an axis whose equal steps multiply by ten.",
+          "likely_misconceptions": [
+            "A curve's highest point is the only thing it tells you",
+            "Equal spacing on any axis means equal additions"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Work and Stored Energy: What a Stretched Spring Holds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Work (force × distance)",
+            "Stored elastic energy",
+            "Energy release"
+          ],
+          "target_mental_model": "Derives a spring's stored energy as the triangle under its force–stretch line and predicts that doubling the stretch quadruples the energy available to do damage.",
+          "likely_misconceptions": [
+            "Energy stored in a loaded part simply vanishes when it breaks"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Atoms on Springs: Bonds, Heat and States of Matter",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Atoms, electrons and ions",
+            "Atomic bonds as springs",
+            "Temperature as atomic motion (°C and kelvin)",
+            "Melting, solidifying and boiling"
+          ],
+          "target_mental_model": "Pictures a solid as jiggling atoms joined by springs and predicts how heating changes their motion, spacing and state.",
+          "likely_misconceptions": [
+            "Atoms in a solid sit perfectly still"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "What Is Stored and What Lets It Out",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Fire triangle and flammable vapor",
+            "Runaway heat-releasing reaction",
+            "Toxic exposure (concentration and duration)",
+            "Stored pressure"
+          ],
+          "target_mental_model": "For a described tank or process, names the stored harm and the specific event that would release it.",
+          "likely_misconceptions": [
+            "An apparently empty tank holds no hazard",
+            "Only the liquid matters for fire risk, not the vapor above it"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Bend or Snap: What a Material Limit Is",
+      "summary": "Start from parts that broke, then name which limit each one crossed and why its atoms allowed it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Broken Below the Limit: A Split Tanker, a Jetliner and a Paperclip",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "everyday experience of bending, snapping and heating objects"
+          ],
+          "concepts_introduced": [
+            "Design load",
+            "Failure below the design load",
+            "Sudden vs. warning-giving failure"
+          ],
+          "target_mental_model": "Sorts described breakages into overload or below-design-load failure, and sudden or announced, and states what each puzzle leaves unexplained.",
+          "likely_misconceptions": [
+            "Anything that broke must have been loaded past what it was built for"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Pulling a Bar: Stress, Strain and Stiffness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Stress",
+            "Strain",
+            "Elastic modulus (stiffness)"
+          ],
+          "target_mental_model": "Derives stress = F/A and strain = ΔL/L₀, reads stiffness as the slope of the straight region, and predicts how far a given rod stretches.",
+          "likely_misconceptions": [
+            "A stiffer material is necessarily a stronger one"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "The Point of No Return: Yield, Strength and Ductility",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Yield strength",
+            "Tensile strength",
+            "Ductility"
+          ],
+          "target_mental_model": "From a pull-test curve, predicts whether a bar at a given stretch will spring back, stay longer, neck or break.",
+          "likely_misconceptions": [
+            "Yielding and breaking happen at the same stress",
+            "A yielded part returns to its original shape once unloaded"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Strong Is Not Tough",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Toughness (energy absorbed before breaking)",
+            "Hardness",
+            "Strength–toughness trade-off"
+          ],
+          "target_mental_model": "Given two materials' curves, picks which survives a sudden blow and which carries the larger steady load, and explains why these can differ.",
+          "likely_misconceptions": [
+            "Stronger materials are always tougher",
+            "A harder part is harder to break"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two same-size steel bars after the same hammer blow: a hardened, high-strength one snapped with no visible bend, and a softer one deeply bent but still in one piece.",
+            "why_not_mermaid": "The evidence is physical deformation, which boxes and arrows cannot show; the matching stress–strain curves stay in SVG."
+          }
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Why a Spoon Bends and a Mug Shatters",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Crystal grains and boundaries",
+            "Dislocation slip",
+            "Brittleness where slip cannot occur"
+          ],
+          "target_mental_model": "Predicts that blocking dislocation movement raises yield strength, usually at the cost of ductility, while solids with no easy slip crack instead of bending.",
+          "likely_misconceptions": [
+            "Metals bend because their atomic bonds are weak"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A heavy rug moved by pushing a small ruck across it, beside a crystal lattice where an extra half-row of atoms migrates so that slip happens one row at a time.",
+            "why_not_mermaid": "The analogy depends on matching the shape of the ruck to a distorted atomic row, a spatial correspondence that node diagrams cannot carry."
+          }
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Tuning a Metal: Alloying, Working and Heat Treatment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Alloying",
+            "Work hardening",
+            "Quench and temper",
+            "Grain refinement"
+          ],
+          "target_mental_model": "Predicts how each treatment shifts strength against toughness, flagging grain refinement as the unusual change that can raise both.",
+          "likely_misconceptions": [
+            "Heat treatment makes steel better in every property at once"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it07",
+          "item_index": 7,
+          "title": "Snapping Clips and Layered Fibers: Polymers and Composites",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Polymer chains",
+            "Glass transition temperature",
+            "Direction-dependent strength (anisotropy)"
+          ],
+          "target_mental_model": "Predicts whether a plastic or rubber will be stiff and brittle or soft at a service temperature, and which load direction will split a fiber composite.",
+          "likely_misconceptions": [
+            "A plastic behaves the same at every temperature",
+            "A fiber composite is equally strong in all directions"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Without Warning: Cracks and Brittle Fracture",
+      "summary": "Flaws, sharp corners and cold can let a crack race through steel while the average stress still looks safe.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Reading the Break: Ductile Tear or Brittle Snap?",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Ductile fracture signature",
+            "Brittle fracture signature",
+            "Fracture origin"
+          ],
+          "target_mental_model": "From a described or pictured broken face, judges ductile or brittle and traces surface marks back to where the crack started.",
+          "likely_misconceptions": [
+            "Once a part is in two pieces, all breaks look alike"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Close-ups side by side: a necked cup-and-cone ductile break with a dull fibrous center, and a flat glinting brittle break with chevron ridges pointing back to the origin.",
+            "why_not_mermaid": "Fracture diagnosis is visual pattern recognition of texture and geometry."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Why Cracks Start at Corners and Holes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Force-flow crowding",
+            "Stress concentration factor (peak ÷ average)",
+            "Notch sharpness"
+          ],
+          "target_mental_model": "Traces how force flows around holes and corners, predicts where cracking begins, and explains how a larger corner radius lowers the peak.",
+          "likely_misconceptions": [
+            "A hole weakens a part only by the material it removes"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Critical Crack: Energy Bookkeeping and Fracture Toughness",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Energy released vs. energy to extend a crack",
+            "Critical crack size",
+            "Fracture toughness"
+          ],
+          "target_mental_model": "Derives step by step that, for one material and geometry, failure stress × √(crack size) stays roughly constant, so doubling stress quarters the tolerable flaw, and uses toughness to judge whether a flaw will run.",
+          "likely_misconceptions": [
+            "A tiny flaw is harmless whatever the stress",
+            "High yield strength guarantees crack tolerance"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it04",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Cold Steel and Welded Hulls: The Wartime Ship Fractures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it05",
+            "ch02.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Ductile-to-brittle transition temperature",
+            "Impact (Charpy) test",
+            "Welded vs. riveted crack paths"
+          ],
+          "target_mental_model": "Judges whether a steel that seemed tough at room temperature is safe in a cold, notched, welded structure, and which test data would settle it.",
+          "likely_misconceptions": [
+            "A steel that is tough in a warm lab is tough in any service"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Slow Killers: Fatigue, Creep and Corrosion",
+      "summary": "Repetition, heat and environment quietly eat the margin, so the final load is rarely the whole story.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Comet's Hidden Clock: Fatigue",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Cyclic loading",
+            "Crack initiation and stepwise growth",
+            "Sudden final fracture"
+          ],
+          "target_mental_model": "Simulates a crack born at a stress raiser, growing a little each cycle and snapping at critical size, even though average stress stays below yield.",
+          "likely_misconceptions": [
+            "A load below yield can be repeated forever without damage"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A broken shaft face showing a tiny origin at a keyway corner, beach marks spreading from it, and the rough final zone that gave way in one cycle.",
+            "why_not_mermaid": "Beach marks record crack history as spatial rings on a surface, which is the very evidence the learner must read."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Counting Cycles: Fatigue Life and Inspection Intervals",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "S–N curve",
+            "Endurance limit",
+            "Damage-tolerant inspection interval"
+          ],
+          "target_mental_model": "Reads life from an S–N curve, knows many steels level off in benign conditions while aluminum alloys do not, and sets inspections closer together than the crack's growth time from detectable to critical.",
+          "likely_misconceptions": [
+            "Every metal has a stress below which it never fatigues"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Slow Flow Under Load: Creep",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it03",
+            "ch01.it07"
+          ],
+          "concepts_introduced": [
+            "Creep",
+            "Service temperature relative to melting or glass transition"
+          ],
+          "target_mental_model": "Predicts whether a hot metal part or a warm plastic one will slowly stretch or sag under a load it easily carries at first.",
+          "likely_misconceptions": [
+            "A constant load that a part survives today it will survive indefinitely"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it07"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Metal Going Back to Ore: Corrosion",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it02",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Corrosion cell (anode, cathode, electrolyte)",
+            "Galvanic couple",
+            "Section loss raises stress"
+          ],
+          "target_mental_model": "Identifies which metal in a wet joint is eaten and predicts how thinning raises stress under an unchanged load.",
+          "likely_misconceptions": [
+            "Rust is only cosmetic",
+            "Stainless steel cannot corrode"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Stress Plus Environment: Corrosion Cracking and Hydrogen",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it03",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Stress corrosion cracking",
+            "Hydrogen embrittlement",
+            "Susceptibility rising with strength"
+          ],
+          "target_mental_model": "Judges when tensile stress plus a particular environment will crack a sound-looking part, and why a stronger replacement can fail sooner.",
+          "likely_misconceptions": [
+            "Upgrading to a higher-strength bolt is always safer"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Failure Detective: Diagnose an Unseen Break",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch02.it04",
+            "ch03.it02",
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Evidence-to-mechanism matching",
+            "Root cause vs. final trigger",
+            "Discriminating evidence still needed"
+          ],
+          "target_mental_model": "Unaided, ranks overload, brittle fracture, fatigue, creep and corrosion explanations for a new failure, names the limit exceeded, and requests the evidence that would separate them.",
+          "likely_misconceptions": [
+            "Whatever load was on the part when it broke is the root cause"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch02.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Carve, Pour or Stack: Process–Volume Economics",
+      "summary": "The cheapest route depends on how many you need, because tooling is paid once and machine time is paid on every part.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "One Bracket, Three Routes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "everyday experience of bending, snapping and heating objects"
+          ],
+          "concepts_introduced": [
+            "Machining (subtractive)",
+            "Casting (formative)",
+            "Additive manufacturing"
+          ],
+          "target_mental_model": "Walks raw material through each route to the same bracket and says what each one spends: wasted chips, a mold, or machine hours per part.",
+          "likely_misconceptions": [
+            "The best process is set by the part's shape, whatever the quantity"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "The same L-bracket three ways: carved from a solid block amid a pile of chips, lifted from a split mold with its feed stub attached, and growing layer by layer on a print bed with supports.",
+            "why_not_mermaid": "A novice needs to see tools, waste, molds and layers as physical things before their costs make sense."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Pay Once or Pay Every Time: Unit Cost",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "rearranging a single equation",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Fixed cost (tooling, setup, programming)",
+            "Variable cost per part",
+            "Unit cost = fixed ÷ quantity + variable"
+          ],
+          "target_mental_model": "Builds total cost from scratch, divides by quantity, and predicts how unit cost falls and where it levels off.",
+          "likely_misconceptions": [
+            "Each process has one price per part"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Crossover Volume: When a Mold Pays for Itself",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Crossover quantity",
+            "Tooling premium ÷ saving per part"
+          ],
+          "target_mental_model": "Derives the crossover quantity, says which route wins on each side, and spots cases where one route wins at every quantity.",
+          "likely_misconceptions": [
+            "The route with the lower per-part cost is cheaper at any quantity"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Why 3D Printing Does Not Scale Like Injection Molding",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Injection molding cycle and cavities",
+            "Per-part machine time",
+            "Extra machines add capacity, not savings"
+          ],
+          "target_mental_model": "Explains why printed unit cost barely falls with volume while mold cost dilutes toward material plus seconds of machine time, and calculates where molding overtakes printing.",
+          "likely_misconceptions": [
+            "3D printing scales like injection molding",
+            "No tooling means cheapest at every volume"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One printer nozzle still tracing a single part beside an injection mold opening to drop a whole multi-cavity shot onto a pile of identical parts.",
+            "why_not_mermaid": "The contrast in parts per cycle is physical and immediate; the exact cost curves remain a separate SVG plot."
+          }
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "The Costs the Quote Leaves Out",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Material utilization (buy-to-fly ratio)",
+            "Secondary finishing operations",
+            "Lead time and design-change risk"
+          ],
+          "target_mental_model": "Revises a process choice once wasted stock, finishing steps, tooling lead time and likely redesigns are priced in.",
+          "likely_misconceptions": [
+            "The quoted process price is the whole cost of the part"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "What Making Leaves Behind: Defects, Grain and Joints",
+      "summary": "Every process writes voids, grain direction, layers or heat-altered zones into a part, so choosing a process also chooses its material limits.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Freezing Metal: Why Castings Hide Voids",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it02",
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Solidification shrinkage",
+            "Porosity at hot spots",
+            "Risers and even section thickness"
+          ],
+          "target_mental_model": "Predicts where voids form in an unevenly thick casting, why they can seed fatigue cracks, and how a feed or geometry change moves them.",
+          "likely_misconceptions": [
+            "A casting that looks sound outside is sound inside"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Squeezed or Cut: Forging, Machining and Surface History",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Forging and grain flow",
+            "Surface finish",
+            "Residual (locked-in) stress"
+          ],
+          "target_mental_model": "Judges which of two same-shape parts lasts longer under cycling from grain direction, tool marks and whether locked-in stress pulls or squeezes.",
+          "likely_misconceptions": [
+            "Same shape and alloy means same fatigue life"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Weak Between Layers: Printed Parts Under Load",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch03.it01",
+            "ch04.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Build-direction anisotropy",
+            "Lack-of-fusion flaws",
+            "Post-processing (heat treatment, hot isostatic pressing)"
+          ],
+          "target_mental_model": "Predicts which build orientation fails first under a given load and which weaknesses post-processing can and cannot remove.",
+          "likely_misconceptions": [
+            "A printed metal part matches a machined one in every direction"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Welds and Joints: The Zone Beside the Seam",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it04",
+            "ch03.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Fusion weld and heat-affected zone",
+            "Weld-toe flaws and residual stress",
+            "Bolted and riveted alternatives"
+          ],
+          "target_mental_model": "Locates the likely weak spot of a welded joint, explains what welding heat did there, and compares it with a mechanical joint.",
+          "likely_misconceptions": [
+            "A weld is as tough as the parent metal everywhere"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Weld cross-section showing deposited weld metal, the band of altered grains on each side, untouched parent plate, and a small crack starting at the weld toe.",
+            "why_not_mermaid": "The heat-affected zone is defined by where it sits relative to the weld, which only a spatial cutaway conveys."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Finding Flaws Before They Find You",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it03",
+            "ch05.it01",
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Non-destructive testing methods",
+            "Detection limit",
+            "Margin between detectable and critical flaw"
+          ],
+          "target_mental_model": "Judges whether a proposed inspection can reliably find flaws well below critical size, and names what each method would miss.",
+          "likely_misconceptions": [
+            "A part that passed inspection has no flaws"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "No Two Parts Alike: Tolerances, Fits and Capability",
+      "summary": "A tolerance is a demand that the process must be able to meet and the budget must be willing to pay for.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Why the Lid Will Not Close: Variation and Tolerance",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "basic arithmetic with fractions and percentages",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Manufacturing variation",
+            "Nominal size and tolerance limits",
+            "Measurement uncertainty"
+          ],
+          "target_mental_model": "Reads a spec as upper and lower limits, judges whether measured parts conform, and flags readings too close to a limit for the gauge to decide.",
+          "likely_misconceptions": [
+            "A correctly set machine makes identical parts",
+            "A dimension written as 20.00 mm is exact"
+          ],
+          "spiral_links": [
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Shaft Meets Hole: Fits and Thermal Growth",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Clearance fit",
+            "Interference fit",
+            "Thermal expansion"
+          ],
+          "target_mental_model": "Computes the tightest and loosest fit from two pairs of limits and predicts whether a temperature change will seize or loosen the joint.",
+          "likely_misconceptions": [
+            "A tolerance matters only for its own part, not for how parts mate"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Stack-Up: Small Errors Along a Chain",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Dimension chain",
+            "Worst-case stack-up",
+            "Random cancellation vs. one-sided drift"
+          ],
+          "target_mental_model": "Adds limits along a chain to get the worst case, shows by counting dice combinations why extremes are rare when errors are random and independent, and judges when drift makes that unsafe to rely on.",
+          "likely_misconceptions": [
+            "If every part is in tolerance, the assembly must be",
+            "Errors reliably cancel out"
+          ],
+          "spiral_links": [
+            "ch06.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Can the Process Hold It? Spread and Centering",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch06.it01",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "Histogram of measured parts",
+            "Capability (tolerance width ÷ process spread)",
+            "Centering (room to the nearest limit)"
+          ],
+          "target_mental_model": "From measured parts, judges whether a process is too wide, off-center or both, and predicts the resulting scrap or rework.",
+          "likely_misconceptions": [
+            "If the average part is on target, the process meets the spec"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three dartboards with a ring marking the tolerance: a tight cluster off-center, a wide scatter centered, and a tight centered cluster.",
+            "why_not_mermaid": "Spread and centering read instantly as dart positions; the measured histograms stay in SVG."
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "The Price of Precision",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch05.it01",
+            "ch05.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Cost escalation with tighter tolerance",
+            "Achievable tolerance by process route",
+            "Function-driven tolerancing"
+          ],
+          "target_mental_model": "Judges whether each tight limit earns its cost through function, and which route (as-cast, machined or ground) can actually hold it.",
+          "likely_misconceptions": [
+            "Tighter tolerances always make a better product"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "Process Verdicts: Screen, Cost, Then Stress-Test",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch05.it05",
+            "ch06.it05"
+          ],
+          "concepts_introduced": [
+            "Must-meet screening (limits, geometry, tolerance)",
+            "Cost ranking of surviving routes",
+            "Flip conditions"
+          ],
+          "target_mental_model": "For an unseen part and volume forecast, rejects infeasible routes, costs the rest, defends a choice and states what change would reverse it.",
+          "likely_misconceptions": [
+            "The lowest unit cost decides the process"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Holes in the Cheese: How Process Disasters Happen",
+      "summary": "Catastrophes happen when a hazard finds gaps lined up across several safeguards, many opened long before the day itself.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Bhopal: The Night the Safeguards Were Down",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Hazard",
+            "Barrier (safeguard)",
+            "Several barriers failing together"
+          ],
+          "target_mental_model": "Traces the release outward from the tank and identifies each point where a working safeguard could have prevented, contained or reduced it.",
+          "likely_misconceptions": [
+            "A disaster has one cause, usually the last person who touched something"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Simplified plant layout around the reacting storage tank, each safeguard drawn in place and tagged: refrigeration shut off, flare disconnected, scrubber on standby, water spray falling short of the release height.",
+            "why_not_mermaid": "Seeing safeguards physically arranged around one hazard, including a spray too low to reach the gas, grounds the idea of a barrier before the abstract model."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Swiss Cheese: Active Errors and Latent Holes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Swiss cheese model",
+            "Active failure",
+            "Latent condition"
+          ],
+          "target_mental_model": "Sorts causes in a narrative into front-line acts and conditions built in earlier, and shows how they had to line up.",
+          "likely_misconceptions": [
+            "Accidents are caused by careless front-line operators",
+            "The holes in safeguards are fixed and visible"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Upright cheese slices standing for safeguards, holes of differing size that drift or grow, and a hazard arrow passing only where holes momentarily align.",
+            "why_not_mermaid": "Alignment is three-dimensional; boxes and arrows would suggest a fixed sequence rather than gaps that move and coincide."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Piper Alpha: The Valve No One on Shift Knew Was Gone",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Permit to work",
+            "Energy isolation and lockout",
+            "Shift handover"
+          ],
+          "target_mental_model": "Finds where equipment status was lost between maintenance and operations, and which isolation and handover steps would have blocked the restart.",
+          "likely_misconceptions": [
+            "A signed permit means the equipment is safe"
+          ],
+          "spiral_links": [
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Flixborough: The Temporary Pipe",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Management of change",
+            "Temporary modification",
+            "Competent independent review"
+          ],
+          "target_mental_model": "Recognizes a change in disguise, such as a bypass pipe, substitute material or new setpoint, and names the review it needs before startup.",
+          "likely_misconceptions": [
+            "A temporary fix needs less engineering review than a permanent change"
+          ],
+          "spiral_links": [
+            "ch03.it05",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Texas City: Good Injury Numbers, Deadly Process",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Process safety vs. personal safety",
+            "Lagging injury metrics",
+            "Facility siting"
+          ],
+          "target_mental_model": "Separates evidence about everyday workplace injuries from evidence about catastrophic-release risk, and flags people placed too close to a hazard.",
+          "likely_misconceptions": [
+            "A low injury rate shows the plant is safe from catastrophe"
+          ],
+          "spiral_links": [
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Judging Barriers: From Checklists to Real Protection",
+      "summary": "Rank safeguards by strength, independence and health, then audit unseen cases for the gaps a compliant paper trail can hide.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Which Safeguard Is Stronger?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Hierarchy of controls",
+            "Inherently safer design",
+            "Passive, active and procedural barriers"
+          ],
+          "target_mental_model": "Ranks proposed fixes from removing the hazard down to protective equipment, favoring those that work without anyone acting correctly in the moment.",
+          "likely_misconceptions": [
+            "Training and protective equipment are as good as removing the hazard"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Independent or Illusory? Shared Causes and Dormant Failures",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Barrier independence",
+            "Common-cause failure",
+            "Proof testing of dormant safeguards"
+          ],
+          "target_mental_model": "Shows by counting why two independent 1-in-10 failures coincide about 1 time in 100, then hunts for shared sensors, power, people or maintenance that destroy that benefit.",
+          "likely_misconceptions": [
+            "Every added safeguard multiplies protection"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "The Bow-Tie: Before and After Loss of Control",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Top event",
+            "Preventive barriers",
+            "Mitigating barriers"
+          ],
+          "target_mental_model": "Builds a bow-tie for an unfamiliar release, places each safeguard on the correct side and exposes threats or consequences with no barrier.",
+          "likely_misconceptions": [
+            "Every safeguard prevents the event; none merely limits the harm"
+          ],
+          "spiral_links": [
+            "ch07.it01",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Why Ticked Boxes Do Not Stop a Blast",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Compliance vs. barrier health",
+            "Leading indicators",
+            "Field verification of critical barriers"
+          ],
+          "target_mental_model": "Explains what checklists do well, why a passed audit can coexist with dead barriers, and which early signals would reveal the decay.",
+          "likely_misconceptions": [
+            "Compliance checklists prevent catastrophic industrial accidents"
+          ],
+          "spiral_links": [
+            "ch05.it05",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "An audit binder with every box ticked beside the same plant's control panel with a taped-over warning lamp and a jumper wire bypassing an interlock.",
+            "why_not_mermaid": "The gap between paper and plant lands as two concrete objects side by side; a flowchart would present both as equally real steps."
+          }
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Challenger and the Cold Seal: Drifting into Danger",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it07",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Normalization of deviance",
+            "Reversed burden of proof",
+            "Stop-work authority"
+          ],
+          "target_mental_model": "Recognizes when survived anomalies are being redefined as normal and when 'prove it is unsafe' has replaced 'show it is safe'.",
+          "likely_misconceptions": [
+            "A deviation that has not hurt anyone yet is acceptable"
+          ],
+          "spiral_links": [
+            "ch01.it07",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Audit an Unseen Accident Report",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Barrier-gap reconstruction",
+            "Immediate vs. systemic causes",
+            "Testing recommendation strength"
+          ],
+          "target_mental_model": "Unaided, reconstructs hazards, barriers, gaps and systemic causes from a new report and rejects fix lists that rest only on retraining or more paperwork.",
+          "likely_misconceptions": [
+            "Retraining the operator is an adequate corrective action"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: One Case, Every Lens",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch06.it06",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Cross-domain causal chain",
+            "Stated confidence and evidence gaps"
+          ],
+          "target_mental_model": "Unaided, judges an unfamiliar mixed case on material limit, process-volume economics, tolerance adequacy and barrier gaps, saying how sure the verdict is and what is still unknown.",
+          "likely_misconceptions": [
+            "Each failure belongs to exactly one discipline"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-materials_manufacturing_industrial_safety",
+  "topic_slug": "materials_manufacturing_industrial_safety",
+  "topic_label": "Materials, Manufacturing & Industrial Safety",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch02": "forensic_surface",
+        "ch03": "forensic_surface",
+        "ch04": "process_compare",
+        "ch07": "barrier_systems",
+        "ch08": "forensic_surface"
+      },
+      "rationale": "One shared schematic language lets novices spend attention on mechanisms instead of decoding a new style in each chapter. Color carries the same meaning everywhere: vermillion for damage, blue for safeguards and restraints, amber for heat, sparks and energy, and reddish purple for hazardous substances. Three limited overrides serve distinct learning tasks. Fracture chapters (ch02, ch03, ch08) need believable surface texture, because learners must transfer recognition to real broken parts. Manufacturing comparisons (ch04) need strictly parallel panels so that only the process differs. Barrier chapter ch07 needs layered spatial depth and clear flow and sightline paths. ch00, ch01, ch05 and ch06 use the base style."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Workshop Schematic",
+        "extends": null,
+        "medium": "Clean 2D technical illustration with flat fills and minimal two-tone shading, like a modern engineering textbook figure. Use side views and cutaways, with shallow 3D only where depth explains the mechanism.",
+        "palette": [
+          "`#FAFAF7` off-white background",
+          "`#1F2933` ink (outlines, motion and force arrows, labels)",
+          "`#8A949E` steel grey (metal parts)",
+          "`#D5DADF` light grey (supports and context)",
+          "`#D55E00` vermillion (cracks, breaks, damage)",
+          "`#0072B2` blue (safeguards, restraints, controls)",
+          "`#E69F00` amber (heat, sparks, energy)",
+          "`#56B4E9` sky blue (ordinary liquids)",
+          "`#CC79A7` reddish purple (hazardous vapor, gas, hydrogen)"
+        ],
+        "lighting_mood": "Even, neutral, diffuse light with no dramatic shadows. Calm and factual, including in hazard scenes.",
+        "composition": "One teaching idea per image, with the critical feature largest or highest in contrast. Side-by-side panels share scale, viewpoint, baseline and object placement so that only the taught variable changes. Read left to right or top to bottom. Place labels next to their targets with short leader lines and no separate legend. Leave generous negative space. Insets connect to their source with a visible zoom outline. Must remain legible at phone width.",
+        "linework_texture": "Crisp, uniform ink outlines, heavier on the focal object and lighter on context. Section hatching only on cut faces. Arrows have one consistent shape: solid for motion or force, dashed for paths or sightlines.",
+        "typography_policy": "Short labels only (<=4 words, English), at most 6 per image, horizontal sans-serif in sentence case. No titles, sentences or captions inside the art. Where possible, render the art without text and add labels as a layout overlay to keep spelling and placement exact.",
+        "recurring_elements": [
+          "Same simplified worker figure with hard hat and safety glasses wherever a person appears",
+          "Same vermillion jagged line for any crack",
+          "Same ink arrow style for force and motion",
+          "Same grey metal rendering for steel parts"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds, scenery or ornamental props",
+          "Gore, injuries, explosions or sensational disaster imagery",
+          "Cartoon faces or mascots",
+          "Gradients, glows, lens effects or heavy 3D rendering",
+          "Color as the only cue: pair it with shape, position or label",
+          "Invented numbers, pseudo-text, logos or watermarks",
+          "Extra components that are not part of the mechanism being taught"
+        ],
+        "rationale": "Flat structural drawing removes irrelevant detail and keeps labels beside their referents, supporting dual coding and coherence. The colors are drawn largely from a color-blind-safe set and are always backed by a second cue."
+      },
+      {
+        "id": "forensic_surface",
+        "name": "Forensic Surface Study",
+        "extends": "base",
+        "medium": "Hybrid technical illustration. Fracture faces, corrosion pits and necked regions are rendered with near-photographic, grayscale-accurate surface texture. Surrounding hardware, diagrams and plant scenes stay in the flat base schematic style.",
+        "palette": null,
+        "lighting_mood": "Single low-angle raking light from the upper left, used on fracture faces to reveal ridges, curved bands, shear lips and grain glints. Plain, even light elsewhere.",
+        "composition": "Present broken faces close up and nearly face-on, filling most of the frame on a plain background. Keep the origin, growth region and final-break region spatially distinct. Compared specimens share scale, lighting and angle. Rows of several specimens use equal cells, simple numbering and a wide 16:9 frame.",
+        "linework_texture": "Keep textures truthful and distinct: dull fibrous for ductile tearing, flat bright granular for brittle break, smooth curved bands for fatigue growth, rough patch for final overload. Chevron points aim toward the origin. Fatigue bands curve around the origin. Use thin outline callouts beside the surface and never paint color over the texture being identified.",
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Random rock-like or decorative grunge texture",
+          "Chevrons or curved bands that contradict the stated origin",
+          "Necking or thinning on brittle or fatigue breaks unless specified",
+          "Mirror-polished highlights that hide surface features",
+          "Shallow depth of field or blurred regions"
+        ],
+        "rationale": "Telling failure modes apart is a perceptual skill that depends on texture and shape, so realism is kept only where it carries diagnostic information."
+      },
+      {
+        "id": "process_compare",
+        "name": "Parallel Process Panels",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Equal-width panels with identical camera angle, scale and baseline, and the finished part drawn identically in each. Make each route's signature evidence prominent: chip pile, feed stub, layer lines, support struts or multiple cavities. Draw waste piles to a comparable visual scale so that quantities can be judged by eye. Separate panels with space or a single thin rule.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Different viewpoints or part proportions between panels",
+          "Full machine housings that hide the point where material is shaped",
+          "Workshop clutter or unrelated tools"
+        ],
+        "rationale": "Holding the part and viewpoint constant makes the process difference the only salient contrast."
+      },
+      {
+        "id": "barrier_systems",
+        "name": "Layered Safeguard Schematic",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Arrange the hazard source, safeguards and exposed people in one continuous left-to-right path. Show each safeguard's state by a physical cue: a gap, a cover plate, a switch in the off position, no flame, or a short spray arc. Draw blocked and unblocked paths with clearly different arrow endings. Use shallow oblique depth only to separate layered barriers. Cheese slices use a muted pale straw fill (`#EBD9A0`) with ink outlines so they are not mistaken for heat or energy.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Dense process piping or instruments that are not part of the lesson",
+          "Red-cross or warning-icon overlays that replace physical evidence",
+          "Panic scenes or visible casualties"
+        ],
+        "rationale": "Learners need to trace how a hazard travels past each barrier and what a person can or cannot see, so path continuity and spatial layering matter more than equipment detail."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it04.v1",
+      "unit_id": "ch00.it04",
+      "chapter_index": 0,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/04_work_and_stored_energy_what_a_stretched_spring_holds.md",
+      "attachment_rel_base": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/Attachments/ch00_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a safety cable through a stretched spring limits where broken pieces travel after energy is released.",
+        "subject": "Two side-by-side views of a long horizontal garage door extension spring that has just snapped. Left view has no cable and one broken piece flies away freely. Right view has a thin steel cable threaded through the coils and anchored at both ends, with the broken pieces hanging on the cable.",
+        "composition_notes": "Matching left and right panels with the same spring, scale and break position. Direct leader lines to each labeled part. Simple technical line drawing with no people.",
+        "labels": [
+          "Spring",
+          "Break point",
+          "Flying piece",
+          "Safety cable",
+          "Pieces held on cable"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The cable does not remove the energy; it restricts where the broken pieces can go.",
+        "alt": "Two snapped springs side by side: without a cable a piece flies off, with a cable threaded through the coils the pieces stay on it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it05.v1",
+      "unit_id": "ch00.it05",
+      "chapter_index": 0,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/05_atoms_on_springs_bonds_heat_and_states_of_matter.md",
+      "attachment_rel_base": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/Attachments/ch00_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how particle arrangement and linking differ between solid, liquid and gas as motion increases.",
+        "subject": "Three side-by-side boxes of identical balls. Left: balls in a regular array joined by coil springs, with small motion marks. Middle: balls close together and irregular, with a few short springs, some broken, and arrows showing neighbours changing places. Right: a few balls far apart with no springs and long motion arrows.",
+        "composition_notes": "Equal-sized panels left to right, one arrow beneath pointing right to indicate adding energy. Direct leader lines from each label to its feature. No other text.",
+        "labels": [
+          "Solid: fixed places",
+          "Liquid: neighbours swap",
+          "Gas: far apart",
+          "Spring means bond",
+          "Jiggle"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "More energy lets particles first trade places, then separate.",
+        "alt": "Three boxes comparing balls in a spring-linked array, a crowded irregular liquid, and widely spaced gas particles.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it06.v1",
+      "unit_id": "ch00.it06",
+      "chapter_index": 0,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/06_what_is_stored_and_what_lets_it_out.md",
+      "attachment_rel_base": "chapters/00_foundations_loads_curves_energy_atoms_and_hazards/Attachments/ch00_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that an apparently empty drum is filled with a fuel and air mixture that an outside spark can ignite.",
+        "subject": "Cutaway side view of an upright steel drum with a very shallow layer of liquid at the bottom, a faint evenly spread haze filling the whole interior, an open filler hole on top, and a welding torch with sparks close to the hole.",
+        "composition_notes": "Single large drum centered, front half cut away. Direct leader lines to each labeled part. Haze must fill the full interior volume. No people, no explosion.",
+        "labels": [
+          "Shallow leftover liquid",
+          "Vapor mixed with air",
+          "Open filler hole",
+          "Ignition source"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The drum looks empty, but its whole inside volume can be fuel.",
+        "alt": "Cutaway steel drum with a shallow liquid layer, vapor and air filling the interior, and welding sparks near the open filler hole.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it04.v1",
+      "unit_id": "ch01.it04",
+      "chapter_index": 1,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_bend_or_snap_what_a_material_limit_is/04_strong_is_not_tough.md",
+      "attachment_rel_base": "chapters/01_bend_or_snap_what_a_material_limit_is/Attachments/ch01_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that under the same blow a hardened strong bar can snap while a softer bar bends and stays whole.",
+        "subject": "Two steel bars of identical size, each clamped at one end in an identical bench vise, after the same hammer blow near the free end. Left bar is snapped into two pieces with both pieces still perfectly straight. Right bar is deeply bent but continuous, with no break.",
+        "composition_notes": "Side-by-side panels with identical viewpoint, scale, vise and hammer. Hammer resting beside each bar. Direct leader lines to labels. No numbers, graphs, sparks or people. Keep break faces plain without fine surface texture.",
+        "labels": [
+          "Bar H: hardened steel",
+          "Snapped, no bend",
+          "Bar S: softer steel",
+          "Deep bend, one piece",
+          "Same hammer blow"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same blow, different outcomes: the stronger bar snaps, while the weaker bar bends and holds together.",
+        "alt": "Two equal steel bars in vises. The hardened Bar H is broken into two straight pieces. The softer Bar S is sharply bent but unbroken.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it05.v1",
+      "unit_id": "ch01.it05",
+      "chapter_index": 1,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_bend_or_snap_what_a_material_limit_is/05_why_a_spoon_bends_and_a_mug_shatters.md",
+      "attachment_rel_base": "chapters/01_bend_or_snap_what_a_material_limit_is/Attachments/ch01_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a small travelling distortion shifts a whole layer a little at a time, both in a rug and in a crystal.",
+        "subject": "Two aligned side-view panels. Top panel: a heavy flat rug on a floor with one small raised ruck near the middle and an arrow showing the ruck travelling right. Bottom panel: a simple two-dimensional square grid of equal circular atoms; above a horizontal dashed line there is exactly one extra short vertical line of atoms that ends at the dashed line, with neighbouring columns gently bent around it, and an arrow showing this distortion travelling right. Below the dashed line the columns are one fewer than above.",
+        "composition_notes": "Place the ruck directly above the end of the extra line of atoms so the two distortions visibly correspond. Both arrows point right. Short leader lines to labels. Plain background, no decoration.",
+        "labels": [
+          "Ruck in rug",
+          "Extra half-row",
+          "Slip plane",
+          "Direction of travel"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A ruck crosses a rug; a mismatched half-row crosses a crystal. Each shifts the upper layer bit by bit.",
+        "alt": "Top: a rug with a small fold moving right. Bottom: a grid of atoms with one extra half-row above a dashed line, the distortion moving right and lined up under the fold.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it07.v1",
+      "unit_id": "ch01.it07",
+      "chapter_index": 1,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_bend_or_snap_what_a_material_limit_is/07_snapping_clips_and_layered_fibers_polymers_and_composites.md",
+      "attachment_rel_base": "chapters/01_bend_or_snap_what_a_material_limit_is/Attachments/ch01_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that pulling along fibers loads the fibers, while pulling across them splits the glue between fibers.",
+        "subject": "Two identical flat composite strips side by side, each with parallel horizontal fibers embedded in translucent plastic. Left strip is pulled horizontally, along the fibers, and stays intact. Right strip is pulled vertically, across the fibers, and has split open along a line running between two fibers.",
+        "composition_notes": "Equal-sized panels, large pull arrows, direct leader lines to fibers, glue and split. The split runs parallel to the fibers and cuts none of them.",
+        "labels": [
+          "Fibers",
+          "Plastic glue",
+          "Pull along fibers",
+          "Pull across fibers",
+          "Split between fibers"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same strip, two load directions: only one puts the fibers to work.",
+        "alt": "Two fiber composite strips with horizontal fibers. The one pulled horizontally holds; the one pulled vertically splits parallel to the fibers without breaking them.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it01.v1",
+      "unit_id": "ch02.it01",
+      "chapter_index": 2,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_without_warning_cracks_and_brittle_fracture/01_reading_the_break_ductile_tear_or_brittle_snap.md",
+      "attachment_rel_base": "chapters/02_without_warning_cracks_and_brittle_fracture/Attachments/ch02_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Train visual recognition of how a ductile break differs from a brittle break in shape and surface texture, and how ridges lead to the starting point.",
+        "subject": "Two photorealistic close-ups of broken steel parts. Left: a round steel bar pulled apart, both halves slightly separated, each visibly necked to a narrower waist near the break, one face a shallow cup and the other a matching cone, with a dull, rough, fibrous grey center and a smooth slanted rim. Right: a flat rectangular steel bar broken straight across, no thinning, a flat grainy face with small bright glints, and V-shaped chevron ridges whose pointed tips all aim toward a single starting spot on the left edge of the face.",
+        "composition_notes": "Equal-sized panels side by side, neutral background, raking light to show texture. Tilt both specimens so the broken faces are clearly visible. On the right panel every chevron apex must point toward the origin on the left edge, with the V arms opening away from it. Direct leader lines to each labeled feature.",
+        "labels": [
+          "Necked waist",
+          "Dull fibrous center",
+          "Slanted rim",
+          "Flat glinting face",
+          "Chevron ridges",
+          "Origin"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: ductile cup-and-cone break. Right: brittle break with chevrons leading back to the origin.",
+        "alt": "Side-by-side close-ups. A necked round bar with a cup-and-cone break, dull fibrous center and slanted rim, next to a flat bar with a flat glinting break and V-shaped ridges pointing to a starting spot on its left edge.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_without_warning_cracks_and_brittle_fracture/04_cold_steel_and_welded_hulls_the_wartime_ship_fractures.md",
+      "attachment_rel_base": "chapters/02_without_warning_cracks_and_brittle_fracture/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the height lost by a swinging hammer measures the energy absorbed in breaking a notched bar.",
+        "subject": "Side view of a Charpy pendulum impact tester: a pivoting hammer shown at its high release position and at its lower follow-through position, striking a small notched square bar resting on two supports at the bottom of the swing, with an inset top view showing the V-notch facing away from the incoming hammer.",
+        "composition_notes": "Pendulum arc spans the frame; release height visibly greater than rise height, both measured from the same baseline; inset enlarges the bar, supports, notch and direction of strike; direct leader lines to each label.",
+        "labels": [
+          "Pendulum hammer",
+          "Release height",
+          "Rise height",
+          "Notched bar",
+          "Supports"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Energy absorbed by the bar equals the energy the hammer no longer has: less rise means a tougher bar.",
+        "alt": "A pendulum hammer falls from a high release position, breaks a notched bar on two supports, and swings up to a lower height on the other side.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_slow_killers_fatigue_creep_and_corrosion/01_the_comets_hidden_clock_fatigue.md",
+      "attachment_rel_base": "chapters/03_slow_killers_fatigue_creep_and_corrosion/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Let the learner trace a fatigue crack from its birthplace, through gradual growth, to the final one-cycle break.",
+        "subject": "Realistic end-on view of the fracture face of a broken round steel shaft with one rectangular keyway slot, showing the failure pattern typical of repeated bending fatigue.",
+        "composition_notes": "Circular fracture face fills the frame, keyway notch at the top. A single small crack origin sits at one inner bottom corner of the keyway. Smooth, flat surface carries curved concentric beach marks centred on that origin, bowing away from it, spacing gradually widening with distance. On the far side from the origin, a clearly rough, grainy, irregular final zone covers about one quarter of the face, with a distinct border against the smooth region. Thin leader lines go directly to each labelled part. One arrow from the origin toward the rough zone shows growth direction.",
+        "labels": [
+          "Keyway",
+          "Origin at keyway corner",
+          "Beach marks",
+          "Crack growth direction",
+          "Rough final zone"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The rings point back to where the crack was born. The rough patch is what was still holding until the last cycle.",
+        "alt": "Broken end of a round shaft. Curved rings spread from a small origin at a corner of the keyway across a smooth area, ending at a rough patch on the opposite side.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it05.v1",
+      "unit_id": "ch03.it05",
+      "chapter_index": 3,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_slow_killers_fatigue_creep_and_corrosion/05_stress_plus_environment_corrosion_cracking_and_hydrogen.md",
+      "attachment_rel_base": "chapters/03_slow_killers_fatigue_creep_and_corrosion/Attachments/ch03_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why hydrogen damage concentrates at the root of a thread in a tightened bolt.",
+        "subject": "Side cutaway of a tightened steel bolt, with an enlarged inset of one thread root where small dots representing hydrogen atoms gather just ahead of a fine crack",
+        "composition_notes": "Whole bolt on the left with opposite arrows showing it is stretched; enlarged thread root on the right; direct leader lines to each labeled part; dots densest just ahead of the crack tip",
+        "labels": [
+          "Tightening pull",
+          "Thread root",
+          "Crack tip",
+          "Hydrogen gathers here"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The thread root crowds the force, and hydrogen drifts to the highly stretched metal there.",
+        "alt": "Cutaway of a stretched bolt with an enlarged thread root showing hydrogen atoms collecting just ahead of a small crack.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it06.v1",
+      "unit_id": "ch03.it06",
+      "chapter_index": 3,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_slow_killers_fatigue_creep_and_corrosion/06_failure_detective_diagnose_an_unseen_break.md",
+      "attachment_rel_base": "chapters/03_slow_killers_fatigue_creep_and_corrosion/Attachments/ch03_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Let the learner compare the visible signature each failure mechanism leaves on a broken part.",
+        "subject": "Five schematic broken steel parts side by side: (1) a round bar narrowed to a neck with a dull torn cup-shaped end; (2) a flat broken plate face with V-shaped chevron ridges whose points aim toward a small starting flaw at one edge; (3) a round face with concentric curved bands spreading from one edge point and a smaller rough patch on the opposite side; (4) a slightly bulged tube with a thick-edged lengthwise split and many fine short cracks beside it; (5) a rusty thinned bar with pits, broken at its thinnest pit.",
+        "composition_notes": "Five equal panels in one row, plain background, clean technical line drawing, one short leader line per label. The final snap zone label points to the rough patch in panel 3.",
+        "labels": [
+          "Overload: neck and tear",
+          "Brittle: chevrons to origin",
+          "Fatigue: beach marks",
+          "Final snap zone",
+          "Creep: bulge, tiny cracks",
+          "Corrosion: pits, thinning"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Different mechanisms leave different signatures. Real parts are messier than these schematics.",
+        "alt": "Five broken parts showing a necked tear, a flat face with chevrons, a face with beach marks and a final snap zone, a bulged split tube with fine cracks, and a pitted thinned bar.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_carve_pour_or_stack_processvolume_economics/01_one_bracket_three_routes.md",
+      "attachment_rel_base": "chapters/04_carve_pour_or_stack_processvolume_economics/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same L-bracket can be produced by removing material, filling a mold, or adding layers, and what each leaves behind.",
+        "subject": "Three side-by-side workshop scenes making the identical aluminum L-bracket with equal legs and a rounded inside corner. Left: a milling cutter carving the bracket out of a solid rectangular aluminum block, with a large pile of curled metal chips beside it. Middle: a two-half steel mold opened, showing the bracket-shaped hollow and a solidified cast bracket with a stub of metal from the pouring channel still attached. Right: a cutaway of a metal powder bed with a laser beam from above, the bracket nearly complete and standing on one leg so the other leg overhangs at the top, held by thin vertical support struts, with fine horizontal layer lines visible.",
+        "composition_notes": "Three equal panels, left to right, same bracket size, proportions and viewing angle in each. Direct leader lines from each label to its object. Powder partly cut away so the part and supports are visible. Clean technical illustration, plain background, no extra text.",
+        "labels": [
+          "Solid block",
+          "Waste chips",
+          "Split mold",
+          "Feed stub",
+          "Printed layers",
+          "Supports"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One bracket, three routes: carve it from a block, pour it into a mold, or build it layer by layer.",
+        "alt": "Three panels of the same L-shaped bracket. It is cut from a solid block next to a pile of chips, removed from a two-part mold with a feed stub attached, and built in layers in a powder bed with support struts under its overhanging leg.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it04.v1",
+      "unit_id": "ch04.it04",
+      "chapter_index": 4,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_carve_pour_or_stack_processvolume_economics/04_why_3d_printing_does_not_scale_like_injection_molding.md",
+      "attachment_rel_base": "chapters/04_carve_pour_or_stack_processvolume_economics/Attachments/ch04_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that a single printer nozzle builds one part at a time while one molding cycle releases several identical parts at once.",
+        "subject": "Left: a desktop filament 3D printer whose single nozzle is partway through tracing one small U-shaped plastic cable clip. Right: an injection mold opened into two steel halves, with four cavities, releasing four identical U-shaped cable clips that fall onto a pile of the same clips.",
+        "composition_notes": "Two equal side-by-side panels at the same scale for the clips, plain background, direct leader lines to each labeled feature, four cavities clearly countable, no numbers or charts, no decorative elements.",
+        "labels": [
+          "One nozzle",
+          "One unfinished clip",
+          "Open mold",
+          "Four cavities",
+          "Four clips released",
+          "Identical clip pile"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One nozzle traces one clip; one mold opening releases four.",
+        "alt": "Side-by-side comparison: a printer nozzle partway through a single cable clip, and an opened four-cavity mold dropping four identical clips onto a pile.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it05.v1",
+      "unit_id": "ch04.it05",
+      "chapter_index": 4,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_carve_pour_or_stack_processvolume_economics/05_the_costs_the_quote_leaves_out.md",
+      "attachment_rel_base": "chapters/04_carve_pour_or_stack_processvolume_economics/Attachments/ch04_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how much purchased metal is removed on each route to the same finished part.",
+        "subject": "Two side-by-side routes to an identical round aluminium pump cover with four bolt holes: top route starts from a large solid block surrounded by a big pile of metal chips; bottom route starts from a rough casting close to the final shape with a small feed stub and no holes.",
+        "composition_notes": "Two horizontal rows, each reading left to right from starting material to finished cover, with removed metal drawn beside each row at visibly different pile sizes. Direct leader lines to labels.",
+        "labels": [
+          "Solid block bought",
+          "Large chip pile",
+          "Rough casting",
+          "Feed stub trimmed",
+          "Finished cover"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same finished cover, very different amounts of metal bought and thrown away.",
+        "alt": "Two routes to a pump cover. Machining turns a large block into the cover and leaves a large pile of chips. Casting starts near the final shape and leaves only a small amount of trimmed metal, but still needs holes and a flat face cut.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_what_making_leaves_behind_defects_grain_and_joints/02_squeezed_or_cut_forging_machining_and_surface_history.md",
+      "attachment_rel_base": "chapters/05_what_making_leaves_behind_defects_grain_and_joints/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why striking a surface with small balls leaves the skin squeezed by the unstretched metal around it.",
+        "subject": "Side cross-section of a thick steel plate being struck from above by small round steel balls, showing shallow dimples, a thin surface layer that has tried to spread sideways, and the unchanged bulk metal below restraining it",
+        "composition_notes": "Flat side view. Balls above the surface, shallow dimples, thin shaded skin layer with bold inward-pointing arrows showing the final squeeze. Direct leader lines to each labeled part.",
+        "labels": [
+          "Steel ball",
+          "Dimple",
+          "Squeezed skin",
+          "Unstretched core"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The skin wants to be longer than the core allows, so it stays squeezed.",
+        "alt": "Cross-section of a plate struck by steel balls, with dimples on top, a thin squeezed surface layer and unchanged metal underneath.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it04.v1",
+      "unit_id": "ch05.it04",
+      "chapter_index": 5,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_what_making_leaves_behind_defects_grain_and_joints/04_welds_and_joints_the_zone_beside_the_seam.md",
+      "attachment_rel_base": "chapters/05_what_making_leaves_behind_defects_grain_and_joints/Attachments/ch05_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show where the heat-affected zone and the weld-toe crack sit relative to the weld metal and untouched plate.",
+        "subject": "Cutaway cross-section of a butt weld joining two flat steel plates: a V-shaped region of refrozen weld metal with a slightly raised cap, a band of altered grain structure following each side of the V, unchanged fine grains in the plate farther away, and one small crack starting where the cap meets the top surface on one side and running down into the altered band.",
+        "composition_notes": "Side-on section, symmetrical plates, three zones distinguished by grain texture and flat shading, direct leader lines to each part, weld toe marked at the edge of the cap, crack small but clearly visible.",
+        "labels": [
+          "Weld metal",
+          "Heat-affected zone",
+          "Parent plate",
+          "Weld toe",
+          "Small crack"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One joint, three zones: melted, heated but not melted, and unchanged. The crack starts at the toe.",
+        "alt": "Cross-section of two plates joined by a V-shaped weld. A heat-affected band lies on both sides of the weld metal, unchanged parent plate lies beyond, and a small crack starts at the weld toe.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it04.v1",
+      "unit_id": "ch06.it04",
+      "chapter_index": 6,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_no_two_parts_alike_tolerances_fits_and_capability/04_can_the_process_hold_it_spread_and_centering.md",
+      "attachment_rel_base": "chapters/06_no_two_parts_alike_tolerances_fits_and_capability/Attachments/ch06_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that scatter width and cluster position are two separate causes of darts landing outside an allowed ring.",
+        "subject": "Three identical dartboards side by side, each with one bold ring marking the allowed zone around the bullseye. First board: a tight cluster of darts shifted to the right, straddling the ring edge so some darts are outside. Second board: darts scattered widely but balanced around the bullseye, several outside the ring on different sides. Third board: a tight cluster on the bullseye, well inside the ring.",
+        "composition_notes": "Equal-sized boards in one row, same ring diameter and same number of darts on each. One short label under each board and one leader line from the ring label to the first board's ring. Plain background, no players or scenery.",
+        "labels": [
+          "Tight, off-center",
+          "Wide, centered",
+          "Tight, centered",
+          "Tolerance ring"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Two different faults: the cluster is in the wrong place, or the cluster is too big.",
+        "alt": "Three dartboards: a tight cluster shifted across the ring edge, a wide scatter centered on the bullseye, and a tight cluster on the bullseye.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it05.v1",
+      "unit_id": "ch06.it05",
+      "chapter_index": 6,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_no_two_parts_alike_tolerances_fits_and_capability/05_the_price_of_precision.md",
+      "attachment_rel_base": "chapters/06_no_two_parts_alike_tolerances_fits_and_capability/Attachments/ch06_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that different features of one part need different tolerances because they do different jobs.",
+        "subject": "Side view of a stepped steel pump shaft with a ball bearing inner ring pressed onto one section, a rounded corner at the diameter step, and a plain free end.",
+        "composition_notes": "Single clean side view, bearing shown in partial section, direct leader lines to each labeled feature, tight-limit seat highlighted in one accent color.",
+        "labels": [
+          "Bearing seat: tight limits",
+          "Bearing inner ring",
+          "Rounded step corner",
+          "Free end: loose limits"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Tight limits belong where function depends on them: the bearing seat, not the free end.",
+        "alt": "Stepped shaft with a bearing on a highlighted seat, a rounded corner at the step and a loosely toleranced free end.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/01_bhopal_the_night_the_safeguards_were_down.md",
+      "attachment_rel_base": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show four safeguards physically arranged around one hazard, each unable to stop the gas, to ground the idea of a barrier.",
+        "subject": "Simplified side-view schematic of a chemical plant: a partly buried storage tank of toxic liquid; beside it a refrigeration unit that is visibly switched off; a vent pipe from the tank to a scrubber tower that is idle, ending in a tall open stack; a separate flare tower with no flame and a clear gap where a section of its feed pipe is missing; ground nozzles spraying water arcs that top out at less than half the height of the stack mouth; a gas cloud leaving the stack above the spray and drifting down toward small houses beyond the plant fence.",
+        "composition_notes": "Tank at left centre, release path running left to right, houses at far right. Water arcs must clearly fall short of the gas outlet, at about 45 percent of its height. Direct leader lines to each labelled part. Clean flat technical style, no people, no dramatic lighting.",
+        "labels": [
+          "Tank holding MIC",
+          "Refrigeration: shut off",
+          "Scrubber: on standby",
+          "Flare: disconnected",
+          "Spray: too low",
+          "Release: about 33 m"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One hazard, four safeguards, none able to stop the release. Simplified schematic, not a survey drawing.",
+        "alt": "Schematic of a toxic storage tank with refrigeration off, scrubber idle, flare pipe missing a section, and water spray falling well short of the gas leaving a tall stack and drifting toward homes.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/02_swiss_cheese_active_errors_and_latent_holes.md",
+      "attachment_rel_base": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that harm gets through only when holes in separate safeguards happen to line up at the same moment.",
+        "subject": "Four upright slices of Swiss cheese standing one behind another, separated in depth, between a solvent storage tank on the left and a worker on the right. The holes differ clearly in size and position. A few holes have faint ghost outlines and small motion marks showing they drift, grow or shrink. One straight hazard arrow from the tank passes through a momentarily aligned hole in all four slices and reaches the worker's side. A second arrow passes through the first two slices and stops against solid cheese on the third.",
+        "composition_notes": "Three-quarter side view so depth and alignment are visible. Generous gaps between slices. Direct leader lines from each label to its part. The aligned arrow is bold and the blocked arrow is thinner. No other text, no flames, no injury.",
+        "labels": [
+          "Hazard",
+          "Safeguard slice",
+          "Latent hole",
+          "Active-failure hole",
+          "Blocked path",
+          "Holes aligned: harm"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The hazard gets through only where every slice has a hole on the same path at the same moment.",
+        "alt": "Four separated slices of holed cheese between a tank and a worker. One arrow passes through aligned holes in all four slices, while another is stopped by a solid part of the third slice. Some holes are shown shifting and changing size.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it03.v1",
+      "unit_id": "ch07.it03",
+      "chapter_index": 7,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/03_piper_alpha_the_valve_no_one_on_shift_knew_was_gone.md",
+      "attachment_rel_base": "chapters/07_holes_in_the_cheese_how_process_disasters_happen/Attachments/ch07_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the removed relief valve was out of sight of a person working at pump A, so looking at the pump would not reveal the danger.",
+        "subject": "Simplified schematic of two side-by-side industrial pumps on a lower deck. Pipework rises from pump A to an upper level where a relief valve is missing and a flat steel disc covers the opening. A floor or pipe structure blocks the sightline from a worker standing at pump A.",
+        "composition_notes": "Side view, pumps at the bottom, removed valve position at the top, dashed sightline from the worker stopping at the obstruction. Direct leader lines to each label. No flames, no injury, no company branding.",
+        "labels": [
+          "Pump A",
+          "Pump B",
+          "Relief valve removed",
+          "Blank fitted here",
+          "Blocked line of sight"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Schematic, not to scale: the change to pump A's pipework was away from pump A itself.",
+        "alt": "Two pumps on a lower level. A pipe from pump A leads up to a spot where a relief valve has been replaced by a blank, hidden from a worker beside the pump.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_judging_barriers_from_checklists_to_real_protection/01_which_safeguard_is_stronger.md",
+      "attachment_rel_base": "chapters/08_judging_barriers_from_checklists_to_real_protection/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show where each proposed fix physically acts around one cracked side pipe.",
+        "subject": "An industrial pump and main pipe carrying liquid, with a small dead-end side pipe welded onto the main pipe and a crack at the weld edge. Around it: a low concrete wall enclosing the pump, a gas detector wired to an automatic valve on the main pipe, and an operator standing beside a separate hand valve.",
+        "composition_notes": "Single clear side view. Pump in the center, crack shown in a small magnified inset, direct leader lines to each labeled part, plain background.",
+        "labels": [
+          "Unused side pipe",
+          "Crack at weld",
+          "Low spill wall",
+          "Gas detector",
+          "Automatic valve",
+          "Operator and hand valve"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Each fix acts at a different place and needs different things to go right.",
+        "alt": "A pump with a cracked unused side pipe, surrounded by a low wall, a gas detector linked to an automatic valve, and an operator beside a hand valve.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it04.v1",
+      "unit_id": "ch08.it04",
+      "chapter_index": 8,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_judging_barriers_from_checklists_to_real_protection/04_why_ticked_boxes_do_not_stop_a_blast.md",
+      "attachment_rel_base": "chapters/08_judging_barriers_from_checklists_to_real_protection/Attachments/ch08_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that complete paperwork and disabled safeguards can exist in the same plant at the same time.",
+        "subject": "Side-by-side scene from one chemical plant. Left: an open audit binder on a desk showing a simple checklist with every box ticked. Right: the same plant's control panel with a warning lamp covered by a strip of opaque tape, and an open terminal compartment where a short loose-looped wire joins two terminals, bypassing an interlock.",
+        "composition_notes": "Two equal halves divided by a thin vertical line. Keep binder text as plain unreadable lines with clear tick marks. Direct leader lines to the ticked page, the taped lamp, the jumper wire and the interlock terminals. Flat, clear technical illustration with no people and no fire.",
+        "labels": [
+          "Every box ticked",
+          "Warning lamp taped",
+          "Jumper wire",
+          "Interlock bypassed"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same plant, same day: the binder records requirements, while the panel shows whether protection can act.",
+        "alt": "On the left, an audit binder with every box ticked. On the right, a control panel with a taped-over warning lamp and a jumper wire joining two terminals to bypass an interlock.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it07.v1",
+      "unit_id": "ch08.it07",
+      "chapter_index": 8,
+      "item_index": 7,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_judging_barriers_from_checklists_to_real_protection/07_capstone_one_case_every_lens.md",
+      "attachment_rel_base": "chapters/08_judging_barriers_from_checklists_to_real_protection/Attachments/ch08_it07_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show how a broken surface records where a crack started, grew in steps, and finally ran fast.",
+        "subject": "Close-up of the broken face of a flat rectangular steel strap, showing a crack origin at one corner, smooth curved concentric bands spreading from it over a small area, and a rough bright granular region covering the rest.",
+        "composition_notes": "Single large fracture face viewed head-on, soft side lighting to reveal texture, straight leader lines from labels to the origin point, the curved bands, the boundary between regions and the rough zone.",
+        "labels": [
+          "Crack origin",
+          "Stepwise growth bands",
+          "Growth stops here",
+          "Sudden final fracture"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The surface is a diary: a slow crack from one corner, then one fast break.",
+        "alt": "Broken face of a steel strap with curved bands radiating from one corner and a rough granular area over the remainder.",
+        "style_ref": null
+      }
+    }
+  ]
+}
