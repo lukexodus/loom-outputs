@@ -1,0 +1,1821 @@
+{
+  "schema_version": 2,
+  "topic": "Env 01 - Earth Systems, Climate & Ecology",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen climate projection, carbon-offset claim, land-use impact study, or ecological intervention, evaluate energy/mass budgets, tipping-point risks, and spatial-impact validity unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Basic arithmetic",
+    "Rearranging a single equation",
+    "Basic computer use"
+  ],
+  "pretraining_gaps": [
+    "Stock-and-flow (ledger) reasoning from systems thinking",
+    "Rates, units, and unit cancellation",
+    "Large-number prefixes, ratios, and percent change",
+    "Energy, power, and power per unit area",
+    "Area units and map scale",
+    "Atoms, molecules, and conservation of mass",
+    "Time-series graphs and average rate of change (no calculus)",
+    "Averages, spread, and frequency tallies (no formal statistics)",
+    "Minimal programming: variables, update assignment, and loops"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Ledger Toolkit: Quantities, Balances, and a First Simulation",
+      "summary": "Every later audit is a ledger check, so learn to count, convert, graph, and simulate balances from nothing.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "The Ledger Rule: What Changes a Stock",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "Basic arithmetic"
+          ],
+          "concepts_introduced": [
+            "Stock",
+            "Inflow and outflow",
+            "Change in stock = inflows − outflows"
+          ],
+          "target_mental_model": "Given a starting amount, a tap, and a drain, predict by hand whether the stock rises, falls, or holds, and by how much.",
+          "likely_misconceptions": [
+            "Reducing an inflow makes the stock fall, even while inflow still exceeds outflow",
+            "A steady stock means nothing is flowing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Rates and Units That Cancel",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Rate (amount per time)",
+            "Unit cancellation",
+            "Amount = rate × time"
+          ],
+          "target_mental_model": "Build amount = rate × time from repeated addition, convert per-day flows to per-year, and reject a claim whose units do not cancel.",
+          "likely_misconceptions": [
+            "A rate and an amount are interchangeable"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Gigatonnes Without Fear: Big Numbers, Ratios, and Percent",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Metric prefixes and powers of ten",
+            "Ratio",
+            "Percent change"
+          ],
+          "target_mental_model": "Compare quantities from thousands to billions and compute what share or change a headline number really represents.",
+          "likely_misconceptions": [
+            "A billion is only a little bigger than a million",
+            "A 50% cut followed by a 50% rise returns to the start"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Joules, Watts, and Watts per Square Metre",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Energy (joule)",
+            "Power (watt = joule per second)",
+            "Power per area (W/m²)"
+          ],
+          "target_mental_model": "Turn a lamp-warming-a-tile scene into power per square metre and back into total energy delivered over a day.",
+          "likely_misconceptions": [
+            "A watt is a stored amount of energy",
+            "Energy gets used up rather than moved or converted"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Areas and Map Scale",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Area units (m², hectare, km²)",
+            "Map scale",
+            "Area grows with the square of length"
+          ],
+          "target_mental_model": "Read a map's scale bar, compute a patch's area, and predict what doubling its sides does.",
+          "likely_misconceptions": [
+            "Doubling the side of a square doubles its area"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Atoms Don't Vanish",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Atom",
+            "Molecule (CO2, CH4, H2O)",
+            "Conservation of mass"
+          ],
+          "target_mental_model": "Follow individual carbon atoms through burning and plant growth and account for every one of them.",
+          "likely_misconceptions": [
+            "Burning destroys matter",
+            "Trees build their wood mainly from soil"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Reading Change: Time Series, Slope, and Trend",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Time-series graph",
+            "Slope as average rate of change",
+            "Trend"
+          ],
+          "target_mental_model": "From a graph alone, state how fast a quantity changed over any interval, separating how high a curve is from how steeply it climbs.",
+          "likely_misconceptions": [
+            "The highest point of a curve is where it is changing fastest"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it08",
+          "item_index": 8,
+          "title": "Typical and Unusual: Averages, Spread, and Tallies",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Average",
+            "Spread (range)",
+            "Tally above a threshold"
+          ],
+          "target_mental_model": "Summarize a column of readings by its average and spread, and count how often it crosses a chosen line.",
+          "likely_misconceptions": [
+            "The average is the value to expect on any particular day"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it09",
+          "item_index": 9,
+          "title": "Your First Simulation: A Stock Stepped Through Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "Basic computer use"
+          ],
+          "concepts_introduced": [
+            "Variable",
+            "Update assignment",
+            "for loop over time steps"
+          ],
+          "target_mental_model": "Write, from a blank editor, a loop that moves a reservoir forward year by year, and predict its output before running it.",
+          "likely_misconceptions": [
+            "stock = stock + inflow is a contradictory equation rather than an instruction to update"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Earth's Energy Balance Sheet",
+      "summary": "Treat the planet as a ledger of sunlight absorbed and heat emitted, and let the imbalance decide whether it warms or cools.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "The Planet's Bank Statement: Sunlight In, Heat Out",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Incoming sunlight",
+            "Outgoing infrared (heat) radiation",
+            "Energy imbalance"
+          ],
+          "target_mental_model": "Given a top-of-atmosphere table of incoming, reflected, and emitted W/m², compute the imbalance and predict warming, cooling, or steadiness.",
+          "likely_misconceptions": [
+            "Earth takes in sunlight but sends no energy back out",
+            "A hot afternoon shows the whole planet gained energy"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Why Divide by Four: A Disk of Sunlight on a Sphere",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Sunlight-intercepting disk",
+            "Sphere area = four disks (shown geometrically)",
+            "Global average input = beam ÷ 4 (derived)"
+          ],
+          "target_mental_model": "Derive the ~340 W/m² global average from the ~1361 W/m² solar beam using only areas.",
+          "likely_misconceptions": [
+            "Every square metre of Earth receives the full solar beam all the time"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A parallel sunbeam striking Earth: the flat disk of light the planet intercepts, beside the full curved surface (day and night sides) that shares it and is four times larger.",
+            "why_not_mermaid": "The 1-to-4 relationship lives in 3-D geometry (beam, shadow disk, sphere), which boxes and arrows cannot depict."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Albedo: Reflected Light Never Heats",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Albedo",
+            "Absorbed = incoming × (1 − albedo) (derived)",
+            "Ice, ocean, land, and cloud contrasts"
+          ],
+          "target_mental_model": "Compute absorbed sunlight for icy, open-ocean, and cloudy patches and predict which warms most.",
+          "likely_misconceptions": [
+            "Only the ground reflects sunlight, so clouds do not count"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Warmer Things Glow Harder: How a Planet Finds Its Temperature",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch00.it07",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Emission rises with temperature (pattern built from measured data)",
+            "Self-restoring response",
+            "Equilibrium temperature"
+          ],
+          "target_mental_model": "Write a loop in which temperature climbs while absorbed exceeds emitted, and predict where and how quickly it settles.",
+          "likely_misconceptions": [
+            "Any imbalance keeps the planet warming forever",
+            "At equilibrium, energy stops flowing"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bucket under a steady tap with holes in its side: deeper water leaks faster until outflow matches inflow, with water level standing for temperature and the leak for emitted heat.",
+            "why_not_mermaid": "Learners need to see depth driving the jets harder; a loop diagram names the relationship without making it physically intuitive."
+          }
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "The Greenhouse Ledger: An Atmosphere That Absorbs and Re-emits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Infrared-absorbing gases",
+            "Downward (back) radiation",
+            "Greenhouse effect"
+          ],
+          "target_mental_model": "Balance an idealized one-layer atmosphere by bookkeeping alone and show why the surface ends up warmer than it would without it.",
+          "likely_misconceptions": [
+            "Greenhouse gases trap heat so that none escapes",
+            "The ozone hole is the main cause of global warming"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Audit a Broken Energy Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Accounting boundary (space vs. surface)",
+            "Closure check",
+            "Double-counted flux"
+          ],
+          "target_mental_model": "Without prompts, find the missing, double-counted, or wrong-unit flux in an unfamiliar energy-budget table and repair it.",
+          "likely_misconceptions": [
+            "Back radiation is new energy added to the planet's total"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Forcing, Feedbacks, Lags, and Why Weather Is Not Climate",
+      "summary": "Nudge the energy ledger, trace the loops that amplify and the ocean that delays the response, and separate noisy days from a shifting long-run state.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Why More CO2 Still Matters: Heat Escapes From Higher Up",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "Air cools with altitude",
+            "Effective emission height",
+            "Reduced heat escape"
+          ],
+          "target_mental_model": "Predict that added CO2 lifts the level from which heat escapes into colder air, so less leaves until the whole column warms.",
+          "likely_misconceptions": [
+            "CO2's effect is already saturated, so adding more changes nothing"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A tall slice of atmosphere, warm at the ground and cold aloft, with the level where infrared finally escapes shown higher and colder under more CO2.",
+            "why_not_mermaid": "Altitude and the temperature gradient are the explanation itself and must be read spatially."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Forcing: Sizing the Nudge",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Radiative forcing",
+            "Equal extra forcing per CO2 doubling (read from a table)",
+            "Forcing vs. temperature response"
+          ],
+          "target_mental_model": "Read signs and sizes in W/m² for added CO2, reflective haze, and darker land, and say which way the ledger tips before any temperature has changed.",
+          "likely_misconceptions": [
+            "Doubling CO2 doubles the greenhouse effect",
+            "Forcing and warming are the same thing"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Loops That Amplify and Loops That Damp",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Reinforcing feedback",
+            "Balancing feedback",
+            "Water-vapour and ice–albedo loops"
+          ],
+          "target_mental_model": "Trace a causal loop to predict whether a nudge grows or shrinks, and explain why amplification need not mean runaway.",
+          "likely_misconceptions": [
+            "'Positive' feedback means a good outcome",
+            "Any reinforcing loop causes runaway warming"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Derive the Warming: Forcing ÷ Restoring Strength",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it03",
+            "Rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Restoring strength (extra heat lost per °C)",
+            "Equilibrium warming = forcing ÷ restoring strength (derived)",
+            "Climate sensitivity as a range"
+          ],
+          "target_mental_model": "Set the new imbalance to zero, solve for warming, and show why a weaker restoring strength stretches the high end of the range.",
+          "likely_misconceptions": [
+            "Climate sensitivity is one exactly known number"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "The Slow Ocean: Lag and Warming in the Pipeline",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it04",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Heat capacity",
+            "Thermal lag",
+            "Transient vs. equilibrium warming"
+          ],
+          "target_mental_model": "Code a large ocean heat store responding to a step in forcing and show temperature still rising long after the forcing has stopped changing.",
+          "likely_misconceptions": [
+            "Temperature responds instantly and fully to a change in forcing"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Weather Is Not Climate: Noisy Days on a Moving Floor",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch00.it08",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Weather",
+            "Climate as long-run statistics",
+            "Internal variability vs. forced trend"
+          ],
+          "target_mental_model": "Explain why a budget-constrained multi-decade average can be projected when a particular day cannot, and choose an averaging window that exposes a trend.",
+          "likely_misconceptions": [
+            "Weather is climate, so one record cold week disproves long-term warming",
+            "If weather cannot be forecast weeks ahead, climate cannot be projected decades ahead"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A walker heading steadily uphill while a leashed dog darts from side to side: the dog's zigzag is weather and the walker's path is climate.",
+            "why_not_mermaid": "Erratic but tethered motion around a steady path is a spatial analogy that nodes and edges cannot convey."
+          }
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Shifted Odds: Extremes and the Baseline You Measure From",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Change in threshold-exceedance frequency",
+            "Reference (baseline) period",
+            "Attribution as changed odds"
+          ],
+          "target_mental_model": "Using two tally charts, show how a modest average shift can multiply hot-day counts and how the chosen baseline changes the quoted warming.",
+          "likely_misconceptions": [
+            "A 1 °C shift in the average barely changes how often extremes occur",
+            "A single event is either wholly caused by climate change or unrelated to it"
+          ],
+          "spiral_links": [
+            "ch00.it08",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Carbon Balance Sheets",
+      "summary": "Follow carbon atoms between stores so that every change in the air equals what flowed in minus what flowed out.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Carbon Statement: What Went In, What Stayed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Carbon stores (air, ocean, land, rock)",
+            "Annual carbon fluxes",
+            "Fast-cycle vs. geological carbon"
+          ],
+          "target_mental_model": "Read a one-year ledger and see that large natural exchanges nearly cancel while fossil burning adds a one-way transfer from slow storage into the fast cycle.",
+          "likely_misconceptions": [
+            "Human emissions are too small beside natural flows to matter"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A landscape cross-section showing where carbon physically sits (air, trees, soil, surface and deep ocean, fossil layers far underground), with deep carbon being brought up and released.",
+            "why_not_mermaid": "Depth and isolation explain why geological carbon is 'slow'; a box diagram makes every store look equally accessible."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Tonnes of Carbon, Tonnes of CO2, Parts per Million",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it03",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "CO2-to-carbon mass ratio 44/12 (derived from atomic masses)",
+            "Concentration in ppm",
+            "ppm-to-gigatonne conversion (derived by counting molecules)"
+          ],
+          "target_mental_model": "Convert an emissions headline among GtC, GtCO2, and ppm and flag mixed-unit errors.",
+          "likely_misconceptions": [
+            "A tonne of carbon and a tonne of CO2 are the same thing",
+            "At a few hundred ppm, CO2 is too scarce to matter"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Closing the Budget: Where the Emissions Went",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Sources and sinks",
+            "Airborne fraction",
+            "Budget closure and unexplained residual"
+          ],
+          "target_mental_model": "Balance fossil plus land-clearing emissions against the air increase and ocean and land uptake, code the atmospheric stock forward, and name any residual.",
+          "likely_misconceptions": [
+            "Natural sinks will always absorb the same share of whatever is emitted"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "How Long Does It Last? Turnover vs. the Lingering Excess",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Residence time = stock ÷ outflow (derived)",
+            "Adjustment time of an excess",
+            "Long tail of a CO2 pulse"
+          ],
+          "target_mental_model": "Show that individual molecules are swapped out within a few years while part of the added excess stays in the air for millennia.",
+          "likely_misconceptions": [
+            "CO2 lasts only a few years because its molecules are exchanged quickly"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Cumulative Emissions and the Remaining Budget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "Cumulative emissions",
+            "Warming per cumulative tonne (read from data)",
+            "Remaining carbon budget (derived)"
+          ],
+          "target_mental_model": "Derive how many tonnes remain before a chosen warming level and how many years that is at a given emission rate.",
+          "likely_misconceptions": [
+            "Holding annual emissions constant is enough to stop warming"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Net Zero Is Not a Frozen Concentration",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Net-zero CO2 emissions",
+            "Sink uptake counteracting thermal lag",
+            "Overshoot and drawdown"
+          ],
+          "target_mental_model": "Run the carbon and heat ledgers together to contrast continued warming at fixed concentration with roughly stable temperature after net-zero CO2.",
+          "likely_misconceptions": [
+            "Decades of substantial further warming are locked in even after net-zero CO2",
+            "Net zero means nothing is emitted at all"
+          ],
+          "spiral_links": [
+            "ch02.it05",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it07",
+          "item_index": 7,
+          "title": "Methane and Friends: Comparing Unlike Pulses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it04",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "Short- vs. long-lived gases",
+            "Global warming potential (built by adding up yearly forcing)",
+            "Time-horizon choice"
+          ],
+          "target_mental_model": "Show why one methane emission weighs very differently over 20 and 100 years, and identify which horizon a claim silently used.",
+          "likely_misconceptions": [
+            "A tonne of CO2-equivalent behaves the same whichever gas it came from"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Auditing Carbon-Offset Claims",
+      "summary": "An offset is a claimed change to the carbon ledger compared with a world that never happened, so every link in that comparison must be tested.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Two Worlds, One Forest: Additionality",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Counterfactual baseline",
+            "Additionality",
+            "Net effect as the difference between worlds"
+          ],
+          "target_mental_model": "Compute a project's benefit by comparing the with-project and without-project ledgers, and see it fall to zero when the forest was never at risk.",
+          "likely_misconceptions": [
+            "Buying an offset automatically removes that much CO2 from the air"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same forest parcel decades later with and without the project, shown once where logging was truly imminent and once where it never was.",
+            "why_not_mermaid": "Additionality is a visible difference between parallel landscapes, not a sequence of steps."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Avoided Is Not Removed",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "Emission avoidance",
+            "Carbon removal",
+            "What a net-zero claim requires"
+          ],
+          "target_mental_model": "Classify a credit as avoidance or removal and show why avoidance cannot by itself balance a continuing fossil emission to net zero.",
+          "likely_misconceptions": [
+            "Paying to keep a forest standing pulls your flight's CO2 back out of the air"
+          ],
+          "spiral_links": [
+            "ch03.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Counting Carbon in Trees",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it01",
+            "ch03.it02",
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Carbon per hectare from sample plots",
+            "Growth over time",
+            "Promised vs. already-measured credits"
+          ],
+          "target_mental_model": "Scale plot measurements up to a project area, convert to CO2, and determine how much of a promised total exists today.",
+          "likely_misconceptions": [
+            "A newly planted sapling offsets its lifetime carbon immediately"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Permanence: Carbon That Can Come Back",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch03.it04",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Reversal risk (fire, pests, logging)",
+            "Durability mismatch",
+            "Buffer reserve"
+          ],
+          "target_mental_model": "Simulate a stored stock hit by disturbances and compare how long it lasts with how long the fossil CO2 it claims to cancel persists.",
+          "likely_misconceptions": [
+            "Carbon stored in a tree is stored for good"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch00.it09"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Leakage: Widen the Boundary and Look Again",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "Project accounting boundary",
+            "Activity-shifting leakage",
+            "Double counting"
+          ],
+          "target_mental_model": "Redraw the boundary to include displaced clearing and other parties claiming the same tonnes, then recompute the net effect.",
+          "likely_misconceptions": [
+            "If the forest inside the project survived, total emissions fell by that amount"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An aerial view of an intact protected block of forest with fresh clearings crowding just outside its edges along a road.",
+            "why_not_mermaid": "Leakage is a spatial displacement that registers only when learners see inside and outside the line at once."
+          }
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "When Planting Trees Warms",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it03",
+            "ch02.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Albedo penalty of new forest",
+            "Evaporative cooling",
+            "Latitude and snow dependence"
+          ],
+          "target_mental_model": "Net a new forest's carbon cooling against its surface darkening for a snowy northern site and a humid tropical one.",
+          "likely_misconceptions": [
+            "Planting trees anywhere always cools the climate"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it07",
+          "item_index": 7,
+          "title": "Unaided Offset Audit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it02",
+            "ch04.it04",
+            "ch04.it05",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Risk-discounted net tonnage",
+            "Supported / overstated / unverifiable verdict",
+            "Evidence request"
+          ],
+          "target_mental_model": "Turn an unseen offset brochure into a ledger, stress every assumption, and deliver a justified verdict naming the evidence that would change it.",
+          "likely_misconceptions": [
+            "A certified carbon offset guarantees one tonne of net removal"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Trophic Cascades and Ecological Interventions",
+      "summary": "Food-web links carry changes far beyond neighbouring species, so removing or restoring one can reverse the state of an ecosystem.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Otters, Urchins, Kelp: A Cascade and Its Reversal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Predator–prey link",
+            "Indirect effect",
+            "Trophic cascade"
+          ],
+          "target_mental_model": "Given the loss or return of a predator, predict the direction of change two and three links away.",
+          "likely_misconceptions": [
+            "A species affects only what it eats and what eats it"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "The same coastal seabed side by side: dense kelp with sea otters and few urchins, versus an urchin barren with the otters gone.",
+            "why_not_mermaid": "The cascade's consequence is a transformed physical habitat that learners should see before abstracting it into arrows."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Naming the Levels: The Energy Pyramid",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it03",
+            "ch00.it04",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Trophic level",
+            "Transfer efficiency",
+            "Energy pyramid (built by repeated multiplication)"
+          ],
+          "target_mental_model": "Compute how much of the producers' energy reaches each level and explain why top predators are scarce.",
+          "likely_misconceptions": [
+            "Energy recycles through food webs the way matter does",
+            "Exactly 10% passes upward at every step"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Code a Cascade: Linked Populations",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it01",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Coupled stocks",
+            "Delayed response",
+            "Overshoot and oscillation"
+          ],
+          "target_mental_model": "Write linked update rules for predator, grazer, and plant, remove the predator, and predict then test what happens down the chain.",
+          "likely_misconceptions": [
+            "Populations glide smoothly to one fixed level after any disturbance"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Who Is in Control? Keystones, Top-Down, Bottom-Up",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Keystone species",
+            "Top-down control",
+            "Bottom-up control"
+          ],
+          "target_mental_model": "Use removal and enrichment evidence to judge which kind of control dominates and what observation would test it.",
+          "likely_misconceptions": [
+            "The most abundant species is always the most influential"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Nothing Is Wasted: Decomposers and Limiting Nutrients",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Decomposers",
+            "Nutrient recycling",
+            "Limiting nutrient"
+          ],
+          "target_mental_model": "Trace nitrogen and phosphorus through a pond and predict what extra loading of the limiting one does to algae and oxygen.",
+          "likely_misconceptions": [
+            "Adding nutrients always makes an ecosystem healthier"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Judging an Intervention: Reintroductions, Removals, Surprises",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Second-order effects of interventions",
+            "Causal evidence vs. coincidence",
+            "Competing explanations"
+          ],
+          "target_mental_model": "Predict knock-on effects of a removal or reintroduction and weigh a popular success story, such as wolves reshaping rivers, against rival causes.",
+          "likely_misconceptions": [
+            "Restoring a lost predator simply rewinds the ecosystem",
+            "A vivid cascade story is settled science"
+          ],
+          "spiral_links": [
+            "ch05.it01",
+            "ch05.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Flawed Impact Studies and Spatial Validity",
+      "summary": "A land-use impact study is only as trustworthy as its comparison, baseline, boundary, and scale.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Dissect a Study That Claims 'No Impact'",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Impact claim",
+            "Before–after confounding",
+            "Missing comparison site"
+          ],
+          "target_mental_model": "Explain why before-and-after counts alone, whether they match or differ, cannot show what a project did.",
+          "likely_misconceptions": [
+            "Any change after construction was caused by it",
+            "No measured change proves there was no impact"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Control Sites and the BACI Design",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Matched control site",
+            "Before–After–Control–Impact (BACI)",
+            "Impact = change at site − change at control (derived)"
+          ],
+          "target_mental_model": "Design a BACI sampling plan for an unfamiliar development and compute the impact estimate from its table.",
+          "likely_misconceptions": [
+            "Any nearby untouched area makes a valid control"
+          ],
+          "spiral_links": [
+            "ch04.it01",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Compared With What? Shifting Baselines",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "Shifting baseline",
+            "Historical reference condition",
+            "Natural range of variation"
+          ],
+          "target_mental_model": "Show how starting the record after degradation makes further loss look small, and choose a defensible reference.",
+          "likely_misconceptions": [
+            "The oldest data in a report represent the natural state"
+          ],
+          "spiral_links": [
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Beyond the Fence Line: Boundaries and Cumulative Effects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Study-area boundary",
+            "Off-site effects",
+            "Cumulative impact"
+          ],
+          "target_mental_model": "Trace pathways from a project footprint to places and species outside it, and add the project to pressures already acting on the same system.",
+          "likely_misconceptions": [
+            "Impacts stop at the property line",
+            "Many individually small impacts stay small in total"
+          ],
+          "spiral_links": [
+            "ch04.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bounded construction footprint whose effects reach past it (sediment plume downstream, road noise into woodland, a severed wildlife route) beside earlier developments in the same valley.",
+            "why_not_mermaid": "Whether an effect falls inside or outside the study boundary is a question of physical position and reach."
+          }
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Same Area, Different Habitat: Fragmentation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it05",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "Habitat fragmentation",
+            "Edge effect",
+            "Connectivity"
+          ],
+          "target_mental_model": "Compare layouts with equal habitat area and predict which still supports interior and wide-ranging species.",
+          "likely_misconceptions": [
+            "Keeping the same total area keeps the same habitat value"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Equal forest area shown as one compact block, as scattered slivers, and as patches joined by a corridor, with the disturbed edge zone visible.",
+            "why_not_mermaid": "Shape, edge, and adjacency are geometric properties that disappear in a node-link drawing."
+          }
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "How the Map Changes the Verdict: Resolution and Zones",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Spatial resolution",
+            "Aggregation-zone effect",
+            "Sampling coverage"
+          ],
+          "target_mental_model": "Re-summarize one land-cover grid at two pixel sizes and two zonings and show how the conclusion can flip.",
+          "likely_misconceptions": [
+            "A region-wide average will reveal local damage"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch00.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it07",
+          "item_index": 7,
+          "title": "The Watershed Ledger: Where the Rain Goes",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it04",
+            "ch05.it05",
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Watershed boundary",
+            "Rain = evapotranspiration + runoff + storage change (derived)",
+            "Nutrient export"
+          ],
+          "target_mental_model": "Balance a catchment's water and nutrient ledgers before and after clearing or paving and test a study's runoff claim.",
+          "likely_misconceptions": [
+            "Worse downstream floods can only come from more rain, not from changed land cover"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it08",
+          "item_index": 8,
+          "title": "Unaided Impact-Study Audit",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it05",
+            "ch06.it06",
+            "ch06.it07"
+          ],
+          "concepts_introduced": [
+            "Ranking validity threats",
+            "Conclusion–evidence match",
+            "Testing 'no net loss' mitigation claims"
+          ],
+          "target_mental_model": "Critique an unseen land-use study, rank the flaws that could reverse its conclusion, and specify the redesign.",
+          "likely_misconceptions": [
+            "A long, data-rich report is therefore a valid one"
+          ],
+          "spiral_links": [
+            "ch04.it07",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Tipping Points, Hysteresis, and Non-linear Recovery",
+      "summary": "Self-reinforcing loops can flip a system into a new state that does not reverse when the original stress is removed.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Lake That Would Not Clear",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it05",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Alternative stable states",
+            "Self-maintaining feedback",
+            "Hysteresis"
+          ],
+          "target_mental_model": "Explain how one nutrient input level can sustain either a clear or a murky lake depending on the lake's history.",
+          "likely_misconceptions": [
+            "Removing the stress returns an ecosystem along the same path it took to degrade"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two cross-sections of a shallow lake with the same nutrient input: clear water with rooted plants sheltering tiny algae grazers, versus green murk over bare sediment stirred by bottom-feeding fish.",
+            "why_not_mermaid": "The self-maintaining difference (roots holding sediment, light reaching the bottom) is visible in the physical scene."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Balls and Valleys: Resilience and Thresholds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Basin of attraction",
+            "Resilience",
+            "Tipping threshold"
+          ],
+          "target_mental_model": "Picture stress reshaping a landscape of valleys and predict when a previously harmless shock now flips the state.",
+          "likely_misconceptions": [
+            "A system that looks unchanged must be far from its threshold"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ball in one of two valleys, shown in three successive landscapes as stress makes its valley shallower until it rolls into the other.",
+            "why_not_mermaid": "Valley depth and ridge height carry the meaning of resilience and cannot be encoded in a state diagram."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Code a Tipping Point, Then Try to Walk It Back",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it02",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Conditional rule (if)",
+            "Forward and backward stress sweep",
+            "Hysteresis gap"
+          ],
+          "target_mental_model": "Program a thresholded system, raise then lower the stress, and measure the gap between the tipping and recovery points.",
+          "likely_misconceptions": [
+            "Easing the stress to just below the tipping value flips the system back"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Three Shapes of Recovery",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Proportional (near-linear) recovery",
+            "Hysteretic recovery",
+            "Irreversibility on human timescales"
+          ],
+          "target_mental_model": "Use time-series evidence from lakes, reefs, and collapsed fish populations to judge which shape applies before promising restoration.",
+          "likely_misconceptions": [
+            "Given enough time, every ecosystem returns linearly to its prior equilibrium"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Naming Landscapes: Biomes and Their Climate Envelopes",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch07.it04",
+            "ch06.it07",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Biome",
+            "Temperature–rainfall envelope",
+            "Native open ecosystems (savanna, grassland, peatland)"
+          ],
+          "target_mental_model": "Identify a landscape from climate and water clues, spot where forest and savanna can be alternative states, and judge whether a proposed planting or conversion fits it.",
+          "likely_misconceptions": [
+            "Treeless land is degraded land waiting to be planted"
+          ],
+          "spiral_links": [
+            "ch04.it06",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Earth's Tipping Elements",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch07.it05",
+            "ch02.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "Tipping element (ice sheets, ocean overturning, permafrost, rainforest, reefs)",
+            "Warming threshold range",
+            "Response timescale"
+          ],
+          "target_mental_model": "Place each element by threshold range, speed, and reversibility, and trace which ones feed carbon or heat back into the ledgers.",
+          "likely_misconceptions": [
+            "Crossing a threshold means collapse happens overnight",
+            "Thresholds are precisely known temperatures"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it07",
+          "item_index": 7,
+          "title": "Early Warnings and Their Limits",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch02.it06",
+            "ch00.it08"
+          ],
+          "concepts_introduced": [
+            "Slower recovery from small shocks",
+            "Rising variability",
+            "False alarms and missed tips"
+          ],
+          "target_mental_model": "Inspect a monitoring record for signs of lost resilience and state what the signal cannot tell you.",
+          "likely_misconceptions": [
+            "Every tipping point announces itself in time to act"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it08",
+          "item_index": 8,
+          "title": "Rating Tipping Risk",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it06",
+            "ch07.it07"
+          ],
+          "concepts_introduced": [
+            "Cascade between tipping systems",
+            "Likelihood–consequence rating",
+            "Reversibility weighting"
+          ],
+          "target_mental_model": "Build a risk table for an unfamiliar system naming its reinforcing loop, threshold evidence, links to other systems, and unknowns.",
+          "likely_misconceptions": [
+            "An uncertain or low likelihood means the risk can be ignored"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Reading Projections and Auditing Unseen Cases",
+      "summary": "Combine ledgers, loops, and spatial checks into defensible, conditional verdicts on material never seen before.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "A Projection Is Not a Forecast: Scenarios",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it05",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "Emissions scenario",
+            "Conditional (if–then) projection",
+            "Scenario generation and plausibility"
+          ],
+          "target_mental_model": "Read a scenario label, state the 'if' behind a projected number, and check whether that 'if' is still plausible.",
+          "likely_misconceptions": [
+            "The highest line on a scenario chart is what scientists predict will happen"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Inside a Climate Model: Grid Boxes and Ensembles",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01",
+            "ch02.it04",
+            "ch00.it09"
+          ],
+          "concepts_introduced": [
+            "Grid-cell energy and mass bookkeeping",
+            "Ensemble of runs",
+            "Scenario, model, and natural-variability spread"
+          ],
+          "target_mental_model": "Describe a model as linked boxes whose ledgers are stepped forward, and say which sources of spread matter most early and late in the century.",
+          "likely_misconceptions": [
+            "A wide range means scientists know nothing",
+            "A climate model just extends past trends forward"
+          ],
+          "spiral_links": [
+            "ch00.it09",
+            "ch02.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A globe divided into three-dimensional grid boxes, with one column pulled out to show air layers, ocean below, exchanges with neighbours, and a mountain or coastline smaller than the box.",
+            "why_not_mermaid": "Grid resolution, and what falls below it, are spatial facts that a flowchart cannot show."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "From Global to Local: Baselines and Regional Change",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch02.it07",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Matching reference periods",
+            "Regional vs. global warming",
+            "Downscaling limits"
+          ],
+          "target_mental_model": "Re-express two projections on a common baseline and judge whether the model's resolution supports a town-scale claim.",
+          "likely_misconceptions": [
+            "2 °C of global warming means every place warms by 2 °C"
+          ],
+          "spiral_links": [
+            "ch02.it07",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "What the Curve May Leave Out",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it02",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Weakly modelled or missing processes",
+            "Averaging smooths out abrupt change",
+            "Low-likelihood, high-impact storyline"
+          ],
+          "target_mental_model": "Annotate a smooth projection with tipping processes it may not capture and explain how each would alter the ledgers.",
+          "likely_misconceptions": [
+            "If a process is missing from the models, it cannot happen",
+            "A smooth average curve means change will be smooth"
+          ],
+          "spiral_links": [
+            "ch07.it06",
+            "ch07.it08"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Unaided Audit: A Climate Projection",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it03",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Back-of-envelope budget cross-check",
+            "Scenario–claim match",
+            "Calibrated uncertainty statement"
+          ],
+          "target_mental_model": "Test an unseen headline against the forcing, sensitivity, and cumulative-emission ledgers and restate it with its conditions and confidence.",
+          "likely_misconceptions": [
+            "An expert-sounding number needs no independent sanity check"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Unaided Audit: An Ecological Intervention",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it06",
+            "ch06.it02",
+            "ch07.it08"
+          ],
+          "concepts_introduced": [
+            "Written prediction before acting",
+            "Monitoring against controls",
+            "Stop-or-revise trigger"
+          ],
+          "target_mental_model": "Evaluate an unseen restoration or removal plan for cascades, hysteresis, and spatial reach, and specify how failure would be detected.",
+          "likely_misconceptions": [
+            "One successful precedent guarantees the same outcome elsewhere"
+          ],
+          "spiral_links": [
+            "ch05.it06",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it07",
+          "item_index": 7,
+          "title": "Capstone: Three-Lens Verdict on a Mixed Dossier",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch04.it07",
+            "ch06.it08",
+            "ch08.it05",
+            "ch08.it06"
+          ],
+          "concepts_introduced": [
+            "Three-lens audit (budget, tipping, spatial)",
+            "Cross-document contradiction check",
+            "Confidence-graded verdict"
+          ],
+          "target_mental_model": "Independently audit a dossier combining a projection, an offset pledge, a land-use study, and an intervention, reconciling their ledgers and naming the missing evidence.",
+          "likely_misconceptions": [
+            "A sound verdict must be a simple true or false"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch04.it07",
+            "ch06.it08"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "topic": "env_01_earth_systems_climate_ecology",
+  "label": "Env 01 - Earth Systems, Climate & Ecology",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Ledger Toolkit: Quantities, Balances, and a First Simulation",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Ledger Rule: What Changes a Stock"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rates and Units That Cancel"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Gigatonnes Without Fear: Big Numbers, Ratios, and Percent"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Joules, Watts, and Watts per Square Metre"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Areas and Map Scale"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Atoms Don't Vanish"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Reading Change: Time Series, Slope, and Trend"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Typical and Unusual: Averages, Spread, and Tallies"
+        },
+        {
+          "item_index": 9,
+          "item_title": "Your First Simulation: A Stock Stepped Through Time"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Earth's Energy Balance Sheet",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Planet's Bank Statement: Sunlight In, Heat Out"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Why Divide by Four: A Disk of Sunlight on a Sphere"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Albedo: Reflected Light Never Heats"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Warmer Things Glow Harder: How a Planet Finds Its Temperature"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Greenhouse Ledger: An Atmosphere That Absorbs and Re-emits"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Audit a Broken Energy Budget"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Forcing, Feedbacks, Lags, and Why Weather Is Not Climate",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Why More CO2 Still Matters: Heat Escapes From Higher Up"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Forcing: Sizing the Nudge"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Loops That Amplify and Loops That Damp"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Derive the Warming: Forcing ÷ Restoring Strength"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Slow Ocean: Lag and Warming in the Pipeline"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Weather Is Not Climate: Noisy Days on a Moving Floor"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Shifted Odds: Extremes and the Baseline You Measure From"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Carbon Balance Sheets",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Carbon Statement: What Went In, What Stayed"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Tonnes of Carbon, Tonnes of CO2, Parts per Million"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Closing the Budget: Where the Emissions Went"
+        },
+        {
+          "item_index": 4,
+          "item_title": "How Long Does It Last? Turnover vs. the Lingering Excess"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cumulative Emissions and the Remaining Budget"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Net Zero Is Not a Frozen Concentration"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Methane and Friends: Comparing Unlike Pulses"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Auditing Carbon-Offset Claims",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Worlds, One Forest: Additionality"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Avoided Is Not Removed"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Counting Carbon in Trees"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Permanence: Carbon That Can Come Back"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Leakage: Widen the Boundary and Look Again"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Planting Trees Warms"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Unaided Offset Audit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Trophic Cascades and Ecological Interventions",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Otters, Urchins, Kelp: A Cascade and Its Reversal"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Naming the Levels: The Energy Pyramid"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Code a Cascade: Linked Populations"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Who Is in Control? Keystones, Top-Down, Bottom-Up"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Nothing Is Wasted: Decomposers and Limiting Nutrients"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Judging an Intervention: Reintroductions, Removals, Surprises"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Flawed Impact Studies and Spatial Validity",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Dissect a Study That Claims 'No Impact'"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Control Sites and the BACI Design"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Compared With What? Shifting Baselines"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Beyond the Fence Line: Boundaries and Cumulative Effects"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Same Area, Different Habitat: Fragmentation"
+        },
+        {
+          "item_index": 6,
+          "item_title": "How the Map Changes the Verdict: Resolution and Zones"
+        },
+        {
+          "item_index": 7,
+          "item_title": "The Watershed Ledger: Where the Rain Goes"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Unaided Impact-Study Audit"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Tipping Points, Hysteresis, and Non-linear Recovery",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Lake That Would Not Clear"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Balls and Valleys: Resilience and Thresholds"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Code a Tipping Point, Then Try to Walk It Back"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Three Shapes of Recovery"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Naming Landscapes: Biomes and Their Climate Envelopes"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Earth's Tipping Elements"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Early Warnings and Their Limits"
+        },
+        {
+          "item_index": 8,
+          "item_title": "Rating Tipping Risk"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Reading Projections and Auditing Unseen Cases",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Projection Is Not a Forecast: Scenarios"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Inside a Climate Model: Grid Boxes and Ensembles"
+        },
+        {
+          "item_index": 3,
+          "item_title": "From Global to Local: Baselines and Regional Change"
+        },
+        {
+          "item_index": 4,
+          "item_title": "What the Curve May Leave Out"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Unaided Audit: A Climate Projection"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Unaided Audit: An Ecological Intervention"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Capstone: Three-Lens Verdict on a Mixed Dossier"
+        }
+      ]
+    }
+  ]
+}
