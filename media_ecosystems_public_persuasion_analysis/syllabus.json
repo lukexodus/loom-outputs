@@ -1,0 +1,280 @@
+{
+  "topic": "media_ecosystems_public_persuasion_analysis",
+  "label": "Media Ecosystems & Public Persuasion Analysis",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Toolkit: Money, Numbers, Networks, Loops, and Cause",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Who's Who in a Media Story"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Follow the Incentive"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Counts, Shares, and Base Rates"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Networks: Nodes, Links, and Hubs"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Loops and What They Leave Behind"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Would It Have Happened Anyway?"
+        },
+        {
+          "item_index": 7,
+          "item_title": "States, Parties, and Issues"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "When Media Businesses Collapse",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: The Paper That Lost Its Classifieds"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Two Customers, One Product"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Derive the Newsroom's Break-Even"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Case: LittleThings and the Feed That Moved"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Who Pays Shapes What Gets Made"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnose a Squeeze: Answers Without Clicks"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "How Messages Travel",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: Kony 2012"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Outcome Ladder"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Ice Bucket Arithmetic"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Broadcast or Chain?"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Friction, Formats, and Built-In Nominations"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnose a New Campaign's Reach"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Platforms as Editors",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: The Meaningful-Interactions Change"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Write the Ranking Rule Yourself"
+        },
+        {
+          "item_index": 3,
+          "item_title": "When the Score Becomes the Target"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Clicks Versus Wishes"
+        },
+        {
+          "item_index": 5,
+          "item_title": "The Moderator's Sieve"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Controversy Map: Who Pushes Where"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "What Gets Talked About: Agenda-Setting and Framing",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: The Summer of the Shark"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Gatekeepers and Scarce Space"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Chapel Hill: What to Think About"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Priming: Changing the Yardstick"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Framing: Same Facts, Different Story"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Who Feeds the Press?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Influence Campaigns and Public Diplomacy",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: Operation INFEKTION"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Read the Source Mark"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Public Diplomacy and Soft Power"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Changing the Subject: China's 50-Cent Posts"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Case: The Internet Research Agency"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Diagnose a State Campaign"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Persuasion Limits",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Panic That Mostly Wasn't"
+        },
+        {
+          "item_index": 2,
+          "item_title": "One Broadcast, Opposite Effects"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reinforce, Activate, Rarely Convert"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Natural Experiment: Cable News Arrives"
+        },
+        {
+          "item_index": 5,
+          "item_title": "What a Fact-Check Can Move"
+        },
+        {
+          "item_index": 6,
+          "item_title": "When Media Effects Grow Large"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Polarization Has Many Engines",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Case: Three Feed Experiments, Three Answers"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Follow List Remembers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Rising Before the Feeds"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Elites, Cable, and Sorting"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Echo Chambers: Audit the Diet"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Map the Polarization Loops"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Diagnosing the Unseen",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Three-Lens Protocol"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Worked Diagnosis: A Breakout Challenge"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Faded Diagnosis: A Public-Diplomacy Push"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Faded Diagnosis: A Feed-Change Uproar"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Calibrated Verdicts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Cold Case: Unaided Diagnosis"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-media_ecosystems_public_persuasion_analysis",
+  "topic_slug": "media_ecosystems_public_persuasion_analysis",
+  "topic_label": "Media Ecosystems & Public Persuasion Analysis",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch04": "focal_attention",
+        "ch05": "matched_documents"
+      },
+      "rationale": "One shared schematic language lets novices spend attention on the concept rather than on decoding a new style in each chapter. Recurring objects (bathtub, phone frame, person figure, coins) support transfer, especially when the ch00 stock-and-flow analogy returns in ch07. Most visuals are contrasting cases or physical analogies, so the base style holds everything constant except the variable being taught. Only two chapters depart from it. ch04 needs directed light and framing to show attention and cropping. ch05 needs strictly matched documents so that the sender mark is the only difference the learner can find."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Civic Schematic",
+        "extends": null,
+        "medium": "Flat vector editorial illustration with simplified, recognizable objects and light dimensional cues only where shape, depth, water level or surface state carries meaning",
+        "palette": [
+          "`#F7F5F0`",
+          "`#22303C`",
+          "`#A9AFB5`",
+          "`#2F6F9F`",
+          "`#C4452D`",
+          "`#E3A72F`",
+          "`#D8C3A5`"
+        ],
+        "lighting_mood": "Even, calm, neutral daylight with minimal soft contact shadows and no dramatic mood",
+        "composition": "Plain off-white ground with generous spacing and one focal relationship per image. In comparisons, use equal panel sizes, the same viewpoint, scale and baseline, and change only the taught variable. Place each label next to its referent, using short straight leader lines only where needed. Read left to right or top to bottom. Keep essential details legible on a narrow phone screen.",
+        "linework_texture": "Consistent medium-weight dark ink outlines with flat fills. Use texture only to separate meaningful materials, such as rough pebbles from glossy marbles or saturated soil from dry earth.",
+        "typography_policy": "Short labels only (<=5 words, English), in a clean high-contrast sans serif. Use no title or caption inside the image, and omit labels when shapes already carry the meaning. Reproduce invented names and headlines from the subject exactly. Add no filler or pseudo-text; show unimportant copy as plain grey bars.",
+        "recurring_elements": [
+          "The same cutaway-view bathtub with clearly visible water level, taps and drain wherever a bathtub appears",
+          "The same generic unbranded smartphone frame",
+          "The same simple, neutral person figure and person icon",
+          "The same flat amber coin for money",
+          "Stable color roles: blue for water and flow, vermilion for the tracked item, amber for money or light, grey for the background population",
+          "Shape, texture or position backing up every color distinction"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds, ornaments or mascots",
+          "Real brands, platform interfaces, logos, public figures or real places",
+          "Partisan color coding or symbols",
+          "Green-versus-red as the only distinction",
+          "Extra objects that could be read as additional variables",
+          "Dense callouts or detached legends",
+          "Photorealism, 3D gloss effects or heavy gradients",
+          "Emotive styling that implies which side or source is right"
+        ],
+        "rationale": "Crisp forms and contiguous labels reduce search and extraneous load. A restrained palette with fixed color roles directs attention and stays readable for learners with color vision differences. Redundant shape and texture cues keep the meaning intact in greyscale."
+      },
+      {
+        "id": "focal_attention",
+        "name": "Focal Light and Framing",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": "For the stage scene, a softly dimmed surround with one clearly bounded warm spotlight, keeping all four chairs and the audience identifiable. For the street crops, identical flat neutral daylight in both panels.",
+        "composition": "Stage: four evenly spaced chairs with one lit, and a front audience facing it whose disagreement shows through gesture and posture. Street: build one master scene and derive both views from it, so the household belongings are identical and only the crop edge and resulting apparent size change.",
+        "linework_texture": null,
+        "typography_policy": "No text by default. Use labels of <=5 English words only if a panel cannot be understood without them.",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Decorative theatrical details such as curtains or ornate props",
+          "Darkness that hides the unlit issues",
+          "Color or light that marks one audience opinion as correct",
+          "Any change of weather, color grade, objects or damage between the two crops",
+          "Identifiable people, faces, signs or real places in the street scene",
+          "Pity-inducing or sensational styling"
+        ],
+        "rationale": "Light is the taught variable in the spotlight metaphor, and the frame edge is the taught variable in the crop comparison. Holding all else constant separates what gets noticed from what is judged and from what is factually present."
+      },
+      {
+        "id": "matched_documents",
+        "name": "Matched Document Inspection",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Three front-facing leaflets of identical size, spacing, bridge drawing, headline and paper tone. Differences are confined to the footer, which sits in the same position on each and is large enough to read on a phone.",
+        "linework_texture": null,
+        "typography_policy": "Short labels only (<=5 words, English). Reproduce the headline REPAIR THE MILL BRIDGE and the signature Willow Street Neighbors exactly. Panel letters A, B and C are allowed. Leaflet B's footer stays completely blank.",
+        "recurring_elements": null,
+        "aspect_ratio": "3:2",
+        "avoid": [
+          "Arrows, circles, highlights or color accents that reveal the footer difference",
+          "Verdict icons or words suggesting trustworthy or suspicious",
+          "Any variation in layout, wear, tilt or shadow between leaflets",
+          "Seals resembling a real government emblem",
+          "Filler body text"
+        ],
+        "rationale": "The learner's task is to find and inspect the sender mark, so the image must not do the noticing for them. Identical surroundings make the footer the only diagnostic evidence."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it01.v1",
+      "unit_id": "ch00.it01",
+      "chapter_index": 0,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/01_whos_who_in_a_media_story.md",
+      "attachment_rel_base": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/Attachments/ch00_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show where on a phone screen a learner finds a clue for each of the four roles.",
+        "subject": "A hand holding a smartphone that displays a short news video in a generic, unbranded video app. The post shows an invented account name 'Harbor Daily' and a small paid-partnership tag naming an invented drink brand 'SunCola'.",
+        "composition_notes": "Phone centered, viewer's hand visible. Four direct leader lines: to the account name, to the app frame around the video, to the hand holding the phone, and to the small paid tag. No real logos or real people.",
+        "labels": [
+          "Outlet: account name",
+          "Platform: the app",
+          "Audience: you",
+          "Funder clue: paid tag"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "One post, four jobs: maker, carrier, receiver, payer.",
+        "alt": "A phone showing a news video, with labels pointing to the account name as outlet, the app as platform, the person holding the phone as audience, and a paid tag as a clue to the funder.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it03.v1",
+      "unit_id": "ch00.it03",
+      "chapter_index": 0,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/03_counts_shares_and_base_rates.md",
+      "attachment_rel_base": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/Attachments/ch00_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same count becomes a very different share when the whole changes.",
+        "subject": "Side by side: a small glass jar and a very large glass tank, each holding the same small handful of red marbles among grey marbles. The red marbles make up about half of the jar and only a tiny speck of the tank.",
+        "composition_notes": "Two containers on one baseline, red marbles clustered visibly in both, direct leader lines to labels, plain background, no numerals.",
+        "labels": [
+          "Same red handful",
+          "Small whole",
+          "Huge whole",
+          "Large share",
+          "Tiny share"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same count, different whole, different share.",
+        "alt": "A small jar and a huge tank contain the same number of red marbles; red fills much of the jar but is barely visible in the tank.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch00.it05.v1",
+      "unit_id": "ch00.it05",
+      "chapter_index": 0,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/05_loops_and_what_they_leave_behind.md",
+      "attachment_rel_base": "chapters/00_toolkit_money_numbers_networks_loops_and_cause/Attachments/ch00_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that shutting off an inflow leaves the accumulated stock in place, draining only as fast as the outflow allows.",
+        "subject": "Two side-by-side bathtubs. Left: tap running strongly, small drain open, water level rising. Right: same tub with tap fully shut, water still high, small drain trickling.",
+        "composition_notes": "Flat, clean side view. Left and right panels identical except tap state. Direct leader lines to tap, water and drain. Dashed line marking equal water height near the top of the right tub. No people or decoration.",
+        "labels": [
+          "Inflow: new follows",
+          "Stock: total followers",
+          "Outflow: unfollows",
+          "Tap off, water remains"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Closing the tap stops the rise. It does not empty the tub.",
+        "alt": "Two bathtubs. The first fills from an open tap while draining slightly. The second has the tap closed but remains nearly full, draining slowly.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_when_media_businesses_collapse/01_case_the_paper_that_lost_its_classifieds.md",
+      "attachment_rel_base": "chapters/01_when_media_businesses_collapse/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one physical bundle contains parts that pay for other parts, and that removing the richest part removes much of the spare money while readers remain.",
+        "subject": "A generic printed newspaper pulled apart into three separate sections: news and sports pages with an empty coin tray, a store-ad section with a medium stack of coins, and a classified section of dense tiny listings lifting up and away, carrying the tallest stack of coins. A small unchanged group of readers stands beside the newspaper.",
+        "composition_notes": "Exploded view on a plain background. News pages at the base, store-ad section in the middle, classified section rising toward the upper right with its coins. Direct leader lines to each labeled part. Page text is abstract marks only, with no real mastheads or brands.",
+        "labels": [
+          "News pages: costly shortfall",
+          "Store ads: spare money",
+          "Classifieds: most spare money",
+          "Coins leave with section",
+          "Same loyal readers"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The news stays and the readers stay, but the section that paid the most toward the news moves out.",
+        "alt": "A newspaper separated into news, store-ad and classified sections. The classified section lifts away with the tallest stack of coins, while the news pages have an empty coin tray and the same readers remain.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it04.v1",
+      "unit_id": "ch02.it04",
+      "chapter_index": 2,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_how_messages_travel/04_broadcast_or_chain.md",
+      "attachment_rel_base": "chapters/02_how_messages_travel/Attachments/ch02_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Contrast a one-source star with a branching multi-step tree reaching crowds of equal size.",
+        "subject": "Two side-by-side panels of simple human figures passing paper flyers. Left panel: one central sender hands flyers directly to each of 30 receivers arranged around them. Right panel: one starting person hands to 2, each of those to 2, continuing through four rows of 2, 4, 8 and 16 people, 30 receivers in total.",
+        "composition_notes": "Equal-width panels with figures the same size. Left silhouette is a flat star with short direct arrows. Right silhouette is a tall top-down tree with arrows running only between adjacent rows. Highlight the single source figure in each panel. Place depth labels beside each panel.",
+        "labels": [
+          "Broadcast",
+          "Chain",
+          "One source",
+          "Depth 1",
+          "Depth 4"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same-sized crowds, different shapes: a broadcast is flat and wide, a chain is layered.",
+        "alt": "Left: one person hands flyers directly to thirty people in a star shape. Right: flyers pass from person to person in a four-level branching tree reaching thirty people.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it01.v1",
+      "unit_id": "ch03.it01",
+      "chapter_index": 3,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_platforms_as_editors/01_case_the_meaningfulinteractions_change.md",
+      "attachment_rel_base": "chapters/03_platforms_as_editors/Attachments/ch03_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that the same three posts change position when the ordering rule changes from time order to ranked order.",
+        "subject": "Two generic smartphone screens side by side, each showing the same three plain post cards. Card one has a bowl icon (lunch), card two a puppy icon, card three a cluster of many clashing speech bubbles (argument). Left screen in time order from top: lunch, puppy, argument. Right screen ranked from top: argument, puppy, lunch.",
+        "composition_notes": "Equal-sized phones, identical card designs and colors on both sides. A single traced arrow shows the argument card moving from the bottom slot on the left to the top slot on the right. No app branding, no numbers, no text inside cards.",
+        "labels": [
+          "Time order",
+          "Ranked order",
+          "Newest post",
+          "Argument post",
+          "Top slot"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same posts, different rule: the argument moves from the bottom to the top slot.",
+        "alt": "Two phones show the same three posts. In time order the argument post is at the bottom. In ranked order it is at the top, followed by the puppy and then the lunch post.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it05.v1",
+      "unit_id": "ch03.it05",
+      "chapter_index": 3,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_platforms_as_editors/05_the_moderators_sieve.md",
+      "attachment_rel_base": "chapters/03_platforms_as_editors/Attachments/ch03_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that changing one mesh size trades trapped good items for escaped bad items when their sizes overlap.",
+        "subject": "Two side-by-side kitchen-style sieves holding the same mix of smooth glossy blue marbles and rough grey pebbles. Most marbles are small and most pebbles are large, but a few marbles are as large as small pebbles. The left sieve has a fine mesh with small holes: every pebble stays on top, and several larger good marbles are also stuck on top. The right sieve has a coarse mesh with large holes: nearly all marbles fall through, and several small pebbles fall through with them.",
+        "composition_notes": "Equal-sized sieves viewed at a slight angle, each above a tray catching what falls through. Direct leader lines to one trapped marble on the left and one escaped pebble on the right. Marbles and pebbles differ in texture and shape as well as color.",
+        "labels": [
+          "Fine mesh",
+          "Coarse mesh",
+          "Marble: fine post",
+          "Pebble: violating post",
+          "Wrongful removal",
+          "Missed violation"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Fine mesh traps good marbles too; coarse mesh lets pebbles through.",
+        "alt": "Two sieves with the same mix of marbles and pebbles. The fine-mesh sieve holds back all pebbles plus some marbles. The coarse-mesh sieve passes the marbles but also lets some small pebbles fall through.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it03.v1",
+      "unit_id": "ch04.it03",
+      "chapter_index": 4,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_what_gets_talked_about_agendasetting_and_framing/03_chapel_hill_what_to_think_about.md",
+      "attachment_rel_base": "chapters/04_what_gets_talked_about_agendasetting_and_framing/Attachments/ch04_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that media attention picks out which issue is noticed without settling what people think about it.",
+        "subject": "A dim stage with a row of four simple wooden chairs, each holding one issue object: a globe, a judge's gavel, a stack of coins, a first-aid kit. One overhead spotlight lights only the chair with the gavel. A small audience in front all look at the lit chair but visibly disagree about it: some give a thumbs up, some a thumbs down, some argue with each other.",
+        "composition_notes": "Wide view from behind and slightly beside the audience. Chairs evenly spaced in one row. A single clear cone of light on one chair, the others visible but dim. Short direct leader lines from each label to its part. No logos, no real people, no other text.",
+        "labels": [
+          "Spotlight: news attention",
+          "Lit chair: salient issue",
+          "Dim chairs: other issues",
+          "Audience: still disagrees"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Attention can make one issue stand out while people still disagree about it.",
+        "alt": "A spotlight lights one of four chairs, which holds a gavel. The other chairs hold a globe, coins and a first-aid kit in dim light. Audience members all look at the lit chair but react differently, some approving, some disapproving, some arguing.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it05.v1",
+      "unit_id": "ch04.it05",
+      "chapter_index": 4,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_what_gets_talked_about_agendasetting_and_framing/05_framing_same_facts_different_story.md",
+      "attachment_rel_base": "chapters/04_what_gets_talked_about_agendasetting_and_framing/Attachments/ch04_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that moving the edge of a crop changes whether one case or a wider pattern is the subject, with no false detail added.",
+        "subject": "Two side-by-side crops of one hypothetical residential street scene after evictions. Left: a close view of one household's sofa, cardboard boxes and a floor lamp on the sidewalk outside a door. Right: a wide view of the same street in which that identical set of belongings appears small, with moving boxes and furniture outside several other doors. No identifiable people, faces, signs or real place.",
+        "composition_notes": "Two equal panels. In the right panel, draw a dashed rectangle around the first household showing exactly the area enlarged in the left panel. Short direct leader lines from each label to its referent. Both panels share identical lighting, objects and drawing style.",
+        "labels": [
+          "Close crop: episodic",
+          "Wide crop: thematic",
+          "Same household",
+          "Edge of frame"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same scene, two edges: one crop makes a household the subject, the other makes a pattern the subject.",
+        "alt": "Left panel shows one household's belongings on a sidewalk. Right panel shows the same belongings, outlined by a dashed box, within a street where several households have boxes and furniture outside.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it02.v1",
+      "unit_id": "ch05.it02",
+      "chapter_index": 5,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_influence_campaigns_and_public_diplomacy/02_read_the_source_mark.md",
+      "attachment_rel_base": "chapters/05_influence_campaigns_and_public_diplomacy/Attachments/ch05_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Train the learner to inspect the sender mark on otherwise identical messages before judging their source.",
+        "subject": "Three identical printed leaflets side by side, each with the same bridge drawing and the headline REPAIR THE MILL BRIDGE. They differ only at the bottom: leaflet A has a plain invented town seal, leaflet B has an empty footer with no sender, and leaflet C is signed Willow Street Neighbors.",
+        "composition_notes": "Flat, front-facing view on a plain surface. Same size, layout, colors and text on all three. Direct leader lines to each bottom mark and one bracket across the shared headline. The seal is generic and invented, not any real government's emblem. No other text or ornament.",
+        "labels": [
+          "A: town seal",
+          "B: no sender",
+          "C: neighbors' signature",
+          "Identical message"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One message, three sender marks. Only the bottom of the page changes.",
+        "alt": "Three matching bridge-repair leaflets: one bears a town seal, one names no sender, and one is signed by a neighborhood group.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it02.v1",
+      "unit_id": "ch06.it02",
+      "chapter_index": 6,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_persuasion_limits/02_one_broadcast_opposite_effects.md",
+      "attachment_rel_base": "chapters/06_persuasion_limits/Attachments/ch06_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one identical input can produce three different outcomes depending on the state of the surface receiving it.",
+        "subject": "Three side-by-side patches under identical rainfall: waterlogged soil pooling into a flood, firm dry-packed earth looking almost unchanged, and a tightly stretched waterproof tarp with raindrops rebounding upward.",
+        "composition_notes": "Three equal-width panels with one continuous rain cloud across the top and identical rain density in each. Cutaway side view so the surface condition is visible. One short label under each panel with a leader line, and one label on the rain. No people, flags, or historical symbols.",
+        "labels": [
+          "Same rain",
+          "Soaked ground: floods",
+          "Firm ground: little change",
+          "Taut tarp: drops rebound"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same rain, different surfaces: the outcome depends partly on what the input lands on.",
+        "alt": "Identical rain falls on three surfaces. Soaked ground floods, firm ground barely changes, and a stretched tarp bounces the drops upward.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it02.v1",
+      "unit_id": "ch07.it02",
+      "chapter_index": 7,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_polarization_has_many_engines/02_the_follow_list_remembers.md",
+      "attachment_rel_base": "chapters/07_polarization_has_many_engines/Attachments/ch07_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that stopping an inflow does not remove what has already accumulated.",
+        "subject": "A bathtub still well filled with water after its tap has been shut. Many round tokens, each bearing a simple generic person icon, float on the water. The tap is visibly closed with no drip. A small drain at the bottom is nearly closed, letting out only a thin trickle.",
+        "composition_notes": "Side cutaway view of a single tub, centered, plain background. Direct leader lines from each label to the tap, tokens, tub body, drain and water line. No arrows suggesting inflow. No brand marks, logos or real people.",
+        "labels": [
+          "Shut tap: ranking off",
+          "Tokens: followed accounts",
+          "Tub: follow list",
+          "Drain: unfollowing",
+          "Level stays up"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Closing the tap stops one inflow; the accounts already in the tub remain.",
+        "alt": "A cutaway bathtub with a closed tap, still holding water and floating account tokens, with only a thin trickle leaving through the drain.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it06.v1",
+      "unit_id": "ch07.it06",
+      "chapter_index": 7,
+      "item_index": 6,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_polarization_has_many_engines/06_map_the_polarization_loops.md",
+      "attachment_rel_base": "chapters/07_polarization_has_many_engines/Attachments/ch07_it06_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "analogy_mapping",
+        "purpose": "Show that closing one inflow neither stops other inflows nor empties an accumulated stock.",
+        "subject": "A clear bathtub partly filled with water, fed by four separate taps, with a narrow slow drain. One tap is shut off while the other three still run.",
+        "composition_notes": "Side view. Four taps in a row above the tub, the leftmost visibly closed. Water level clearly marked. Small drain at bottom right. Direct leader lines from each label to its part.",
+        "labels": [
+          "Ranking tap (closed)",
+          "Follow-list tap",
+          "Partisan-media tap",
+          "Elite-conflict tap",
+          "Hostility level",
+          "Slow drain"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "One closed tap leaves three running and the tub still full.",
+        "alt": "A bathtub with four taps. The ranking tap is closed, three others pour in, and a small drain lets water out slowly.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it01.v1",
+      "unit_id": "ch08.it01",
+      "chapter_index": 8,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_diagnosing_the_unseen/01_the_threelens_protocol.md",
+      "attachment_rel_base": "chapters/08_diagnosing_the_unseen/Attachments/ch08_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that message paths, topic prominence and audience change are three different things to look for in one scene.",
+        "subject": "One town square with three large hand lenses held over different parts of the same scene. The first lens reveals leaflets passing from a few busy messengers to many people. The second reveals several noticeboards all carrying the same simple topic symbol. The third reveals passersby who have seen the boards and keep walking in their original direction, while one person turns to look.",
+        "composition_notes": "Single continuous scene, not panels and not a sequence. Three lenses of equal size and visual weight, no arrows between lenses. Each lens has a direct leader line to its lens label and its target label. Plain, uncluttered background with no text on the noticeboards.",
+        "labels": [
+          "Distribution lens",
+          "Message paths",
+          "Agenda lens",
+          "Same topic everywhere",
+          "Persuasion lens",
+          "Mostly unmoved passersby"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Three questions about one scene: how it spread, what it put on the boards, and whom it moved.",
+        "alt": "A town square seen through three hand lenses. One shows leaflets travelling through a few messengers, one shows the same topic on many noticeboards, and one shows most passersby continuing unchanged while one turns to look.",
+        "style_ref": null
+      }
+    }
+  ]
+}

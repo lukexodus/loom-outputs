@@ -1,0 +1,1515 @@
+{
+  "schema_version": 2,
+  "topic": "Media Ecosystems & Public Persuasion Analysis",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen viral campaign, state public-diplomacy push, or media-platform controversy, diagnose the distribution incentives, agenda-setting mechanisms, and persuasion limits unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Reading news-level English prose",
+    "Whole-number arithmetic with a calculator: add, subtract, multiply, divide",
+    "Everyday use of a social feed, video app, or news site"
+  ],
+  "pretraining_gaps": [
+    "Actors in a media system: outlets, platforms, audiences, funders",
+    "Incentives, revenue, cost, and profit",
+    "Counts vs rates, percent vs percentage points, per-thousand figures, and base rates",
+    "Networks: nodes, links, hubs, and reach",
+    "Systems thinking: stocks, flows, delays, and feedback loops",
+    "Cause and evidence in plain words: counterfactuals, comparison groups, random assignment, confounders",
+    "Basic political vocabulary: state, government, party, partisan identity, policy issue"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Toolkit: Money, Numbers, Networks, Loops, and Cause",
+      "summary": "The few ideas that every later diagnosis reuses.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Who's Who in a Media Story",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "Reading news-level English prose",
+            "Everyday use of a social feed, video app, or news site"
+          ],
+          "concepts_introduced": [
+            "Outlet (maker)",
+            "Platform (carrier)",
+            "Audience",
+            "Funder"
+          ],
+          "target_mental_model": "Given a short media news item, label who made the content, who carried it, who received it, and who paid.",
+          "likely_misconceptions": [
+            "The platform that shows a story is the one that wrote it"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Follow the Incentive",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Incentive",
+            "Revenue and cost",
+            "Profit"
+          ],
+          "target_mental_model": "Predict how an actor's behavior shifts when what rewards it changes, without assuming anyone is scheming.",
+          "likely_misconceptions": [
+            "Organizations act on their stated mission regardless of what rewards them",
+            "An incentive-driven outcome proves deliberate plotting"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Counts, Shares, and Base Rates",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Whole-number arithmetic with a calculator: add, subtract, multiply, divide"
+          ],
+          "concepts_introduced": [
+            "Count vs rate",
+            "Percent vs percentage point",
+            "Base rate",
+            "Per-thousand figure"
+          ],
+          "target_mental_model": "Turn a large raw count into a share of a stated total and compare two shares correctly.",
+          "likely_misconceptions": [
+            "Millions reached means a large share of what people saw",
+            "Rising from 2% to 3% is a 1% increase"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Networks: Nodes, Links, and Hubs",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Node and link",
+            "Hub",
+            "Reach"
+          ],
+          "target_mental_model": "Sketch a small sharing network and count whom a message can reach from different starting points.",
+          "likely_misconceptions": [
+            "Every account has roughly the same power to spread a message"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Loops and What They Leave Behind",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Stock and flow",
+            "Reinforcing loop",
+            "Balancing loop",
+            "Delay"
+          ],
+          "target_mental_model": "Trace a loop such as views → recommendations → views and predict growth, levelling off, or persistence after the inflow stops.",
+          "likely_misconceptions": [
+            "Removing a cause instantly undoes everything it built up",
+            "Feedback loops only make things grow"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Would It Have Happened Anyway?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Counterfactual",
+            "Comparison group",
+            "Random assignment",
+            "Confounder"
+          ],
+          "target_mental_model": "Given a claim that a message changed people, name the missing comparison and one rival explanation.",
+          "likely_misconceptions": [
+            "Two things rising together means one caused the other",
+            "A before-and-after change proves the message did it"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "States, Parties, and Issues",
+          "knowledge_type": "factual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "State and government",
+            "Party and partisan identity",
+            "Policy issue"
+          ],
+          "target_mental_model": "Separate someone's stance on an issue from their loyalty to a party in a short scenario.",
+          "likely_misconceptions": [
+            "Party loyalty is just the sum of a person's issue opinions"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "When Media Businesses Collapse",
+      "summary": "Outlets live or die by who pays them and who controls the route to their audience.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Case: The Paper That Lost Its Classifieds",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "Cross-subsidy bundle",
+            "Unbundling"
+          ],
+          "target_mental_model": "Explain why a newspaper with loyal readers can still collapse when its most profitable section moves elsewhere.",
+          "likely_misconceptions": [
+            "Newspapers declined mainly because people stopped wanting news"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A generic printed newspaper pulled apart into sections, with the classified section lifting away and taking most of the coins with it",
+            "why_not_mermaid": "The cross-subsidy belongs to one physical bundle; seeing the profitable part leave the object shows what paid for what."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Two Customers, One Product",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Two-sided market",
+            "Attention as inventory",
+            "Subsidized side"
+          ],
+          "target_mental_model": "For any outlet, name both sides of its market and who subsidizes whom.",
+          "likely_misconceptions": [
+            "A free service has no paying customer it must satisfy"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Derive the Newsroom's Break-Even",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Ad impression",
+            "CPM (price per thousand impressions)",
+            "Fixed vs per-story cost"
+          ],
+          "target_mental_model": "Derive revenue = (pageviews × ads per page ÷ 1000) × CPM from what CPM means, then compute the pageviews needed to cover costs.",
+          "likely_misconceptions": [
+            "More traffic always means a healthier business"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Case: LittleThings and the Feed That Moved",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Platform dependency",
+            "Referral traffic",
+            "Rented vs owned audience"
+          ],
+          "target_mental_model": "Estimate how much of an outlet's reach a distributor could remove overnight and what that does to revenue.",
+          "likely_misconceptions": [
+            "A large follower count is an audience the publisher controls"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Who Pays Shapes What Gets Made",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Subscription funding",
+            "Patron and state funding",
+            "Incentive drift"
+          ],
+          "target_mental_model": "Predict how one newsroom's topics and headlines would shift under ad, subscription, donor, or state money.",
+          "likely_misconceptions": [
+            "Subscription funding exerts no pull on content",
+            "A funder matters only if it dictates individual stories"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it06",
+          "item_index": 6,
+          "title": "Diagnose a Squeeze: Answers Without Clicks",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it04",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "Zero-click answer",
+            "Disintermediation",
+            "Business-model stress test"
+          ],
+          "target_mental_model": "Unaided, diagnose how the 2025–26 AI search summaries squeeze publishers: what changed in the route, which revenue line it hits, and who is most at risk.",
+          "likely_misconceptions": [
+            "Falling traffic means the journalism got worse"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "How Messages Travel",
+      "summary": "Reach depends on who passes a message to whom, and reach is not persuasion.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Case: Kony 2012",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Seeding",
+            "Hub amplification",
+            "Views-to-action gap"
+          ],
+          "target_mental_model": "Reconstruct how a supporter network and celebrity hubs drove an advocacy video to roughly 100 million views within a week, yet its street action drew far fewer.",
+          "likely_misconceptions": [
+            "Viral videos spread mostly friend to friend among ordinary viewers"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Outcome Ladder",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Exposure",
+            "Factual belief",
+            "Attitude",
+            "Behavior"
+          ],
+          "target_mental_model": "Place any claimed campaign success on a rung and state what evidence would show the next rung moved.",
+          "likely_misconceptions": [
+            "Seeing a message means believing it, and believing it means acting on it"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A ladder for exposure, belief, attitude, and behavior, with widening gaps between rungs and a crowd thinning as it climbs",
+            "why_not_mermaid": "Height, widening gaps, and a thinning crowd encode rising difficulty that a chain of equal boxes would flatten."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Ice Bucket Arithmetic",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it05",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Cascade generation",
+            "Reproduction number R",
+            "R = 1 threshold"
+          ],
+          "target_mental_model": "Derive R = invitations per participant × share who accept, tabulate generations by hand, and predict growth or fizzle.",
+          "likely_misconceptions": [
+            "A fast start guarantees continued growth",
+            "R is a fixed property of the content"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Broadcast or Chain?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Broadcast spread",
+            "Person-to-person chain",
+            "Cascade depth"
+          ],
+          "target_mental_model": "Classify a spread as hub broadcast, deep chain, or a mix, and predict what would stop each.",
+          "likely_misconceptions": [
+            "Popular content became popular by passing through many hands in sequence"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two equal crowds: one person handing flyers to nearly everyone, versus flyers passing hand to hand in long branching lines",
+            "why_not_mermaid": "Learners compare the silhouettes of dozens of people; auto-laid-out diagrams at that density hide the star-versus-deep-tree contrast."
+          }
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Friction, Formats, and Built-In Nominations",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "Sharing friction",
+            "Participation format",
+            "Platform affordance"
+          ],
+          "target_mental_model": "Predict how changing the effort or format of passing something on changes R.",
+          "likely_misconceptions": [
+            "Only the message's content decides whether it spreads"
+          ],
+          "spiral_links": [
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Diagnose a New Campaign's Reach",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch02.it02",
+            "ch02.it04",
+            "ch02.it05"
+          ],
+          "concepts_introduced": [
+            "Organic vs orchestrated seeding",
+            "Distribution map"
+          ],
+          "target_mental_model": "For an unfamiliar campaign, map seeds, hubs, sharing mechanics, and the highest ladder rung the evidence supports.",
+          "likely_misconceptions": [
+            "A campaign that looks spontaneous must be spontaneous",
+            "Any planned seeding makes a campaign fake"
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Platforms as Editors",
+      "summary": "A ranked feed is an editing system whose scoring rule reshapes what creators make.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Case: The Meaningful-Interactions Change",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "Chronological vs ranked feed",
+            "Engagement signal",
+            "Ranking side effect"
+          ],
+          "target_mental_model": "Explain how Facebook's 2018 change, framed as boosting friends' conversations, could also reward divisive posts.",
+          "likely_misconceptions": [
+            "A platform's stated aim for a ranking change describes its actual effects"
+          ],
+          "spiral_links": [
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two phone screens with identical plain post cards, one in time order and one reshuffled so the argument-sparking card sits on top",
+            "why_not_mermaid": "Position on a screen is the variable; two concrete feeds make the reshuffle visible."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Write the Ranking Rule Yourself",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Predicted action",
+            "Signal weight",
+            "Ranking score"
+          ],
+          "target_mental_model": "Build a three-signal weighted score by hand, rank a tiny feed, then change one weight and predict what rises.",
+          "likely_misconceptions": [
+            "Ranking measures whether a post is true or important",
+            "A feed only mirrors user wishes and makes no choices of its own"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "When the Score Becomes the Target",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it05",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Proxy metric",
+            "Goodhart's law",
+            "Creator adaptation loop"
+          ],
+          "target_mental_model": "Predict how creators change what they make once they learn what the score rewards, and how that changes supply.",
+          "likely_misconceptions": [
+            "Ranking only sorts existing posts and cannot change what gets made"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Clicks Versus Wishes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Out-group hostility content",
+            "Engagement vs stated preference"
+          ],
+          "target_mental_model": "Distinguish what people react to from what they say they want, and show how ranking on reactions can widen that gap.",
+          "likely_misconceptions": [
+            "High engagement proves users value the content"
+          ],
+          "spiral_links": [
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "The Moderator's Sieve",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Wrongful removal",
+            "Missed violation",
+            "Removal threshold"
+          ],
+          "target_mental_model": "From post volume, violation base rate, and two error rates, count both kinds of mistake and defend a threshold.",
+          "likely_misconceptions": [
+            "A filter that is 99% accurate makes few mistakes at platform scale",
+            "The right setting removes all harm with no wrongful takedowns"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A sieve sorting marbles from pebbles: a fine mesh traps good marbles too, a coarse mesh lets pebbles through",
+            "why_not_mermaid": "One adjustable mesh producing both error types is a physical trade-off that decision arrows do not convey."
+          }
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Controversy Map: Who Pushes Where",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch03.it03",
+            "ch03.it04",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "Stakeholder pressure",
+            "Governance lever (ranking, moderation, labels)"
+          ],
+          "target_mental_model": "For a new platform controversy, map users, creators, advertisers, regulators, and the company, then predict each pressure and lever.",
+          "likely_misconceptions": [
+            "Platform controversies reduce to whether the company is good or bad"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "What Gets Talked About: Agenda-Setting and Framing",
+      "summary": "Media influence often works through which issues and angles come to the front, before any change of sides.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Case: The Summer of the Shark",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Coverage volume",
+            "Underlying event trend",
+            "Coverage-reality gap"
+          ],
+          "target_mental_model": "Compare the 2001 surge in shark stories with actual attack counts and explain why coverage and risk diverged.",
+          "likely_misconceptions": [
+            "The amount of news about a danger tracks how often it happens"
+          ],
+          "spiral_links": [
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Gatekeepers and Scarce Space",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Gatekeeping",
+            "News values",
+            "Limited news slots"
+          ],
+          "target_mental_model": "Pick three of ten candidate stories under a stated editor's incentives and predict what a different outlet or feed would pick.",
+          "likely_misconceptions": [
+            "The news is a mirror of everything that happened"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Chapel Hill: What to Think About",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "Issue salience",
+            "Agenda-setting",
+            "Direction-of-cause problem"
+          ],
+          "target_mental_model": "Explain the 1968 Chapel Hill correlation, why it left the direction of cause open, and how later experiments tested it.",
+          "likely_misconceptions": [
+            "Agenda-setting means media tell people which side to take",
+            "The Chapel Hill correlation alone proved that media caused the ranking"
+          ],
+          "spiral_links": [
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One spotlight on one of several chairs, each holding an issue object, while audience members visibly disagree about the lit one",
+            "why_not_mermaid": "The spotlight separates what gets attention from what people think of it, which cause-and-effect arrows blur."
+          }
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Priming: Changing the Yardstick",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Media priming",
+            "Evaluation yardstick"
+          ],
+          "target_mental_model": "Predict which standard the public will use to judge a leader after one issue dominates the news.",
+          "likely_misconceptions": [
+            "Priming plants a new opinion about the leader out of nowhere"
+          ],
+          "spiral_links": [
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "Framing: Same Facts, Different Story",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Framing",
+            "Episodic frame",
+            "Thematic frame"
+          ],
+          "target_mental_model": "Write one event both episodically and thematically and predict where each places responsibility.",
+          "likely_misconceptions": [
+            "Framing requires false information",
+            "A story can be written with no frame at all"
+          ],
+          "spiral_links": [
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One eviction scene cropped two ways: a close-up of one family's belongings versus a whole street of moving boxes",
+            "why_not_mermaid": "Framing is what falls inside the edge; two crops show emphasis without any false detail."
+          }
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "Who Feeds the Press?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it04",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "Intermedia agenda-setting",
+            "Indexing to official debate",
+            "Source agenda-building"
+          ],
+          "target_mental_model": "Trace an issue from officials, activists, or a viral post into the news and predict when it will stall.",
+          "likely_misconceptions": [
+            "Journalists set the agenda with no upstream influence"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Influence Campaigns and Public Diplomacy",
+      "summary": "States persuade both openly and covertly, and source, goal, and route tell the campaigns apart.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Case: Operation INFEKTION",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch04.it06"
+          ],
+          "concepts_introduced": [
+            "Disinformation vs misinformation",
+            "Story laundering",
+            "Exploited grievance"
+          ],
+          "target_mental_model": "Reconstruct how a Soviet-planted AIDS rumor moved from an Indian newspaper in 1983 to U.S. network news in 1987, gaining apparent credibility on the way.",
+          "likely_misconceptions": [
+            "It spread because audiences can be brainwashed into believing any claim"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Read the Source Mark",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Propaganda",
+            "White (open source)",
+            "Gray (hidden source)",
+            "Black (false source)"
+          ],
+          "target_mental_model": "Classify a message by how honestly its sponsor appears and predict what unmasking the sponsor would change.",
+          "likely_misconceptions": [
+            "Propaganda is always false",
+            "A true message cannot be propaganda"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Three identical leaflets: one with a plain government-style seal, one with no sender, one signed by an invented neighborhood group",
+            "why_not_mermaid": "The distinction is a visible mark on an object, so learners practice inspecting artifacts instead of reading category boxes."
+          }
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Public Diplomacy and Soft Power",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Public diplomacy",
+            "State broadcaster",
+            "Soft power",
+            "Credibility trade-off"
+          ],
+          "target_mental_model": "Contrast openly funded international broadcasters with Cold War Radio Free Europe, whose CIA funding was long hidden, and predict what independence and openness buy in credibility.",
+          "likely_misconceptions": [
+            "Open public diplomacy and covert propaganda are interchangeable",
+            "More state-media spending reliably buys more influence"
+          ],
+          "spiral_links": [
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Changing the Subject: China's 50-Cent Posts",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Distraction flooding",
+            "Cheerleading posts",
+            "Agenda displacement"
+          ],
+          "target_mental_model": "Diagnose a campaign that aims to change the subject rather than win the argument.",
+          "likely_misconceptions": [
+            "Every influence campaign tries to convince people of a false claim"
+          ],
+          "spiral_links": [
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Case: The Internet Research Agency",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it02",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Astroturfing",
+            "Media diet share",
+            "Concentrated exposure"
+          ],
+          "target_mental_model": "Weigh the campaign's headline reach against its share of feeds, who actually saw it, and the evidence on opinion change.",
+          "likely_misconceptions": [
+            "A reach figure in the millions shows the campaign swung the 2016 election"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it06",
+          "item_index": 6,
+          "title": "Diagnose a State Campaign",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it03",
+            "ch05.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "Campaign objective",
+            "Target audience",
+            "Channel mix"
+          ],
+          "target_mental_model": "For a new state campaign, identify source transparency, objective, channels, agenda moves, and a likely ceiling on effect.",
+          "likely_misconceptions": [
+            "Naming the sponsoring state completes the analysis"
+          ],
+          "spiral_links": [
+            "ch02.it06",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Persuasion Limits",
+      "summary": "Media effects are real but conditional, neither mind control nor nothing.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "The Panic That Mostly Wasn't",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Hypodermic-needle model",
+            "Evidence of scale",
+            "Rival-medium incentive"
+          ],
+          "target_mental_model": "Test the 1938 War of the Worlds mass-panic story against the evidence and explain why newspapers had reason to play it up.",
+          "likely_misconceptions": [
+            "Media inject beliefs into passive audiences like a hypodermic needle",
+            "The 1938 broadcast proved that one program can panic a nation"
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "One Broadcast, Opposite Effects",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Predisposition",
+            "Conditional effect",
+            "Backlash"
+          ],
+          "target_mental_model": "Using evidence on Nazi-era radio, predict where the same propaganda strengthens views, does little, or provokes resistance.",
+          "likely_misconceptions": [
+            "Propaganda brainwashes every listener alike",
+            "Conditional effects mean propaganda is harmless"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Identical rain falling on soaked ground that floods, firm ground that barely changes, and a taut tarp that bounces drops back",
+            "why_not_mermaid": "One input with three outcomes set by the surface makes conditional effects intuitive."
+          }
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Reinforce, Activate, Rarely Convert",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch02.it02",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Reinforcement",
+            "Activation",
+            "Conversion",
+            "Two-step flow"
+          ],
+          "target_mental_model": "Sort campaign outcomes into reinforcement, activation, or conversion and trace how opinion leaders relay messages.",
+          "likely_misconceptions": [
+            "Campaigns mainly work by switching people from one side to the other"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Natural Experiment: Cable News Arrives",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it06",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Natural experiment",
+            "Difference in changes",
+            "Small but decisive effect"
+          ],
+          "target_mental_model": "Compute (change where a channel arrived) − (change where it did not) in percentage points and judge when a small shift matters.",
+          "likely_misconceptions": [
+            "Comparing viewers with non-viewers shows what the channel did",
+            "A shift under one point is the same as no effect"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "What a Fact-Check Can Move",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Factual correction",
+            "Attitude persistence",
+            "Decay",
+            "Backfire effect"
+          ],
+          "target_mental_model": "Predict that a correction usually nudges factual belief, often fades, rarely backfires, and tends to leave attitudes and votes unchanged.",
+          "likely_misconceptions": [
+            "A fact-check reverses partisans' beliefs and loyalties",
+            "Corrections usually backfire, so checking facts is pointless"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it06",
+          "item_index": 6,
+          "title": "When Media Effects Grow Large",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02",
+            "ch06.it03",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "Information monopoly",
+            "Weakly held issue",
+            "Trusted messenger",
+            "Mobilizing the already willing"
+          ],
+          "target_mental_model": "Score a situation on the conditions that raise or cap persuasion and predict a realistic ceiling.",
+          "likely_misconceptions": [
+            "Limited effects means media never matter"
+          ],
+          "spiral_links": [
+            "ch05.it03",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Polarization Has Many Engines",
+      "summary": "Feeds are one driver among several, and the kind of polarization measured changes the answer.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Case: Three Feed Experiments, Three Answers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch02.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Issue attitude",
+            "Affective polarization",
+            "Experiment design difference"
+          ],
+          "target_mental_model": "Reconcile the 2020 Meta chronological-feed test, the 2023 X algorithm switch, and the 2024 reranking of hostile posts on X by what changed, for how long, and what was measured.",
+          "likely_misconceptions": [
+            "Algorithmic ranking is the sole driver of polarization",
+            "One null feed experiment proves ranking never matters"
+          ],
+          "spiral_links": [
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "The Follow List Remembers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Follow list as a stock",
+            "Persistent exposure",
+            "Asymmetric effect"
+          ],
+          "target_mental_model": "Use stock-and-flow reasoning to explain why switching a ranked feed off may not undo what switching it on built.",
+          "likely_misconceptions": [
+            "Turning off the algorithm restores the earlier state"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A bathtub that a tap has filled with floating account tokens, still full after the tap is shut",
+            "why_not_mermaid": "Persistence after inflow stops is visible in standing water but not in arrows."
+          }
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Rising Before the Feeds",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Pre-platform trend",
+            "Age-group comparison",
+            "Cross-country comparison"
+          ],
+          "target_mental_model": "Use timing, age, and country comparisons to test whether online feeds could be the whole story.",
+          "likely_misconceptions": [
+            "Polarization began with social media"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Elites, Cable, and Sorting",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it07",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Elite polarization",
+            "Partisan media",
+            "Identity sorting"
+          ],
+          "target_mental_model": "Add non-algorithm drivers to an account of polarization and say what evidence would separate their effects.",
+          "likely_misconceptions": [
+            "Only online media can polarize people"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch04.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Echo Chambers: Audit the Diet",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it03",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Echo chamber",
+            "Cross-cutting exposure"
+          ],
+          "target_mental_model": "From a table of several people's news sources, measure how mixed each diet is and find who drives partisan traffic.",
+          "likely_misconceptions": [
+            "Most people live inside sealed echo chambers"
+          ],
+          "spiral_links": [
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Map the Polarization Loops",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch07.it02",
+            "ch07.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Multi-driver causal map",
+            "Leverage point"
+          ],
+          "target_mental_model": "Draw at least four drivers with their loops, then predict what a ranking-only fix would leave untouched.",
+          "likely_misconceptions": [
+            "Fixing the ranking algorithm would end polarization"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Diagnosing the Unseen",
+      "summary": "Combine three lenses on new cases as the scaffolds come away.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "The Three-Lens Protocol",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it06",
+            "ch02.it06",
+            "ch04.it06",
+            "ch06.it06"
+          ],
+          "concepts_introduced": [
+            "Distribution-incentive lens",
+            "Agenda-setting lens",
+            "Persuasion-limit lens"
+          ],
+          "target_mental_model": "Run all three lenses on any case, recording evidence, gaps, and confidence before concluding.",
+          "likely_misconceptions": [
+            "One strong lens, usually money, explains a whole case"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch03.it06"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One town square seen through three hand lenses: message paths, the topic on every noticeboard, and passersby who remain unmoved",
+            "why_not_mermaid": "Three views of the same scene are not three sequential stages, which a flowchart would imply."
+          }
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Worked Diagnosis: A Breakout Challenge",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it06",
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Evidence grade (observed, inferred, unknown)",
+            "Rival explanation"
+          ],
+          "target_mental_model": "Study a fully worked diagnosis of a new viral campaign and explain why each judgment earned its evidence grade.",
+          "likely_misconceptions": [
+            "A fluent story counts as evidence"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Faded Diagnosis: A Public-Diplomacy Push",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it06",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Transparency check",
+            "Objective inference"
+          ],
+          "target_mental_model": "Complete a half-filled diagnosis of a new state campaign and justify its persuasion ceiling.",
+          "likely_misconceptions": [
+            "Any foreign state messaging must be covert"
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch06.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Faded Diagnosis: A Feed-Change Uproar",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it06",
+            "ch07.it06",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Claim audit",
+            "Evidence-matched remedy"
+          ],
+          "target_mental_model": "From a bare outline, diagnose a platform controversy by separating what critics claim, what evidence supports, and which remedies fit.",
+          "likely_misconceptions": [
+            "The loudest account of what the algorithm does is the accurate one"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Calibrated Verdicts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch08.it04"
+          ],
+          "concepts_introduced": [
+            "Calibrated claim",
+            "Overturning evidence",
+            "Scope limit"
+          ],
+          "target_mental_model": "Rewrite overconfident verdicts so each names the rung affected, a confidence level, and what evidence would overturn it.",
+          "likely_misconceptions": [
+            "A good analyst always delivers one definitive verdict"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Cold Case: Unaided Diagnosis",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "Integrated diagnosis",
+            "Transfer to a hybrid case"
+          ],
+          "target_mental_model": "Given an unseen case mixing a viral campaign, state actors, and a platform dispute, produce all three lenses with calibrated limits unaided.",
+          "likely_misconceptions": [
+            "A new case can be solved by matching it to the most similar famous one"
+          ],
+          "spiral_links": [
+            "ch01.it06",
+            "ch05.it06",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
