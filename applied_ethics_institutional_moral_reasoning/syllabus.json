@@ -1,0 +1,236 @@
+{
+  "topic": "applied_ethics_institutional_moral_reasoning",
+  "label": "Applied Ethics & Institutional Moral Reasoning",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Thinking Tools From Zero",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What Is vs. What Ought to Be"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Rebuilding Arguments and Finding the Missing Premise"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Mapping a Case: Who Decides, What Options, Who Is Affected"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Counting Chances: From Frequencies to Expected Totals"
+        },
+        {
+          "item_index": 5,
+          "item_title": "How Organizations Steer People"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "The Last Ventilator: Disagreement That Facts Cannot End",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "One Ventilator, Two Patients"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Same Facts, Different Verdicts"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Change One Detail"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Stress-Testing Triage Rules"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Taking It Away vs. Never Giving It"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "The Watching City: AI and Surveillance Trade-offs",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Same Camera, Two Residents"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Flagging System: Who Pays for Its Errors?"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Dial Is a Moral Choice"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Today's Safeguard, Tomorrow's Tool"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Loyalty or Voice: The Whistleblowing Dilemma",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Buried Test Result"
+        },
+        {
+          "item_index": 2,
+          "item_title": "When the Rulebook Argues With Itself"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Raising the Alarm Responsibly"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Why Decent Colleagues Stay Quiet"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Risks We Hand Down: Intergenerational Dilemmas",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "A Warning That Must Outlast Our Language"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Discounting the Future, One Year at a Time"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Unlikely but Unrecoverable"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Can You Wrong Someone Who Would Otherwise Never Exist?"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Naming the Traditions I: Results and Duties",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Four Cases, a Few Families of Reasons"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Judging by Results"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Where Adding Up Goes Wrong"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Duties, Rights and Respect for Persons"
+        },
+        {
+          "item_index": 5,
+          "item_title": "When Duties Collide"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Naming the Traditions II: Character, Care and Fair Terms",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "What Would a Person of Good Character Do?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Relationships, Dependency and Care"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Choosing Without Knowing Who You Will Be"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Surfacing the Hidden Trade-off"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Judging When the Lenses Disagree"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Institutions: Systemic Harm Without Villains",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "The Hospital That Hit Every Target"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Acting on Someone Else's Behalf"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Races Nobody Wants"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Many Hands, No Villain"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Drift: How the Unacceptable Becomes Routine"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Safeguards That Survive Incentives"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "Unaided Diagnosis of Unseen Dilemmas",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Building Your Diagnostic Routine"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Cold Case: Technology"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Cold Case: Bioethics"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Cold Case: Governance"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Cold Case: Business"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Capstone: Diagnose, Defend and Audit Yourself"
+        }
+      ]
+    }
+  ]
+}

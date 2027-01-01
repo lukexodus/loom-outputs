@@ -1,0 +1,1296 @@
+{
+  "schema_version": 2,
+  "topic": "Applied Ethics & Institutional Moral Reasoning",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen technology, bioethics, governance, or business dilemma, diagnose the competing moral frameworks, hidden value trade-offs, and institutional-incentive tensions unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "reading comprehension of short narrative cases in plain English",
+    "basic arithmetic (addition, subtraction, multiplication, division)",
+    "everyday experience of fairness, promises, and trust",
+    "everyday familiarity with schools, workplaces, and hospitals"
+  ],
+  "pretraining_gaps": [
+    "Separating factual claims from value claims",
+    "Argument structure (premises, conclusion, unstated premise), with no formal logic assumed",
+    "Mapping a case into decision-makers, options (including inaction), and affected parties",
+    "Chance as counts and expected totals, with no probability formalism assumed",
+    "Institutional vocabulary: role, rule, incentive, accountability"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Thinking Tools From Zero",
+      "summary": "Build the five tools every later case depends on: separating 'is' from 'ought', rebuilding arguments, mapping situations, counting chances, and reading how organizations steer people.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "What Is vs. What Ought to Be",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "reading comprehension of short narrative cases in plain English",
+            "everyday experience of fairness, promises, and trust"
+          ],
+          "concepts_introduced": [
+            "factual claim",
+            "value claim",
+            "loaded word that bundles fact and value"
+          ],
+          "target_mental_model": "Given any sentence about a case, predict what kind of evidence or reason could change someone's mind about it, and split a word such as 'reckless' or 'safe' into its factual and value parts.",
+          "likely_misconceptions": [
+            "Value claims are only personal taste, so reasons cannot bear on them.",
+            "Words like 'safe' or 'efficient' simply report neutral facts."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Rebuilding Arguments and Finding the Missing Premise",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "premise and conclusion",
+            "unstated premise",
+            "charitable reconstruction"
+          ],
+          "target_mental_model": "Unaided, write a moral argument as numbered premises and a conclusion, supply the missing 'ought' premise linking facts to verdict, and state the strongest version of a view you reject.",
+          "likely_misconceptions": [
+            "Enough true facts will deliver a moral conclusion by themselves."
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Mapping a Case: Who Decides, What Options, Who Is Affected",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "everyday familiarity with schools, workplaces, and hospitals"
+          ],
+          "concepts_introduced": [
+            "decision-maker",
+            "option set, including doing nothing",
+            "stakeholder, including the absent and voiceless"
+          ],
+          "target_mental_model": "Turn a raw story into a map of who decides, what they could do, and who would be affected, including people who are not in the room.",
+          "likely_misconceptions": [
+            "Doing nothing is not a choice and carries no responsibility.",
+            "Only the people named in the story have a stake."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Counting Chances: From Frequencies to Expected Totals",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic (addition, subtraction, multiplication, division)"
+          ],
+          "concepts_introduced": [
+            "chance as a count out of 100 or 1,000",
+            "expected total",
+            "worst-case outcome"
+          ],
+          "target_mental_model": "Derive the expected number saved or harmed by imagining the same decision repeated many times, and say what that single number hides about spread and worst case.",
+          "likely_misconceptions": [
+            "The expected total is what will actually happen this time.",
+            "Only the most likely outcome matters."
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "How Organizations Steer People",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "everyday familiarity with schools, workplaces, and hospitals"
+          ],
+          "concepts_introduced": [
+            "role",
+            "rule",
+            "incentive",
+            "accountability"
+          ],
+          "target_mental_model": "Predict how someone in a given role is likely to act from what the role requires, rewards and punishes, and who can make them answer for it.",
+          "likely_misconceptions": [
+            "Incentives mean money only.",
+            "An organization behaves just as its members' private intentions would suggest."
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Last Ventilator: Disagreement That Facts Cannot End",
+      "summary": "A triage case shows that careful, fully informed people can still disagree, because each option sacrifices something that matters.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "One Ventilator, Two Patients",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "moral dilemma",
+            "value trade-off",
+            "moral remainder"
+          ],
+          "target_mental_model": "Commit to a verdict, give the reason for it, and name what is still lost or owed even if that choice is the best available.",
+          "likely_misconceptions": [
+            "A skilled enough decision-maker can always find an option with no moral cost."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A calm, non-graphic intensive-care bay with one free ventilator between two occupied beds, each with a chart showing age, survival odds and arrival time, and a clinician who must choose.",
+            "why_not_mermaid": "The learner must first meet two particular people and one physical object. Boxes and arrows turn them into variables before any moral weight registers."
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Same Facts, Different Verdicts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "factual disagreement",
+            "value disagreement",
+            "stipulation test"
+          ],
+          "target_mental_model": "Fix every relevant fact by stipulation, predict which parts of a dispute dissolve and which survive, and write the value premise each side relies on.",
+          "likely_misconceptions": [
+            "Ethical disagreements are merely factual errors: with the same information everyone would agree.",
+            "If facts cannot settle a dispute, every answer is as good as any other."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two clinicians side by side holding identical patient sheets, each choosing a different patient, each with a one-line reason.",
+            "why_not_mermaid": "Visibly identical fact sheets next to opposite choices show that the divergence lies in the weighing, not the data."
+          }
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Change One Detail",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "controlled case variation",
+            "morally relevant versus arbitrary feature",
+            "intuition as testable evidence"
+          ],
+          "target_mental_model": "Alter one feature at a time (age, odds, wealth, job, arrival order) and infer from whether the verdict moves which features are doing the moral work.",
+          "likely_misconceptions": [
+            "Every difference between two people is a legitimate reason to treat them differently.",
+            "A gut reaction is either the final answer or worthless."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Stress-Testing Triage Rules",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "maximizing rule (most lives or life-years)",
+            "priority to the worst off",
+            "equal chance (queue or lottery)",
+            "counterexample"
+          ],
+          "target_mental_model": "For each rule, derive whom it selects, then construct a case where it delivers a result its own supporters would hesitate over.",
+          "likely_misconceptions": [
+            "Once a clear rule is written down, it resolves the value conflict and no judgment is needed.",
+            "Counting life-years is a purely medical measure with no value choice inside it."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Taking It Away vs. Never Giving It",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "doing versus allowing harm",
+            "a person's claim on a resource"
+          ],
+          "target_mental_model": "Predict how verdicts shift when a ventilator must be removed rather than withheld, and argue both that the difference matters and that it does not.",
+          "likely_misconceptions": [
+            "We are responsible only for what we actively do, never for what we let happen."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "The Watching City: AI and Surveillance Trade-offs",
+      "summary": "Surveillance cases expose value choices buried in technical systems: whose errors count, who is watched, and what the system can later become.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Same Camera, Two Residents",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "privacy as appropriate information flow",
+            "autonomy",
+            "meaningful consent",
+            "chilling effect"
+          ],
+          "target_mental_model": "Predict how one camera network protects one resident while constraining another, and judge whether a flow of information respects the setting in which it was collected.",
+          "likely_misconceptions": [
+            "If you have nothing to hide, surveillance costs you nothing.",
+            "Walking into a public street or clicking 'agree' settles consent."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "One street camera seen from two lives: a shopkeeper locking up at night who feels protected, and a resident who changes route to avoid being recorded entering a clinic.",
+            "why_not_mermaid": "The contrast is between two physical vantage points on one object, which abstract nodes cannot make felt."
+          }
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "The Flagging System: Who Pays for Its Errors?",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "false alarm",
+            "missed case",
+            "base rate",
+            "error burden"
+          ],
+          "target_mental_model": "Derive from raw counts what share of flagged people are innocent when the thing sought is rare, and show which group carries that burden.",
+          "likely_misconceptions": [
+            "A '99% accurate' system is right 99% of the time when it flags someone.",
+            "Applying one rule to everyone guarantees equal burdens."
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "The Dial Is a Moral Choice",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch01.it01",
+            "ch02.it02"
+          ],
+          "concepts_introduced": [
+            "decision threshold",
+            "proxy measure",
+            "default setting"
+          ],
+          "target_mental_model": "Locate the value judgments inside a technical design and predict who gains and who loses when a threshold, proxy or default changes.",
+          "likely_misconceptions": [
+            "A threshold has one technically correct setting that engineers can find without value judgments."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Today's Safeguard, Tomorrow's Tool",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "function creep",
+            "reversibility",
+            "power asymmetry"
+          ],
+          "target_mental_model": "Simulate how a system built for one purpose spreads to others as owners and incentives change, and mark which steps would be hard to undo.",
+          "likely_misconceptions": [
+            "A system launched with good intentions will only ever serve those intentions.",
+            "A written usage rule is enough to prevent misuse."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Loyalty or Voice: The Whistleblowing Dilemma",
+      "summary": "A hidden safety risk sets loyalty, honesty and harm prevention against one another, and shows that no rulebook does the choosing.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "The Buried Test Result",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "role obligation",
+            "loyalty to people versus loyalty to purpose",
+            "complicity"
+          ],
+          "target_mental_model": "For an employee who finds a concealed safety failure, lay out what each relationship asks of them and how silence could make them part of the harm.",
+          "likely_misconceptions": [
+            "Loyalty always means shielding your team from outsiders.",
+            "If you did not cause a problem, staying silent carries no responsibility."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An engineer alone after hours holding a failed test report, a team photo on the desk, and finished products being loaded for shipment beyond the window.",
+            "why_not_mermaid": "The pull between a close, familiar team and distant, unknown users is spatial and human, not a process flow."
+          }
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "When the Rulebook Argues With Itself",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "rule conflict",
+            "rule gap",
+            "legal versus ethical"
+          ],
+          "target_mental_model": "Build, for any code of conduct, a case where two rules demand opposite acts or none applies, and name the value judgment needed to settle it.",
+          "likely_misconceptions": [
+            "Rules alone resolve value conflicts if the rulebook is thorough enough.",
+            "If something is permitted, no ethical question remains."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Raising the Alarm Responsibly",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch02.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "threshold of evidence",
+            "escalation ladder",
+            "proportionality"
+          ],
+          "target_mental_model": "Separate what a would-be whistleblower knows from what they suspect, propose the least drastic step likely to prevent the harm, and state what would justify escalating.",
+          "likely_misconceptions": [
+            "The only choices are total silence or going public.",
+            "Sincere conviction is enough to justify a public accusation."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Why Decent Colleagues Stay Quiet",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "retaliation risk",
+            "diffusion of responsibility",
+            "motivated reasoning"
+          ],
+          "target_mental_model": "Predict when well-meaning people will fail to report, from what speaking would cost them, how many others could speak, and what they would prefer to believe.",
+          "likely_misconceptions": [
+            "People stay silent mainly because they are bad or indifferent.",
+            "If many people know about a problem, someone is sure to report it."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Risks We Hand Down: Intergenerational Dilemmas",
+      "summary": "Long-lived risks force choices that bind people who cannot consent, vote or object, often under odds nobody knows.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "A Warning That Must Outlast Our Language",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it04"
+          ],
+          "concepts_introduced": [
+            "future stakeholder",
+            "benefits now, risks later",
+            "representing those who cannot speak"
+          ],
+          "target_mental_model": "Map who gains today and who bears risk centuries later, and propose how absent people's interests could be argued for when the decision is made.",
+          "likely_misconceptions": [
+            "People who do not yet exist have nothing at stake in today's decisions."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it01",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A cross-section of a deep waste repository with a weathered surface marker, rock layers and sealed canisters, annotated with who benefits now and who might dig there millennia later.",
+            "why_not_mermaid": "Depth, duration and the gap between a surface warning and a buried hazard are physical relations that a timeline of boxes flattens."
+          }
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Discounting the Future, One Year at a Time",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic (addition, subtraction, multiplication, division)",
+            "ch02.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "discount rate",
+            "present value",
+            "pure time preference"
+          ],
+          "target_mental_model": "Derive by repeated division how a chosen rate shrinks a harm a century away to a small fraction, and separate forecast-based reasons for discounting from the judgment that later lives count for less.",
+          "likely_misconceptions": [
+            "The discount rate is a neutral financial fact.",
+            "Discounting future money and discounting future lives are obviously the same thing."
+          ],
+          "spiral_links": [
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Unlikely but Unrecoverable",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "rare catastrophic risk",
+            "deep uncertainty (odds unknown)",
+            "precautionary reasoning"
+          ],
+          "target_mental_model": "Predict when expected totals and precaution recommend different actions, and state what precaution itself costs and to whom.",
+          "likely_misconceptions": [
+            "No proof of harm means it is safe to proceed.",
+            "Holding back is automatically the risk-free option."
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch02.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Can You Wrong Someone Who Would Otherwise Never Exist?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch01.it05",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "non-identity problem",
+            "harm as being made worse off",
+            "impersonal value"
+          ],
+          "target_mental_model": "Run a two-policy case in which different people end up being born, and show which explanations of the wrong survive it and which collapse.",
+          "likely_misconceptions": [
+            "A reckless long-range policy obviously makes the particular people later born under it worse off."
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch01.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Naming the Traditions I: Results and Duties",
+      "summary": "The reasons you already produced cluster into families, and the first two named traditions judge by what happens and by what may not be done to anyone.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Four Cases, a Few Families of Reasons",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it05",
+            "ch02.it04",
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "family of reasons",
+            "moral framework",
+            "blind spot of a framework"
+          ],
+          "target_mental_model": "Cluster your own reasons from the four cases before any textbook label is supplied, and predict what each cluster notices that the others miss.",
+          "likely_misconceptions": [
+            "Each person or case belongs to exactly one framework.",
+            "Ethical reasoning means picking a favorite theory first and applying it mechanically."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch02.it01",
+            "ch03.it01",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A map on which short reasons from the four cases settle into neighboring, partly overlapping regions: results, duties and claims, character and care, and fair terms.",
+            "why_not_mermaid": "Proximity and overlap carry the lesson. A tree or flowchart would wrongly show the families as exclusive branches."
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Judging by Results",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch01.it04",
+            "ch04.it04",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "consequentialism",
+            "utilitarianism",
+            "act versus rule forms"
+          ],
+          "target_mental_model": "Derive unaided what a results-based reasoner would choose in each anchor case, stating what counts as good, for whom, and over what span of time.",
+          "likely_misconceptions": [
+            "Utilitarianism means whatever pleases the majority or saves the most money."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch04.it02",
+            "ch04.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Where Adding Up Goes Wrong",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it05",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "sacrifice objection",
+            "separateness of persons",
+            "demandingness"
+          ],
+          "target_mental_model": "Construct a case where the best total requires doing something grave to one person, then give the strongest reply a results-based reasoner has.",
+          "likely_misconceptions": [
+            "One shocking counterexample refutes a framework outright."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it03",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Duties, Rights and Respect for Persons",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "deontology",
+            "right as a constraint",
+            "never merely as a means",
+            "universalizability"
+          ],
+          "target_mental_model": "Predict which options a duty-based reasoner rules out before any totals are counted, by testing consent, use of persons, and whether the principle could hold for everyone.",
+          "likely_misconceptions": [
+            "Duty-based ethics means obeying whatever rules an authority issues.",
+            "Treating no one merely as a means rules out ever benefiting from another person's work."
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Side-by-side schematic, injury-free trolley layouts: a lever that diverts the trolley toward one person, and a footbridge from which one person's body would be used to stop it.",
+            "why_not_mermaid": "The distinction turns on where the person stands relative to the track: harmed as a side effect, or used as the means."
+          }
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "When Duties Collide",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "prima facie duty",
+            "threshold at which a constraint yields"
+          ],
+          "target_mental_model": "Faced with two duties that cannot both be met, argue which yields and why, and say what is still owed to the person whose claim was overridden.",
+          "likely_misconceptions": [
+            "A genuine duty or right can never be outweighed.",
+            "Adding more rules removes the need to weigh them."
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch03.it02",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Naming the Traditions II: Character, Care and Fair Terms",
+      "summary": "Three further lenses, followed by disciplined methods for reaching a defensible judgment when lenses disagree.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "What Would a Person of Good Character Do?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch05.it05"
+          ],
+          "concepts_introduced": [
+            "virtue ethics",
+            "practical wisdom",
+            "virtue as a mean between vices"
+          ],
+          "target_mental_model": "Describe how a wise, honest and courageous person would handle a case, and predict which institutional habits would build or erode those traits.",
+          "likely_misconceptions": [
+            "Virtue just means meaning well or being nice.",
+            "With no formula, virtue ethics gives no guidance."
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Relationships, Dependency and Care",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "care ethics",
+            "dependency and vulnerability",
+            "partiality",
+            "paternalism"
+          ],
+          "target_mental_model": "Identify who depends on whom, predict where duties to particular people pull against impartial counting, and spot when care slides into overriding someone's choices.",
+          "likely_misconceptions": [
+            "Favoring those close to you is always a bias to eliminate.",
+            "Care ethics applies only to family and private life."
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Choosing Without Knowing Who You Will Be",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it04",
+            "ch04.it01",
+            "ch05.it04"
+          ],
+          "concepts_introduced": [
+            "contractualism",
+            "veil of ignorance",
+            "reasonable rejection",
+            "procedural fairness"
+          ],
+          "target_mental_model": "Choose a triage, surveillance or long-range policy as someone who does not know which affected person they will be, then test who could reasonably reject it and why.",
+          "likely_misconceptions": [
+            "Fair agreement is whatever a majority would vote for.",
+            "Behind the veil, people bargain for their own actual interests."
+          ],
+          "spiral_links": [
+            "ch01.it04",
+            "ch02.it02",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A chooser behind a frosted curtain writing rules for a hospital ward and a watched street, unable to see which of the positions on the other side will be theirs.",
+            "why_not_mermaid": "The veil is itself a spatial metaphor. A chooser who cannot tell which place is theirs carries the idea better than a decision flow."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Surfacing the Hidden Trade-off",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it03",
+            "ch04.it02",
+            "ch05.it02",
+            "ch06.it03"
+          ],
+          "concepts_introduced": [
+            "incommensurable values",
+            "framing effect",
+            "unmeasured cost"
+          ],
+          "target_mental_model": "From an upbeat or neutral-sounding proposal, reconstruct what is being given up, by whom, and which losses its wording and measures leave out.",
+          "likely_misconceptions": [
+            "What cannot be measured does not count.",
+            "Converting every value into one number removes the disagreement."
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it03",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it05",
+          "item_index": 5,
+          "title": "Judging When the Lenses Disagree",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it03",
+            "ch06.it02",
+            "ch06.it04"
+          ],
+          "concepts_introduced": [
+            "crux (the exact point of divergence)",
+            "reflective equilibrium",
+            "moral uncertainty"
+          ],
+          "target_mental_model": "Run a case through several lenses, locate where they converge and the exact crux where they split, and revise principles or verdicts until you can defend a position with its remaining doubt stated.",
+          "likely_misconceptions": [
+            "If frameworks disagree, reasoning has failed and any choice will do.",
+            "The method is to apply every framework and take a majority vote."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch01.it03",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Institutions: Systemic Harm Without Villains",
+      "summary": "Targets, delegation, competition, divided labor and slow drift can produce serious harm through sincere people, so good intentions are no safeguard.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "The Hospital That Hit Every Target",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "concepts_introduced": [
+            "misaligned incentive",
+            "Goodhart's law",
+            "metric gaming"
+          ],
+          "target_mental_model": "Given a performance measure, predict how sincere staff under pressure will reshape their behavior to satisfy it while the purpose behind it suffers.",
+          "likely_misconceptions": [
+            "Good intentions insulate an institution from systemic harm.",
+            "Only dishonest people game a measure."
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Left: a performance dashboard with every waiting-time target green. Right: the same hospital's entrance, with patients held in ambulances so the admission clock has not started.",
+            "why_not_mermaid": "The lesson is the gap between the measured picture and physical reality, which shows when both sit side by side."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Acting on Someone Else's Behalf",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "principal–agent problem",
+            "information asymmetry",
+            "conflict of interest"
+          ],
+          "target_mental_model": "Identify who acts for whom, what the agent knows that the other cannot check, and where their interests will predictably diverge.",
+          "likely_misconceptions": [
+            "A conflict of interest exists only once someone acts corruptly.",
+            "Disclosing a conflict removes its influence."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Races Nobody Wants",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "externality",
+            "collective action problem",
+            "race to the bottom"
+          ],
+          "target_mental_model": "Predict how organizations that each act sensibly for themselves reach an outcome none would choose, and who outside the decision absorbs the cost.",
+          "likely_misconceptions": [
+            "If each organization behaves reasonably, the combined result will be reasonable.",
+            "A well-meaning organization can always hold its standards at no competitive cost."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "Many Hands, No Villain",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04",
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "problem of many hands",
+            "structural harm",
+            "forward-looking responsibility"
+          ],
+          "target_mental_model": "Trace a harm nobody chose to many individually defensible decisions, then separate who caused it, who is blameworthy, and who must now repair it.",
+          "likely_misconceptions": [
+            "Every serious harm has a villain.",
+            "If nobody is to blame, nobody is responsible for fixing it."
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Drift: How the Unacceptable Becomes Routine",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "normalization of deviance",
+            "ethical fading",
+            "groupthink"
+          ],
+          "target_mental_model": "Simulate how each unpunished shortcut resets what counts as acceptable, and predict when insiders stop seeing an ethical question at all.",
+          "likely_misconceptions": [
+            "Insiders at a failing institution always know they are choosing to do wrong.",
+            "A long record without disaster shows a practice is safe."
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it06",
+          "item_index": 6,
+          "title": "Safeguards That Survive Incentives",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch07.it03",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "independent check",
+            "contestability",
+            "protected dissent channel",
+            "safeguard cost"
+          ],
+          "target_mental_model": "For a diagnosed failure, design a safeguard, then predict how insiders could hollow it out and what it costs in speed, trust or privacy.",
+          "likely_misconceptions": [
+            "A values statement or ethics code fixes the underlying problem.",
+            "Creating an oversight committee guarantees oversight."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch03.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Unaided Diagnosis of Unseen Dilemmas",
+      "summary": "Assemble a self-run diagnostic routine and use it cold on unfamiliar technology, bioethics, governance and business cases.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Building Your Diagnostic Routine",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch06.it05",
+            "ch07.it06"
+          ],
+          "concepts_introduced": [
+            "diagnostic routine",
+            "conditional verdict (what would change my mind)"
+          ],
+          "target_mental_model": "Reconstruct from memory a routine running from facts and stakeholders through trade-offs, lenses, crux and incentives to a qualified judgment, and know which step to revisit when stuck.",
+          "likely_misconceptions": [
+            "A checklist completed in order guarantees a sound judgment."
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch00.it03",
+            "ch01.it02",
+            "ch06.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Cold Case: Technology",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "manipulation versus persuasion",
+            "engagement optimization"
+          ],
+          "target_mental_model": "Unaided, diagnose an unfamiliar digital-product dilemma, showing where a business measure pulls against users' autonomy and how different lenses read it.",
+          "likely_misconceptions": [
+            "Continued voluntary use proves that a design respects its users."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it03",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Cold Case: Bioethics",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "exploitation",
+            "undue inducement"
+          ],
+          "target_mental_model": "Unaided, diagnose an unfamiliar research or treatment dilemma, testing whether an informed and welcome agreement can still be unfair.",
+          "likely_misconceptions": [
+            "Consent automatically settles whether an arrangement is fair."
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch05.it04",
+            "ch06.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Cold Case: Governance",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "political legitimacy",
+            "emergency exception"
+          ],
+          "target_mental_model": "Unaided, diagnose an unfamiliar public-authority dilemma, separating whether a measure works from whether it may be imposed, by whom, and within what limits.",
+          "likely_misconceptions": [
+            "Showing that a policy works settles whether it may be imposed."
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch06.it03",
+            "ch07.it06"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it05",
+          "item_index": 5,
+          "title": "Cold Case: Business",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "duties to owners versus other stakeholders",
+            "replaceability argument"
+          ],
+          "target_mental_model": "Unaided, diagnose an unfamiliar commercial dilemma, testing the claim 'if we don't, a competitor will' and weighing obligations that point in different directions.",
+          "likely_misconceptions": [
+            "'Someone else would do it anyway' automatically removes one's own responsibility."
+          ],
+          "spiral_links": [
+            "ch05.it02",
+            "ch07.it02",
+            "ch07.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it06",
+          "item_index": 6,
+          "title": "Capstone: Diagnose, Defend and Audit Yourself",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02",
+            "ch08.it03",
+            "ch08.it04",
+            "ch08.it05"
+          ],
+          "concepts_introduced": [
+            "deep structure versus surface features",
+            "disanalogy",
+            "favored-lens bias"
+          ],
+          "target_mental_model": "On unlabeled mixed-domain cases with no prompts, write a full diagnosis of frameworks, hidden trade-offs and incentive tensions, defend a verdict against its strongest objection, and expose your own blind spots.",
+          "likely_misconceptions": [
+            "A case involving unfamiliar technology needs an entirely new ethics.",
+            "A confident one-lens answer shows better reasoning than a qualified one."
+          ],
+          "spiral_links": [
+            "ch01.it02",
+            "ch05.it01",
+            "ch06.it05",
+            "ch07.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "An unlabeled warehouse floor as a fresh case: workers wearing rate trackers, a manager watching a ranked leaderboard, a delivery countdown overhead, and a worker skipping a safety step.",
+            "why_not_mermaid": "A diagram would pre-sort the stakeholders and tensions, doing the very diagnosis the learner must perform unaided."
+          }
+        }
+      ]
+    }
+  ]
+}
