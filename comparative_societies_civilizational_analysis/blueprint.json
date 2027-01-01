@@ -1,0 +1,1231 @@
+{
+  "schema_version": 2,
+  "topic": "Comparative Societies & Civilizational Analysis",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen country's demographic profile, geography, and institutional history, diagnose its structural constraints, social-trust patterns, and state-society tensions cold without rote trivia.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production",
+  "assumed_prerequisites": [
+    "reading everyday English",
+    "basic arithmetic",
+    "rearranging a single equation",
+    "everyday familiarity with family, school, work, money, and rules"
+  ],
+  "pretraining_gaps": [
+    "Telling apart state, government, nation, and society",
+    "Institutions as formal rules, informal norms, and their enforcement",
+    "Rates, GDP, and per-person figures, including what GDP per capita leaves out",
+    "Reading population pyramids, total fertility rate, and median age",
+    "Reading a physical map: relief, rivers, coasts, and climate zones",
+    "Reasoning from paired cases: mechanism, coincidence, and constraint versus destiny"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Toolkit: Words, Numbers, Maps, and Fair Comparison",
+      "summary": "Learn the few terms, measures, map features, and reasoning moves that every later diagnosis depends on.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Four Things People Call 'Egypt': State, Government, Nation, Society",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "everyday familiarity with family, school, work, money, and rules"
+          ],
+          "concepts_introduced": [
+            "State",
+            "Government",
+            "Nation",
+            "Society"
+          ],
+          "target_mental_model": "Sorts sentences such as 'Egypt protested' or 'Egypt raised taxes' into the right one of the four, and explains unaided how a government can fall while the state carries on, and how one state can hold several nations.",
+          "likely_misconceptions": [
+            "The state and the government are the same thing",
+            "Every country is one nation with one culture"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Rules on Paper and Rules People Live By",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "Institution",
+            "Formal rule",
+            "Informal norm",
+            "Enforcement"
+          ],
+          "target_mental_model": "For a queue, a school exam, or a loan between relatives, names the written rule, the unwritten rule, and who punishes breaking each, then predicts which one wins when they clash.",
+          "likely_misconceptions": [
+            "An institution is a building or an organization",
+            "Only written laws shape what people do"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "Fair Comparisons: Totals, Rates, and Per-Person Figures",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "basic arithmetic",
+            "rearranging a single equation"
+          ],
+          "concepts_introduced": [
+            "Rate per 100 or 1,000",
+            "GDP",
+            "Per-capita figure"
+          ],
+          "target_mental_model": "Derives a rate and GDP per capita from raw totals, rearranges to recover a missing total, and names what an average hides: who receives the income and where it comes from.",
+          "likely_misconceptions": [
+            "A bigger national total means people are individually richer",
+            "GDP per capita shows what a typical person earns and how well people get along"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Reading an Age Pyramid",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Population pyramid",
+            "Total fertility rate",
+            "Median age"
+          ],
+          "target_mental_model": "Sketches a pyramid by hand from a short table of age shares, says whether the youngest groups are larger or smaller than those above them, and states what fertility rate and median age add.",
+          "likely_misconceptions": [
+            "Total fertility rate and birth rate are the same measure",
+            "A wide base means a country is overcrowded"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Reading the Ground: Relief, Rivers, Coasts, Climate",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "reading everyday English"
+          ],
+          "concepts_introduced": [
+            "Relief",
+            "Navigable river",
+            "Usable coastline",
+            "Climate zone"
+          ],
+          "target_mental_model": "On an unlabeled physical map, marks where food grows easily, where moving goods is cheap, and where mountains, desert, forest, or open water make movement costly.",
+          "likely_misconceptions": [
+            "Every river works as a highway",
+            "Any long coastline means easy trade"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Reasoning from Pairs: Cause, Coincidence, Constraint",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "Paired comparison",
+            "Causal mechanism",
+            "Constraint versus destiny"
+          ],
+          "target_mental_model": "Given two places with different outcomes, lists what they share and where they differ, writes a because-chain for one difference, and names how things could have gone otherwise.",
+          "likely_misconceptions": [
+            "Two things that show up together must be cause and effect",
+            "If a factor matters at all, it fixes the outcome"
+          ],
+          "spiral_links": [
+            "ch00.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "The Price of Distance: Geography as Constraint",
+      "summary": "Terrain and water set how costly it is to reach, tax, and unite people, loading the dice without deciding the roll.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "River Ribbon vs. Island Chain: Egypt and Indonesia",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Population concentration",
+            "Cost of reach",
+            "Legibility"
+          ],
+          "target_mental_model": "From people packed along one river versus spread over many islands, predicts on an unlabeled map where officials can cheaply reach, count, and tax people, and which layout favors central control.",
+          "likely_misconceptions": [
+            "Land area alone decides how hard a country is to govern",
+            "Fertile river land guarantees a strong and cohesive state"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Side by side: settlement squeezed into one green river ribbon through desert versus settlement scattered over many islands, with an official's travel routes traced through each",
+            "why_not_mermaid": "The lesson lies in physical shape, crowding, and the gaps of desert and sea, which boxes and arrows flatten into identical links"
+          }
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "Open Plain vs. Mountain Ring: Russia and Iran",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "Exposure",
+            "Refuge terrain",
+            "Center–periphery gap"
+          ],
+          "target_mental_model": "For a new terrain, predicts whether rulers are likely to worry about open approaches, uplands that resist the center, or both, and marks the probable peripheries.",
+          "likely_misconceptions": [
+            "Mountains only protect and never complicate rule at home",
+            "Periphery just means far away rather than weakly connected"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Sea Lanes vs. Land Frontiers: Srivijaya and the Russian Empire",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01",
+            "ch01.it02"
+          ],
+          "concepts_introduced": [
+            "Empire",
+            "Maritime empire",
+            "Continental empire"
+          ],
+          "target_mental_model": "Predicts what each kind of empire must control (ports and sea lanes versus borderlands and absorbed neighbors) and which is likelier to leave many peoples inside one country today.",
+          "likely_misconceptions": [
+            "An empire is just a very large country",
+            "Sea powers are naturally open and free while land powers are naturally despotic"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A maritime empire as port beads strung along sea lanes beside a continental empire as one unbroken, spreading land mass that encloses different peoples",
+            "why_not_mermaid": "Scattered network versus continuous area is a difference in spatial shape that a flowchart would render as the same set of boxes"
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Same Constraint, Chosen Responses: Indonesia and Brazil",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it01",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Geographic determinism",
+            "Cost-lowering response"
+          ],
+          "target_mental_model": "Takes one terrain profile and writes two responses a state could choose (a shared language, an inland capital, new transport links), with the cost and limit of each.",
+          "likely_misconceptions": [
+            "Geography decides a country's fate",
+            "Once roads and a common language exist, geography stops mattering"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Young, Old, and Moving: Demographic Pressure",
+      "summary": "Age structure and migration press on states on a fairly predictable schedule, while the norms behind births can shift within a generation.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "Wide Base vs. Narrow Base: Nigeria and Germany",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "Cohort aging forward",
+            "Youth bulge",
+            "Population aging"
+          ],
+          "target_mental_model": "Moves each age group of two unlabeled pyramids 20 years forward by hand and states which state will be pressed for schools and jobs and which for pensions and care.",
+          "likely_misconceptions": [
+            "A young population is automatically an asset, or automatically a source of unrest",
+            "A drop in births shrinks the workforce right away"
+          ],
+          "spiral_links": [
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Who Carries Whom: China and India",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Dependency ratio",
+            "Demographic dividend"
+          ],
+          "target_mental_model": "Derives the dependency ratio by counting a 100-person village, computes it for two profiles, and explains why a low ratio is an opening that jobs and schooling must still convert.",
+          "likely_misconceptions": [
+            "The dividend arrives automatically once fertility falls",
+            "Only the elderly count as dependents"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two family tables with the same two earners, one crowded with young children and the other with frail grandparents, showing the load on each earner before any ratio is written",
+            "why_not_mermaid": "A novice needs to see people and the load they place on earners; boxes would only restate the arithmetic"
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Two Muslim-Majority Societies, Two Birth Paths: Iran and Egypt",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Demographic transition",
+            "Replacement fertility",
+            "Norm change"
+          ],
+          "target_mental_model": "From Iran's steep fertility fall beside Egypt's slower, stalling decline, argues why a religious or cultural label cannot predict family size and lists what to check instead (schooling, health services, costs of raising children).",
+          "likely_misconceptions": [
+            "Religion or culture fixes birth rates for good",
+            "Fertility falls smoothly and never stalls or rebounds"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Moving to the City: China and Brazil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch02.it01"
+          ],
+          "concepts_introduced": [
+            "Urbanization",
+            "Internal migration",
+            "Access rule"
+          ],
+          "target_mental_model": "From China's household registration beside Brazil's fast-growing self-built neighborhoods, predicts where city tension appears depending on whether rules admit, exclude, or ignore newcomers.",
+          "likely_misconceptions": [
+            "City life automatically turns newcomers into trusting citizens",
+            "Informal neighborhoods have no rules"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Reach and Revenue: What a State Can Do and Who Pays",
+      "summary": "A state's practical reach and its source of money shape whether rulers must bargain with society or can bypass it.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Counting, Collecting, Delivering: China and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it02",
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "State capacity",
+            "Tax capacity",
+            "Delivery capacity",
+            "Coercive capacity"
+          ],
+          "target_mental_model": "Given clues on birth records, tax collection, clinics, and policing, rates each capacity separately and shows how a state can be strong in one and weak in another.",
+          "likely_misconceptions": [
+            "A harsh, heavily policed state is a high-capacity state",
+            "State capacity is the same thing as being democratic or authoritarian"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "Harvesting Fields vs. Tapping a Well: Germany and Russia",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Tax bargain",
+            "Resource rent",
+            "Patronage"
+          ],
+          "target_mental_model": "Writes the chain by which a ruler who needs citizens' taxes is pushed to answer to them while one funded by resource sales can hand out favors instead, then predicts how each meets complaint.",
+          "likely_misconceptions": [
+            "Oil money automatically makes a state strong and its people content",
+            "Light taxation carries no political trade-off"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One ruler who eats only if many farmers hand over part of each harvest, and so must sit and talk with them, beside another who draws from a single guarded well and passes out buckets",
+            "why_not_mermaid": "The analogy makes 'who needs whom' physically felt before the revenue loop is abstracted into a diagram"
+          }
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Same Oil, Different States: Norway and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Resource curse",
+            "Prior institutional strength",
+            "Sovereign wealth fund"
+          ],
+          "target_mental_model": "Orders what existed before the oil in each case and predicts, for an unnamed new producer, whether rents are likelier to be saved and scrutinized or captured.",
+          "likely_misconceptions": [
+            "Resource-rich countries are doomed to corruption",
+            "Copying Norway's savings fund is enough to get Norway's results"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Two Oil States That Grew Apart: Indonesia and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it03"
+          ],
+          "concepts_introduced": [
+            "Elite bargain",
+            "Reinvestment versus capture"
+          ],
+          "target_mental_model": "Shows how a ruling coalition's incentives can steer similar rents toward farms and schools or into private pockets, and revises a resources-only prediction once the coalition is known.",
+          "likely_misconceptions": [
+            "Only Nordic-style democracies ever put resource money to productive use",
+            "A government is either wholly clean or wholly predatory"
+          ],
+          "spiral_links": [
+            "ch03.it02",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Inherited Grooves: History, Civilization, and Borrowed Rules",
+      "summary": "Earlier choices leave habits, networks, and stories behind, so a borrowed rulebook behaves according to what it lands on.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Old Choices That Keep Steering: China and Germany",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch01.it03"
+          ],
+          "concepts_introduced": [
+            "Path dependence",
+            "Critical juncture",
+            "Self-reinforcement"
+          ],
+          "target_mental_model": "From a long inheritance of centrally appointed officials beside one of many separate states, explains why switching tracks grows costlier with time and spots moments when it was cheaper.",
+          "likely_misconceptions": [
+            "History locks a country into one course forever",
+            "Today's institutions exist because they are the best available design"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "One Past, Many Uses: China and Iran",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Civilizational repertoire",
+            "Selective revival"
+          ],
+          "target_mental_model": "From Confucius being attacked and later honored, and Iran's monarchy and Islamic Republic drawing on different pasts, treats a civilization as a many-stranded toolkit and predicts which strands a government with given aims will foreground.",
+          "likely_misconceptions": [
+            "A civilization is one unified, unchanging mindset",
+            "A tradition's political effects can be read straight off its classic texts"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "The Rulebook vs. How Things Get Done: Brazil and Norway",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "Patron–client network",
+            "Informal substitution",
+            "Formal–informal fit"
+          ],
+          "target_mental_model": "For the same new law landing amid patron networks or amid trusted impartial offices, predicts who actually benefits and whether informal ties replace, bend, or support the written rule.",
+          "likely_misconceptions": [
+            "Informal networks are pure corruption and serve no real need",
+            "Once a law passes, behavior follows"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Colonial Inheritances: India and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "concepts_introduced": [
+            "Colonial rule",
+            "Extractive versus inclusive institutions",
+            "Indirect rule"
+          ],
+          "target_mental_model": "From two former British colonies with unlike inheritances, predicts which administrative habits, regional gaps, and forms of representation tend to persist after independence and which can change.",
+          "likely_misconceptions": [
+            "Colonial rule left every colony the same institutions",
+            "Colonial history alone explains a country today"
+          ],
+          "spiral_links": [
+            "ch01.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it05",
+          "item_index": 5,
+          "title": "One Blueprint, Different Buildings: the United States, Brazil, and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch04.it03",
+            "ch04.it04"
+          ],
+          "concepts_introduced": [
+            "Presidentialism",
+            "Federalism",
+            "Institutional transplant"
+          ],
+          "target_mental_model": "Drops one presidential, federal rulebook into three settings with different parties, patron networks, and regional splits, predicts how behavior diverges, and names what the home setting supplied for free.",
+          "likely_misconceptions": [
+            "Copying a constitution copies how it behaves",
+            "Borrowed rules are foreign bodies that local culture always rejects"
+          ],
+          "spiral_links": [
+            "ch03.it03",
+            "ch04.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "The same fruit cutting on its home tree and grafted onto two different rootstocks, thriving on the first and growing crooked or needing binding on the others, with a gardener tending the joins",
+            "why_not_mermaid": "Grafting carries the idea that fit depends on hidden connections and can be worked on, which copied boxes in a diagram cannot express"
+          }
+        },
+        {
+          "id": "ch04.it06",
+          "item_index": 6,
+          "title": "When a Graft Takes: Postwar Germany vs. 1990s Russia",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it01",
+            "ch04.it05"
+          ],
+          "concepts_introduced": [
+            "Supporting conditions",
+            "Local adaptation"
+          ],
+          "target_mental_model": "Compares two rapid redesigns, lists the conditions a reform leans on (working officials, courts, domestic backers, local reshaping), and flags which are missing from a proposal for an unnamed country.",
+          "likely_misconceptions": [
+            "Transplants fail mainly because a national culture is incompatible with them",
+            "A well-designed reform succeeds anywhere if leaders are committed"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "The Radius of Trust",
+      "summary": "How far people trust strangers and institutions grows out of networks, fairness, and lived experience, not income alone.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Stranger or Cousin? Norway and Brazil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "Particularized trust",
+            "Generalized trust",
+            "Radius of trust"
+          ],
+          "target_mental_model": "From who lends to, hires, and helps whom, draws how far trust reaches and predicts how people in an unnamed society will deal with a stranger, an official, and a relative.",
+          "likely_misconceptions": [
+            "Low-trust societies are unfriendly places where nobody cooperates",
+            "Trust is a fixed national personality trait"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "concept_diagram",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two sets of rings running from family to strangers: in one, figures keep lending and helping out to the outer ring; in the other, help stops sharply near the center",
+            "why_not_mermaid": "Radius is a spatial idea; distance from the center and the point where help stops are not conveyed by nodes and arrows"
+          }
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Neighborhood Work Days vs. Hometown Unions: Indonesia and Nigeria",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Bonding ties",
+            "Bridging ties",
+            "Collective action"
+          ],
+          "target_mental_model": "Classifies associations by whom they join together and predicts whether a town can organize a shared drain, school, or market across group lines.",
+          "likely_misconceptions": [
+            "Bonding ties are bad and bridging ties are good",
+            "More group membership always means a more united country"
+          ],
+          "spiral_links": [
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Fair Referees and Long Memories: East and West Germany",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it06",
+            "ch04.it01",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Institutional trust",
+            "Experienced fairness",
+            "Norm persistence"
+          ],
+          "target_mental_model": "From one people divided and reunited, checks what already differed before the split, then predicts which attitudes shift quickly, which linger for a generation, and what experiences would move them.",
+          "likely_misconceptions": [
+            "Today's East–West gaps show an ancient, unchanging cultural divide",
+            "Trust recovers as soon as institutions are reformed"
+          ],
+          "spiral_links": [
+            "ch02.it03",
+            "ch04.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Richer Is Not Closer: the United States and Norway",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01",
+            "ch05.it03"
+          ],
+          "concepts_introduced": [
+            "Social cohesion",
+            "Economic inequality",
+            "Hidden third factor"
+          ],
+          "target_mental_model": "Explains how two rich societies can differ sharply in trust, and how one can grow richer while trusting less, by testing an income-only story against who gets the income and whether institutions treat people fairly.",
+          "likely_misconceptions": [
+            "GDP per capita explains social cohesion",
+            "Raising incomes by itself repairs distrust"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch03.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "What a Trust Survey Can and Cannot Say: China and the United States",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it03",
+            "ch05.it01"
+          ],
+          "concepts_introduced": [
+            "Question framing",
+            "Who counts as 'most people'",
+            "Self-censorship"
+          ],
+          "target_mental_model": "Interrogates a trust percentage by asking whom respondents pictured, whether they could answer freely, and what everyday behavior would corroborate it.",
+          "likely_misconceptions": [
+            "A higher score always means trust reaches further",
+            "A possibly biased number tells us nothing"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Stacked and Crossed: Identity and Belonging",
+      "summary": "Diversity turns into structural tension mainly when divisions pile onto one another, get politically activated, and meet institutions that handle them badly.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Divisions That Stack vs. Divisions That Cross: Nigeria and India",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch05.it02"
+          ],
+          "concepts_introduced": [
+            "Social cleavage",
+            "Reinforcing cleavages",
+            "Cross-cutting cleavages"
+          ],
+          "target_mental_model": "Overlays religion, language, region, and income for an unnamed country and predicts whether a quarrel on one line will drag the others with it.",
+          "likely_misconceptions": [
+            "More diversity must mean more conflict",
+            "Each group is a single bloc with one interest"
+          ],
+          "spiral_links": [
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "The same crowd sorted twice: clothing color, badge, and neighborhood lining up into two camps, then crisscrossing so that people divided by one trait share another",
+            "why_not_mermaid": "Overlap shows in how traits coincide across the same individuals, which separate group boxes in a diagram hide"
+          }
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Switched On: When Identity Becomes Politics in India and Brazil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Identity salience",
+            "Political mobilization",
+            "Identity entrepreneur"
+          ],
+          "target_mental_model": "Explains why one difference can be quiet in one decade and charged in another by asking who gains from activating it and what changed in schooling, cities, or rules.",
+          "likely_misconceptions": [
+            "Ancient hatreds explain identity conflict",
+            "Identity categories and their political weight never change"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Sharing the State: India's Language States and Nigeria's Federal Character",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it05",
+            "ch06.it01",
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "Internal boundary design",
+            "Power-sharing",
+            "Representation quota"
+          ],
+          "target_mental_model": "Proposes how internal borders or quotas could calm or inflame an unnamed divided country and states each design's side effects.",
+          "likely_misconceptions": [
+            "Federalism always prevents conflict",
+            "Giving groups territory or quotas always splits a country"
+          ],
+          "spiral_links": [
+            "ch04.it05",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Building a Shared 'We': Indonesia and Iran",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch01.it04",
+            "ch06.it01"
+          ],
+          "concepts_introduced": [
+            "Nation-building",
+            "National identity anchor"
+          ],
+          "target_mental_model": "Contrasts an identity built on a link language (not the largest group's mother tongue) and a plural state creed with one anchored in a majority language and state faith, and predicts whom each design risks leaving at the margins.",
+          "likely_misconceptions": [
+            "A shared national identity requires erasing local ones",
+            "National identity is simply inherited, not built"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "The Bargain: Legitimacy, Control, and Voice",
+      "summary": "Rule rests on a mix of accepted right, delivered benefits, and force, and strain appears where that mix no longer matches what society expects.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Why Obey? Norway, China, and Iran",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch03.it01"
+          ],
+          "concepts_introduced": [
+            "Legitimacy",
+            "Procedural legitimacy",
+            "Performance legitimacy",
+            "Belief-based legitimacy"
+          ],
+          "target_mental_model": "Identifies which sources a state leans on and predicts which shock (a disputed vote, stalled living standards, a quarrel over core teachings) would hurt it most.",
+          "likely_misconceptions": [
+            "Only elected governments can be legitimate in their citizens' eyes",
+            "A government that stays in power must be widely accepted"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Three stools each carrying a seated ruler and resting unequally on legs for fair procedure, delivered results, and shared belief, showing which stool tips when a given leg cracks",
+            "why_not_mermaid": "Weight, balance, and compensation between supports are bodily intuitions that arrows between boxes do not convey"
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Bread Bargains and Oil Bargains: Egypt and Russia",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch07.it01"
+          ],
+          "concepts_introduced": [
+            "Social bargain",
+            "Co-optation",
+            "Repression"
+          ],
+          "target_mental_model": "Writes what state and society each give and get, then predicts where strain surfaces if the state cannot keep its side, as when cheap government bread is cut back.",
+          "likely_misconceptions": [
+            "Quiet streets mean a society is content",
+            "Force alone explains why governments survive"
+          ],
+          "spiral_links": [
+            "ch03.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Leave, Speak, or Stay: Egypt and Brazil",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02"
+          ],
+          "concepts_introduced": [
+            "Exit",
+            "Voice",
+            "Loyalty"
+          ],
+          "target_mental_model": "Predicts whether a discontented group will leave, speak up, or keep quiet given the costs and channels open to it, from migration to petitions, ballots, budget assemblies, or protest.",
+          "likely_misconceptions": [
+            "No protest means no grievance",
+            "A protest wave means the state is about to collapse"
+          ],
+          "spiral_links": [
+            "ch02.it04",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "The Middle Layer: Brazil, China, and Iran",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch07.it03"
+          ],
+          "concepts_introduced": [
+            "Civil society",
+            "Intermediary organization",
+            "Autonomy from the state"
+          ],
+          "target_mental_model": "Judges which organizations can carry demands upward on their own, which are channels run by the state, and which blur the line, and predicts what happens to grievances when channels are missing.",
+          "likely_misconceptions": [
+            "Authoritarian states have no organized society",
+            "All civic groups push toward democracy and tolerance"
+          ],
+          "spiral_links": [
+            "ch04.it03",
+            "ch05.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Finding the Fault Line: A Cold Tension Read",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it02",
+            "ch06.it02",
+            "ch07.it01",
+            "ch07.it02",
+            "ch07.it03",
+            "ch07.it04"
+          ],
+          "concepts_introduced": [
+            "Grievance–channel mismatch",
+            "Early warning sign"
+          ],
+          "target_mental_model": "Given an unnamed profile, writes unaided the one or two most strained points between state and society, the mechanism behind each, and a sign that would show the strain rising or easing.",
+          "likely_misconceptions": [
+            "Tension always ends in revolution or collapse",
+            "One dramatic event explains a long-building strain"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it02",
+            "ch06.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "Cold Diagnosis: Reading a Country You Never Studied",
+      "summary": "Combine every lens into a ranked, mechanism-based, testable diagnosis of an unfamiliar country, with honest uncertainty.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Rebuild the Diagnostic Sequence from Memory",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch02.it04",
+            "ch03.it04",
+            "ch04.it06",
+            "ch05.it05",
+            "ch06.it03",
+            "ch06.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "Setting–machinery–relationships sequence",
+            "Binding constraint"
+          ],
+          "target_mental_model": "Reconstructs three question groups (setting: ground and people; machinery: money, capacity, inherited rules; relationships: trust, divisions, bargain) and uses them to pick the two or three constraints that bind.",
+          "likely_misconceptions": [
+            "A good diagnosis mentions every factor",
+            "The sequence is a checklist that produces the answer mechanically"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Same Youth Bulge, Different Buffers",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "Compounding pressures",
+            "Buffer"
+          ],
+          "target_mental_model": "For paired profiles that share one pressure but differ in money source, capacity, or cleavage pattern, predicts which turns into tension and which is absorbed, naming the buffer.",
+          "likely_misconceptions": [
+            "Each factor adds its own separate dose of risk",
+            "The most visible pressure is the most important one"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch03.it01",
+            "ch06.it01",
+            "ch07.it02"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Rival Stories and What Would Change Your Mind",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "Rival explanation",
+            "Disconfirming evidence",
+            "Confidence level"
+          ],
+          "target_mental_model": "For each claim, writes a competing account (including income-only and culture-only ones), the observation that would separate them, and a plain-language confidence level.",
+          "likely_misconceptions": [
+            "Finding facts that fit a story proves it",
+            "Admitting uncertainty makes a diagnosis useless"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch04.it02",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it04",
+          "item_index": 4,
+          "title": "Cold Case: Diagnose an Anonymized Country",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it01",
+            "ch08.it02",
+            "ch08.it03"
+          ],
+          "concepts_introduced": [
+            "Decisive missing fact",
+            "Transplant stress test"
+          ],
+          "target_mental_model": "From an unlabeled map, an age profile, and a short institutional history, produces unaided a diagnosis of constraints, trust patterns, and state–society tensions, requests the most decisive missing fact, and predicts what a borrowed reform would run into.",
+          "likely_misconceptions": [
+            "A diagnosis requires knowing the country's name and trivia",
+            "A reform that worked elsewhere should work here"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch04.it06",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "annotated_object",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A fictional country's physical map with a crowded river valley, a highland borderland, offshore islands, a swelling port city, an inland oil field, and shaded language regions, used as the unlabeled case file",
+            "why_not_mermaid": "The learner has to extract constraints from where terrain, people, and resources sit relative to one another, which only a map can pose"
+          }
+        }
+      ]
+    }
+  ]
+}
