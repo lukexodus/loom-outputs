@@ -1,0 +1,244 @@
+{
+  "topic": "brain_systems_cognitive_architecture",
+  "label": "Brain Systems & Cognitive Architecture",
+  "chapters": [
+    {
+      "chapter_index": 0,
+      "chapter_title": "Starter Kit: Systems, Neurons, and Fair Tests",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Parts, Links, and What a System Does"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Many Routes at Once: Backups, Bottlenecks, and Loops"
+        },
+        {
+          "item_index": 3,
+          "item_title": "The Neuron: A Cell That Sends Pulses"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Go, Brake, and Adjustable Connections"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Fair Tests: What Actually Caused the Difference?"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Counting Backwards: Fires Trigger Alarms, but Many Alarms Aren't Fires"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Noise, Averaging, and Lucky Hits"
+        }
+      ]
+    },
+    {
+      "chapter_index": 1,
+      "chapter_title": "Broken Brains as Experiments: Lesion Dissociations",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Learning Without Remembering: The Mirror-Drawing Case"
+        },
+        {
+          "item_index": 2,
+          "item_title": "What the Damage Spared: Holding, Storing, and Keeping"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Double Dissociations: Two Patients, Opposite Losses"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Necessary Is Not 'Located Here'"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Case Lab: Rewriting 'Brain Center' Claims"
+        }
+      ]
+    },
+    {
+      "chapter_index": 2,
+      "chapter_title": "Headline Autopsy: What fMRI Can and Cannot Tell You",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "'Brain Scan Shows You Love Your Phone': Headline vs. Experiment"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Blood, Not Spikes: The BOLD Signal"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Slow and Blurry: Limits in Time and Space"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Thousands of Tests, Small Groups, and a Dead Salmon"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Reverse Inference: Why an Active Insula Can't Prove Love"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Converging Evidence: Timing Tools and Temporary Disruption"
+        },
+        {
+          "item_index": 7,
+          "item_title": "Autopsy Lab: Rewrite the Broken Headline"
+        }
+      ]
+    },
+    {
+      "chapter_index": 3,
+      "chapter_title": "Memory While You Sleep: Consolidation Experiments",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Does Sleep Shield Memories or Strengthen Them?"
+        },
+        {
+          "item_index": 2,
+          "item_title": "The Sleeping Brain Replays the Maze"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Cued in the Night: Targeted Memory Reactivation"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Fast Notebook, Slow Library: Two Learners Working Together"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Before and After: Sleep Loss and Rival Accounts"
+        },
+        {
+          "item_index": 6,
+          "item_title": "Audit a Sleep-Boosting Gadget"
+        }
+      ]
+    },
+    {
+      "chapter_index": 4,
+      "chapter_title": "Circuits, Not Spots: How the Brain Divides Labor",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Two Roads from the Eyes"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Many-to-Many: One Region, Many Jobs; One Job, Many Regions"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Networks, Hubs, and Connectivity Claims"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Testing Architecture Myths"
+        }
+      ]
+    },
+    {
+      "chapter_index": 5,
+      "chapter_title": "Plasticity: What Experience Can and Cannot Rewire",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Connections That Strengthen and Weaken"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Visible Changes: Taxi Drivers and Jugglers"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Specificity and Transfer: Why Brain Games Disappoint"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Windows and Gates: When Change Comes Easily"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit a 'Rewire Your Brain' Program"
+        }
+      ]
+    },
+    {
+      "chapter_index": 6,
+      "chapter_title": "Attention and Working Memory: The Narrow Gate",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Missing the Obvious: Selection Under Load"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Biased Competition: How Goals Tilt the Contest"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Working Memory and the Multitasking Bottleneck"
+        },
+        {
+          "item_index": 4,
+          "item_title": "Arousal, Expectation, and 'Focus Hack' Claims"
+        }
+      ]
+    },
+    {
+      "chapter_index": 7,
+      "chapter_title": "Dopamine Beyond Pleasure",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Wanting Without Liking"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Prediction Errors: Dopamine as a Teaching Signal"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Reward Loops: Where Dopamine Meets Plasticity"
+        },
+        {
+          "item_index": 4,
+          "item_title": "One Chemical, Many Jobs: Neuromodulation"
+        },
+        {
+          "item_index": 5,
+          "item_title": "Audit a 'Dopamine Detox' Claim"
+        }
+      ]
+    },
+    {
+      "chapter_index": 8,
+      "chapter_title": "The Plausibility Audit: Judging Unseen Claims",
+      "items": [
+        {
+          "item_index": 1,
+          "item_title": "Three Lenses, One Calibrated Verdict"
+        },
+        {
+          "item_index": 2,
+          "item_title": "Look-Alike Claims, Unequal Evidence"
+        },
+        {
+          "item_index": 3,
+          "item_title": "Unseen Claims, Unaided Verdicts"
+        }
+      ]
+    }
+  ]
+}

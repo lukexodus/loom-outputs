@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "run_id": "weave-brain_systems_cognitive_architecture",
+  "topic_slug": "brain_systems_cognitive_architecture",
+  "topic_label": "Brain Systems & Cognitive Architecture",
+  "visual_style_mode": "auto",
+  "image_routing": "fallback",
+  "style_hint": null,
+  "art_direction": {
+    "strategy": {
+      "mode": "mixed",
+      "default_profile": "base",
+      "chapter_profiles": {
+        "ch00.it03": "anatomy_wide",
+        "ch01.it01": "experiment",
+        "ch01.it02": "anatomy",
+        "ch01.it03": "experiment",
+        "ch02.it02": "analogy",
+        "ch03.it03": "experiment",
+        "ch04.it01": "anatomy",
+        "ch04.it02": "analogy",
+        "ch05.it03": "analogy",
+        "ch06.it01": "experiment",
+        "ch06.it03": "analogy",
+        "ch07.it01": "experiment",
+        "ch07.it04": "analogy",
+        "ch08.it02": "experiment"
+      },
+      "rationale": "One shared flat-schematic language keeps novices from relearning visual conventions in each chapter. Overrides are assigned by item rather than by chapter, because single chapters mix anatomy, experiments and analogies. Anatomy shows structure and location, experiment panels make the one changed condition easy to compare, and analogies look clearly like everyday places so they are not mistaken for brain anatomy. Colour meanings stay stable across the course, and every colour distinction is also carried by shape, pattern, position or a label."
+    },
+    "profiles": [
+      {
+        "id": "base",
+        "name": "Clear Schematic",
+        "extends": null,
+        "medium": "Flat 2D vector educational illustration with simple shapes and selective detail only where it carries meaning",
+        "palette": [
+          "`#FAFAF7` off-white background",
+          "`#1F2933` ink for outlines and labels",
+          "`#9AA5B1` mid grey for context",
+          "`#E8ECEF` light grey for panels",
+          "`#0072B2` blue for signals, routes and the primary item",
+          "`#E69F00` orange for the focal target or second item",
+          "`#009E73` green for a third category",
+          "`#CC79A7` rose for scent cues only",
+          "`#E9D5C3` warm beige for tissue and skin"
+        ],
+        "lighting_mood": "Even, shadowless and calm, with high figure-ground contrast",
+        "composition": "One main idea per image, generous margins, clear reading order from left to right or top to bottom. Labels sit next to what they name, with short straight leader lines and no separate legend. The focal element gets the strongest colour and context stays grey.",
+        "linework_texture": "Uniform medium-weight dark outlines, solid fills, no texture or gradients. Arrows are thick and have unambiguous heads.",
+        "typography_policy": "short labels only (<=5 words, English); large sans-serif, horizontal, no titles or captions inside the image",
+        "recurring_elements": [
+          "Solid arrow for direction of travel or signal",
+          "Double-headed thin line for two-way connection",
+          "Matched panel frames with identical viewpoint and scale",
+          "Check and cross shapes for success and failure"
+        ],
+        "aspect_ratio": "4:3",
+        "avoid": [
+          "Decorative backgrounds or ornaments",
+          "Photorealism, 3D rendering, glows or lens effects",
+          "Glowing-brain or circuit-board clichés",
+          "Meaning carried by colour alone",
+          "Dense or tiny text, pseudo-text, watermarks",
+          "Objects that do not serve the stated purpose"
+        ],
+        "rationale": "Low visual load, labels placed beside their referents, and consistent signalling support dual coding and coherence for beginners."
+      },
+      {
+        "id": "anatomy",
+        "name": "Structural Anatomy Schematic",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "A single large centred structure in a standard view. Simplify folds and branches to a readable number. Highlight only the parts named in the purpose, with surrounding tissue in quiet beige or grey. Use cutaway or section views to show depth.",
+        "linework_texture": "Smooth contour lines, slightly heavier on the outer boundary than on internal structures",
+        "typography_policy": "short labels only (<=3 words, English)",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Gore, blood or surgical detail",
+          "Functional labels that imply one region does one whole ability alone",
+          "Extra anatomical structures not asked for"
+        ],
+        "rationale": "Accuracy of relative position matters more than surface realism. For the hippocampi, place one on each side in the inner part of the temporal lobe, well away from the outer surface. For the two visual routes in a left-facing head, both begin at the far right (back of the brain), one rising to the upper rear and one running forward and low."
+      },
+      {
+        "id": "anatomy_wide",
+        "name": "Wide Anatomy Schematic",
+        "extends": "anatomy",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Horizontal left-to-right layout of one continuous pathway, with signal arrows following the structure. Enlarge any very small gap enough to be seen at reading size, using a simple circular inset if needed.",
+        "linework_texture": null,
+        "typography_policy": null,
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [],
+        "rationale": "The long axon and the gap to the next cell need horizontal room. Signal direction should run one way, from dendrites to cell body to axon endings to the second neuron."
+      },
+      {
+        "id": "experiment",
+        "name": "Matched Experiment Panels",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "Keep figures, apparatus, camera angle and scale identical across conditions, changing only the variable or result being taught. Align the same task or stage in the same row or column. Show sightlines, objects and hand positions clearly. Adult figures are simple and faceless.",
+        "linework_texture": null,
+        "typography_policy": "short labels only (<=4 words, English); use identical label positions across panels",
+        "recurring_elements": null,
+        "aspect_ratio": null,
+        "avoid": [
+          "Incidental differences between compared panels",
+          "Caricatured patients or distressed expressions",
+          "Invented charts, scores or data"
+        ],
+        "rationale": "Matched layouts let learners find the difference without searching. In the two-patient comparison, use posting as the top row and matching as the bottom row for both patients, so success and failure form a crossed pattern. In mirror tracing, the screen must hide the paper and hand from direct view while leaving the mirror visible. In the gorilla panels, faint figures stay visible, and labels must show that fading means less processing, not less reaching the eyes. Keep the rat calm, with no injury or surgical equipment. In the claim comparison, both cards are identical; arrange the nine people as three rows of three and keep the three study pairs clearly separate."
+      },
+      {
+        "id": "analogy",
+        "name": "Everyday Analogy Scene",
+        "extends": "base",
+        "medium": null,
+        "palette": null,
+        "lighting_mood": null,
+        "composition": "A wide, uncluttered everyday setting seen from a slightly raised angle. Only the elements that map onto the idea are prominent, and each has its own clear space. Show changes over distance, waiting or blocked paths through position and shape.",
+        "linework_texture": null,
+        "typography_policy": "short labels only (<=3 words, English); label only the parts needed to map the analogy",
+        "recurring_elements": null,
+        "aspect_ratio": "16:9",
+        "avoid": [
+          "Brains, neurons or anatomical overlays inside the analogy",
+          "Crowds, signage or scenery that add no mapping",
+          "Decorative character detail"
+        ],
+        "rationale": "Concrete settings give novices a familiar hook, and restraint prevents surface detail from competing with the relationship being taught. Transit lines should differ by line pattern as well as colour. The meadow should show three clearly graded zones of wear. The rooftop viewfinder must contain trucks only."
+      }
+    ],
+    "cover_spec": null
+  },
+  "visuals": [
+    {
+      "visual_id": "ch00.it03.v1",
+      "unit_id": "ch00.it03",
+      "chapter_index": 0,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/00_starter_kit_systems_neurons_and_fair_tests/03_the_neuron_a_cell_that_sends_pulses.md",
+      "attachment_rel_base": "chapters/00_starter_kit_systems_neurons_and_fair_tests/Attachments/ch00_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show where a signal enters a neuron, travels, and passes across a small gap to the next neuron.",
+        "subject": "A simplified typical brain neuron with branching dendrites, a rounded cell body, one long axon, and branching axon endings, with one ending separated by a small visible gap from a dendrite of a second neuron.",
+        "composition_notes": "Horizontal left-to-right layout with the first neuron filling most of the frame. Direct leader lines to each labeled part. Enlarge the gap slightly so it is clearly visible, with no touching between the two cells there. Plain background.",
+        "labels": [
+          "Dendrites: receive",
+          "Cell body: combines",
+          "Axon: carries spikes",
+          "Axon ending: releases",
+          "Synaptic gap",
+          "Next neuron"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Signals usually run from dendrites, through the cell body, down the axon, and across a gap to the next cell.",
+        "alt": "A neuron drawn left to right with dendrites, cell body, long axon and axon endings, one ending separated by a small gap from a second neuron.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it01.v1",
+      "unit_id": "ch01.it01",
+      "chapter_index": 1,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_broken_brains_as_experiments_lesion_dissociations/01_learning_without_remembering_the_mirrordrawing_case.md",
+      "attachment_rel_base": "chapters/01_broken_brains_as_experiments_lesion_dissociations/Attachments/ch01_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why mirror tracing is an unfamiliar hand-eye skill that must be practiced.",
+        "subject": "A seated person traces a five-pointed star with a double outline on paper. A horizontal or slanted screen blocks direct view of the hand and paper. An upright mirror behind the paper, facing the person, shows the reflected star and hand.",
+        "composition_notes": "Side three-quarter view. Sight line goes from eyes to mirror and never directly to the paper. Direct leader lines to each labeled part. Mirror reflection must be geometrically reversed in the near-far direction.",
+        "labels": [
+          "Screen hides real hand",
+          "Upright mirror",
+          "Double-outline star",
+          "Tracing hand",
+          "Eyes see only reflection"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "The tracer must guide the hand using only its mirror image.",
+        "alt": "A person traces a double-outlined star hidden behind a screen, watching the hand and star in an upright mirror.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it02.v1",
+      "unit_id": "ch01.it02",
+      "chapter_index": 1,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_broken_brains_as_experiments_lesion_dissociations/02_what_the_damage_spared_holding_storing_and_keeping.md",
+      "attachment_rel_base": "chapters/01_broken_brains_as_experiments_lesion_dissociations/Attachments/ch01_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the cortex is the outer sheet while one hippocampus lies deep on each side.",
+        "subject": "Simplified front-facing cross-section of a human brain showing the folded outer cortex and the two curled hippocampi, each deep in the lower inner part of the side (temporal) region.",
+        "composition_notes": "Flat, clean schematic. Highlight the outer cortex rim in one color and both hippocampi in a contrasting color. Use direct leader lines to the three labels. No other structures labeled.",
+        "labels": [
+          "Cortex: folded outer sheet",
+          "Left hippocampus",
+          "Right hippocampus"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "The cortex is the folded outer sheet; a hippocampus lies deep on each side.",
+        "alt": "Cross-section of a brain with the outer folded cortex highlighted and a small curled hippocampus marked deep on the left and right sides.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch01.it03.v1",
+      "unit_id": "ch01.it03",
+      "chapter_index": 1,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/01_broken_brains_as_experiments_lesion_dissociations/03_double_dissociations_two_patients_opposite_losses.md",
+      "attachment_rel_base": "chapters/01_broken_brains_as_experiments_lesion_dissociations/Attachments/ch01_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that two patients have mirror-image successes and failures on posting a card versus matching a slot's angle.",
+        "subject": "Two side-by-side panels with stylized, faceless adult figures and clearly drawn hands, each facing an identical slot tilted at 45 degrees. Left panel (patient DF): in one view the hand posts a card cleanly through the slot with the card aligned to the tilt; in the other view the figure, standing back, holds the card at a clearly wrong angle. Right panel (second patient): in one view the figure, standing back, holds the card exactly parallel to the slot; in the other view the reaching hand brings the card to the slot misaligned and off target, bumping the surface beside the opening.",
+        "composition_notes": "Two-by-two grid: patients as columns, tasks as rows (matching on top, posting below). Same slot tilt, viewpoint and scale in all four cells. Short leader lines from each label to the card. Mark success and failure with both a tick or cross and the card position, not color alone.",
+        "labels": [
+          "Patient DF",
+          "Patient P",
+          "Match: wrong angle",
+          "Post: goes in",
+          "Match: correct angle",
+          "Post: misses"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "Same slot, same two tasks, opposite failures.",
+        "alt": "Four-panel comparison. DF holds a card at the wrong angle when matching a tilted slot but posts it through correctly. Patient P holds the card at the correct angle when matching but misses the slot when posting.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it02.v1",
+      "unit_id": "ch02.it02",
+      "chapter_index": 2,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_headline_autopsy_what_fmri_can_and_cannot_tell_you/02_blood_not_spikes_the_bold_signal.md",
+      "attachment_rel_base": "chapters/02_headline_autopsy_what_fmri_can_and_cannot_tell_you/Attachments/ch02_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the observer detects the supply response to work, not the work or the outgoing messages themselves.",
+        "subject": "A city block at night. Several office windows are lit, with people taking phone calls and talking. Supply trucks crowd the street beside these offices. One small bicycle courier leaves the block. A rooftop observer holds a camera whose viewfinder shows only the trucks, with windows and courier absent from its view.",
+        "composition_notes": "Wide side view. Lit windows in the upper middle, trucks along the street below, courier exiting at the right edge, camera and large viewfinder inset at the left. Direct leader lines from each label to its part. No clocks, timelines, or numbers.",
+        "labels": [
+          "Lit windows: neural work",
+          "Supply trucks: blood",
+          "Courier: outgoing spike",
+          "Camera: scanner",
+          "Viewfinder: trucks only"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The camera picks up the supplies that follow the work, not the work or the couriers.",
+        "alt": "Busy lit offices, supply trucks in the street, and a courier leaving. A rooftop camera's viewfinder shows only the trucks.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch02.it05.v1",
+      "unit_id": "ch02.it05",
+      "chapter_index": 2,
+      "item_index": 5,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/02_headline_autopsy_what_fmri_can_and_cannot_tell_you/05_reverse_inference_why_an_active_insula_cant_prove_love.md",
+      "attachment_rel_base": "chapters/02_headline_autopsy_what_fmri_can_and_cannot_tell_you/Attachments/ch02_it05_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one identical signal can come from several ordinary causes, so the signal alone cannot identify which one.",
+        "subject": "A single kitchen ceiling smoke alarm beeping, reached by four separate sources: burnt toast in a toaster, a smoking frying pan, steam drifting from an open bathroom door with a running shower, and a small real fire in a wastebasket.",
+        "composition_notes": "Alarm at top centre with one set of sound waves. The four sources are arranged below at equal size, each with a wisp of smoke or steam travelling to the same alarm. The real fire gets no extra visual emphasis. Direct leader lines to labels.",
+        "labels": [
+          "Burnt toast",
+          "Smoking pan",
+          "Shower steam",
+          "Real fire",
+          "Same beep"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Four causes, one beep: the sound alone cannot tell you which happened.",
+        "alt": "A kitchen smoke alarm beeps while burnt toast, a smoking pan, shower steam and a small real fire each send vapour toward it.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch03.it03.v1",
+      "unit_id": "ch03.it03",
+      "chapter_index": 3,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/03_memory_while_you_sleep_consolidation_experiments/03_cued_in_the_night_targeted_memory_reactivation.md",
+      "attachment_rel_base": "chapters/03_memory_while_you_sleep_consolidation_experiments/Attachments/ch03_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "scene",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the same learned scent links evening study to deep sleep, and that the comparison night differs only in the scent given during sleep.",
+        "subject": "Two matched horizontal rows of the same adult sleep-lab volunteer. Each row shows evening study of a grid of face-down and face-up picture cards beside a scent dispenser releasing rose scent, followed by the volunteer asleep in a lab bed with recording electrodes. In the top row the sleep dispenser releases the same rose-coloured scent. In the bottom row it releases clear odorless air.",
+        "composition_notes": "Two rows aligned left to right so study panels are visually identical and only the sleep panels differ. Short leader lines to labels. A single rose colour marks the scent wherever it appears. No numbers, charts or decorative elements.",
+        "labels": [
+          "Study with rose scent",
+          "Deep sleep: rose again",
+          "Comparison: odorless air",
+          "Identical study setup"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Both nights start with rose-scented study. Only the deep-sleep delivery differs.",
+        "alt": "Two rows compare two nights. In both, a volunteer studies a card grid beside rose scent. During deep sleep, one row delivers rose scent again and the other delivers odorless air.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it01.v1",
+      "unit_id": "ch04.it01",
+      "chapter_index": 4,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_circuits_not_spots_how_the_brain_divides_labor/01_two_roads_from_the_eyes.md",
+      "attachment_rel_base": "chapters/04_circuits_not_spots_how_the_brain_divides_labor/Attachments/ch04_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "annotated_object",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show where the two visual routes run in the head and that they are linked.",
+        "subject": "Clean side view of a human head facing left, showing the outer brain. Both routes start at the very back of the brain. One arrow climbs to the upper rear of the brain. A second arrow runs forward along the lower side of the brain. Two or three thin double-headed links join the arrows.",
+        "composition_notes": "Flat schematic, high contrast, plain background. Direct leader lines from each label to its part. Eye visible at the front left for orientation.",
+        "labels": [
+          "First visual area",
+          "Dorsal: guide action",
+          "Ventral: identify",
+          "Cross-talk links",
+          "Eye"
+        ],
+        "aspect_ratio": "4:3",
+        "caption": "Two linked routes: the upper one guides action, the lower one identifies.",
+        "alt": "Side view of a head. From the back of the brain, one arrow goes up and another goes forward along the lower side, with short two-way links between them.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch04.it02.v1",
+      "unit_id": "ch04.it02",
+      "chapter_index": 4,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/04_circuits_not_spots_how_the_brain_divides_labor/02_manytomany_one_region_many_jobs_one_job_many_regions.md",
+      "attachment_rel_base": "chapters/04_circuits_not_spots_how_the_brain_divides_labor/Attachments/ch04_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that one place can serve several journeys and that one destination can be reached by different routes, so closing a stop breaks some journeys and spares others.",
+        "subject": "A simple, clean transit map scene with two areas. Left: one busy station where three differently colored train lines all pass through. Right: one destination station reached by two separate routes from two different starting stations. One route passes through a stop that is barricaded and closed, so its train cannot arrive. The other route does not pass through that stop and its train reaches the destination.",
+        "composition_notes": "Flat, uncluttered map-like illustration with visible platforms and small trains so places and journeys are obvious. Shared station on the left, two-route destination on the right. Direct leader lines from each label to its part. No brain imagery, no extra text, no decoration.",
+        "labels": [
+          "Shared station",
+          "Pain, disgust, effort lines",
+          "Closed stop",
+          "Blocked route",
+          "Open second route",
+          "Same destination"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Left: one station, several lines (reuse). Right: two routes to one destination, so closing a stop breaks only one journey (degeneracy).",
+        "alt": "Transit map illustration. Three train lines share one station. Separately, two routes lead to one destination; a closed stop blocks one route while a train on the other route still arrives.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch05.it03.v1",
+      "unit_id": "ch05.it03",
+      "chapter_index": 5,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/05_plasticity_what_experience_can_and_cannot_rewire/03_specificity_and_transfer_why_brain_games_disappoint.md",
+      "attachment_rel_base": "chapters/05_plasticity_what_experience_can_and_cannot_rewire/Attachments/ch05_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that the effect of practice is strongest on what was practiced, weaker just beside it, and not visible far from it.",
+        "subject": "A wide grassy meadow seen from a raised angle, with one clear footpath worn by daily walking, a narrow band of slightly flattened grass along both sides, and a large area of tall untouched grass beyond.",
+        "composition_notes": "Footpath runs diagonally from lower left to upper right. Flattened band fades gradually into tall grass with no hard border. Three direct leader lines point to the path, the flattened band and the untouched field. No people, no brain imagery, no decoration.",
+        "labels": [
+          "Trained task: worn path",
+          "Near transfer: flattened edge",
+          "Far transfer: untouched field"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Practice wears a path: a big gain on the trained task, some spillover nearby, little or none far away.",
+        "alt": "A meadow with one worn footpath, slightly flattened grass along its edges, and tall undisturbed grass across the rest of the field.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it01.v1",
+      "unit_id": "ch06.it01",
+      "chapter_index": 6,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_attention_and_working_memory_the_narrow_gate/01_missing_the_obvious_selection_under_load.md",
+      "attachment_rel_base": "chapters/06_attention_and_working_memory_the_narrow_gate/Attachments/ch06_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that everything in a scene can reach the eyes while only part of it is processed enough to be reported.",
+        "subject": "Two matching panels of a basketball passing game with white-shirted players, black-shirted players, a ball, and a person in a gorilla suit in the middle. Left panel shows every figure drawn equally clearly. Right panel shows the white-shirted players and ball drawn clearly, with the black-shirted players and gorilla drawn as faint outlines.",
+        "composition_notes": "Identical positions in both panels, side by side, with short leader lines from labels to the panel headings, counted team and gorilla. No extra scenery.",
+        "labels": [
+          "Reaches the eyes",
+          "Enough processing to report",
+          "Counted team",
+          "Unexpected gorilla"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "The same scene: what arrives at the eyes (left) and what a busy counter may be able to report (right).",
+        "alt": "Two panels of a ball game. All figures are clear on the left. On the right, only the white team and ball are clear, while the black team and gorilla are faint.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch06.it03.v1",
+      "unit_id": "ch06.it03",
+      "chapter_index": 6,
+      "item_index": 3,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/06_attention_and_working_memory_the_narrow_gate/03_working_memory_and_the_multitasking_bottleneck.md",
+      "attachment_rel_base": "chapters/06_attention_and_working_memory_the_narrow_gate/Attachments/ch06_it03_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show why two demanding tasks queue and alternate while a well-practiced task passes with little use of the narrow point.",
+        "subject": "A single one-person turnstile fed by two separate queues of people, one queue carrying writing pads and the other carrying chat speech bubbles, taking turns to pass. A small hourglass beside the turnstile marks delay at the change between queues. Off to one side, one relaxed walker passes freely through a separate open side gate.",
+        "composition_notes": "Turnstile in the center, two queues converging from the left, exactly one person inside the turnstile. Hourglass at the point where the queues merge. Side gate clearly separate in the lower foreground with one walker moving through. Direct leader lines to labels. No other text.",
+        "labels": [
+          "Essay queue",
+          "Chat queue",
+          "One-at-a-time turnstile",
+          "Delay at each swap",
+          "Practiced task side gate"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Demanding tasks take turns at the narrow point; a well-practiced task barely needs it.",
+        "alt": "Two queues alternate through one turnstile, with an hourglass marking delay at each swap, while a single walker passes through an open side gate.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it01.v1",
+      "unit_id": "ch07.it01",
+      "chapter_index": 7,
+      "item_index": 1,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_dopamine_beyond_pleasure/01_wanting_without_liking.md",
+      "attachment_rel_base": "chapters/07_dopamine_beyond_pleasure/Attachments/ch07_it01_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Show that a dopamine-depleted rat can still react with pleasure to a sweet taste while not pursuing food.",
+        "subject": "Two side-by-side panels of the same laboratory rat after severe dopamine depletion. Left panel: a fine tube delivers one drop of sweet liquid into the rat's mouth and the rat licks its lips with its tongue visibly out, posture relaxed. Right panel: a small pile of food pellets sits a short distance away and the rat sits still, not approaching it.",
+        "composition_notes": "Equal-sized panels with the same rat, same viewing angle and plain laboratory floor. Direct leader lines from each label to the drop, the tongue, the food, and the stationary rat. Side view, clear gap between rat and food in the right panel. No brain drawing, no emotive cartoon faces, no extra objects.",
+        "labels": [
+          "Sweet drop",
+          "Licking reaction",
+          "Food nearby",
+          "No pursuit"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Same dopamine-depleted rat: the reaction to sweetness remains, but the pursuit of food is gone.",
+        "alt": "Left: a rat licks its lips as a drop of sweet liquid enters its mouth. Right: the same rat sits motionless while food pellets lie a short distance away.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch07.it04.v1",
+      "unit_id": "ch07.it04",
+      "chapter_index": 7,
+      "item_index": 4,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/07_dopamine_beyond_pleasure/04_one_chemical_many_jobs_neuromodulation.md",
+      "attachment_rel_base": "chapters/07_dopamine_beyond_pleasure/Attachments/ch07_it04_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "metaphor_illustration",
+        "pedagogical_role": "concrete_grounding",
+        "purpose": "Contrast a fast one-to-one message with a slower room-wide change in conditions that different receivers respond to differently.",
+        "subject": "One office shown in two side-by-side panels. Left: one worker hands a single note directly to one colleague. Right: one worker turns a wall dial that changes the lighting over a group of desks; some workers perk up, some slow down, one with eyes on a separate lamp is unaffected.",
+        "composition_notes": "Two equal panels with matching room layout. Short leader lines from labels to the note, the dial, the reacting desks and the unaffected desk. No other text.",
+        "labels": [
+          "Fast, one-to-one message",
+          "Slower, broader tuning",
+          "Different receivers, different responses",
+          "No receptor, no effect"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "A note delivers one message; a dial changes the conditions under which many people work.",
+        "alt": "Left panel: a note passed between two workers. Right panel: a dial changes lighting over several desks, where workers react differently and one is unaffected.",
+        "style_ref": null
+      }
+    },
+    {
+      "visual_id": "ch08.it02.v1",
+      "unit_id": "ch08.it02",
+      "chapter_index": 8,
+      "item_index": 2,
+      "visual_index": 1,
+      "markdown_rel_path": "chapters/08_the_plausibility_audit_judging_unseen_claims/02_lookalike_claims_unequal_evidence.md",
+      "attachment_rel_base": "chapters/08_the_plausibility_audit_judging_unseen_claims/Attachments/ch08_it02_v1",
+      "placeholder": {
+        "id": "v1",
+        "kind": "comparison",
+        "pedagogical_role": "contrasting_cases",
+        "purpose": "Show that two claims with identical surfaces can rest on very different amounts of evidence.",
+        "subject": "Two claim cards side by side. Each has the same stylized brain picture with the same colored patch and the same headline bar drawn as plain lines. Under the left card: a single brain scanner and a small group of nine people, one group only. Under the right card: three separate pairs of large student groups taking a written test a week later, each pair comparing two study methods.",
+        "composition_notes": "Mirror-image layout for the top halves so the cards look identical; a clear horizontal dividing line; the difference appears only below the line. Direct leader lines to labels. No numbers, charts or brand marks.",
+        "labels": [
+          "Same brain picture",
+          "Same headline wording",
+          "One scan, few people",
+          "No comparison group",
+          "Repeated randomized trials",
+          "Real-world outcome measured"
+        ],
+        "aspect_ratio": "16:9",
+        "caption": "Identical on top, unequal underneath: judge the part below the line.",
+        "alt": "Two claim cards with identical brain pictures and headlines. The left rests on one scan of a few people with no comparison group; the right rests on repeated randomized trials that tested memory later.",
+        "style_ref": null
+      }
+    }
+  ]
+}

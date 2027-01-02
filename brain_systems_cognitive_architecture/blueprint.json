@@ -1,0 +1,1306 @@
+{
+  "schema_version": 2,
+  "topic": "Brain Systems & Cognitive Architecture",
+  "expertise_level": "novice",
+  "learning_goal": "Given an unseen pop-neuroscience claim, fMRI headline, or learning/sleep/attention intervention, judge its biological plausibility from neural-circuit, plasticity, and measurement limits unaided.",
+  "learner_baseline_summary": "Target Expertise Level: novice\nDo NOT Assume (teach from scratch if needed): Any domain's foundations or prerequisites — teach and reinforce fundamentals explicitly from first principles in every topic, Syntax-level code recall — require the learner to produce code in the course rather than supplying it for them, Manual derivation of formulas — derive every formula in-place instead of skipping to the result, Algebraic manipulation beyond rearranging a single equation, Calculus as an active tool (limits, derivatives, integrals), Probability and statistics formalism (distributions, estimators, hypothesis tests), Formal proof technique and abstraction hierarchies, Tutorial-style step-following that never requires unaided production\nDomain [Distributed Systems | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)\nDomain [Systems Thinking | novice]: known=none specified (Teach from first principles; assume no prior exposure in this domain.)",
+  "assumed_prerequisites": [
+    "Reading comprehension of short news headlines and plain-English paragraphs",
+    "Basic arithmetic: counting, multiplying, dividing, and reading percentages",
+    "Everyday experience of remembering, forgetting, sleeping, and getting distracted"
+  ],
+  "pretraining_gaps": [
+    "Systems thinking: parts, links, and behavior that emerges from their interaction",
+    "Distributed processing: parallel routes, redundancy, bottlenecks, and feedback loops",
+    "Neuron signaling: spikes, synapses, excitation, inhibition, and adjustable connection strength",
+    "Causal evidence: control conditions, random assignment, and confounds",
+    "Counting-based conditional reasoning: base rates, and why 'fires set off alarms' differs from 'alarms mean fire' (no formal probability assumed)",
+    "Noise, averaging, and false alarms when many things are tested (no statistics formalism assumed)"
+  ],
+  "chapters": [
+    {
+      "id": "ch00",
+      "chapter_index": 0,
+      "title": "Starter Kit: Systems, Neurons, and Fair Tests",
+      "summary": "Every brain claim leans on three tools: how parts make a system, how neurons signal, and how evidence can mislead.",
+      "is_pretraining": true,
+      "items": [
+        {
+          "id": "ch00.it01",
+          "item_index": 1,
+          "title": "Parts, Links, and What a System Does",
+          "knowledge_type": "conceptual",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "component (node)",
+            "connection (link)",
+            "function emerging from interaction"
+          ],
+          "target_mental_model": "In an everyday system such as a café order line, predict what changes when one worker or one hand-off is removed, and explain why the outcome depends on the arrangement and not on any single part.",
+          "likely_misconceptions": [
+            "Each part has one job, so listing the parts explains the whole",
+            "The part whose removal breaks something is the part that does that thing"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it02",
+          "item_index": 2,
+          "title": "Many Routes at Once: Backups, Bottlenecks, and Loops",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "parallel processing",
+            "redundancy",
+            "bottleneck",
+            "feedback loop"
+          ],
+          "target_mental_model": "Trace messages through a small distributed network and predict whether losing a node causes total failure, slowdown, partial loss, or no visible change, and when tasks must queue.",
+          "likely_misconceptions": [
+            "A working system needs one central boss that makes every decision",
+            "If removing a part changes nothing, the part was doing nothing"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it03",
+          "item_index": 3,
+          "title": "The Neuron: A Cell That Sends Pulses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it01"
+          ],
+          "concepts_introduced": [
+            "neuron",
+            "spike (action potential) and firing rate",
+            "synapse and neurotransmitter"
+          ],
+          "target_mental_model": "Trace a signal from incoming synapses to an all-or-nothing spike to chemical release onto the next cell, and explain why a stronger message usually means more spikes or more neurons, not bigger spikes.",
+          "likely_misconceptions": [
+            "A stronger stimulus makes each spike bigger",
+            "A single neuron holds a whole idea or memory by itself"
+          ],
+          "spiral_links": [
+            "ch00.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it04",
+          "item_index": 4,
+          "title": "Go, Brake, and Adjustable Connections",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "excitatory input",
+            "inhibitory input",
+            "adjustable synaptic strength"
+          ],
+          "target_mental_model": "Predict whether a receiving neuron fires from its mix of 'go' and 'brake' inputs, and show how re-weighting connections changes what a circuit does without adding any cells.",
+          "likely_misconceptions": [
+            "More brain activity always means better performance",
+            "Inhibition means that part of the brain is switched off"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it05",
+          "item_index": 5,
+          "title": "Fair Tests: What Actually Caused the Difference?",
+          "knowledge_type": "mixed",
+          "prerequisites": [],
+          "concepts_introduced": [
+            "correlation versus causation",
+            "control condition",
+            "random assignment",
+            "confound"
+          ],
+          "target_mental_model": "For any 'X improves Y' report, produce a rival explanation and design the comparison group that would rule it out.",
+          "likely_misconceptions": [
+            "If two things go together, one must cause the other",
+            "Improvement from before to after proves the intervention worked"
+          ],
+          "spiral_links": [],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it06",
+          "item_index": 6,
+          "title": "Counting Backwards: Fires Trigger Alarms, but Many Alarms Aren't Fires",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "Basic arithmetic: counting, multiplying, dividing, and reading percentages"
+          ],
+          "concepts_introduced": [
+            "counting out of 1,000 cases (natural frequencies)",
+            "base rate",
+            "direction of an 'if' statement"
+          ],
+          "target_mental_model": "Build a table of counts from a base rate and two alarm rates, then work out how often an alarm really means fire, deriving the fraction from the counts instead of memorizing a formula.",
+          "likely_misconceptions": [
+            "If most cases of X show signal Y, then seeing Y means X is probably happening"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch00.it07",
+          "item_index": 7,
+          "title": "Noise, Averaging, and Lucky Hits",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it06"
+          ],
+          "concepts_introduced": [
+            "measurement noise",
+            "averaging repeated trials",
+            "false alarm",
+            "many-tests multiplication"
+          ],
+          "target_mental_model": "Explain why averaging noisy repeats reveals a steady signal, and derive the expected number of false alarms as the number of tests times the chance that each test fools you.",
+          "likely_misconceptions": [
+            "A result that passes the cutoff cannot be a fluke",
+            "Testing more things can only make findings more trustworthy"
+          ],
+          "spiral_links": [
+            "ch00.it06"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "chapter_index": 1,
+      "title": "Broken Brains as Experiments: Lesion Dissociations",
+      "summary": "What survives and what fails after damage reveals how abilities are divided, without showing that any one spot 'is' a function.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch01.it01",
+          "item_index": 1,
+          "title": "Learning Without Remembering: The Mirror-Drawing Case",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it01",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "brain lesion as a natural experiment",
+            "preserved versus impaired ability",
+            "event memory versus skill memory"
+          ],
+          "target_mental_model": "From a patient who gets better at mirror drawing yet cannot recall ever doing it, predict which new things the patient could still learn (skills) and which not (events and facts).",
+          "likely_misconceptions": [
+            "Memory is one storage box that either works or doesn't",
+            "If you can't remember practicing, you didn't learn anything"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it02",
+          "item_index": 2,
+          "title": "What the Damage Spared: Holding, Storing, and Keeping",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it01"
+          ],
+          "concepts_introduced": [
+            "short-term holding versus long-term storage",
+            "forming new memories versus keeping old ones",
+            "cortex and hippocampus"
+          ],
+          "target_mental_model": "Predict that after hippocampal damage a person can still hold a short digit list and use much older knowledge, yet struggles to form lasting new event memories.",
+          "likely_misconceptions": [
+            "The hippocampus is where all memories are stored"
+          ],
+          "spiral_links": [
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it03",
+          "item_index": 3,
+          "title": "Double Dissociations: Two Patients, Opposite Losses",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "single dissociation",
+            "double dissociation",
+            "task-difficulty confound"
+          ],
+          "target_mental_model": "Given two patients' scores, decide whether one task might simply be harder or whether two abilities rely on at least partly separate mechanisms (holding digits vs. forming new memories; judging a slot's angle vs. posting a card through it).",
+          "likely_misconceptions": [
+            "One patient losing A but keeping B proves A and B are separate",
+            "A double dissociation proves each ability lives in its own sealed-off module"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two people at a tilted slot, side by side: one posts a card through it accurately but cannot match its angle from a distance; the other matches the angle correctly but misaims the hand when posting.",
+            "why_not_mermaid": "The dissociation shows up in hand posture, tilt, and aim. A spatial side-by-side makes the mirrored pattern visible before it is named."
+          }
+        },
+        {
+          "id": "ch01.it04",
+          "item_index": 4,
+          "title": "Necessary Is Not 'Located Here'",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "necessary versus sufficient",
+            "disconnection (cut wiring)",
+            "remote disruption of connected areas",
+            "reorganization after injury"
+          ],
+          "target_mental_model": "For 'damage to region R abolishes ability F', generate rival readings (severed pathways, disrupted distant partners, later compensation) and state what the lesion does and does not license.",
+          "likely_misconceptions": [
+            "If damaging R removes F, then R is the brain's 'F center'",
+            "Recovery after damage means the damaged area was unimportant"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 4,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch01.it05",
+          "item_index": 5,
+          "title": "Case Lab: Rewriting 'Brain Center' Claims",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch01.it04",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "claim-strength ladder (involved, necessary, sufficient)",
+            "single-case versus group evidence"
+          ],
+          "target_mental_model": "Unaided, rewrite an 'area for X' claim into the strongest version a given lesion study supports, and name the evidence needed to climb one rung higher.",
+          "likely_misconceptions": [
+            "One dramatic patient settles how every brain works"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "chapter_index": 2,
+      "title": "Headline Autopsy: What fMRI Can and Cannot Tell You",
+      "summary": "A colored blob is a delayed, blurred, statistical difference in blood oxygenation, not a photograph of a thought.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch02.it01",
+          "item_index": 1,
+          "title": "'Brain Scan Shows You Love Your Phone': Headline vs. Experiment",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch00.it05",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "claim-measurement gap",
+            "task-minus-control contrast",
+            "activation map"
+          ],
+          "target_mental_model": "Translate a 'region lights up for X' headline into the actual procedure: which conditions were compared, what was subtracted, and what the color means.",
+          "likely_misconceptions": [
+            "The colored spot is the only part of the brain that is working",
+            "Blob color shows how hard that area is working in absolute terms"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it02",
+          "item_index": 2,
+          "title": "Blood, Not Spikes: The BOLD Signal",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "blood-flow response to neural activity",
+            "BOLD (blood-oxygen-level-dependent) signal",
+            "input and local processing versus output firing"
+          ],
+          "target_mental_model": "Explain the chain from neural activity to extra oxygen-rich blood to scanner signal, and why a BOLD rise can reflect excitatory or inhibitory processing rather than being a direct count of spikes.",
+          "likely_misconceptions": [
+            "fMRI directly records neurons firing",
+            "A stronger BOLD signal means the neurons there are more excited"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch00.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A few windows on a city block flicker briefly; seconds later, supply trucks crowd the whole block, and the observer's camera can see only the trucks.",
+            "why_not_mermaid": "Delay and spread are felt through places and arrivals. An arrow chain would make the proxy look instant and precise."
+          }
+        },
+        {
+          "id": "ch02.it03",
+          "item_index": 3,
+          "title": "Slow and Blurry: Limits in Time and Space",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it02",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "hemodynamic (blood-response) delay",
+            "temporal resolution",
+            "voxel and spatial resolution"
+          ],
+          "target_mental_model": "Judge whether 'scans reveal the split-second order of your thoughts' is possible with a signal that peaks about 5 seconds after a brief event and pools hundreds of thousands of neurons or more in each voxel.",
+          "likely_misconceptions": [
+            "fMRI shows the brain working in real time, like a video",
+            "Each voxel is like a camera pixel showing single neurons"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it04",
+          "item_index": 4,
+          "title": "Thousands of Tests, Small Groups, and a Dead Salmon",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it07"
+          ],
+          "concepts_introduced": [
+            "multiple-comparisons correction",
+            "circular voxel selection",
+            "small-sample instability"
+          ],
+          "target_mental_model": "Estimate lucky blips from voxel count times per-voxel false-alarm chance, and flag studies that skipped correction, picked voxels using the result they then report, or linked traits to brains in only a few dozen people.",
+          "likely_misconceptions": [
+            "If the software colors a voxel, the activation is real",
+            "A striking brain-trait correlation in 20 people will hold in the next 20"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it05",
+          "item_index": 5,
+          "title": "Reverse Inference: Why an Active Insula Can't Prove Love",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it01",
+            "ch00.it06",
+            "ch01.it05"
+          ],
+          "concepts_introduced": [
+            "forward inference",
+            "reverse inference",
+            "region selectivity"
+          ],
+          "target_mental_model": "Given 'region R was active, so the person felt F', count how often R activates without F and work out how much the activation should actually shift belief in F, using the insula (active across many kinds of tasks) as the test case.",
+          "likely_misconceptions": [
+            "Because fear can activate the amygdala, amygdala activation means fear",
+            "Once a study links a region to an emotion, seeing that region active elsewhere proves the emotion"
+          ],
+          "spiral_links": [
+            "ch00.it06",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "One kitchen smoke alarm sounding for burnt toast, a smoking pan, shower steam, and a real fire, so that the beep alone cannot say which.",
+            "why_not_mermaid": "Seeing many ordinary causes crowd around one identical signal makes base rates intuitive. A many-to-one arrow diagram loses that sense of how common the innocent causes are."
+          }
+        },
+        {
+          "id": "ch02.it06",
+          "item_index": 6,
+          "title": "Converging Evidence: Timing Tools and Temporary Disruption",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch02.it03",
+            "ch02.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "EEG (fine timing, coarse location)",
+            "TMS (temporary causal disruption)",
+            "converging evidence"
+          ],
+          "target_mental_model": "Pick the method that could test a claim's weakest link (timing, location, or causality), and raise or lower confidence when independent methods agree or clash.",
+          "likely_misconceptions": [
+            "One striking scan is enough to prove a region causes a behavior",
+            "All brain tools see the same thing, just at different prices"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it04"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch02.it07",
+          "item_index": 7,
+          "title": "Autopsy Lab: Rewrite the Broken Headline",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it04",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "group average versus individual reading",
+            "downgrading a claim to match its design"
+          ],
+          "target_mental_model": "Unaided, rewrite unseen fMRI headlines into what the design could support, naming the specific measurement limit that blocks the stronger claim.",
+          "likely_misconceptions": [
+            "Rejecting an overclaim means the underlying finding is fake",
+            "A group-average difference lets you read any one person's mind from their scan"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "chapter_index": 3,
+      "title": "Memory While You Sleep: Consolidation Experiments",
+      "summary": "Sleep experiments catch memories being reprocessed after learning and show where sleep-learning promises overreach.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch03.it01",
+          "item_index": 1,
+          "title": "Does Sleep Shield Memories or Strengthen Them?",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "memory consolidation",
+            "interference account",
+            "active-consolidation account"
+          ],
+          "target_mental_model": "Starting from the classic finding of less forgetting after sleep than after waking, design a comparison that separates 'fewer new inputs' from 'sleep actively processes memories'.",
+          "likely_misconceptions": [
+            "A memory is finished the moment you learn it",
+            "Less forgetting after sleep proves by itself that sleep strengthens memories"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it02",
+          "item_index": 2,
+          "title": "The Sleeping Brain Replays the Maze",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it01",
+            "ch00.it03"
+          ],
+          "concepts_introduced": [
+            "sleep stages (deep slow-wave versus REM)",
+            "neural replay",
+            "sharp-wave ripples"
+          ],
+          "target_mental_model": "Predict a rat's later maze memory when replay bursts are interrupted during sleep versus when equally frequent pulses are timed to miss them, and explain why that control isolates the bursts.",
+          "likely_misconceptions": [
+            "The brain switches off during sleep",
+            "Replay is a literal video rerun of the day"
+          ],
+          "spiral_links": [
+            "ch00.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it03",
+          "item_index": 3,
+          "title": "Cued in the Night: Targeted Memory Reactivation",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch03.it02"
+          ],
+          "concepts_introduced": [
+            "targeted memory reactivation",
+            "cue-specificity control",
+            "strengthening old versus learning new"
+          ],
+          "target_mental_model": "From the rose-scent card-location experiment, predict which conditions should show no benefit (scent absent at learning, scent delivered in REM), and conclude that this kind of cue boosts what was learned awake rather than installing new knowledge.",
+          "likely_misconceptions": [
+            "Playing lessons all night can teach you a new language"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "scene",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A learner studying card-pair locations beside a rose scent, then in deep sleep receiving the same scent, next to a matched control night without it.",
+            "why_not_mermaid": "The design hinges on a physical cue bridging two states and on what stays constant between nights. A grounded scene lets learners see this before abstracting it."
+          }
+        },
+        {
+          "id": "ch03.it04",
+          "item_index": 4,
+          "title": "Fast Notebook, Slow Library: Two Learners Working Together",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it02",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "fast hippocampal learning",
+            "slow cortical integration",
+            "catastrophic interference (overwriting)"
+          ],
+          "target_mental_model": "Explain why a network that learns everything instantly risks overwriting old knowledge, and how replaying new episodes into a slower cortex could integrate them gradually.",
+          "likely_misconceptions": [
+            "Memories are moved like files between folders, leaving nothing behind"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch01.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it05",
+          "item_index": 5,
+          "title": "Before and After: Sleep Loss and Rival Accounts",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "impaired encoding after sleep loss",
+            "synaptic downscaling account",
+            "weighing rival explanations"
+          ],
+          "target_mental_model": "Separate sleep-before-learning claims (readiness to encode) from sleep-after claims (consolidation), and weigh selective strengthening against broad synaptic downscaling without declaring either the whole story.",
+          "likely_misconceptions": [
+            "Sleep helps memory only by making connections stronger",
+            "Catch-up sleep fully restores whatever a sleepless night cost"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch03.it06",
+          "item_index": 6,
+          "title": "Audit a Sleep-Boosting Gadget",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch03.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "plausible-but-unproven verdict",
+            "promised versus demonstrated effect size"
+          ],
+          "target_mental_model": "For an unseen product (such as a headband playing timed sounds to 'double your memory'), judge whether the mechanism fits sleep physiology and whether the tested effect comes anywhere near the promise.",
+          "likely_misconceptions": [
+            "If a gadget's mechanism is real, its advertised benefit must be real"
+          ],
+          "spiral_links": [
+            "ch00.it07",
+            "ch02.it07"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "chapter_index": 4,
+      "title": "Circuits, Not Spots: How the Brain Divides Labor",
+      "summary": "Regions are specialized but never solo: each can serve many jobs, and each ability emerges from interacting circuits.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch04.it01",
+          "item_index": 1,
+          "title": "Two Roads from the Eyes",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it02"
+          ],
+          "concepts_introduced": [
+            "regional specialization",
+            "ventral (identify) pathway",
+            "dorsal (guide action) pathway"
+          ],
+          "target_mental_model": "Map the earlier card-and-slot patients onto two partly separate but cross-talking visual pathways, and predict which abilities damage to each would mostly spare.",
+          "likely_misconceptions": [
+            "The two visual pathways are sealed pipelines that never exchange information"
+          ],
+          "spiral_links": [
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it02",
+          "item_index": 2,
+          "title": "Many-to-Many: One Region, Many Jobs; One Job, Many Regions",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it01",
+            "ch02.it05",
+            "ch01.it04"
+          ],
+          "concepts_introduced": [
+            "reuse (one region, many functions)",
+            "degeneracy (many routes to one function)",
+            "specialization without isolation"
+          ],
+          "target_mental_model": "Using the insula's appearance across pain, disgust, and effort, and panic that can still occur despite amygdala damage, explain why 'the X center' usually fails even though regions are not interchangeable.",
+          "likely_misconceptions": [
+            "Each brain region is an isolated module with a single job",
+            "Since regions do many things, any region can do anything"
+          ],
+          "spiral_links": [
+            "ch00.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A transit system with a busy hub serving several lines and two different routes to one destination; closing a stop reroutes some journeys and breaks others.",
+            "why_not_mermaid": "Reuse and rerouting are easier to grasp as places and journeys. A box-and-arrow mapping reads as fixed one-way wiring."
+          }
+        },
+        {
+          "id": "ch04.it03",
+          "item_index": 3,
+          "title": "Networks, Hubs, and Connectivity Claims",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch04.it02",
+            "ch02.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "structural connectivity (wiring)",
+            "functional connectivity (signals moving together)",
+            "network hub"
+          ],
+          "target_mental_model": "Distinguish 'these areas are wired together' from 'their signals rise and fall together', and refuse to infer a direct or causal link from correlation alone.",
+          "likely_misconceptions": [
+            "Areas whose activity correlates must be directly wired and driving each other"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch04.it04",
+          "item_index": 4,
+          "title": "Testing Architecture Myths",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "lateralization (real but partial)",
+            "distributed whole-brain use"
+          ],
+          "target_mental_model": "Dismantle 'left-brained people' and '10% of the brain' claims by naming the evidence each ignores, while keeping what is true about lateralization.",
+          "likely_misconceptions": [
+            "People are either logical left-brain types or creative right-brain types",
+            "We use only 10% of our brains"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "chapter_index": 5,
+      "title": "Plasticity: What Experience Can and Cannot Rewire",
+      "summary": "Learning changes connections in specific, gated, age-dependent ways, so 'it rewires your brain' is never by itself evidence of benefit.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch05.it01",
+          "item_index": 1,
+          "title": "Connections That Strengthen and Weaken",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it04",
+            "ch03.it04"
+          ],
+          "concepts_introduced": [
+            "timing-based (Hebbian) change",
+            "long-term potentiation (lasting strengthening)",
+            "long-term depression (lasting weakening, unrelated to mood)"
+          ],
+          "target_mental_model": "From which neuron fires just before which, predict whether a typical connection is likely to strengthen or weaken, and explain why learning needs both directions of change.",
+          "likely_misconceptions": [
+            "Learning only ever adds or strengthens connections",
+            "Any two things active at the same time automatically get wired together"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch03.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it02",
+          "item_index": 2,
+          "title": "Visible Changes: Taxi Drivers and Jugglers",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch05.it01",
+            "ch02.it04",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "structural plasticity",
+            "before-and-after (longitudinal) design",
+            "partial reversal without use"
+          ],
+          "target_mental_model": "Explain why tracking the same people before training, after it, and after stopping is stronger evidence that experience changed structure than comparing experts with novices once.",
+          "likely_misconceptions": [
+            "A bigger region in experts proves that training grew it",
+            "Volume changes on a scan show exactly which cells or connections changed"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it03",
+          "item_index": 3,
+          "title": "Specificity and Transfer: Why Brain Games Disappoint",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it02",
+            "ch00.it05"
+          ],
+          "concepts_introduced": [
+            "training specificity",
+            "near versus far transfer",
+            "active control group"
+          ],
+          "target_mental_model": "Predict that practice mainly improves the practiced and closely similar tasks, and demand an active control plus a far-transfer test before accepting a general-ability claim.",
+          "likely_misconceptions": [
+            "Playing memory games makes you smarter in general, like building a muscle"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch01.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A meadow where daily walking wears one clear footpath and slightly flattens the grass beside it, while the rest of the field stays untouched.",
+            "why_not_mermaid": "Specificity with a little nearby spillover is a gradient over space, which a picture shows directly and discrete boxes cannot."
+          }
+        },
+        {
+          "id": "ch05.it04",
+          "item_index": 4,
+          "title": "Windows and Gates: When Change Comes Easily",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch05.it03",
+            "ch03.it05"
+          ],
+          "concepts_introduced": [
+            "sensitive periods",
+            "adult plasticity and its limits",
+            "gating by attention, sleep, and chemical signals"
+          ],
+          "target_mental_model": "Judge both 'adults can't learn that' and 'rewire anything fast' as overstated: adult change is real, but it is often slower and depends on engagement and consolidation.",
+          "likely_misconceptions": [
+            "After childhood the brain's wiring is fixed",
+            "Neuroplasticity means any ability can be rewired quickly at any age"
+          ],
+          "spiral_links": [
+            "ch03.it04",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch05.it05",
+          "item_index": 5,
+          "title": "Audit a 'Rewire Your Brain' Program",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch05.it04",
+            "ch03.it06"
+          ],
+          "concepts_introduced": [
+            "'changes the brain' is not 'benefits you'",
+            "spaced retrieval practice as a well-supported contrast case"
+          ],
+          "target_mental_model": "Evaluate an unseen learning program by asking what is practiced, where it should transfer, and whether the dose and timeline are realistic, contrasting it with spaced self-testing.",
+          "likely_misconceptions": [
+            "Any program that changes brain scans must be helping you",
+            "Every brain-based learning claim is hype"
+          ],
+          "spiral_links": [
+            "ch03.it01",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "chapter_index": 6,
+      "title": "Attention and Working Memory: The Narrow Gate",
+      "summary": "Attention is competition for limited processing, so every focus or multitasking claim must fit a system that cannot process everything at once.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch06.it01",
+          "item_index": 1,
+          "title": "Missing the Obvious: Selection Under Load",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch00.it02",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "selective attention",
+            "inattentional blindness",
+            "limited processing capacity"
+          ],
+          "target_mental_model": "Predict what someone busy counting passes in a ball game is likely to miss, and explain it as competition for limited processing rather than a failure of the eyes.",
+          "likely_misconceptions": [
+            "Whatever reaches your eyes gets noticed and stored"
+          ],
+          "spiral_links": [
+            "ch00.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it02",
+          "item_index": 2,
+          "title": "Biased Competition: How Goals Tilt the Contest",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it01",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "competition between signals",
+            "top-down bias from frontal and parietal areas",
+            "gain boost and suppression"
+          ],
+          "target_mental_model": "Simulate two sights competing in visual cortex and how a goal signal from a control network boosts one and dampens the other, with no single 'attention center'.",
+          "likely_misconceptions": [
+            "One attention center at the front of the brain shines a spotlight on things"
+          ],
+          "spiral_links": [
+            "ch00.it04",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch06.it03",
+          "item_index": 3,
+          "title": "Working Memory and the Multitasking Bottleneck",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch06.it02"
+          ],
+          "concepts_introduced": [
+            "working memory limit (about 3–4 chunks)",
+            "task-switching cost",
+            "automaticity"
+          ],
+          "target_mental_model": "Predict which task pairs can run together (when one is well practiced and automatic) and which must take turns, paying a cost at each switch.",
+          "likely_misconceptions": [
+            "Skilled multitaskers do two demanding tasks at full quality at the same time",
+            "Trying harder expands working memory without limit"
+          ],
+          "spiral_links": [
+            "ch00.it02",
+            "ch05.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "metaphor_illustration",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "A single turnstile where two demanding task queues must alternate and lose time at every swap, while a well-practiced task slips through a side gate.",
+            "why_not_mermaid": "The bottleneck and the bypass are spatial. Learners can see why some tasks queue and others do not, where a flowchart would only state it."
+          }
+        },
+        {
+          "id": "ch06.it04",
+          "item_index": 4,
+          "title": "Arousal, Expectation, and 'Focus Hack' Claims",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch06.it03",
+            "ch05.it03",
+            "ch02.it06"
+          ],
+          "concepts_introduced": [
+            "arousal and performance (rough inverted-U)",
+            "expectation effects",
+            "claimed-mechanism check"
+          ],
+          "target_mental_model": "Judge an unseen focus intervention against capacity and transfer limits, expectation effects, and whether its claimed brain-wave or chemical mechanism was actually measured.",
+          "likely_misconceptions": [
+            "A beat at a brain-wave frequency automatically tunes the brain into focus",
+            "Attention spans have shrunk to a few seconds, so sustained focus is biologically gone"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "chapter_index": 7,
+      "title": "Dopamine Beyond Pleasure",
+      "summary": "Dopamine helps teach predictions and energize pursuit rather than acting as a pleasure meter, and a brain chemical's effect depends on where and how it acts.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch07.it01",
+          "item_index": 1,
+          "title": "Wanting Without Liking",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch01.it03",
+            "ch00.it04"
+          ],
+          "concepts_introduced": [
+            "dopamine as a signaling chemical",
+            "wanting (pursuit)",
+            "liking (pleasure reaction)"
+          ],
+          "target_mental_model": "From rats with depleted dopamine that still react with pleasure to sweet taste yet stop seeking food, conclude that pleasure and pursuit can come apart and that dopamine is not required for the pleasure reaction.",
+          "likely_misconceptions": [
+            "Dopamine is the brain's pleasure chemical"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch01.it03"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "concrete_grounding",
+            "focus": "Two panels of a dopamine-depleted rat: a sweet drop on its tongue still draws contented licking, while food a short walk away goes unpursued.",
+            "why_not_mermaid": "The dissociation lives in two bodily behaviors. Seeing them next to each other directly confronts the pleasure-chemical intuition."
+          }
+        },
+        {
+          "id": "ch07.it02",
+          "item_index": 2,
+          "title": "Prediction Errors: Dopamine as a Teaching Signal",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it01",
+            "Basic arithmetic: counting, multiplying, dividing, and reading percentages"
+          ],
+          "concepts_introduced": [
+            "expected versus received reward",
+            "reward prediction error",
+            "signal shift to the predicting cue"
+          ],
+          "target_mental_model": "Derive 'error = received − expected' and 'new expectation = old + fraction × error', then predict dopamine bursts, no change, or dips across learning, including the burst moving to the cue.",
+          "likely_misconceptions": [
+            "Dopamine responds more the nicer a reward is, whether or not it was expected"
+          ],
+          "spiral_links": [
+            "ch00.it07"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it03",
+          "item_index": 3,
+          "title": "Reward Loops: Where Dopamine Meets Plasticity",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it02",
+            "ch05.it01",
+            "ch04.it03"
+          ],
+          "concepts_introduced": [
+            "cortex–basal ganglia loop",
+            "dopamine-gated synaptic change",
+            "habit learning"
+          ],
+          "target_mental_model": "Explain how a brief dopamine signal after an action can influence which recently active cortex-to-striatum connections strengthen or weaken, gradually building habits.",
+          "likely_misconceptions": [
+            "Habits are stored as a pleasant feeling inside one 'reward center'"
+          ],
+          "spiral_links": [
+            "ch01.it01",
+            "ch05.it01"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it04",
+          "item_index": 4,
+          "title": "One Chemical, Many Jobs: Neuromodulation",
+          "knowledge_type": "conceptual",
+          "prerequisites": [
+            "ch07.it03",
+            "ch04.it02"
+          ],
+          "concepts_introduced": [
+            "neuromodulation (slower, broader tuning)",
+            "receptor- and location-dependent effects",
+            "open questions about dopamine's roles"
+          ],
+          "target_mental_model": "Reject 'chemical = feeling' equations (dopamine = pleasure, oxytocin = love) by asking where the chemical acts, on which receptors, and in what context, noting that dopamine also relates to movement and salience.",
+          "likely_misconceptions": [
+            "Each brain chemical carries one specific emotion",
+            "Eating 'dopamine foods' tops up pleasure in the brain"
+          ],
+          "spiral_links": [
+            "ch00.it03",
+            "ch04.it02"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch07.it05",
+          "item_index": 5,
+          "title": "Audit a 'Dopamine Detox' Claim",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch07.it04",
+            "ch02.it07"
+          ],
+          "concepts_introduced": [
+            "behavioral versus neurochemical claim",
+            "unmeasured-mechanism flag"
+          ],
+          "target_mental_model": "Split a claim such as 'a day without screens resets your dopamine' into a testable habit claim and an unmeasured chemistry claim, and judge each separately.",
+          "likely_misconceptions": [
+            "Avoiding fun drains and refills a dopamine tank",
+            "A reward-area blob on fMRI measures dopamine release"
+          ],
+          "spiral_links": [
+            "ch02.it02",
+            "ch07.it01"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "chapter_index": 8,
+      "title": "The Plausibility Audit: Judging Unseen Claims",
+      "summary": "Fuse the circuit, plasticity, and measurement lenses into calibrated, unaided verdicts on claims you have never seen.",
+      "is_pretraining": false,
+      "items": [
+        {
+          "id": "ch08.it01",
+          "item_index": 1,
+          "title": "Three Lenses, One Calibrated Verdict",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch02.it07",
+            "ch03.it06",
+            "ch04.it04",
+            "ch05.it05",
+            "ch06.it04",
+            "ch07.it05"
+          ],
+          "concepts_introduced": [
+            "claim split by lens (circuit, plasticity, measurement)",
+            "verdict scale (implausible to well-supported)",
+            "plausibility versus proof"
+          ],
+          "target_mental_model": "Break any claim into circuit, plasticity, and measurement sub-claims, then rate it implausible, plausible but untested, overstated, or well-supported.",
+          "likely_misconceptions": [
+            "A claim is either proven true or completely false",
+            "A plausible mechanism is proof that something works"
+          ],
+          "spiral_links": [
+            "ch00.it05",
+            "ch02.it07",
+            "ch03.it06",
+            "ch05.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        },
+        {
+          "id": "ch08.it02",
+          "item_index": 2,
+          "title": "Look-Alike Claims, Unequal Evidence",
+          "knowledge_type": "mixed",
+          "prerequisites": [
+            "ch08.it01"
+          ],
+          "concepts_introduced": [
+            "evidence strength independent of brain imagery",
+            "decisive next test"
+          ],
+          "target_mental_model": "Tell apart two claims that look and sound alike but differ in support, and propose the single study most likely to change the verdict on the weaker one.",
+          "likely_misconceptions": [
+            "A brain image or neuroscience jargon makes a claim better supported"
+          ],
+          "spiral_links": [
+            "ch02.it01",
+            "ch02.it05"
+          ],
+          "estimated_wm_chunks": 2,
+          "visual_opportunity": {
+            "kind": "comparison",
+            "pedagogical_role": "contrasting_cases",
+            "focus": "Two near-identical claim cards carrying the same brain picture: beneath one, a single uncontrolled scan of a few people; beneath the other, repeated randomized trials measuring real-world outcomes.",
+            "why_not_mermaid": "The lesson is that identical surfaces can hide different evidence. Side-by-side cards recreate the trap learners meet in real headlines."
+          }
+        },
+        {
+          "id": "ch08.it03",
+          "item_index": 3,
+          "title": "Unseen Claims, Unaided Verdicts",
+          "knowledge_type": "procedural",
+          "prerequisites": [
+            "ch08.it02"
+          ],
+          "concepts_introduced": [
+            "mixed-domain transfer",
+            "written justification with a confidence level"
+          ],
+          "target_mental_model": "Without notes or prompts, judge unfamiliar sleep, attention, learning, and fMRI claims, naming the decisive circuit, plasticity, or measurement limit and stating what evidence would change the verdict.",
+          "likely_misconceptions": [
+            "Without reading the original study, I can't judge anything about a claim",
+            "Finding one flaw is enough to declare the whole claim false"
+          ],
+          "spiral_links": [
+            "ch01.it05",
+            "ch02.it07",
+            "ch03.it06",
+            "ch05.it05",
+            "ch06.it04",
+            "ch07.it05"
+          ],
+          "estimated_wm_chunks": 3,
+          "visual_opportunity": null
+        }
+      ]
+    }
+  ]
+}
